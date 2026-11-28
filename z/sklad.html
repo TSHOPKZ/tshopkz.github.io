@@ -15,7 +15,7 @@ body{margin:0;background:#0f1013;color:#eef0f4;font:16px/1.35 system-ui,-apple-s
 .top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .logo{font:900 italic 22px system-ui}.logo b{color:#e53946}
 .dot{width:10px;height:10px;border-radius:50%;background:#555;margin-left:auto}.dot.on{background:#2ecc71}
-.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:6px}
+.modes{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:6px}
 .modes button{background:#1b1d23;color:#cfd3dc;border:2px solid #2a2d36;border-radius:10px;padding:6px 2px;font-size:13px;font-weight:700}
 .modes button.on{border-color:#e53946;color:#fff;background:#2a1a1d}
 .ctx{background:#1b1d23;border-radius:12px;padding:10px;margin-bottom:10px}
@@ -53,6 +53,9 @@ body{margin:0;background:#0f1013;color:#eef0f4;font:16px/1.35 system-ui,-apple-s
 .cr .cnt{font-weight:800;font-size:12px;color:#9a9eab;flex:none}
 .cr.done{border-color:#1f9d55;background:#10261a}.cr.cur{border-color:#e53946;box-shadow:0 0 0 2px #e5394655}
 .ohead{display:flex;align-items:center;gap:8px;font-size:14px}.ohead small{color:#9a9eab}
+.rp{background:#1b1d23;border-radius:12px;padding:10px;margin-top:10px}.rp h5{margin:10px 0 4px;font-size:14px}
+.rp .ln{font-size:13px;padding:4px 0;border-top:1px solid #262932}.rp .ln:first-of-type{border-top:0}.rp .ln b{color:#fff}.rp .sns2{font:600 11.5px ui-monospace,monospace;color:#9a9eab}
+.rp .d{color:#ff9aa2}.rp .u{color:#8fe0a4}
 .lock{max-width:440px;margin:60px auto;text-align:center;font-size:16px;line-height:1.5}
 </style></head><body>
 <div id="app"></div>
@@ -61,7 +64,7 @@ const LS={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},se
 let API="",DEV=LS.get("tshop_dev"),KEY=LS.get("tshop_pk");
 const S=JSON.parse(LS.get("tshop_sklad")||"{}");   // режим, поставщик, заказ — переживают перезагрузку
 S.mode=S.mode||"in";S.kb=S.nokb?false:true;
-let INIT={suppliers:[],orders:[],recent:[]},ORDER=null,CUR=null,SLOT="",SLOTNAME="",SALEITEM=null,FOUND=null,LOG=[],UNKNOWN="";
+let INIT={suppliers:[],orders:[],recent:[],count:null},ORDER=null,CUR=null,SLOT="",SLOTNAME="",SALEITEM=null,FOUND=null,LOG=[],UNKNOWN="",REPORT=null;
 const save=()=>LS.set("tshop_sklad",JSON.stringify({mode:S.mode,supplier:S.supplier||"",order:S.order||"",nokb:S.kb?0:1}));
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const money=v=>v?Math.round(v).toLocaleString("ru-RU").replace(/,/g," ")+" ₸":"";
@@ -97,7 +100,8 @@ function dot(on){const d=document.querySelector(".dot");if(d)d.classList.toggle(
 let AC=null;function beep(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const seq=ok?[[1400,.09]]:[[300,.18],[220,.22]];let t=AC.currentTime;
   for(const [f,d] of seq){const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type="square";g.gain.value=.15;o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);t+=d+.06}}catch(e){}
   try{navigator.vibrate&&navigator.vibrate(ok?60:[120,80,160])}catch(e){}}
-const MODES=[["in","📥","Приход"],["out","🔧","Сборка"],["up","🔩","Апгрейд"],["sale","🛒","Продажа"]];
+// 29.11 (Алмаз: «всё, что есть, пропикать»): 📋 Пересчёт — старые остатки на полках в ту же базу склада (sklad_web._scan_count)
+const MODES=[["in","📥","Приход"],["out","🔧","Сборка"],["up","🔩","Апгрейд"],["sale","🛒","Продажа"],["count","📋","Пересчёт"]];
 let CHK="";
 function render(){
   const m=S.mode;let ctx="";CHK="";
@@ -116,8 +120,12 @@ function render(){
     }else{
       ctx=`<h4>Пикни штрихкод заказа на листе (вверху справа) или выбери:</h4>${list.length?list.map(x=>`<button class="ord${x.id===S.order?" on":""}" data-ord="${esc(x.id)}"><b>${esc(x.id)}</b> · ${esc(x.client)}<br><small>${esc(x.title)} · ${esc(x.stage)}</small></button>`).join(""):`<div class="muted">${m==="up"?"Апгрейдов в работе нет":"Заказов в работе нет"}</div>`}`;
     }
+  }else if(m==="count"){const k=INIT.count;
+    ctx=k?`<div class="sel"><span>Пересчёт с <b>${esc(k.started)}</b><br><small class="muted">пикнуто ${k.n}${k.new?" · новых в базе "+k.new:""}${k.flag?" · ⚠️ проверить "+k.flag:""}</small></span>
+      <span><button class="btn" data-a="report">📊 Итоги</button> <button class="link" data-a="cnew">новый</button></span></div>`
+      :`<div class="muted">Пикай всё, что лежит на полках: штрихкод коробки, потом серийники (нет серийника — «➕ Без S/N»). Серийник уже в базе — просто отметится. Первый пик начнёт пересчёт.</div>`;
   }else ctx=`<div class="muted">Пикни серийник детали (или штрихкод коробки, если серийника нет) — впишешь цену и телефон.</div>`;
-  const hint={in:"Пикни штрихкод коробки, потом серийники",out:S.order?(SLOT?"Пикни серийник: "+(SLOTNAME||SLOT):"Пикни коробку или строку на листе"):"Пикни штрихкод заказа на листе",up:S.order?(SLOT?"Пикни серийник: "+(SLOTNAME||SLOT):"Пикни коробку детали"):"Пикни штрихкод заказа",sale:"Пикни серийник"}[m];
+  const hint={in:"Пикни штрихкод коробки, потом серийники",out:S.order?(SLOT?"Пикни серийник: "+(SLOTNAME||SLOT):"Пикни коробку или строку на листе"):"Пикни штрихкод заказа на листе",up:S.order?(SLOT?"Пикни серийник: "+(SLOTNAME||SLOT):"Пикни коробку детали"):"Пикни штрихкод заказа",sale:"Пикни серийник",count:CUR?"Пикни серийник: "+CUR.name.slice(0,30):"Пикни коробку или серийник"}[m];
   // поле сканера не пересоздаём: пересоздание закрывает клавиатуру, и сканер перестаёт писать
   let app=document.getElementById("app");
   if(!document.getElementById("scan")){app.innerHTML=`<div id="hd"></div>
@@ -143,10 +151,22 @@ function drawExtra(){
     <button class="ord" data-pick="own">✍️ Записать как «${esc(FOUND.text)}»</button></div>`}
   else if(UNKNOWN){h=`<div class="cur show"><div class="n">Новый штрихкод ${esc(UNKNOWN)}</div><small>Пикни P/N с коробки или напиши модель</small>
     <div class="row"><input id="model" placeholder="Модель, например RTX 5060 Palit"><button class="btn red" data-a="find">Найти</button></div></div>`}
-  else if(CUR&&S.mode==="in"){h=`<div class="cur show"><div class="n">${esc(CUR.name)}</div><small>${CUR.pn?"P/N "+esc(CUR.pn)+" · ":""}на складе ${CUR.stock} шт.</small>
+  else if(REPORT&&S.mode==="count"){h=reportHTML(REPORT)}
+  else if(CUR&&(S.mode==="in"||S.mode==="count")){h=`<div class="cur show"><div class="n">${esc(CUR.name)}</div><small>${CUR.pn?"P/N "+esc(CUR.pn)+" · ":""}на складе ${CUR.stock} шт.</small>
     <div class="row"><input id="cost" inputmode="numeric" placeholder="Закуп за 1 шт." value="${CUR.cost?Math.round(CUR.cost):""}"><button class="btn" data-a="cost">💰</button><button class="btn" data-a="nosn">➕ Без S/N</button></div></div>`}
   else if(S.mode!=="in"&&S.mode!=="sale"&&SLOT&&!ORDER){h=`<div class="cur show"><small>Сейчас пикаешь:</small> <span class="n">${esc(SLOTNAME||SLOT)}</span> <button class="link" data-a="noslot">сбросить</button></div>`}
   el.innerHTML=h}
+function reportHTML(r){if(!r.count)return `<div class="rp">${esc(r.msg||"Пересчёт ещё не начат")}</div>`;
+  const ln=(a,b)=>`<div class="ln">${a}${b?`<div class="sns2">${b}</div>`:""}</div>`;
+  let h=`<div class="rp"><div class="sel"><b>📊 Итоги пересчёта с ${esc(r.count.started)}</b><button class="link" data-a="noreport">закрыть</button></div>
+    <div class="muted">Пикнуто на полках: <b style="color:#fff">${r.total}</b> шт. · новых в базе ${r.count.new}</div>`;
+  if(r.flagged.length)h+=`<h5>⚠️ По базе ушли, а лежат на полке (${r.flagged.length})</h5>`+r.flagged.map(f=>ln(`${esc(f.name)} — ${esc(f.st)}`,esc(f.sn))).join("");
+  if(r.missing.length)h+=`<h5 class="d">❓ В базе числится, на полке не нашёл (${r.missing.reduce((a,x)=>a+x.n,0)})</h5>`+r.missing.map(m=>ln(`<b>${m.n} шт</b> · ${esc(m.name)}`,m.sn.map(esc).join(" · "))).join("")+`<div class="muted">Допикай, если лежат в другом месте. Не нашлись — скажи Claude, спишем.</div>`;
+  else h+=`<h5 class="u">✅ Всё, что числится в базе, найдено на полках</h5>`;
+  if(r.sheet.length)h+=`<h5>📄 Не сходится с Google Таблицей (${r.sheet.length})</h5>`+r.sheet.map(x=>ln(`${esc(x.name)}<br>в таблице <b>${x.sheet}</b> · насчитал <b class="${x.got<x.sheet?"d":"u"}">${x.got}</b>`)).join("")+`<div class="muted">Сверка по модели из названия строки — похожие модели могут смешаться, проверь глазами.</div>`;
+  if(r.counted.length)h+=`<details><summary class="muted" style="margin-top:8px">Что насчитал (${r.counted.length} моделей)</summary>`+r.counted.map(x=>ln(`<b>${x.n} шт</b> · ${esc(x.name)}`)).join("")+`</details>`;
+  return h+`</div>`}
+function cntBump(dn,dnew,dfl){if(!INIT.count){refresh().then(render);return}const k=INIT.count;k.n+=dn;k.new+=dnew||0;k.flag+=dfl||0;render()}
 function drawLog(){const el=document.getElementById("log");if(!el)return;
   el.innerHTML=LOG.length?LOG.slice(0,15).map((l,i)=>`<div class="li${l.undone?" undone":""}"><span>${l.ic}</span><span>${esc(l.text)}</span>${l.undo&&!l.undone?`<button class="x" data-undo="${i}">↩️</button>`:""}</div>`).join("")
     :`<div class="muted">Пока пусто</div>`}
@@ -162,6 +182,9 @@ async function onScan2(code){
   if(S.mode==="in"&&!S.supplier){beep(false);return show("bad","Сначала выбери, от кого пришло","")}
 
   const j=await call({act:"scan",mode:S.mode,code,supplier:S.supplier,order:S.order,cur:CUR&&CUR.pkey,cost:CUR&&CUR.cost,slot:SLOT});
+  if(S.mode==="count"&&REPORT){REPORT=null}
+  if(S.mode==="count"&&j.t==="added"){beep(true);show("ok","✅ "+(j.sn||"без серийника"),j.name+"\n"+j.msg);logAdd("📋",(j.sn||"без S/N")+" · "+j.name,{count:1,iid:j.iid,nw:j.new?1:0});if(CUR&&j.stock)CUR.stock=j.stock;cntBump(1,j.new?1:0);drawExtra();focusScan();return}
+  if(S.mode==="count"&&j.t==="warn"){beep(false);show("warn",(j.sn||"")+" · "+(j.name||""),j.msg);logAdd("⚠️",j.sn+" · "+j.name+" — проверь",{count:1,iid:j.iid,fl:1});cntBump(0,0,1);focusScan();return}
   UNKNOWN="";FOUND=null;
   if(j.order&&j.order.id){ORDER=j.order}
   if(j.t==="order"){const o=j.order;S.mode=o.up?"up":"out";S.order=o.id;S.pickOrd=0;SLOT=j.slot||"";SLOTNAME=j.slot_name||"";CUR=null;SALEITEM=null;save();render();beep(true);
@@ -205,8 +228,13 @@ async function doAct(a,el){
   if(a==="noslot"){SLOT="";SLOTNAME="";drawExtra();focusScan();return}
   if(a==="nosale"){SALEITEM=null;drawExtra();show("info","","Продажа отменена");focusScan();return}
   if(a==="cost"){const v=document.getElementById("cost").value;const j=await call({act:"cost",cur:CUR.pkey,cost:v});if(j.cost)CUR.cost=j.cost;beep(j.t!=="err");show(j.t==="err"?"bad":"info","",j.msg);focusScan();return}
-  if(a==="nosn"){const j=await call({act:"nosn",cur:CUR.pkey,supplier:S.supplier,cost:CUR.cost});beep(j.t!=="err");
-    if(j.t==="added"){CUR.stock=j.stock;show("ok","✅ +1 без серийника",j.name);logAdd("📥","без S/N · "+j.name,{iid:j.iid});drawExtra()}else show("bad",j.msg,"");focusScan();return}
+  if(a==="nosn"){const j=await call({act:"nosn",mode:S.mode,cur:CUR.pkey,supplier:S.supplier,cost:CUR.cost});beep(j.t!=="err");
+    if(j.t==="added"){CUR.stock=j.stock;show("ok","✅ "+j.msg,j.name);
+      if(S.mode==="count"){logAdd("📋","без S/N · "+j.name,{count:1,iid:j.iid,nw:j.new?1:0});cntBump(1,j.new?1:0)}else logAdd("📥","без S/N · "+j.name,{iid:j.iid});drawExtra()}else show("bad",j.msg,"");focusScan();return}
+  if(a==="report"){show("info","⏳ Считаю итоги…","");const j=await call({act:"count_report"});REPORT=j;CUR=null;show("info","","Итоги ниже");drawExtra();return}
+  if(a==="noreport"){REPORT=null;drawExtra();focusScan();return}
+  if(a==="cnew"){if(!el.classList.contains("sure")){el.classList.add("sure");el.textContent="точно новый? ещё раз";setTimeout(()=>{el.classList.remove("sure");el.textContent="новый"},4000);return}
+    const j=await call({act:"count_new"});INIT.count=j.count||null;REPORT=null;CUR=null;LOG=[];render();show("info","🆕",j.msg);return}
   if(a==="find"){const t=document.getElementById("model").value.trim();const j=await call({act:"find",text:t});if(j.t==="found"){FOUND={items:j.items,text:t};drawExtra()}else{beep(false);show("bad",j.msg,"")}return}
   if(a==="sell"){const price=document.getElementById("price").value,phone=document.getElementById("phone").value;
     const j=await call(Object.assign({act:"sell",price,phone},{iid:SALEITEM.iid,sn:SALEITEM.sn,pkey:SALEITEM.pkey}));
@@ -218,17 +246,18 @@ document.addEventListener("click",async e=>{
   if(b.dataset.del){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="убрать?";setTimeout(()=>{b.classList.remove("sure");b.textContent="✕"},3000);return}
     const [slot,sn]=b.dataset.del.split("|");const j=await call({act:"undo_out",order:S.order,slot,sn});if(j.order&&j.order.id)ORDER=j.order;
     beep(j.t!=="err");SLOT=slot;SLOTNAME=(ORDER.rows.find(x=>x.k===slot)||{}).name||"";render();show(j.t==="err"?"bad":"info","↩️ Убрал "+sn,"Пикни правильный серийник: "+SLOTNAME);return}
-  if(b.dataset.mode){S.mode=b.dataset.mode;CUR=null;SLOT="";SALEITEM=null;FOUND=null;UNKNOWN="";
+  if(b.dataset.mode){S.mode=b.dataset.mode;CUR=null;SLOT="";SALEITEM=null;FOUND=null;UNKNOWN="";REPORT=null;
     if(ORDER&&((S.mode==="up")!==!!ORDER.up)){ORDER=null;S.order=""}save();render();return}
   if(b.dataset.sup){S.supplier=b.dataset.sup;S.pickSup=0;CUR=null;save();render();return}
   if(b.dataset.ord){S.order=b.dataset.ord;S.pickOrd=0;SLOT="";save();const j=await call({act:"order",order:S.order});if(j.order)ORDER=j.order;render();return}
   if(b.dataset.slot){const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===b.dataset.slot);SLOT=SLOT===b.dataset.slot?"":b.dataset.slot;SLOTNAME=r?r.name:"";render();
     if(SLOT)show("info","Пикни серийник: "+SLOTNAME,r?r.val:"");return}
   if(b.dataset.pick!==undefined){const x=b.dataset.pick==="own"?{name:FOUND.text,pn:""}:FOUND.items[+b.dataset.pick];
-    const j=await call({act:"pick",name:x.name,pn:x.pn,ean:UNKNOWN,supplier:S.supplier});FOUND=null;UNKNOWN="";
+    const j=await call({act:"pick",mode:S.mode,name:x.name,pn:x.pn,ean:UNKNOWN,supplier:S.supplier});FOUND=null;UNKNOWN="";
     if(j.t==="product"){CUR=j;beep(true);show("info","📦 "+j.name,j.msg)}else{beep(false);show("bad",j.msg,"")}drawExtra();focusScan();return}
   if(b.dataset.undo!==undefined){const l=LOG[+b.dataset.undo];if(!l||!l.undo)return;
-    const j=l.undo.out?await call(Object.assign({act:"undo_out"},l.undo)):await call({act:"undo",iid:l.undo.iid});
+    const j=l.undo.out?await call(Object.assign({act:"undo_out"},l.undo)):l.undo.count?await call({act:"count_undo",iid:l.undo.iid}):await call({act:"undo",iid:l.undo.iid});
+    if(l.undo.count&&j.t!=="err")cntBump(l.undo.fl?0:-1,-(l.undo.nw||0),-(l.undo.fl||0));
     if(j.order&&j.order.id)ORDER=j.order;if(j.t!=="err"){l.undone=1;if(j.order)render();show("info","↩️ Отменено",l.text)}else show("bad",j.msg,"");drawLog();focusScan();return}
   if(b.dataset.a)return doAct(b.dataset.a,b)});
 async function refresh(){const j=await call({act:"init"});if(j.t==="init"){INIT=j}}
