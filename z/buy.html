@@ -45,6 +45,11 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--mut);font-size:13.5px}
 .gh{font-size:15px;font-weight:700;margin:16px 0 8px}.gh small{color:var(--mut);font-weight:400}
 .tp{background:var(--card);border:1px solid var(--line);border-left:5px solid #3a3f4a;border-radius:12px;padding:10px 13px;margin-bottom:9px}
 .tp.k-none{border-left-color:var(--bad)}.tp.k-up{border-left-color:#ff7a6e}.tp.k-down{border-left-color:var(--ok)}.tp.k-few,.tp.k-drain{border-left-color:var(--warn)}.tp.k-stock,.tp.k-stale,.tp.k-periph{border-left-color:var(--blue)}
+.tp.k-gap{border-left-color:#c070ff}.tp.k-thin{border-left-color:#8a6bd1}
+.sh{background:var(--card);border:1px solid var(--line);border-left:5px solid #3a3f4a;border-radius:12px;padding:10px 13px;margin-bottom:9px}
+.sh.s-gap{border-left-color:#c070ff}.sh.s-thin{border-left-color:#8a6bd1}.sh.s-ok{border-left-color:var(--ok)}.sh.s-empty{opacity:.6}.sh.hl{outline:2px solid var(--warn)}
+.sh .st{font-size:11.5px;padding:2px 7px;border-radius:8px;white-space:nowrap}.st.s-gap{background:#2e1d3d;color:#d9a8ff}.st.s-thin{background:#261f38;color:#bba6f0}.st.s-ok{background:#173222;color:#8fe0a4}.st.s-empty{background:#22262e;color:#a9a7a2}
+.kp .row .lb small{color:var(--mut)}.kp .row .q{min-width:92px;text-align:right;font-size:13px}.kp .row .q b{color:#f3c35c}
 .tp .tt{font-size:14.5px}.tp .tt b{font-size:15px}.tp .tx{margin-top:4px;font-size:14px;color:#d6d4cf}.tp .btns{margin-top:8px}.tp .btns button{padding:6px 11px;font-size:13px}
 .err{color:#ff9d9a;padding:10px 4px}
 </style></head><body data-tab="buy">
@@ -86,9 +91,9 @@ const k=v=>Math.round(v||0).toLocaleString("ru-RU");
 const KIND={drop:["📉 дешевле обычного","d"],new:["🆕 поступило","b"],back:["✅ снова есть","w"]};
 // вкладки по видам — короткие названия, как говорит Алмаз
 const SHORT={cpu:"⚙️ Проц",mb:"🔌 Мать",ram:"🧠 ОЗУ",gpu:"🎮 Видеокарты",ssd:"💾 SSD / HDD",psu:"⚡ БП",cool:"❄️ Кулеры",case:"📦 Корпуса",periph:"🖱 Периферия"};
-const GROUPS=[["none","🔴 Нет у дистрибьюторов"],["up","📈 Дорожает"],["down","📉 Подешевело — выгодно"],["few","🟡 Мало осталось у дистрибьюторов"],
+const GROUPS=[["none","🔴 Нет у дистрибьюторов"],["gap","🧩 Провалы в ассортименте"],["thin","🧩 Мало выбора"],["up","📈 Дорожает"],["down","📉 Подешевело — выгодно"],["few","🟡 Мало осталось у дистрибьюторов"],
   ["drain","🔵 Разбирают"],["stock","🏠 Склад заканчивается"],["stale","📦 Залежалось на складе"],["periph","🖱 Периферия: где мало, где нет"]];
-const TAGS={none:"нет у дистров",up:"дорожает",down:"подешевело",few:"мало",drain:"разбирают",stock:"склад кончается",stale:"залежалось"};
+const TAGS={gap:"провал",thin:"мало выбора",none:"нет у дистров",up:"дорожает",down:"подешевело",few:"мало",drain:"разбирают",stock:"склад кончается",stale:"залежалось"};
 let TAB=LS.get("tshop_buy_tab")||"tips";const OPEN=new Set();let HL="";
 function inList(key){return (D.list||[]).some(x=>x.key===key&&!x.done)}
 function takeBtn(it,lab){if(!it)return "";const x={key:it.key,label:lab||it.label,name:it.name,dist:it.dist,price:it.price,qty:it.qty};
@@ -138,6 +143,29 @@ function tabHTML(t){if(!t)return '<div class="empty">Нет данных</div>';
   if(t.id==="periph"){let cat="";for(const r of t.rows){if(r.cat!==cat){cat=r.cat;h+=`<div class="gh">${esc(cat)}</div>`}h+=rowHTML(r)}return h}
   return h+(t.rows.map(rowHTML).join("")||'<div class="empty">Нет деталей</div>')}
 
+// ---- 🧩 ассортимент: полки (buy_assort.SEGMENTS) — что есть у тебя, что у дистрибьюторов, что спрашивают клиенты
+const ST={gap:"провал — у тебя нет",thin:"мало выбора",ok:"есть",empty:"нет и у дистрибьюторов"};
+function segHTML(s){const hv=(s.have||[]).map(h=>`${esc(h.name)}${h.sale?` · продаёшь ${k(h.sale)}`:""}${h.cost?` · закуп ~${k(h.cost)}`:""}${h.own_q?` · склад ${h.own_q}`:""}`);
+  let h=`<div class="sh s-${s.status}${HL===s.id?" hl":""}" data-seg="${esc(s.id)}"><div class="ph"><span class="lb">${esc(s.title)}</span><span class="st s-${s.status}">${ST[s.status]||s.status}</span></div>`;
+  h+=`<div class="pf">закуп ${k(s.lo)}–${k(s.hi)} ₸ · у дистрибьюторов <b>${s.models}</b> ${s.models%10===1&&s.models%100!==11?"модель":(s.models%10>=2&&s.models%10<=4&&!(s.models%100>=12&&s.models%100<=14))?"модели":"моделей"}${s.models?` от ${k(s.from)} ₸ (у ${s.dists})`:""}${s.ask?` · клиенты спрашивали: <b>${s.ask}</b> чат${s.ask===1?"":"а"} за месяц`:""}</div>`;
+  h+=`<div class="pf">У тебя: ${hv.length?hv.join("; "):"<span style='color:#d9a8ff'>ничего</span>"}</div>`;
+  if((s.cand||[]).length)h+=`<details${s.status==="gap"||s.status==="thin"?" open":""}><summary>${s.have&&s.have.length?"Можно добавить":"Что взять"} (${s.cand.length})</summary>${s.cand.map(o=>`<div class="of"><span class="nm">${esc(o.name)}<br><span class="mut">${esc(o.dist)} · ${o.qty} шт${o.code?" · "+esc(o.code):""}</span></span><span class="p">${k(o.price)} ₸</span>${takeBtn(o,s.title)}</div>`).join("")}</details>`;
+  return h+`</div>`}
+function assortHTML(){const A=D.assort||[];if(!A.length)return '<div class="empty">Ещё не посчитал — появится после ближайшей синхронизации.</div>';
+  const cnt=A.filter(s=>s.status==="gap"&&s.models>=2).length,thin=A.filter(s=>s.status==="thin").length;
+  let h=`<div class="sm"><b>Полки ассортимента:</b> провалов — ${cnt}, мало выбора — ${thin}. Полка — бюджет и класс товара (монитор 27″ 2K до 120 000 закупа, проводная гарнитура…). Смотрю, что есть у тебя на сайте и в сборках, сколько моделей в наличии у дистрибьюторов и что спрашивали клиенты в переписке за месяц.</div>`;
+  let cat="";const ord={gap:0,thin:1,ok:2,empty:3};
+  const L=[...A].sort((a,b)=>(a.cat_name===b.cat_name?0:A.findIndex(x=>x.cat_name===a.cat_name)-A.findIndex(x=>x.cat_name===b.cat_name))||ord[a.status]-ord[b.status]);
+  for(const s of L){if(s.cat_name!==cat){cat=s.cat_name;h+=`<div class="gh">${esc(cat)}</div>`}h+=segHTML(s)}
+  return h}
+// ---- 📋 держать на складе (buy_assort.keep_list): уходит в заказах или стоит во многих сборках
+function keepHTML(){const K=D.keep||[];if(!K.length)return '<div class="empty">Ещё не посчитал — появится после ближайшей синхронизации.</div>';
+  const need=K.filter(x=>x.need>0),tot=need.reduce((a,x)=>a+(x.sum||0),0);
+  let h=`<div class="sm"><b>Держать в Астане:</b> ${K.length} позиций. Добрать: <b>${need.length}</b>${tot?` — примерно ${k(tot)} ₸ по лучшим ценам дистрибьюторов`:""}. Норма — продажи за неделю (заказы за 30 дней), +1 если недорогая деталь стоит в 10+ базовых сборках сайта. Дорогое без продаж за месяц сюда не попадает.</div>`;
+  h+=`<div class="c kp" style="border-left-color:#f3c35c">${K.map(x=>`<div class="row"><span class="lb"><b>${esc(x.label)}</b><br><small>${esc(x.why||"")}${x.item?` · ${esc(x.item.dist)} ${k(x.item.price)} ₸`:" · у дистрибьюторов нет"}</small></span>
+    <span class="q">${x.no_track?"склад не ведётся":`держать ${x.keep} · есть ${x.own_q}${x.need?`<br><b>добрать ${x.need}</b>`:"<br>✓ хватает"}`}</span>${x.need&&x.item?takeBtn(x.item,x.label):""}</div>`).join("")}</div>`;
+  return h}
+
 // ---- советы
 function tipsHTML(){if(D.adv_error)return `<div class="err">${esc(D.adv_error)}</div>`;
   const T=D.tips||[];if(!T.length)return '<div class="empty">Сейчас советов нет: цены спокойные, всё, что ставишь в сборки, у дистрибьюторов есть.</div>';
@@ -145,16 +173,19 @@ function tipsHTML(){if(D.adv_error)return `<div class="err">${esc(D.adv_error)}<
   let h=`<div class="sm"><b>Главное сейчас:</b> ${GROUPS.filter(([g])=>cnt[g]).map(([g,l])=>`${l.split(" ")[0]} ${l.slice(l.indexOf(" ")+1).toLowerCase()} — ${cnt[g]}`).join(" · ")}</div>`;
   for(const [g,l] of GROUPS){const L=T.filter(t=>t.kind===g);if(!L.length)continue;
     h+=`<div class="gh">${l} <small>(${L.length})</small></div>`+L.map(t=>`<div class="tp k-${t.kind}"><div class="tt"><b>${esc(t.label)}</b> · ${esc(t.title)}</div><div class="tx">${esc(t.text)}</div>
-      <div class="btns">${t.item?takeBtn(t.item,t.item.label||t.label).replace("✅ Беру",`✅ Беру — ${k(t.item.price)} ₸ у ${esc(t.item.dist)}`):""}<button data-go='${esc(JSON.stringify({tab:t.tab,label:t.label}))}'>→ ${esc(SHORT[t.tab]||"вкладка")}</button></div></div>`).join("")}
+      <div class="btns">${t.item?takeBtn(t.item,t.item.label||t.label).replace("✅ Беру",`✅ Беру — ${k(t.item.price)} ₸ у ${esc(t.item.dist)}`):""}<button data-go='${esc(JSON.stringify({tab:t.tab,label:t.label,seg:t.seg||""}))}'>→ ${esc(t.tab==="assort"?"🧩 Ассортимент":SHORT[t.tab]||"вкладка")}</button></div></div>`).join("")}
   return h+`<div class="mut" style="margin-top:14px">Советы считаю по цифрам: цены тех же товаров 2 недели назад и сейчас, сколько штук у дистрибьюторов и у скольких, твой склад из Google Таблицы, сборки сайта и заказы за месяц. «Обычная цена» и «разбирают» появятся через несколько дней наблюдений. Сам ничего не заказываю: «Беру» — в твой список.</div>`}
 
 function render(){const sig=D.signals||[];document.getElementById("sum").textContent=`за сутки сигналов: ${D.n||0} · проверка ${D.checked||"—"}`;
-  const T=D.tabs||[];if(TAB!=="tips"&&TAB!=="sig"&&!T.some(t=>t.id===TAB))TAB="tips";
+  const T=D.tabs||[];if(!["tips","sig","assort","keep"].includes(TAB)&&!T.some(t=>t.id===TAB))TAB="tips";
   const tc={};(D.tips||[]).forEach(t=>tc[t.tab]=(tc[t.tab]||0)+1);
   let h=listHTML();
   h+=`<div class="tabs"><button class="${TAB==="tips"?"p":""}" data-tab="tips">🧠 Советы${(D.tips||[]).length?`<span class="b">${D.tips.length}</span>`:""}</button><button class="${TAB==="sig"?"p":""}" data-tab="sig">🔔 Сигналы (${sig.length})</button>`
+    +`<button class="${TAB==="assort"?"p":""}" data-tab="assort">🧩 Ассортимент${tc.assort?`<span class="b">${tc.assort}</span>`:""}</button><button class="${TAB==="keep"?"p":""}" data-tab="keep">📋 Держать${(D.keep||[]).filter(x=>x.need>0).length?`<span class="b">${D.keep.filter(x=>x.need>0).length}</span>`:""}</button>`
     +T.map(t=>`<button class="${TAB===t.id?"p":""}" data-tab="${t.id}">${esc(SHORT[t.id]||t.title)}${tc[t.id]?`<span class="b">${tc[t.id]}</span>`:""}</button>`).join("")+`</div>`;
   if(TAB==="tips")h+=tipsHTML();
+  else if(TAB==="assort")h+=assortHTML();
+  else if(TAB==="keep")h+=keepHTML();
   else if(TAB==="sig")h+=sig.length?`<div class="c s">${sig.map(sigHTML).join("")}</div>`:`<div class="empty">За неделю ничего заметного: цены как обычно. Здесь появится, когда что-то подешевеет или поступит.</div>`;
   else h+=tabHTML(T.find(t=>t.id===TAB));
   h+=`<div class="mut" style="margin-top:14px">Цены — закуп у дистрибьюторов, только то, что ставишь в сборки и продаёшь. Я ничего не заказываю: «Беру» — в твой список, заказываешь сам.</div>`;
@@ -165,11 +196,12 @@ async function load(){try{const b=await apiBase();const r=await fetch(b+"/api/bu
   D=await r.json();if(D.error){document.getElementById("m").innerHTML=`<div class="empty">${esc(D.error)}</div>`;return}render()}catch(e){document.getElementById("sum").textContent="нет связи"}}
 async function act(a,item,btn){if(btn)btn.disabled=true;try{const b=await apiBase();const r=await fetch(b+"/api/buy",{method:"POST",headers:{"X-Dev":DEV,"Content-Type":"text/plain"},body:JSON.stringify({act:a,item})});
   const j=await r.json();toast(r.ok?(a==="take"?"В списке «Заказать»":a==="done"?"Отметил: заказано":"Убрал"):(j.msg||"Не вышло"));load()}catch(e){toast("Нет связи");if(btn)btn.disabled=false}}
-function goRow(tab,label){TAB=tab;LS.set("tshop_buy_tab",TAB);const t=(D.tabs||[]).find(x=>x.id===tab);const r=t&&t.rows.find(x=>x.label===label);HL=r?r.rid:"";render();
+function goRow(tab,label,seg){if(tab==="assort"){TAB=tab;LS.set("tshop_buy_tab",TAB);HL=seg||"";render();const el=seg&&document.querySelector(`[data-seg="${CSS.escape(seg)}"]`);if(el)el.scrollIntoView({block:"center"});else scrollTo(0,0);return}
+  TAB=tab;LS.set("tshop_buy_tab",TAB);const t=(D.tabs||[]).find(x=>x.id===tab);const r=t&&t.rows.find(x=>x.label===label);HL=r?r.rid:"";render();
   if(r){const el=document.querySelector(`[data-rid="${CSS.escape(r.rid)}"]`);if(el)el.scrollIntoView({block:"center"})}else scrollTo(0,0)}
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
   if(t.dataset.tab){TAB=t.dataset.tab;HL="";LS.set("tshop_buy_tab",TAB);render();scrollTo(0,0);return}
-  if(t.dataset.go){const g=JSON.parse(t.dataset.go);return goRow(g.tab,g.label)}
+  if(t.dataset.go){const g=JSON.parse(t.dataset.go);return goRow(g.tab,g.label,g.seg)}
   for(const a of ["take","done","drop"])if(t.dataset[a])return act(a,JSON.parse(t.dataset[a]),t)});
 document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.open){d.open?OPEN.add(d.dataset.open):OPEN.delete(d.dataset.open)}},true);
 load();setInterval(load,120000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});   // 26.11: вернулся в приложение — сразу свежее
