@@ -37,6 +37,20 @@ details.tsd{margin-top:2px}details.tsd summary{font-size:12.5px}
 .wss b{color:var(--mut);font-weight:400}.ws .wsn{margin-top:6px;font-size:13px}.ws button{margin:8px 6px 0 0;background:#232833;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:13px;cursor:pointer}
 .nx{margin:8px 0;padding:9px 11px;border-radius:10px;background:#1b2435;border:1px solid #2c3a55;font-size:14px}.nx>b{display:block;color:#9cc8ff;margin-bottom:4px}
 .nx div{display:flex;gap:8px;align-items:center;padding:3px 0}.nx div span{flex:1}.nx button{flex:none;background:#2a3f63;color:#fff;border:1px solid #3d5a8a;border-radius:8px;padding:5px 10px;font-size:13px;cursor:pointer}
+.ag{margin-top:10px;padding:11px 12px;border-radius:12px;background:#141a24;border:1px solid #2c3a55}.ag>b{display:block;color:#9cc8ff;margin-bottom:6px}
+.ag textarea{width:100%;min-height:58px;resize:vertical;background:#0f1115;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:14px/1.4 inherit;font-family:inherit}
+.ag textarea:focus{outline:none;border-color:#4a9eff}.agc{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.agc button{background:#1b2435;color:#cfe0ff;border:1px solid #2c3a55;border-radius:16px;padding:4px 10px;font-size:12.5px;cursor:pointer}.agc button:hover{border-color:#4a9eff}
+.agr{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}.agr .go1{background:#2a4b75;color:#fff;border:1px solid #3d5a8a;border-radius:9px;padding:7px 14px;font-size:14px;cursor:pointer;font-weight:600}
+.agr .go1:disabled{opacity:.5}.agr button.dn{background:#2a1616;color:#ff8c8a;border:1px solid #5a2a2a;border-radius:9px;padding:6px 10px;font-size:13px;cursor:pointer}
+.agt{font-weight:600;margin:2px 0 6px}.agt small{color:var(--mut);font-weight:400}
+.ags{display:grid;grid-template-columns:18px 1fr auto;gap:2px 8px;align-items:center;font-size:13.5px;margin:3px 0}.ags .ic{text-align:center}.ags .r{color:var(--mut);font-size:12.5px;white-space:nowrap}
+.ags.ok span:nth-child(2){color:#8fd6a0}.ags.run span:nth-child(2){color:#7fb6ff;font-weight:700}.ags.fail span:nth-child(2){color:#ff8c8a;font-weight:700}.ags.warn span:nth-child(2){color:#f3c35c}.ags.wait span:nth-child(2){color:#77756f}
+.agb{grid-column:2/4;height:5px;background:#22344d;border-radius:4px;overflow:hidden;position:relative}.agb i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:4px}
+.agb.mv i{left:-35%;width:35%;animation:wsl 1.4s ease-in-out infinite}.ags.ok .agb i{background:var(--ok)}
+.agn{font-size:13px;color:#9cc8ff;margin:6px 0 2px}.agn small{color:var(--mut)}
+.agq{margin:8px 0;padding:9px 11px;border-radius:10px;background:#3a2f15;color:#ffe2a3;font-size:14px}.agq .agr button{border-radius:9px;padding:6px 14px;font-size:14px;cursor:pointer;border:1px solid #6b5420;background:#4a3a14;color:#fff}
+.agrep{margin:8px 0 4px;padding:9px 11px;border-radius:10px;background:#173222;color:#cdeed6;font-size:14px;white-space:pre-wrap}.agrep.w{background:#2a2312;color:#f3dca2}.agrep.f{background:#2a1616;color:#ffc9c7}
 .cp{margin-left:auto;flex:none;font-size:12px;padding:2px 8px;border-radius:8px;border:1px solid #5a2a2a;background:#2a1616;color:#ff8c8a;cursor:pointer}
 .cp.rt{border-color:#2f4f7a;background:#16202e;color:#8fbcf0}.cp.hp{border-color:#6a5a1f;background:#2a2512;color:#f3c35c}.sn .cp{margin:5px 6px 0 0}.rt .cp{margin:0 0 0 6px;padding:0 6px}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.acts button{background:#232833;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:13px;cursor:pointer}
@@ -139,6 +153,53 @@ const SRVM={warranty:"🛡 Гарантия",tradein:"🔄 Трейд-ин",upgr
 const SRVP={warranty:["hw","disk","ram","cpu","gpu","psu","bots"],tradein:["hw","disk","ram","cpu","gpu","psu"],upgrade:["hw","bott","fps"],sale:["hw","disk","ram","cpu","gpu","psu","bott","fps","bots"]};
 const SRVK={q:0.5,n:1,l:3};
 function srvMin(it,mu){return it.x?Math.max(3,Math.round(it.m*(SRVK[mu]||1))):it.m}
+// 29.11 (Алмаз: «файл запустил — сажусь за свой компьютер, даю задачу или выбираю готовую, ты делаешь и присылаешь отчёт;
+// в процессе видно, что происходит и сколько примерно занимает»): мини-чат «🤖 Задача для Claude» — shop_agent.py на сервере
+const AGCH=[["🔍 Почему тормозит / вылетает","Разберись, почему тормозит или вылетает: журнал ошибок, температуры, драйверы, автозагрузка. Исправь то, что можно без железа, и скажи, что сделать руками."],
+ ["🎮 FACEIT","Установи FACEIT Anti-Cheat и клиент FACEIT с официального сайта, проверь, что служба запускается."],
+ ["🟢 Драйвер NVIDIA","Поставь свежий драйвер NVIDIA (Game Ready) с официального сайта, чистой установкой без лишнего, проверь версию."],
+ ["🔊 Нет звука","Нет звука: проверь устройства вывода, драйвер Realtek / HDMI, службы аудио, поставь правильное устройство по умолчанию."],
+ ["🌐 Нет интернета","Нет интернета или Wi-Fi: проверь адаптеры, драйвер, DNS, сброс сети; почини, чтобы сайты открывались."],
+ ["🚀 Автозагрузка","Почисти автозагрузку и фоновый мусор, оставь нужное (драйверы, антивирус, Steam по желанию), скажи, что выключил."],
+ ["🧹 Временные файлы","Почисти временные файлы и кэш обновлений Windows, личные файлы не трогай, скажи, сколько освободил."],
+ ["📦 Программа","Установи программу: "]];
+const AGD={},AGOPEN=new Set();let AGRUN=false;
+function agMin(x){return x<1?"<1 мин":Math.round(x)+" мин"}
+function agentHTML(a,pc){if(!a)return"";const k=pc,acc=a.acc,t=a.task,now=nowS();
+  const run=t&&(t.st==="run"||t.st==="ask"),open=acc&&acc.alive;
+  let h=`<div class="ag" data-agpc="${esc(k)}"><b>🤖 Задача для Claude</b>`;
+  if(t&&(run||now-(t.t1||now)<3*3600)){
+    const ic={ok:"✅",run:"▶",fail:"❌",warn:"⚠️",wait:"⏳"},cm=(t.cmds||[]),cur=[...cm].reverse().find(c=>["new","sent","run"].includes(c.st));
+    h+=`<div class="agt">${esc(t.text)} <small>· ${hm(t.t0)}${t.t1?" – "+hm(t.t1):""}</small></div>`;
+    let left=0;
+    for(const s of t.plan||[]){const st=s.st||"wait";let r="",bar="";
+      if(st==="ok"||st==="fail"||st==="warn"){r=s.a&&s.b?"готово · "+agMin((s.b-s.a)/60):"готово"}
+      else if(st==="run"){const el=(now-(s.a||now))/60;let pct=cur&&cur.pct!=null?cur.pct:null;
+        if(pct==null)pct=Math.min(95,el/Math.max(.2,s.min)*100);const rest=Math.max(0,s.min-el);left+=rest;
+        r=el>s.min*1.3?"дольше обычного":(cur&&cur.pct!=null?pct+"% · ":"")+"ещё ~"+agMin(Math.max(.5,rest));
+        bar=`<div class="agb${cur&&cur.pct!=null?"":" mv"}"><i style="${cur&&cur.pct!=null?"width:"+pct+"%":""}"></i></div>`}
+      else{r="~"+agMin(s.min);left+=s.min}
+      h+=`<div class="ags ${st}"><span class="ic">${ic[st]||"⏳"}</span><span>${esc(s.t)}</span><span class="r">${r}</span>${bar}</div>`}
+    if(run&&!(t.plan||[]).length)h+=`<div class="agn"><span class="spin"></span>Claude читает данные ПК и составляет план…</div>`;
+    if(run&&cur)h+=`<div class="agn">▶ ${esc(cur.what)}${cur.st==="new"?" <small>· отправляю на ПК…</small>":cur.st==="sent"?" <small>· ПК взял</small>":""}${cur.now?`<br><small>на экране ПК: ${esc(cur.now)}</small>`:""}</div>`;
+    else if(run&&t.plan&&t.plan.length&&!t.ask)h+=`<div class="agn"><span class="spin"></span>Claude думает над следующим шагом…</div>`;
+    if(run&&left>0)h+=`<div class="eta">До конца примерно ${agMin(left)} · идёт ${agMin((now-t.t0)/60)}</div>`;
+    if(t.ask)h+=`<div class="agq">❓ ${esc(t.ask.q)}<div class="agr"><button data-agyes="${esc(t.id)}|1">✅ Да</button><button data-agyes="${esc(t.id)}|0">✖️ Нет</button></div></div>`;
+    if(t.st==="lost")h+=`<div class="agrep f">Сервер перезапускался посреди задачи — дай её ещё раз.</div>`;
+    if(t.report&&!run)h+=`<div class="agrep${t.st==="warn"?" w":t.st==="fail"?" f":""}">${t.st==="ok"?"✅":t.st==="fail"?"❌":"⚠️"} ${esc(t.report)}</div><div class="agr"><button class="dn" style="background:#232833;color:var(--tx);border-color:var(--line)" data-agcp="${esc(t.id)}">📋 Скопировать отчёт</button></div>`;
+    if(run)h+=`<div class="agr">${t.stop?`<span class="eta">останавливаю после текущего шага…</span>`:`<button class="dn" data-agstop="${esc(t.id)}">⏹ Остановить</button>`}</div>`}
+  if(open||run){
+    h+=(run?"":`<div class="agc">${AGCH.map((c,i)=>`<button data-agchip="${esc(k)}|${i}">${c[0]}</button>`).join("")}</div>`)
+     +`<textarea data-agta="${esc(k)}" placeholder="${run?"Дописать Claude по ходу (учтёт на следующем шаге)…":"Что сделать на этом ПК? Пиши как мне в чат…"}">${esc(AGD[k]||"")}</textarea>`
+     +`<div class="agr"><button class="go1" data-ago="${esc(k)}">${run?"➤ Дописать":"▶ Дать задачу"}</button><span class="eta">${run?"":"рискованное (диски, файлы, перезагрузка) — только после твоего «Да» здесь"}</span></div>`}
+  else h+=`<div class="eta">Доступ Claude к этому ПК закрыт. Запусти на нём SERVIS.bat — доступ откроется сам.</div>`;
+  if((a.old||[]).length)h+=`<details class="agd"${AGOPEN.has(k)?" open":""}><summary>Прошлые задачи (${a.old.length})</summary>${a.old.map(o=>`<div class="agrep${o.st==="warn"?" w":o.st==="fail"?" f":""}" style="font-size:13px"><b>${hm(o.t0)} · ${esc(o.text)}</b>\n${esc(o.report||"")}</div>`).join("")}</details>`;
+  return h+"</div>"}
+async function agSend(q){try{const b=await apiBase();const r=await fetch(b+"/api/pcs/task",{method:"POST",headers:{"X-Dev":DEV,"Content-Type":"application/json"},body:JSON.stringify(q)});
+  const j=await r.json().catch(()=>({}));toast(r.ok&&j.ok?(j.msg||"Готово"):"❌ "+(j.error||"не вышло"));if(r.ok&&j.ok&&q.act==="start")AGD[q.pc]="";load();return r.ok&&j.ok}catch(e){toast("❌ нет связи с сервером");return false}}
+document.addEventListener("input",e=>{const ta=e.target.closest("[data-agta]");if(ta)AGD[ta.dataset.agta]=ta.value});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("agd")){const k=d.closest(".ag").dataset.agpc;d.open?AGOPEN.add(k):AGOPEN.delete(k)}},true);
+document.addEventListener("keydown",e=>{const ta=e.target.closest&&e.target.closest("[data-agta]");if(ta&&e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();const b=ta.closest(".ag").querySelector("[data-ago]");if(b)b.click()}});
 function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,its=s.items||[];
   const bad=(p.items||[]).filter(x=>x.s==="FAIL"),w=(p.items||[]).filter(x=>x.s==="WARN"),ok=(p.items||[]).filter(x=>x.s==="OK");
   const cls=p.off?"off":busy?"":p.fin?(bad.length?"bad":w.length?"warn":"ok"):"";
@@ -150,7 +211,7 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,its=s.items||[];
   const runing=busy?`<div class="bar"><i style="width:${Math.max(2,Math.min(100,p.pct||0))}%"></i></div>${p.now?`<div class="now">▶ ${esc(p.now)}</div>`:""}
     <div class="eta">Идёт: ${esc((s.sel||[]).map(k=>(its.find(i=>i.k===k)||{}).t||k).join(" · "))}</div>`:p.now&&!p.fin?`<div class="now">${esc(p.now)}</div>`:"";
   const cl=s.claude?`<div class="now">🆘 ${esc(s.claude)}</div>`:"";
-  const acts=p.off?"":`<div class="acts">${busy?`<button data-srvstop="${esc(p.pc)}" class="dn">⏹ Остановить проверку</button>`:""}${s.claude?"":`<button data-srvc="${esc(p.pc)}">🆘 Позвать Claude</button>`}<button data-srvx="${esc(p.pc)}" class="dn">✖ Закрыть сеанс на ПК</button></div>`;
+  const acts=p.off?"":`<div class="acts">${busy?`<button data-srvstop="${esc(p.pc)}" class="dn">⏹ Остановить проверку</button>`:""}${s.claude||(p.agent&&p.agent.acc&&p.agent.acc.alive)?"":`<button data-srvc="${esc(p.pc)}">🆘 Позвать Claude</button>`}<button data-srvx="${esc(p.pc)}" class="dn">✖ Закрыть сеанс на ПК</button></div>`;
   return `<div class="c ${cls}"><div class="top"><span class="ord">🛠 Сервис${s.mode?" · "+(SRVM[s.mode]||""):""}</span><span class="pc">${esc(p.pc)}</span>${st}</div>
   ${[p.cpu,p.gpu,p.ram].filter(Boolean).length?`<div class="hw">${[p.cpu,p.gpu,p.ram].filter(Boolean).map(esc).join(" · ")}</div>`:""}
   ${s.warn?`<div class="need" style="background:#3a1d1d;color:#ffb3b0">${esc(s.warn)}</div>`:""}
@@ -162,7 +223,7 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,its=s.items||[];
   ${p.est&&p.fin?`<details open><summary>💰 Оценка трейд-ина</summary><pre>${esc(p.est)}</pre></details>`:""}
   ${p.text&&p.fin?`<details><summary>Подробно</summary><pre>${esc(p.text)}</pre></details>`:""}
   ${s.report&&p.fin?`<div class="eta">Отчёт и ролики: ${esc(s.report)}</div>`:""}
-  ${cmdsHTML(p)}${acts}</div>`}
+  ${agentHTML(p.agent,p.pc)}${cmdsHTML(p)}${acts}</div>`}
 function srvSheet(pc,mode){const p=PCS.find(x=>x.pc===pc)||{},s=p.srv||{},its=s.items||[];
   const pre=new Set(mode==="custom"?(s.sel&&s.sel.length?s.sel:[]):SRVP[mode]||[]),mu=s.mult||"n";
   sheet(`<h3>${SRVM[mode]||"Проверки"} · ${esc(pc)}</h3>${its.map(i=>`<label class="${i.on?"":"hv"}"><input type="checkbox" name="sk" value="${esc(i.k)}" data-m="${i.m}" data-x="${i.x?1:0}"${i.on?(pre.has(i.k)?" checked":""):" disabled"}><span><b>${esc(i.t)}</b><br><span style="color:var(--mut);font-size:12px">${esc(i.on?i.d:(i.why||"недоступно"))}</span></span></label>`).join("")}
@@ -357,6 +418,20 @@ function close_(){document.getElementById("sheet").classList.remove("on")}
 async function send(pc,act,arg){try{const b=await apiBase();const r=await fetch(b+"/api/pcs/cmd",{method:"POST",headers:{"X-Dev":DEV,"Content-Type":"application/json"},body:JSON.stringify({pc,act,arg})});
   const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){if(act==="rush")sentNow(pc);toast(j.msg||"Отправлено — ПК заберёт команду в течение минуты");close_();load()}else{toast("❌ "+(j.error||"не вышло"));const g=document.querySelector("#sbox .go[disabled]");if(g)close_()}}catch(e){toast("❌ нет связи с сервером");const g=document.querySelector("#sbox .go[disabled]");if(g)close_()}}
 document.addEventListener("click",e=>{
+  const ac=e.target.closest("[data-agchip]");
+  if(ac){const [k,i]=ac.dataset.agchip.split("|");const c=AGCH[+i];AGD[k]=c[1];const ta=document.querySelector(`[data-agta="${CSS.escape(k)}"]`);
+    if(ta){ta.value=c[1];ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}return}
+  const ag=e.target.closest("[data-ago]");
+  if(ag){const k=ag.dataset.ago,ta=document.querySelector(`[data-agta="${CSS.escape(k)}"]`),txt=((ta&&ta.value)||AGD[k]||"").trim();
+    if(txt.length<3){toast("Напиши, что сделать");if(ta)ta.focus();return}
+    ag.disabled=true;ag.innerHTML='<span class="spin"></span>Отправляю…';if(ta)ta.blur();agSend({act:"start",pc:k,text:txt});return}
+  const ay=e.target.closest("[data-agyes]");
+  if(ay){const [id,y]=ay.dataset.agyes.split("|");agSend({act:"answer",id,yes:y==="1"});return}
+  const as=e.target.closest("[data-agstop]");
+  if(as){if(confirm("Остановить задачу? Шаг, который уже идёт на ПК, доиграет до конца."))agSend({act:"stop",id:as.dataset.agstop});return}
+  const acp=e.target.closest("[data-agcp]");
+  if(acp){const p=[...PCS.map(x=>x.agent),...DG.map(x=>x.agent)].find(a=>a&&a.task&&a.task.id===acp.dataset.agcp);
+    const msg=p?`Задача: ${p.task.text}\n\n${p.task.report||""}`:"";navigator.clipboard.writeText(msg).then(()=>toast("Скопировано"),()=>prompt("Скопируй:",msg));return}
   const sv=e.target.closest("[data-srv]");
   if(sv){const [pc,m]=sv.dataset.srv.split("|");srvSheet(pc,m);return}
   const ss=e.target.closest("[data-srvstop]");
@@ -458,6 +533,7 @@ function diagCard(x){
   ${(x.auto||[]).length?`<div class="need">🤖 Помощник сам${x.asay?": "+esc(x.asay):""}</div><ul class="it">${x.auto.map(a=>`<li class="${a.st==="ok"?"ok":a.st==="fail"?"fa":a.st==="warn"?"wa":"ru"}"><span class="ic">${a.st==="ok"?"✅":a.st==="fail"?"❌":a.st==="warn"?"⚠️":"▶"}</span><span>${esc(a.r)}${a.res?` — ${esc(a.res)}`:""}</span></li>`).join("")}</ul>`:""}
   ${x.amaster?`<div class="now" style="color:#ffb3b0">🛠 Нужен мастер: ${esc(x.amaster)}</div>`:""}
   ${x.outs?`<div class="eta">команд выполнено: ${x.outs}</div>`:""}
+  ${x.shop&&!PCS.some(p=>p.srv&&!p.off&&String(p.pc).replace(/-SRV$/i,"").toUpperCase()===String(x.pc||"").toUpperCase())?agentHTML(x.agent,x.pc):""}
   <div class="acts"><button data-dg="${esc(x.id)}" style="border-color:#5a2a2a;color:#ff8c8a">📋 Для Claude${x.alive?" — чинить":" — разобрать"}</button></div></div>`}
 async function load(){
   if(!DEV){document.getElementById("sum").textContent="";document.getElementById("list").innerHTML=`<div class="empty">Открой сначала приложение «TSHOP Заказы» на этом устройстве и подтверди вход — потом это окно заработает.</div>`;return}
@@ -466,12 +542,14 @@ async function load(){
     const j=await r.json();const ps=j.pcs||[];PCS=ps;APPS=j.apps||{};NORMS=Object.assign({steps:{},test:{},test_tpl:[]},j.norms||{});SNOW=j.now||Date.now()/1000;FETCHED=Date.now();
     for(const p of ps)if(WSENT[p.pc]&&(p.wreq||SNOW-WSENT[p.pc]>90))delete WSENT[p.pc];
     if(document.getElementById("sheet").classList.contains("on"))return;   // открыт выбор — не перерисовываем под рукой
+    AGRUN=[...ps,...(j.diag||[])].some(p=>p.agent&&p.agent.task&&["run","ask"].includes(p.agent.task.st));
+    if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".ag textarea")){DG=j.diag||[];return}   // 29.11: пишет задачу — не стираем
     const isRb=p=>p.off&&!p.fin&&!p.wipe&&p.ago<3600&&p.kind!=="check";
     const on=ps.filter(p=>!p.off||isRb(p)),bad=on.filter(p=>(p.problems||[]).some(x=>x.s==="FAIL")||(p.items||[]).some(x=>(x.s||"").toUpperCase()==="FAIL")||(p.st||[]).some(s=>s[1]==="failed"||s[1]==="crashed")||(isRb(p)&&p.ago>45*60));
     const nrb=on.filter(isRb).length;
     document.getElementById("sum").innerHTML=`в работе <i>${on.length}</i>${nrb?` (перезагружается ${nrb})`:""} · готовы <i>${on.filter(p=>p.fin).length}</i> · с ошибкой <i${bad.length?' class="r"':""}>${bad.length}</i> · обновлено ${new Date().toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}`;
     try{if(IN)window.parent.postMessage({pcs:"n",n:on.length,bad:bad.length},location.origin)}catch(_){}
-    const open=new Set([...document.querySelectorAll(".c details[open]:not(.tsd)")].map(d=>d.closest(".c").querySelector(".pc").textContent));
+    const open=new Set([...document.querySelectorAll(".c details[open]:not(.tsd):not(.agd)")].map(d=>d.closest(".c").querySelector(".pc").textContent));
     const tsOpen=new Map([...document.querySelectorAll(".c details.tsd")].map(d=>[d.closest(".c").querySelector(".pc").textContent,d.open]));   // свернул/развернул стресс-тест — так и остаётся
     DG=j.diag||[];
     // 25.11 18:53 (Алмаз: «я его 20 минут назад отдал, а система видит»): отключённые больше 5 мин и почищенные / готовые, а также
@@ -482,7 +560,8 @@ async function load(){
     document.getElementById("list").innerHTML=(live.length?live.map(card).join(""):`<div class="empty">Сейчас ни один ПК не ставится</div>`)
       +(old.length?`<details id="pcarch" style="grid-column:1/-1"${wasOld?" open":""}><summary style="font-size:14px;padding:6px 2px">🗄 Отключённые и отданные ПК за 3 дня (${old.length})</summary><div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));margin-top:10px">${old.map(card).join("")}</div></details>`:"")
       +diagBlock();
-    document.querySelectorAll(".c").forEach(c=>{const k=c.querySelector(".pc").textContent;if(open.has(k)){const d=c.querySelector("details:not(.tsd)");if(d)d.open=true}if(tsOpen.has(k)){const d=c.querySelector("details.tsd");if(d)d.open=tsOpen.get(k)}});
+    document.querySelectorAll(".c").forEach(c=>{const k=c.querySelector(".pc").textContent;if(open.has(k)){const d=c.querySelector("details:not(.tsd):not(.agd)");if(d)d.open=true}if(tsOpen.has(k)){const d=c.querySelector("details.tsd");if(d)d.open=tsOpen.get(k)}});
   }catch(e){document.getElementById("sum").textContent="нет связи с сервером, пробую ещё…";API=""}}
-load();setInterval(load,10000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});   // 26.11: вернулся в приложение — сразу свежее
+load();setInterval(load,10000);setInterval(()=>{if(AGRUN&&!document.hidden)load()},3000);   // 29.11: идёт задача Claude — ход обновляется раз в 3 с
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});   // 26.11: вернулся в приложение — сразу свежее
 </script></body></html>
