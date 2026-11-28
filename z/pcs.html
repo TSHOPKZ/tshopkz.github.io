@@ -40,7 +40,7 @@ details.tsd{margin-top:2px}details.tsd summary{font-size:12.5px}
 .ag{margin-top:10px;padding:11px 12px;border-radius:12px;background:#141a24;border:1px solid #2c3a55}.ag>b{display:block;color:#9cc8ff;margin-bottom:6px}
 .ag textarea{width:100%;min-height:58px;resize:vertical;background:#0f1115;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:14px/1.4 inherit;font-family:inherit}
 .ag textarea:focus{outline:none;border-color:#4a9eff}.agc{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
-.agc button{background:#1b2435;color:#cfe0ff;border:1px solid #2c3a55;border-radius:16px;padding:4px 10px;font-size:12.5px;cursor:pointer}.agc button:hover{border-color:#4a9eff}
+.agc button{background:#1b2435;color:#cfe0ff;border:1px solid #2c3a55;border-radius:16px;padding:4px 10px;font-size:12.5px;cursor:pointer}.agc button:hover{border-color:#4a9eff}.agc button.rc{background:#173222;color:#bfeccb;border-color:#2f6f45}.agc b{font-size:12px;color:var(--mut);font-weight:400;width:100%;margin-top:2px}
 .agr{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}.agr .go1{background:#2a4b75;color:#fff;border:1px solid #3d5a8a;border-radius:9px;padding:7px 14px;font-size:14px;cursor:pointer;font-weight:600}
 .agr .go1:disabled{opacity:.5}.agr button.dn{background:#2a1616;color:#ff8c8a;border:1px solid #5a2a2a;border-radius:9px;padding:6px 10px;font-size:13px;cursor:pointer}
 .agt{font-weight:600;margin:2px 0 6px}.agt small{color:var(--mut);font-weight:400}
@@ -155,13 +155,9 @@ const SRVK={q:0.5,n:1,l:3};
 function srvMin(it,mu){return it.x?Math.max(3,Math.round(it.m*(SRVK[mu]||1))):it.m}
 // 29.11 (Алмаз: «файл запустил — сажусь за свой компьютер, даю задачу или выбираю готовую, ты делаешь и присылаешь отчёт;
 // в процессе видно, что происходит и сколько примерно занимает»): мини-чат «🤖 Задача для Claude» — shop_agent.py на сервере
+// 29.11 03:35: готовые скрипты (⚡, без ИИ, бесплатно) приходят с сервера — a.chips; здесь — только подсказки для Claude
 const AGCH=[["🔍 Почему тормозит / вылетает","Разберись, почему тормозит или вылетает: журнал ошибок, температуры, драйверы, автозагрузка. Исправь то, что можно без железа, и скажи, что сделать руками."],
- ["🎮 FACEIT","Установи FACEIT Anti-Cheat и клиент FACEIT с официального сайта, проверь, что служба запускается."],
- ["🟢 Драйвер NVIDIA","Поставь свежий драйвер NVIDIA (Game Ready) с официального сайта, чистой установкой без лишнего, проверь версию."],
- ["🔊 Нет звука","Нет звука: проверь устройства вывода, драйвер Realtek / HDMI, службы аудио, поставь правильное устройство по умолчанию."],
- ["🌐 Нет интернета","Нет интернета или Wi-Fi: проверь адаптеры, драйвер, DNS, сброс сети; почини, чтобы сайты открывались."],
  ["🚀 Автозагрузка","Почисти автозагрузку и фоновый мусор, оставь нужное (драйверы, антивирус, Steam по желанию), скажи, что выключил."],
- ["🧹 Временные файлы","Почисти временные файлы и кэш обновлений Windows, личные файлы не трогай, скажи, сколько освободил."],
  ["📦 Программа","Установи программу: "]];
 const AGD={},AGOPEN=new Set();let AGRUN=false;
 function agMin(x){return x<1?"<1 мин":Math.round(x)+" мин"}
@@ -170,7 +166,7 @@ function agentHTML(a,pc){if(!a)return"";const k=pc,acc=a.acc,t=a.task,now=nowS()
   let h=`<div class="ag" data-agpc="${esc(k)}"><b>🤖 Задача для Claude</b>`;
   if(t&&(run||now-(t.t1||now)<3*3600)){
     const ic={ok:"✅",run:"▶",fail:"❌",warn:"⚠️",wait:"⏳"},cm=(t.cmds||[]),cur=[...cm].reverse().find(c=>["new","sent","run"].includes(c.st));
-    h+=`<div class="agt">${esc(t.text)} <small>· ${hm(t.t0)}${t.t1?" – "+hm(t.t1):""}</small></div>`;
+    h+=`<div class="agt">${esc(t.text)} <small>· ${hm(t.t0)}${t.t1?" – "+hm(t.t1):""}${t.kind==="recipe"?" · готовый скрипт, без ИИ":t.model?" · "+(t.model==="opus"?"Opus":"Sonnet")+(t.esc?" → Opus":""):""}</small></div>`;
     let left=0;
     for(const s of t.plan||[]){const st=s.st||"wait";let r="",bar="";
       if(st==="ok"||st==="fail"||st==="warn"){r=s.a&&s.b?"готово · "+agMin((s.b-s.a)/60):"готово"}
@@ -189,7 +185,8 @@ function agentHTML(a,pc){if(!a)return"";const k=pc,acc=a.acc,t=a.task,now=nowS()
     if(t.report&&!run)h+=`<div class="agrep${t.st==="warn"?" w":t.st==="fail"?" f":""}">${t.st==="ok"?"✅":t.st==="fail"?"❌":"⚠️"} ${esc(t.report)}</div><div class="agr"><button class="dn" style="background:#232833;color:var(--tx);border-color:var(--line)" data-agcp="${esc(t.id)}">📋 Скопировать отчёт</button></div>`;
     if(run)h+=`<div class="agr">${t.stop?`<span class="eta">останавливаю после текущего шага…</span>`:`<button class="dn" data-agstop="${esc(t.id)}">⏹ Остановить</button>`}</div>`}
   if(open||run){
-    h+=(run?"":`<div class="agc">${AGCH.map((c,i)=>`<button data-agchip="${esc(k)}|${i}">${c[0]}</button>`).join("")}</div>`)
+    h+=(run?"":`<div class="agc"><b>⚡ Готовые скрипты — сразу, без ИИ, бесплатно:</b>${(a.chips||[]).map(c=>`<button class="rc" data-agrec="${esc(k)}|${esc(c.k)}" title="~${c.m} мин">${esc(c.t)}</button>`).join("")}
+       <b>🤖 Или задача для Claude своими словами (простая — Sonnet, «почему…» — Opus):</b>${AGCH.map((c,i)=>`<button data-agchip="${esc(k)}|${i}">${c[0]}</button>`).join("")}</div>`)
      +`<textarea data-agta="${esc(k)}" placeholder="${run?"Дописать Claude по ходу (учтёт на следующем шаге)…":"Что сделать на этом ПК? Пиши как мне в чат…"}">${esc(AGD[k]||"")}</textarea>`
      +`<div class="agr"><button class="go1" data-ago="${esc(k)}">${run?"➤ Дописать":"▶ Дать задачу"}</button><span class="eta">${run?"":"рискованное (диски, файлы, перезагрузка) — только после твоего «Да» здесь"}</span></div>`}
   else h+=`<div class="eta">Доступ Claude к этому ПК закрыт. Запусти на нём SERVIS.bat — доступ откроется сам.</div>`;
@@ -425,6 +422,8 @@ document.addEventListener("click",e=>{
   if(ag){const k=ag.dataset.ago,ta=document.querySelector(`[data-agta="${CSS.escape(k)}"]`),txt=((ta&&ta.value)||AGD[k]||"").trim();
     if(txt.length<3){toast("Напиши, что сделать");if(ta)ta.focus();return}
     ag.disabled=true;ag.innerHTML='<span class="spin"></span>Отправляю…';if(ta)ta.blur();agSend({act:"start",pc:k,text:txt});return}
+  const ar=e.target.closest("[data-agrec]");
+  if(ar){const [k,key]=ar.dataset.agrec.split("|");ar.disabled=true;agSend({act:"recipe",pc:k,key});return}
   const ay=e.target.closest("[data-agyes]");
   if(ay){const [id,y]=ay.dataset.agyes.split("|");agSend({act:"answer",id,yes:y==="1"});return}
   const as=e.target.closest("[data-agstop]");
