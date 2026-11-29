@@ -1,5 +1,5 @@
 {
- "updated": "30.11.2026 02:05",
+ "updated": "30.11.2026 02:15",
  "builds": [
   {
    "number": 1045,
@@ -9,18 +9,18 @@
    "post_price": null,
    "post_date": null,
    "cpu": "i5-14400F",
-   "gpu": "RTX 5060 8GB",
-   "ram": "32GB DDR4 (2×16)",
+   "gpu": "RTX 5050 8GB",
+   "ram": "16GB DDR4 (2×8)",
    "ssd": "512GB NVMe",
    "mb": "H610M",
-   "kit": "Монитор Sanc 27″ 200 Гц, клавиатура Mchose Ace 68 White, мышь AULA SC580 White, розовые наушники AULA G7, коврик",
+   "kit": "Монитор Sanc 27″ 200 Гц, клавиатура Ajazz AK820 White, мышь AULA SC580 White, розовые наушники AULA G7, коврик",
    "extra": [
     "Кулер PCCooler Paladin 400",
     "Корпус MSI Forge M100R White"
    ],
-   "cash": 780000,
-   "installment": 920000,
-   "monthly": 38400,
+   "cash": 630000,
+   "installment": 743000,
+   "monthly": 31000,
    "left": null,
    "options": [
     {
@@ -173,57 +173,59 @@
     {
      "id": "gpu",
      "title": "Видеокарта",
-     "current": "RTX 5060 8GB",
+     "current": "RTX 5050 8GB",
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -210000
+       "delta": -160000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -143000
+       "delta": -93000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -127000,
+       "delta": -77000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
-       "label": "RTX 5050 8GB",
-       "delta": -50000
+       "label": "RTX 5060 8GB",
+       "delta": 59000,
+       "sub": "в наличии в Астане",
+       "own": true
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 32000,
+       "delta": 90000,
        "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 34000,
+       "delta": 92000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 185000,
+       "delta": 243000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 264000,
+       "delta": 322000,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 494000,
+       "delta": 552000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 798000,
+       "delta": 856000,
        "psu": 850
       }
      ]
@@ -231,51 +233,51 @@
     {
      "id": "ram",
      "title": "Оперативная память",
-     "current": "32GB DDR4 (2×16)",
+     "current": "16GB DDR4 (2×8)",
      "items": [
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -74000
-      },
-      {
-       "label": "16GB DDR4 (2×8)",
-       "delta": -72000
+       "delta": 0
       },
       {
        "label": "16GB DDR5 (1×16)",
-       "delta": -25000,
+       "delta": 55000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": -17000,
+       "delta": 64000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
+       "label": "32GB DDR4 (2×16)",
+       "delta": 84000
+      },
+      {
        "label": "32GB DDR4 (1×32)",
-       "delta": 22000
+       "delta": 105000
       },
       {
        "label": "32GB DDR5 (2×16)",
-       "delta": 85000,
+       "delta": 168000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR5 (1×32)",
-       "delta": 94000,
+       "delta": 177000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "64GB DDR4 (2×32)",
-       "delta": 185000
+       "delta": 269000
       },
       {
        "label": "64GB DDR5 (2×32)",
-       "delta": 330000,
+       "delta": 413000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       }
@@ -530,48 +532,48 @@
     {
      "id": "k_kb",
      "title": "Клавиатура",
-     "current": "Mchose Ace 68 White",
-     "price": 25000,
+     "current": "Ajazz AK820 White / Grey",
+     "price": 15000,
      "items": [
       {
        "label": "Не нужен",
-       "delta": -25000,
+       "delta": -15000,
        "remove": true
       },
       {
        "label": "AULA F75 White / Ice Blue",
        "sub": "Механическая · беспроводная",
-       "delta": -3000,
+       "delta": 7000,
        "price": 22000
       },
       {
        "label": "AULA F75 Pro Side Printed Black",
        "sub": "Механическая · беспроводная · RGB",
-       "delta": 2000,
+       "delta": 12000,
        "price": 27000
-      },
-      {
-       "label": "Ajazz AK820 White / Grey",
-       "sub": "Механическая",
-       "delta": -10000,
-       "price": 15000
       },
       {
        "label": "Ajazz AK820 Black",
        "sub": "Механическая",
-       "delta": -10000,
+       "delta": 0,
        "price": 15000
+      },
+      {
+       "label": "Mchose Ace 68 White",
+       "sub": "Механическая · 65%",
+       "delta": 10000,
+       "price": 25000
       },
       {
        "label": "AULA F108 Pro",
        "sub": "Механическая · полноразмерная · беспроводная (2.4G / Bluetooth) и проводная · экран и регулятор · RGB",
-       "delta": 5000,
+       "delta": 15000,
        "price": 30000
       },
       {
        "label": "DEXP Bifrost White",
        "sub": "Механическая · компактная 60% · проводная · белая · пудинг-кейкапы · RGB",
-       "delta": -8000,
+       "delta": 2000,
        "price": 17000
       }
      ]
@@ -32389,20 +32391,6 @@
    "img": "img/dev/149b9f122614a6.jpg"
   },
   {
-   "title": "Acer Aspire Lite AL15-410P",
-   "cpu": "Ryzen 5 3500U",
-   "gpu": "Встроенная графика",
-   "ram": "8GB",
-   "ssd": "512GB",
-   "screen": "15.6″",
-   "no_os": false,
-   "gaming": false,
-   "cash": 290000,
-   "installment": 342000,
-   "monthly": 14300,
-   "img": "img/dev/149b9f122614a6.jpg"
-  },
-  {
    "title": "Ninkear A15 Pro",
    "cpu": "Ryzen 5 5500U",
    "gpu": "Встроенная графика",
@@ -32415,6 +32403,20 @@
    "installment": 348000,
    "monthly": 14500,
    "img": "img/dev/0b08e165167b5c.jpg"
+  },
+  {
+   "title": "Acer Aspire Lite AL15-410P",
+   "cpu": "Ryzen 5 3500U",
+   "gpu": "Встроенная графика",
+   "ram": "8GB",
+   "ssd": "512GB",
+   "screen": "15.6″",
+   "no_os": true,
+   "gaming": false,
+   "cash": 300000,
+   "installment": 354000,
+   "monthly": 14800,
+   "img": "img/dev/588272ed789a53.jpg"
   },
   {
    "title": "Lenovo V15 G5 IRL",
