@@ -194,7 +194,7 @@ function drawExtra(){
   else if(FOUND){h=`<div class="cur show"><div class="n">Какой это товар?</div>${FOUND.items.map((x,i)=>`<button class="ord" data-pick="${i}">${esc(x.name)}<br><small>${esc(x.pn)}</small></button>`).join("")}
     <button class="ord" data-pick="own">✍️ Записать как «${esc(FOUND.text)}»</button></div>`}
   else if(UNKNOWN){h=`<div class="cur show"><div class="n">${/^\d{8,14}$/.test(UNKNOWN)?"Новый штрихкод "+esc(UNKNOWN):"Новая коробка"+(UNKPN?" · "+esc(UNKPN):"")}</div><small>Пикни P/N с коробки или напиши модель</small>
-    ${ESFNEW.length&&S.mode==="in"?`<div class="esf"><div class="n">📄 Это из ЭСФ? Нажми строку — запомню коробку</div>${ESFNEW.map(e=>`<button class="ord" data-esfnew="${esc(e.id)}">${esc(e.name)}<br><small>${esc(e.seller)} №${esc(e.num)} от ${esc(e.date)}${e.old?" · старая ЭСФ":""} · пришло ${e.got} из ${e.qty}${e.price?" · "+money(e.price):""}</small></button>`).join("")}<small class="muted">Нет в списке — найди модель ниже</small></div>`:""}
+    ${S.mode==="in"?`<div class="esf"><div class="n">📄 Это из ЭСФ? Нажми строку — запомню коробку</div>${ESFNEW.map(e=>`<button class="ord" data-esfnew="${esc(e.id)}">${esc(e.name)}<br><small>${esc(e.seller)} №${esc(e.num)} от ${esc(e.date)}${e.old?" · старая ЭСФ":""} · пришло ${e.got} из ${e.qty}${e.price?" · "+money(e.price):""}</small></button>`).join("")}<div class="row" style="margin-top:6px"><input id="esfq" placeholder="🔎 Поиск в ЭСФ за 1,5 года: B650M, Азерти…" value="${esc(ESFQ)}"><button class="btn" data-a="esffind">Найти</button></div><small class="muted">Нет в ЭСФ — найди модель ниже</small></div>`:""}
     <div class="row"><input id="model" placeholder="Модель, например RTX 5060 Palit" value="${esc(UNKMODEL)}"><button class="btn red" data-a="find">Найти</button></div>${PEND.length?`<small class="muted">Ждут модель: ${PEND.length} серийн.</small>`:""}</div>`}
   else if(REPORT&&S.mode==="count"){h=reportHTML(REPORT)}
   else if(ESFLIST&&S.mode==="in"){h=esfListHTML(ESFLIST)}
@@ -236,13 +236,13 @@ function drawLog(){const el=document.getElementById("log");if(!el)return;
   el.innerHTML=LOG.length?LOG.slice(0,15).map((l,i)=>`<div class="li${l.undone?" undone":""}"><span>${l.ic}</span><span>${esc(l.text)}</span>${l.undo&&!l.undone?`<button class="x" data-undo="${i}">↩️</button>`:""}</div>`).join("")
     :`<div class="muted">Пока пусто</div>`}
 function show(kind,title,text){const r=document.getElementById("res");if(!r)return;r.className="res show "+kind;r.innerHTML=(title?`<div class="t">${esc(title)}</div>`:"")+esc(text||"").replace(/\n/g,"<br>")}
-function focusScan(){const s=document.getElementById("scan");if(s&&!document.activeElement?.matches("#price,#phone,#cost,#model,#sell"))s.focus()}
+function focusScan(){const s=document.getElementById("scan");if(s&&!document.activeElement?.matches("#price,#phone,#cost,#model,#sell,#esfq"))s.focus()}
 function logAdd(ic,text,undo){LOG.unshift({ic,text,undo});drawLog()}
 let BUSY_SCAN=false,LASTRAW="";
 // 29.11: несколько кодов за раз — Multicode терминала (разделитель | ; , таб или перенос) и фото наклеек
 const MULTI_SEP=/[|;,\t\r\n]+/;let PEND=[];
 // 30.11: коробки нет в базах — модель и артикул с наклейки подставляются в поиск, серийники ждут выбора модели
-let UNKMODEL="",UNKPN="",ESFNEW=[];function unkSet(j){UNKNOWN=j.ean||j.model||j.pn||"?";UNKMODEL=j.model||"";UNKPN=j.pn||"";ESFNEW=j.esf_lines||[];CUR=null;FOUND=null}
+let UNKMODEL="",UNKPN="",ESFNEW=[],ESFQ="";function unkSet(j){UNKNOWN=j.ean||j.model||j.pn||"?";UNKMODEL=j.model||"";UNKPN=j.pn||"";ESFNEW=j.esf_lines||[];CUR=null;FOUND=null}
 async function onScan(code){
   const parts=String(code||"").split(MULTI_SEP).map(x=>x.trim()).filter(x=>x.length>=4);
   if(parts.length>1&&(S.mode==="in"||S.mode==="count")){if(BUSY_SCAN)return;BUSY_SCAN=true;try{await onMulti(parts)}finally{BUSY_SCAN=false}return}
@@ -364,6 +364,8 @@ document.addEventListener("pointerdown",e=>{const t=e.target;if(t.closest&&t.clo
 async function doAct(a,el){
   if(a==="kb"){S.kb=!S.kb;save();const sc=document.getElementById("scan");sc&&sc.blur();render();setTimeout(()=>{const x=document.getElementById("scan");x&&x.focus()},50);return}
   if(a==="chsup"){S.pickSup=1;render();return}
+  if(a==="esffind"){const t=(document.getElementById("esfq")||{}).value||"";ESFQ=t;const j=await call({act:"esf_find",text:t});
+    if(j.t==="esf_found"&&j.lines.length){ESFNEW=j.lines;drawExtra();show("info","",j.msg)}else{beep(false);show("bad",j.msg||"Не нашёл","")}return}
   if(a==="usell"&&CUR){const v=(document.getElementById("sell")||{}).value||"";CUR.sell=v;drawExtra();
     show(v?"info":"bad","",v?"♻️ Б/у · цена "+v+" — пикай серийники":"Впиши цену продажи");if(v&&PEND.length){const p=PEND;PEND=[];await onMulti(p,"Серийники ждали")}focusScan();return}
   if(a==="othersup"){const n=prompt("От кого пришло?");if(n){S.supplier=n.trim().slice(0,40);S.pickSup=0;CUR=null;save()}render();return}
@@ -438,11 +440,11 @@ async function refresh(){const j=await call({act:"init"});if(j.t==="init"){INIT=
 // (минута без пиков, ничего не вводишь, нет недописанного), одна попытка на версию — без вечной перезагрузки
 function verChk(v){const a=document.activeElement;
   if(!v||APPV.startsWith("__")||v===APPV||LS.get("tshop_vtry")===v||Date.now()-LASTT<60000||SALEITEM||PEND.length
-    ||(a&&a.matches&&a.matches("#price,#phone,#cost,#model,#sell")))return;
+    ||(a&&a.matches&&a.matches("#price,#phone,#cost,#model,#sell,#esfq")))return;
   LS.set("tshop_vtry",v);location.replace(location.pathname+"?v="+v+location.hash)}
 (async()=>{lock("⏳ Подключаюсь к серверу…");if(!(await login()))return;await refresh();
   if(S.order&&(S.mode==="out"||S.mode==="up")){const j=await call({act:"order",order:S.order});if(j.order)ORDER=j.order;else S.order=""}render();setInterval(async()=>{await refresh();const picking=S.pickSup||S.pickOrd||(S.mode==="in"&&!S.supplier)||((S.mode==="out"||S.mode==="up")&&!S.order);
-  if(picking&&!SALEITEM&&!FOUND&&!UNKNOWN&&!document.activeElement?.matches("#price,#phone,#cost,#model,#sell"))render()},60000)})();
+  if(picking&&!SALEITEM&&!FOUND&&!UNKNOWN&&!document.activeElement?.matches("#price,#phone,#cost,#model,#sell,#esfq"))render()},60000)})();
 
 // 29.11 20:28: EDA57 пишет только в поле, которое получило фокус от касания пальцем (фокус кодом после загрузки Android не считает).
 // Любое касание страницы (кроме других полей) сразу ставит фокус в поле сканера — клавиатура при этом не нужна.
@@ -454,11 +456,11 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="e947001ef6";
+const APPV="83487dadc7";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
-    if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SALEITEM&&!(a&&a.matches&&a.matches("#price,#phone,#cost,#model,#sell")))
+    if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SALEITEM&&!(a&&a.matches&&a.matches("#price,#phone,#cost,#model,#sell,#esfq")))
       location.replace(location.pathname+"?v="+m[1]+location.hash)}catch(e){}};
   chk();setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})}
 </script></body></html>
