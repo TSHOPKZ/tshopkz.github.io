@@ -76,6 +76,7 @@ details.tsd{margin-top:2px}details.tsd summary{font-size:12.5px}
 #agside h3{margin:2px 0 8px;font-size:16px;color:#9cc8ff}.agp+.agp{margin-top:14px;padding-top:12px;border-top:1px solid #232b3a}
 .agh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:14px}.agh small{color:var(--mut)}.agh a{margin-left:auto;color:#9cc8ff;font-size:12.5px;cursor:pointer;text-decoration:underline}
 .agp .ag{margin-top:6px}.agstub{margin-top:10px;font-size:13.5px;color:#9cc8ff}
+.agpw{margin-top:10px}.agpw>summary{cursor:pointer;color:#9cc8ff;font-size:14px;padding:6px 0}.agpw[open]>summary{margin-bottom:-4px}
 #agbar.on{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:5;gap:6px}
 #agbar button{font:600 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;background:#1d4f8f;border:1px solid #4a9eff;border-radius:12px;padding:11px 12px;box-shadow:0 6px 22px #000a;cursor:pointer}
 #agbar .m{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#agbar.ask button{background:#7a4b00;border-color:#e3a52f}#agbar.fin button{background:#1f5a32;border-color:#3fb950}
@@ -197,7 +198,7 @@ function agMin(x){return x<1?"<1 мин":Math.round(x)+" мин"}
 // задача ждёт на сервере (a.pend, до 15 мин) и стартует сама, как только окно ответит
 // 29.11 21:45 (Алмаз: «не могу понять — завис или идёт тест»): quiet — идёт проверка сервисного меню; законченная задача
 // Claude (особенно красное «сервер перезапускался») не висит под тестом крупно — одна свёрнутая строка
-function agentHTML(a,pc,cw,quiet){if(!a)return"";const k=pc,acc=a.acc,t=a.task,now=nowS();
+function agentHTML(a,pc,cw,quiet,prep){if(!a)return"";const k=pc,acc=a.acc,t=a.task,now=nowS();
   const run=t&&(t.st==="run"||t.st==="ask"),open=acc&&acc.alive,pend=!run&&a.pend,opening=acc&&!acc.alive&&acc.new;
   let h=`<div class="ag" data-agpc="${esc(k)}"><b>🤖 Задача для Claude</b>`;
   if(t&&!run&&(quiet||t.st==="lost"))h+=`<details class="agd"><summary>Прошлая задача ${hm(t.t0)}: ${t.st==="lost"?"❌ не закончена — сервер перезапускался":t.st==="ok"?"✅ готово":t.st==="fail"?"❌ не вышло":"⚠️ с замечаниями"}</summary><div class="agt">${esc(t.text)}</div>${t.report?`<div class="agrep">${esc(t.report)}</div>`:""}</details>`;
@@ -224,13 +225,13 @@ function agentHTML(a,pc,cw,quiet){if(!a)return"";const k=pc,acc=a.acc,t=a.task,n
   if(pend)h+=`<div class="agn"><span class="spin"></span>Задача ждёт доступа: «${esc(pend.text)}» — начну сам, как только окно на ПК ответит${opening?" (оно уже открыто и собирает данные)":""}. Жду ещё до ${agMin(Math.max(.5,(pend.left||0)/60))}.</div>
      <div class="agr"><button class="dn" data-agcancel="${esc(k)}">✖ Отменить</button></div>`;
   else if(open||run||cw){
-    if(!open&&!run)h+=`<div class="eta">${opening||cw===2?"⏳ Доступ открывается — окно на ПК собирает данные (1–2 мин). Задачу можно дать уже сейчас — начну сам, как только откроется.":"Доступ Claude ещё не открыт. Задачу можно дать уже сейчас — начну, как только окно доступа на ПК ответит. Не началось за пару минут — перезапусти SERVIS.bat."}</div>`;
+    if(!open&&!run)h+=`<div class="eta">${opening||cw===2?"⏳ Доступ открывается — окно на ПК собирает данные (1–2 мин). Задачу можно дать уже сейчас — начну сам, как только откроется.":prep?"Доступ Claude ещё не открыт — ПК в подготовке откроет его сам (после Windows, раз в 4 мин, не во время игрового теста). Задачу можно дать уже сейчас — начну, как только откроется.":"Доступ Claude ещё не открыт. Задачу можно дать уже сейчас — начну, как только окно доступа на ПК ответит. Не началось за пару минут — перезапусти SERVIS.bat."}</div>`;
     if(a.plost&&!open&&!run)h+=`<div class="agrep f">❌ «${esc(a.plost.text)}» — ${esc(a.plost.why)}</div>`;
     h+=(run?"":`<div class="agc"><b>⚡ Готовые скрипты — сразу, без ИИ, бесплатно:</b>${(a.chips||[]).map(c=>`<button class="rc" data-agrec="${esc(k)}|${esc(c.k)}" title="~${c.m} мин">${esc(c.t)}</button>`).join("")}
        <b>🤖 Или задача для Claude своими словами (простая — Sonnet, «почему…» — Opus):</b>${AGCH.map((c,i)=>`<button data-agchip="${esc(k)}|${i}">${c[0]}</button>`).join("")}</div>`)
      +`<textarea data-agta="${esc(k)}" placeholder="${run?"Дописать Claude по ходу (учтёт на следующем шаге)…":"Что сделать на этом ПК? Пиши как мне в чат…"}">${esc(AGD[k]||"")}</textarea>`
      +`<div class="agr"><button class="go1" data-ago="${esc(k)}">${run?"➤ Дописать":"▶ Дать задачу"}</button><span class="eta">${run?"":"рискованное (диски, файлы, перезагрузка) — только после твоего «Да» здесь"}</span></div>`}
-  else h+=(a.plost?`<div class="agrep f">❌ «${esc(a.plost.text)}» — ${esc(a.plost.why)}</div>`:"")+`<div class="eta">Доступ Claude к этому ПК закрыт. Запусти на нём SERVIS.bat — доступ откроется сам.</div>`;
+  else h+=(a.plost?`<div class="agrep f">❌ «${esc(a.plost.text)}» — ${esc(a.plost.why)}</div>`:"")+`<div class="eta">${prep?"Доступ Claude к этому ПК закрыт — откроется сам, когда ПК будет на связи (после установки Windows).":"Доступ Claude к этому ПК закрыт. Запусти на нём SERVIS.bat — доступ откроется сам."}</div>`;
   if((a.old||[]).length)h+=`<details class="agd"${AGOPEN.has(k)?" open":""}><summary>Прошлые задачи (${a.old.length})</summary>${a.old.map(o=>`<div class="agrep${o.st==="warn"?" w":o.st==="fail"?" f":""}" style="font-size:13px"><b>${hm(o.t0)} · ${esc(o.text)}</b>\n${esc(o.report||"")}</div>`).join("")}</details>`;
   return h+"</div>"}
 async function agSend(q){try{const b=await apiBase();const r=await fetch(b+"/api/pcs/task",{method:"POST",headers:{"X-Dev":DEV,"Content-Type":"application/json"},body:JSON.stringify(q)});
@@ -386,9 +387,22 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   ${itemsHTML(p,now,rb)||(st?`<ul class="st">${st}</ul>`:"")}
   ${(p.items||[]).length?"":pr(bad,"")+pr(w,"w")}
   ${cmdsHTML(p)}
+  ${prepAgent(p,wst)}
   ${wst==="wiped"?`<div class="need" style="background:#173222;color:#8fd6a0">✅ Почищен — всё наше удалено, можно отдавать${p.order?". Не забудь нажать «Выдан» в заказе":""}</div>`:wst==="wipestart"?wipeFlow(p,2,W.t||wq):wst==="wsent"?wipeFlow(p,1,wq):wst==="wipefail"?`<div class="pr"><b>Уборка не прошла</b> — ${esc(W.n||"")}</div>`:""}
   ${p.off||wst==="wipestart"||wst==="wiped"||wst==="wsent"?"":actsHTML(p)}
   ${p.text?`<details><summary>Подробно</summary><pre>${esc(txt(p.text))}</pre></details>`:""}</div>`}
+
+// 30.11 (Алмаз 00:48: «как только установили винду — всё через окно мастерской, любой вопрос решать»): мини-чат Claude и у ПК
+// в подготовке. Свёрнут, пока задачи нет; задача идёт / Claude спрашивает / свежий отчёт — открыт сам. Замечания ⚠️/❌ сервер
+// отдаёт Claude сам через 5 мин (pc_auto.py), кнопка «🤖 Починить» у пункта — то же сразу
+const AGPOPEN=new Set();
+function prepAgent(p,wst){const a=p.agent;if(!a||wst==="wiped"||wst==="wipestart")return "";
+  if(AGW()&&agShown(p.pc))return agStub(p.pc);
+  const t=a.task,live=agBusy(a)||(t&&t.report&&nowS()-(t.t1||0)<3600),acc=a.acc&&a.acc.alive;
+  const body=agentHTML(a,p.pc,p.off?0:1,(p.test||{}).run,1);
+  if(live)return body;
+  return `<details class="agpw" data-agpw="${esc(p.pc)}"${AGPOPEN.has(p.pc)?" open":""}><summary>🤖 Задача для Claude${acc?" · доступ открыт":p.off?"":" · доступ откроется сам"}${t&&t.t1?" · прошлая "+hm(t.t1)+(t.st==="ok"?" ✅":t.st==="fail"?" ❌":" ⚠️"):""}</summary>${body}</details>`}
+document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("agpw")){d.open?AGPOPEN.add(d.dataset.agpw):AGPOPEN.delete(d.dataset.agpw)}},true);
 
 // 28.11 (Алмаз): ход чистки после нажатия — 1 ПК забирает команду → 2 чистится → 3 можно отдавать; бегущая полоска и сколько прошло.
 // Долго не забирает (WSLATE) — жёлтым «проверь, что ПК включён» и «🔁 Отправить ещё раз»; до начала чистки можно отменить.
@@ -478,7 +492,7 @@ function itemsHTML(p,now,rb){
     const cls=s==="OK"?"s-ok":s==="FAIL"?"s-fa":s==="WARN"?"s-wa":"s-ok",ic=s==="OK"?"✅":s==="FAIL"?"❌":s==="WARN"?"⚠️":"•";
     const k=nk(x.t),tk=(p.tk||{})[k];
     const right=s==="FAIL"?"ошибка":s==="WARN"?"замечание":tk>=1?`готово · ${fm(tk)} мин`:"готово";
-    const extra=(x.n&&s!=="OK"?`<small class="sn">${esc(x.n)}</small>`:"")+(s==="FAIL"||s==="WARN"?`<small class="sn"><button class="cp" data-cp="${esc(p.pc)}|${esc(x.t)}">📋 Для Claude</button></small>`:"");
+    const extra=(x.n&&s!=="OK"?`<small class="sn">${esc(x.n)}</small>`:"")+(s==="FAIL"||s==="WARN"?`<small class="sn">${p.agent&&!p.off&&!agBusy(p.agent)?`<button class="cp" data-agfix="${esc(p.pc)}|${esc(x.t)}">🤖 Починить</button> `:""}<button class="cp" data-cp="${esc(p.pc)}|${esc(x.t)}">📋 Для Claude</button></small>`:"");
     L.push(bar(cls,ic,x.t,100,right,extra))});
   if(!p.fin){
     if(rb){const ri=rebootInfo(p),el=p.ago/60,pct=Math.round(Math.min(95,el/ri.m*100));
@@ -534,6 +548,11 @@ document.addEventListener("click",e=>{
   if(ag){const k=ag.dataset.ago,ta=document.querySelector(`[data-agta="${CSS.escape(k)}"]`),txt=((ta&&ta.value)||AGD[k]||"").trim();
     if(txt.length<3){toast("Напиши, что сделать");if(ta)ta.focus();return}
     ag.disabled=true;ag.innerHTML='<span class="spin"></span>Отправляю…';if(ta)ta.blur();agSend({act:"start",pc:k,text:txt});return}
+  const af=e.target.closest("[data-agfix]");
+  if(af){const i=af.dataset.agfix.indexOf("|"),k=af.dataset.agfix.slice(0,i),nm=af.dataset.agfix.slice(i+1);
+    const p=PCS.find(x=>x.pc===k)||{},it=(p.items||[]).find(x=>x.t===nm)||{};
+    af.disabled=true;af.innerHTML='<span class="spin"></span>';
+    agSend({act:"start",pc:k,text:`Почини пункт подготовки «${nm}» (key ${it.k||"?"}) — ${it.s==="FAIL"?"❌":"⚠️"} ${it.n||""}. Починил — отметь его OK в C:\\TSHOP\\work\\remote.items.json.`});return}
   const acn=e.target.closest("[data-agcancel]");
   if(acn){acn.disabled=true;agSend({act:"cancel",pc:acn.dataset.agcancel});return}
   const ar=e.target.closest("[data-agrec]");
@@ -640,6 +659,9 @@ function agList(){const out=[],seen=new Set();
   for(const p of PCS){if(!(p.kind==="check"&&p.srv&&(p.srv.items||[]).length&&p.agent))continue;
     if(p.off&&!agBusy(p.agent))continue;seen.add(agKey(p.pc));
     out.push({k:p.pc,a:p.agent,cw:p.off?0:(p.srv.claude?2:1),q:!!p.srv.busy,hw:[p.cpu,p.gpu].filter(Boolean).join(" · ")})}
+  for(const p of PCS){const a=p.agent,t=a&&a.task;if(p.kind==="check"||p.kind==="bind"||!a||seen.has(agKey(p.pc)))continue;
+    if(!(agBusy(a)||(t&&t.report&&nowS()-(t.t1||0)<3600)))continue;seen.add(agKey(p.pc));
+    out.push({k:p.pc,a,cw:p.off?0:1,q:!!(p.test||{}).run,hw:[p.order?"Заказ "+p.order:"",p.cpu,p.gpu].filter(Boolean).join(" · "),prep:1})}
   for(const x of DG){if(!(x.shop&&x.agent)||seen.has(agKey(x.pc))||PCS.some(p=>p.srv&&!p.off&&agKey(p.pc)===agKey(x.pc)))continue;
     seen.add(agKey(x.pc));out.push({k:x.pc,a:x.agent,cw:1,hw:x.hw||""})}
   return out}
@@ -654,7 +676,7 @@ function agSide(){const el=document.getElementById("agside"),on=AGW()&&AGL.lengt
   const cr=Math.max(0,...[...document.querySelectorAll("#list > .c")].map(c=>c.getBoundingClientRect().right));
   el.style.right="auto";el.style.left=Math.max(12,Math.min(innerWidth-396,(cr||innerWidth)+14))+"px";
   const sc=el.scrollTop;
-  el.innerHTML=`<h3>🤖 Claude на ПК</h3>`+AGL.map(x=>`<div class="agp"><div class="agh"><b>${esc(x.k)}</b><small>${esc(x.hw)}</small><a data-cardjump="${esc(x.k)}">карточка ↓</a></div>${agentHTML(x.a,x.k,x.cw,x.q)}</div>`).join("");
+  el.innerHTML=`<h3>🤖 Claude на ПК</h3>`+AGL.map(x=>`<div class="agp"><div class="agh"><b>${esc(x.k)}</b><small>${esc(x.hw)}</small><a data-cardjump="${esc(x.k)}">карточка ↓</a></div>${agentHTML(x.a,x.k,x.cw,x.q,x.prep)}</div>`).join("");
   el.scrollTop=sc}
 const AGSEEN=new Set((LS.get("tshop_ag_seen")||"").split(",").filter(Boolean));
 function agSeen(id){if(!id||AGSEEN.has(id))return;AGSEEN.add(id);try{localStorage.setItem("tshop_ag_seen",[...AGSEEN].slice(-40).join(","))}catch(e){}}
@@ -702,7 +724,7 @@ function diagCard(x){
   ${(x.auto||[]).length?`<div class="need">🤖 Помощник сам${x.asay?": "+esc(x.asay):""}</div><ul class="it">${x.auto.map(a=>`<li class="${a.st==="ok"?"ok":a.st==="fail"?"fa":a.st==="warn"?"wa":"ru"}"><span class="ic">${a.st==="ok"?"✅":a.st==="fail"?"❌":a.st==="warn"?"⚠️":"▶"}</span><span>${esc(a.r)}${a.res?` — ${esc(a.res)}`:""}</span></li>`).join("")}</ul>`:""}
   ${x.amaster?`<div class="now" style="color:#ffb3b0">🛠 Нужен мастер: ${esc(x.amaster)}</div>`:""}
   ${x.outs?`<div class="eta">команд выполнено: ${x.outs}</div>`:""}
-  ${x.shop&&!PCS.some(p=>p.srv&&!p.off&&String(p.pc).replace(/-SRV$/i,"").toUpperCase()===String(x.pc||"").toUpperCase())?(AGW()&&agShown(x.pc)?agStub(x.pc):agentHTML(x.agent,x.pc,1)):""}
+  ${x.shop&&!PCS.some(p=>(p.srv||(p.kind!=="check"&&p.agent))&&!p.off&&String(p.pc).replace(/-SRV$/i,"").toUpperCase()===String(x.pc||"").toUpperCase())?(AGW()&&agShown(x.pc)?agStub(x.pc):agentHTML(x.agent,x.pc,1)):""}
   <div class="acts"><button data-dg="${esc(x.id)}" style="border-color:#5a2a2a;color:#ff8c8a">📋 Для Claude${x.alive?" — чинить":" — разобрать"}</button></div></div>`}
 async function load(){
   if(!DEV){document.getElementById("sum").textContent="";document.getElementById("list").innerHTML=`<div class="empty">Открой сначала приложение «TSHOP Заказы» на этом устройстве и подтверди вход — потом это окно заработает.</div>`;return}
