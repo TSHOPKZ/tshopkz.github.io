@@ -312,7 +312,9 @@ let TM=null;document.addEventListener("input",e=>{if(e.target.id!=="scan")return
   // 29.11 20:36: Wedge Method «Keyboard» шлёт код по букве и без Enter — быстрые буквы подряд (<60 мс) = сканер, отправляем и при открытой клавиатуре
   const now=Date.now(),gap=now-(+el.dataset.t||0);el.dataset.t=now;el.dataset.fast=(gap<60&&jump>0)?(+el.dataset.fast||0)+1:0;
   const scanLike=(+el.dataset.fast||0)>=3;
-  if(!S.kb||scanLike)TM=setTimeout(()=>{const x=el.value;if(x.trim().length>=4){el.value="";el.dataset.len=0;el.dataset.fast=0;onScan(x)}},300)});
+  // запасной путь: код без пробелов от 6 знаков и 1,2 с тишины — тоже отправляем (руками в это поле почти не печатают)
+  const lazy=S.kb&&!scanLike&&/^\S{6,}$/.test(v.trim());
+  if(!S.kb||scanLike||lazy)TM=setTimeout(()=>{const x=el.value;if(x.trim().length>=4){el.value="";el.dataset.len=0;el.dataset.fast=0;onScan(x)}},lazy?1200:300)});
 document.addEventListener("pointerdown",e=>{const t=e.target;if(t.closest&&t.closest("button,[data-slot]")&&document.activeElement&&document.activeElement.id==="scan")e.preventDefault()},true);
 async function doAct(a,el){
   if(a==="kb"){S.kb=!S.kb;save();const sc=document.getElementById("scan");sc&&sc.blur();render();setTimeout(()=>{const x=document.getElementById("scan");x&&x.focus()},50);return}
