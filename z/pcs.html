@@ -37,6 +37,18 @@ details.tsd{margin-top:2px}details.tsd summary{font-size:12.5px}
 .wss b{color:var(--mut);font-weight:400}.ws .wsn{margin-top:6px;font-size:13px}.ws button{margin:8px 6px 0 0;background:#232833;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:13px;cursor:pointer}
 .nx{margin:8px 0;padding:9px 11px;border-radius:10px;background:#1b2435;border:1px solid #2c3a55;font-size:14px}.nx>b{display:block;color:#9cc8ff;margin-bottom:4px}
 .nx div{display:flex;gap:8px;align-items:center;padding:3px 0}.nx div span{flex:1}.nx button{flex:none;background:#2a3f63;color:#fff;border:1px solid #3d5a8a;border-radius:8px;padding:5px 10px;font-size:13px;cursor:pointer}
+/* 29.11 21:45 живой статус прогона сервисного меню (srvLive) */
+.srvl{margin:8px 0;padding:10px 12px;border-radius:12px;background:#141a24;border:1px solid #2c3a55}
+.srvl .lvt{font-size:14px}.srvl .lv2{font-size:13px;color:var(--mut);margin-top:3px}
+.srvl .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:#666}
+.srvl.g{border-color:#235a35}.srvl.g .dot{background:var(--ok);animation:lvp 1.4s ease-in-out infinite}.srvl.g .lvt b{color:#6fd68a}
+.srvl.y{border-color:#6b5520;background:#1d1a12}.srvl.y .dot{background:var(--warn);animation:lvp 2.4s ease-in-out infinite}.srvl.y .lvt b{color:#f3c35c}
+.srvl.r{border-color:#7a2b2b;background:#221313}.srvl.r .dot{background:var(--bad)}.srvl.r .lvt b{color:#ff8c8a}.srvl.r .lv2{color:#e9b4b2}
+@keyframes lvp{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.55);opacity:.45}}
+.srvl.g .bar i{background-color:var(--blue);background-image:repeating-linear-gradient(45deg,#ffffff2e 0 8px,transparent 8px 16px);background-size:23px 23px;animation:mv 1s linear infinite}
+.srvl.y .bar i{background:var(--warn)}.srvl.r .bar i,.srvl.n .bar i{background:#555}
+.bar.sm{height:6px;margin:4px 0 2px}.srvl .sgn{font-weight:600;margin-top:6px;font-size:14px}
+.srvl .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;font-size:12.5px}.srvl .chips span{padding:2px 8px;border-radius:12px;background:#1f2a3a;color:var(--mut)}.srvl .chips span.on{background:#2a4b75;color:#fff;font-weight:700}
 .ag{margin-top:10px;padding:11px 12px;border-radius:12px;background:#141a24;border:1px solid #2c3a55}.ag>b{display:block;color:#9cc8ff;margin-bottom:6px}
 .ag textarea{width:100%;min-height:58px;resize:vertical;background:#0f1115;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:14px/1.4 inherit;font-family:inherit}
 .ag textarea:focus{outline:none;border-color:#4a9eff}.agc{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
@@ -183,10 +195,13 @@ function agMin(x){return x<1?"<1 мин":Math.round(x)+" мин"}
 // 29.11 18:08 (Алмаз: «чето не даёт печатать»): SERVIS уже открыл доступ, а окно на ПК ещё 1–2 мин собирает данные —
 // было «доступ закрыт» и нет поля. Теперь поле есть сразу (cw: 2 — меню пишет «доступ открыт», 1 — ПК на связи):
 // задача ждёт на сервере (a.pend, до 15 мин) и стартует сама, как только окно ответит
-function agentHTML(a,pc,cw){if(!a)return"";const k=pc,acc=a.acc,t=a.task,now=nowS();
+// 29.11 21:45 (Алмаз: «не могу понять — завис или идёт тест»): quiet — идёт проверка сервисного меню; законченная задача
+// Claude (особенно красное «сервер перезапускался») не висит под тестом крупно — одна свёрнутая строка
+function agentHTML(a,pc,cw,quiet){if(!a)return"";const k=pc,acc=a.acc,t=a.task,now=nowS();
   const run=t&&(t.st==="run"||t.st==="ask"),open=acc&&acc.alive,pend=!run&&a.pend,opening=acc&&!acc.alive&&acc.new;
   let h=`<div class="ag" data-agpc="${esc(k)}"><b>🤖 Задача для Claude</b>`;
-  if(t&&(run||now-(t.t1||now)<3*3600)){
+  if(t&&!run&&quiet)h+=`<details class="agd"><summary>Прошлая задача ${hm(t.t0)}: ${t.st==="lost"?"❌ не закончена — сервер перезапускался":t.st==="ok"?"✅ готово":t.st==="fail"?"❌ не вышло":"⚠️ с замечаниями"}</summary><div class="agt">${esc(t.text)}</div>${t.report?`<div class="agrep">${esc(t.report)}</div>`:""}</details>`;
+  else if(t&&(run||now-(t.t1||now)<3*3600)){
     const ic={ok:"✅",run:"▶",fail:"❌",warn:"⚠️",wait:"⏳"},cm=(t.cmds||[]),cur=[...cm].reverse().find(c=>["new","sent","run"].includes(c.st));
     h+=`<div class="agt">${esc(t.text)} <small>· ${hm(t.t0)}${t.t1?" – "+hm(t.t1):""}${t.kind==="recipe"?" · готовый скрипт, без ИИ":t.model?" · "+(t.model==="opus"?"Opus":"Sonnet")+(t.esc?" → Opus":""):""}</small></div>`;
     let left=0;
@@ -223,16 +238,50 @@ async function agSend(q){try{const b=await apiBase();const r=await fetch(b+"/api
 document.addEventListener("input",e=>{const ta=e.target.closest("[data-agta]");if(ta)AGD[ta.dataset.agta]=ta.value});
 document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("agd")){const k=d.closest(".ag").dataset.agpc;d.open?AGOPEN.add(k):AGOPEN.delete(k)}},true);
 document.addEventListener("keydown",e=>{const ta=e.target.closest&&e.target.closest("[data-agta]");if(ta&&e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();const b=ta.closest(".ag").querySelector("[data-ago]");if(b)b.click()}});
-function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,its=s.items||[];
+// 29.11 21:45 (Алмаз, EZHUB-SRV: «не могу понять — завис, отключился или идёт тест; сделай шкалу или анимацию, чтобы был
+// статус»): живой статус прогона. Секунды тикают сами раз в секунду (srvTick), карточку не перерисовывает.
+// Зелёная мигающая точка и бегущие полоски — ПК отвечает и тест двигается; жёлтое — ПК молчит 1,5–3 мин или тест
+// 15 мин без изменений; красное — нет связи больше 3 мин (STALE на сервере): завис, выключился или пропала сеть —
+// и на каком тесте. Время прогона, этапа и последнего изменения на ПК — сервер (pc_live._srv_timing: sv0, mv, stg, stg0).
+const SRV_STALL=15*60;
+function dur(x){x=Math.max(0,Math.round(x));if(x<60)return x+" с";if(x<3600)return Math.round(x/60)+" мин";const h=Math.floor(x/3600),m=Math.round(x%3600/60);return h+" ч"+(m?" "+m+" мин":"")}
+function stSuspect(t){t=String(t||"").toLowerCase();
+  return /питан/.test(t)?"чаще всего виноват блок питания":/процессор/.test(t)?"чаще всего — перегрев процессора или блок питания":/видеокарт|cs2|игр|heaven|fps|узкое/.test(t)?"чаще всего — видеокарта или блок питания":/памят/.test(t)?"чаще всего — оперативная память":/ssd|диск/.test(t)?"чаще всего — диск":""}
+function srvLive(o){const dx=(Date.now()-o.at)/1000,sd=(Date.now()-FETCHED)/1000,a=o.ago+dx,sn=o.sn+dx;
+  const el=o.sv0?sn-o.sv0:0,mv=o.mv?sn-o.mv:0;
+  if(sd>40)return {c:"n",h:`<span class="dot"></span><b>Нет связи с сервером</b> · не знаю, что сейчас с ПК, пробую ещё <span class="eta">(данные ${dur(sd)} назад)</span>`};
+  if(a>180)return {c:"r",h:`<span class="dot"></span><b>Нет связи с ПК ${dur(a)}</b> — завис, выключился или пропал интернет. Подойди к ПК.`
+    +(o.stg?`<div class="lv2">Связь пропала во время «${esc(o.stg)}»${o.pct?`, проверка была на ${o.pct}%`:""}. Если комп сам выключился или завис на этом тесте — это и есть находка${stSuspect(o.stg)?": "+stSuspect(o.stg):""}.</div>`:"")};
+  let c="g",h=`<span class="dot"></span><b>ПК на связи</b> · ответил ${a<15?"только что":dur(a)+" назад"}`;
+  if(a>90){c="y";h=`<span class="dot"></span><b>ПК молчит ${dur(a)}</b> — под тяжёлым тестом так бывает. Жду до 3 мин, потом скажу «нет связи».`}
+  else if(o.mv&&mv>SRV_STALL){c="y";h+=`<div class="lv2">⚠️ Тест ${dur(mv)} без изменений. Глянь на экран ПК: если там ничего не движется — тест завис.</div>`}
+  else if(o.mv)h+=`<div class="lv2">тест идёт · последнее изменение на ПК ${mv<15?"только что":dur(mv)+" назад"}</div>`;
+  // время до конца — по скорости процента с момента, как сервер начал следить (svp0); прогон виден с начала — ещё и по плану минут
+  if(el>30){const dp=o.pct-o.svp0,start=o.svp0<=3;let rest=0;
+    if(el>=300&&dp>=2&&o.pct<100)rest=el*(100-o.pct)/dp;else if(start&&o.tot)rest=Math.max(60,o.tot*60-el);
+    h+=`<div class="lv2">${start?"проверка идёт "+dur(el):"слежу с "+hm(o.sv0)}${rest?` · осталось примерно ${dur(rest)}, до ~${hm(sn+rest)}`:""}</div>`}
+  return {c,h}}
+function srvTick(){if(document.hidden)return;document.querySelectorAll("[data-live]").forEach(el=>{try{const v=srvLive(JSON.parse(el.dataset.live));
+  if(!el.classList.contains(v.c))el.className="srvl "+v.c;const t=el.querySelector(".lvt");if(t&&t.innerHTML!==v.h)t.innerHTML=v.h}catch(e){}})}
+setInterval(srvTick,1000);
+function srvLiveHTML(p){const s=p.srv||{},its=s.items||[],sel=s.sel||[];
+  const tot=sel.reduce((n,k)=>{const i=its.find(x=>x.k===k);return n+(i?srvMin(i,s.mult||"n")+1:0)},0);
+  const o={at:FETCHED||Date.now(),ago:p.ago||0,sn:SNOW||Date.now()/1000,sv0:p.sv0||0,svp0:p.svp0||0,mv:p.mv||0,stg:p.stg||"",pct:p.pct||0,tot};
+  const v=srvLive(o),stg=String(p.stg||"").toLowerCase(),m=String(p.now||"").match(/(\d+)\s*из\s*~?\s*(\d+)\s*мин/);
+  const cur=k=>{const t=String((its.find(i=>i.k===k)||{}).t||k).toLowerCase();return !!stg&&(t.startsWith(stg)||stg.startsWith(t.split(/[ ,/—]/)[0]))};
+  return `<div class="srvl ${v.c}" data-live="${esc(JSON.stringify(o))}"><div class="lvt">${v.h}</div>
+    <div class="bar"><i style="width:${Math.max(2,Math.min(100,p.pct||0))}%"></i></div><div class="eta">вся проверка: ${p.pct||0}%</div>
+    ${p.now?`<div class="sgn">▶ ${esc(p.now)}</div>`:""}${m&&+m[2]?`<div class="bar sm"><i style="width:${Math.max(2,Math.min(100,Math.round(100*m[1]/m[2])))}%"></i></div>`:""}
+    ${sel.length?`<div class="chips">${sel.map(k=>`<span class="${cur(k)?"on":""}">${cur(k)?"▶ ":""}${esc((its.find(i=>i.k===k)||{}).t||k)}</span>`).join("")}</div>`:""}</div>`}
+function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,lost=s.busy&&p.off,its=s.items||[];
   const bad=(p.items||[]).filter(x=>x.s==="FAIL"),w=(p.items||[]).filter(x=>x.s==="WARN"),ok=(p.items||[]).filter(x=>x.s==="OK");
-  const cls=p.off?"off":busy?"":p.fin?(bad.length?"bad":w.length?"warn":"ok"):"";
-  const st=p.off?`<span class="badge">нет связи · ${ago(p.ago)}</span>`:busy?`<span class="badge">идёт · ${ago(p.ago)}</span>`:p.fin?`<span class="badge ${bad.length?"r":w.length?"y":"g"}">${esc(p.verdict||"готово")}</span>`:`<span class="badge">ждёт выбора</span>`;
+  const cls=lost?"bad":p.off?"off":busy?"":p.fin?(bad.length?"bad":w.length?"warn":"ok"):"";
+  const st=lost?`<span class="badge r">связь пропала во время проверки</span>`:p.off?`<span class="badge">нет связи · ${ago(p.ago)}</span>`:busy?`<span class="badge">идёт проверка</span>`:p.fin?`<span class="badge ${bad.length?"r":w.length?"y":"g"}">${esc(p.verdict||"готово")}</span>`:`<span class="badge">ждёт выбора</span>`;
   const li=(a,ic,c)=>a.map(x=>`<li class="${c}"><span class="ic">${ic}</span><span>${esc(x.t)}</span>${c==="fa"?`<button class="cp" data-cpc="${esc(p.pc)}">📋 Для Claude</button>`:""}</li>`).join("");
   const pick=!busy&&!p.off?`<div class="need">${p.fin?"Ещё проверить? ":"Что проверяем? "}(или галочками на самом ПК)</div><div class="acts">
     <button data-srv="${esc(p.pc)}|warranty">🛡 Гарантия</button><button data-srv="${esc(p.pc)}|tradein">🔄 Трейд-ин</button>
     <button data-srv="${esc(p.pc)}|upgrade">⬆ Апгрейд: было / стало</button><button data-srv="${esc(p.pc)}|sale">🏷 Продажа: всё</button><button data-srv="${esc(p.pc)}|custom">☑ Выбрать проверки</button></div>`:"";
-  const runing=busy?`<div class="bar"><i style="width:${Math.max(2,Math.min(100,p.pct||0))}%"></i></div>${p.now?`<div class="now">▶ ${esc(p.now)}</div>`:""}
-    <div class="eta">Идёт: ${esc((s.sel||[]).map(k=>(its.find(i=>i.k===k)||{}).t||k).join(" · "))}</div>`:p.now&&!p.fin?`<div class="now">${esc(p.now)}</div>`:"";
+  const runing=s.busy?srvLiveHTML(p):p.now&&!p.fin?`<div class="now">${esc(p.now)}</div>`:"";
   const cl=s.claude?`<div class="now">🆘 ${esc(s.claude)}</div>`:"";
   const acts=p.off?"":`<div class="acts">${busy?`<button data-srvstop="${esc(p.pc)}" class="dn">⏹ Остановить проверку</button>`:""}${s.claude||(p.agent&&p.agent.acc&&p.agent.acc.alive)?"":`<button data-srvc="${esc(p.pc)}">🆘 Позвать Claude</button>`}<button data-srvx="${esc(p.pc)}" class="dn">✖ Закрыть сеанс на ПК</button></div>`;
   return `<div class="c ${cls}"><div class="top"><span class="ord">🛠 Сервис${s.mode?" · "+(SRVM[s.mode]||""):""}</span><span class="pc">${esc(p.pc)}</span>${st}</div>
@@ -246,7 +295,7 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,its=s.items||[];
   ${p.est&&p.fin?`<details open><summary>💰 Оценка трейд-ина</summary><pre>${esc(p.est)}</pre></details>`:""}
   ${p.text&&p.fin?`<details><summary>Подробно</summary><pre>${esc(p.text)}</pre></details>`:""}
   ${s.report&&p.fin?`<div class="eta">Отчёт и ролики: ${esc(s.report)}</div>`:""}
-  ${AGW()&&agShown(p.pc)?agStub(p.pc):agentHTML(p.agent,p.pc,p.off?0:(s.claude?2:1))}${cmdsHTML(p)}${acts}</div>`}
+  ${AGW()&&agShown(p.pc)?agStub(p.pc):agentHTML(p.agent,p.pc,p.off?0:(s.claude?2:1),s.busy)}${cmdsHTML(p)}${acts}</div>`}
 // 29.11 19:08 (Алмаз, EZHUB-SRV: «много написал, но не дал решения — думал, будет кнопка: стресс или переустановку предложит
 // и сам сделает, или скажет заменить деталь, или что спросить клиента»): вывод Claude = диагноз одной строкой + шаги-кнопки.
 // agent — задача Claude на этом ПК (мини-чат), test — проверки сервисного меню, hand/part/reinstall — «✅ Сделал»,
@@ -286,12 +335,12 @@ document.addEventListener("click",e=>{
     d.disabled=true;send(pc,"aistep",i+(ans?"|"+ans:""));delete AIVA[k];return}});
 function srvSheet(pc,mode){const p=PCS.find(x=>x.pc===pc)||{},s=p.srv||{},its=s.items||[];
   const pre=new Set(mode==="custom"?(s.sel&&s.sel.length?s.sel:[]):SRVP[mode]||[]),mu=s.mult||"n";
-  sheet(`<h3>${SRVM[mode]||"Проверки"} · ${esc(pc)}</h3>${its.map(i=>`<label class="${i.on?"":"hv"}"><input type="checkbox" name="sk" value="${esc(i.k)}" data-m="${i.m}" data-x="${i.x?1:0}"${i.on?(pre.has(i.k)?" checked":""):" disabled"}><span><b>${esc(i.t)}</b><br><span style="color:var(--mut);font-size:12px">${esc(i.on?i.d:(i.why||"недоступно"))}</span></span></label>`).join("")}
+  sheet(`<h3>${SRVM[mode]||"Проверки"} · ${esc(pc)}</h3>${its.map(i=>`<label class="${i.on?"":"hv"}"><input type="checkbox" name="sk" value="${esc(i.k)}" data-m="${i.m}" data-long="${i.x?1:0}"${i.on?(pre.has(i.k)?" checked":""):" disabled"}><span><b>${esc(i.t)}</b><br><span style="color:var(--mut);font-size:12px">${esc(i.on?i.d:(i.why||"недоступно"))}</span></span></label>`).join("")}
   <div style="margin-top:8px">Время тестов: <label style="display:inline-flex"><input type="radio" name="sm" value="q"${mu==="q"?" checked":""}>быстро ×0,5</label> <label style="display:inline-flex"><input type="radio" name="sm" value="n"${mu!=="q"&&mu!=="l"?" checked":""}>обычно</label> <label style="display:inline-flex"><input type="radio" name="sm" value="l"${mu==="l"?" checked":""}>долго ×3</label></div>
   <div id="srvtot" class="eta"></div>
   <div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="servis" data-pc="${esc(pc)}" data-smode="${esc(mode)}"><i></i><span style="position:relative">▶ Старт</span></button></div>`);srvTot()}
 function srvTot(){const e=document.getElementById("srvtot");if(!e)return;const mu=(document.querySelector("#sbox input[name=sm]:checked")||{}).value||"n";
-  const ks=[...document.querySelectorAll("#sbox input[name=sk]:checked")];let t=0;for(const i of ks)t+=srvMin({m:+i.dataset.m,x:i.dataset.x==="1"},mu)+1;
+  const ks=[...document.querySelectorAll("#sbox input[name=sk]:checked")];let t=0;for(const i of ks)t+=srvMin({m:+i.dataset.m,x:i.dataset.long==="1"},mu)+1;
   e.textContent=ks.length?`выбрано ${ks.length} · всего ~${t} мин. ПК в это время не трогать.`:"ничего не выбрано"}
 document.addEventListener("change",e=>{if(e.target.closest("#sbox"))srvTot()});
 function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?servisCard(p):checkCard(p);if(p.kind==="bind")return bindCard(p);
