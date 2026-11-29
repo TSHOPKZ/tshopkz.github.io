@@ -153,7 +153,8 @@ function render(){
   drawExtra();drawLog();focusScan()}
 // 29.11 (Алмаз: «пикну что-то другое — он просит, для чего это, и там можно выбрать»)
 const CACT={out:"🔧 В заказ (сборка)",in:"📥 Приход на склад",sale:"🛒 Продажа",count:"📋 Пересчёт полки",rma:"🛠 В брак",tostock:"🟢 Вернуть на склад",open:"📋 Открыть заказ",unbind:"✂️ Отвязать от заказа"};
-function askRows(j){beep(false);SLOT="";SLOTNAME="";render();show("warn","❓ Что это? "+(j.ean||""),j.msg);
+let ASKQR="";
+function askRows(j){beep(false);SLOT="";SLOTNAME="";ASKQR=j.qr?j.ean:"";render();show("warn","❓ Что это? "+(j.ean||""),j.msg);
   const r=document.getElementById("res");if(r&&j.choices&&j.choices.length)r.insertAdjacentHTML("beforeend",'<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">'+j.choices.map(c=>`<button class="btn" data-slot="${esc(c.k)}">${esc(c.name)}</button>`).join("")+'</div>');focusScan()}
 function cardHTML(c){
   const head=c.kind==="item"?`<div class="n">${esc(c.name||"Деталь")}</div><small>S/N ${esc(c.sn)} · ${esc(c.status)}${c.supplier?" · "+esc(c.supplier):""}${c.received&&c.received!=="—"?" · пришла "+esc(c.received):""}${c.cost?" · закуп "+money(c.cost):""}</small>`
@@ -231,6 +232,7 @@ async function onMultiOut(codes){
   if(j.order&&j.order.id)ORDER=j.order;
   if(j.t==="order"){const o=j.order;S.mode=o.up?"up":"out";S.order=o.id;S.pickOrd=0;SLOT=j.slot||"";SLOTNAME=j.slot_name||"";CUR=null;save();render();beep(true);show("info","📋 Заказ "+o.id+(o.client?" · "+o.client:""),j.msg);return}
   if(j.t==="ask")return askRows(j);
+  if(j.t==="box"){const ok=j.verdict==="ok"||j.verdict==="unsure";SLOT="";SLOTNAME="";beep(ok);render();show(ok?"ok":"bad",j.title,j.msg);focusScan();return}   // QR с коробки
   if(j.t!=="multi_out"){beep(false);render();show("bad","⛔ "+(j.msg||"Ошибка"),"");focusScan();return}
   const b=j.box,w=j.written||[];
   for(const x of w)logAdd("🔧",x.slot_name+" · "+x.sn+" → "+S.order,{out:1,order:S.order,slot:x.slot,sn:x.sn});
@@ -356,6 +358,8 @@ document.addEventListener("click",async e=>{
   if(b.dataset.sup){S.supplier=b.dataset.sup;S.pickSup=0;CUR=null;save();render();if(REPLAY)replay();return}
   if(b.dataset.ord){S.order=b.dataset.ord;S.pickOrd=0;SLOT="";save();const j=await call({act:"order",order:S.order});if(j.order)ORDER=j.order;render();if(REPLAY)replay();return}
   if(b.dataset.cact)return cardAct(b.dataset.cact);
+  if(b.dataset.slot&&ASKQR&&b.closest("#res")){const code=ASKQR;ASKQR="";const j=await call({act:"learn_qr",order:S.order,slot:b.dataset.slot,code});
+    if(j.order&&j.order.id)ORDER=j.order;beep(j.t!=="err");render();show(j.t==="err"?"bad":"ok",j.title||"",j.msg);focusScan();return}
   if(b.dataset.slot){const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===b.dataset.slot);SLOT=SLOT===b.dataset.slot?"":b.dataset.slot;SLOTNAME=r?r.name:"";render();
     if(SLOT)show("info","Пикни серийник: "+SLOTNAME,r?r.val:"");return}
   if(b.dataset.pick!==undefined){const x=b.dataset.pick==="own"?{name:FOUND.text,pn:""}:FOUND.items[+b.dataset.pick];
@@ -381,7 +385,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="8225d63fac";
+const APPV="0b1e7ae715";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
