@@ -52,6 +52,13 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--mut);font-size:13.5px}
 .kp .row .lb small{color:var(--mut)}.kp .row .q{min-width:92px;text-align:right;font-size:13px}.kp .row .q b{color:#f3c35c}
 .tp .tt{font-size:14.5px}.tp .tt b{font-size:15px}.tp .tx{margin-top:4px;font-size:14px;color:#d6d4cf}.tp .btns{margin-top:8px}.tp .btns button{padding:6px 11px;font-size:13px}
 .err{color:#ff9d9a;padding:10px 4px}
+.fc{background:#141a24;border:1px solid #24324a;border-left:5px solid var(--blue);border-radius:12px;padding:10px 13px;margin-bottom:12px}
+.fc .fh{font-weight:700;font-size:14.5px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.fc .fr{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 4px;font-size:13.5px;color:#c9c7c2}
+.fc .tx{font-size:14px;color:#d6d4cf}.fc .fn{margin-top:6px;font-size:12px;color:var(--mut)}
+.hr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin-bottom:9px}.hr .hn{font-weight:800;color:#8fe0a4;font-size:15px;margin-left:auto;white-space:nowrap}.hr .hn.off{color:#ff9d9a;font-weight:600;font-size:13px}
+.hw{display:grid;gap:4px;margin-top:8px}.hw div{background:#11141a;border:1px solid var(--line);border-radius:8px;padding:3px 2px;text-align:center;min-width:0}
+.hw small{display:block;font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden}.hw b{font-size:13px;white-space:nowrap}.hw b.ap{color:#a9a7a2;font-weight:600}
+.hm{margin-top:6px;font-size:12.5px;color:var(--mut)}.hm b{color:#c9c7c2}
 </style></head><body data-tab="buy">
 <script>
 // 26.11 (Алмаз: «сверху панель, чтобы не нажимать назад, а сразу переходить»): общая панель переходов во всех окнах приложения
@@ -167,6 +174,30 @@ function keepHTML(){const K=D.keep||[];if(!K.length)return '<div class="empty">�
   return h}
 
 // ---- советы
+// ---- 📈 история цен (price_book, с 29.11, Алмаз: «по неделям или по месяцам — какие цены были, какие сейчас, какие будут»):
+// лучшая цена закупа в наличии у дистрибьюторов по неделям и месяцам, те же строки, что во вкладках; «≈» — восстановлено
+// по истории изменений цен; сверху — прогноз Claude по виду деталей (site_data/price_forecast.json, мнение, не цифры базы)
+let HT=LS.get("tshop_hist_tab")||"gpu";
+const DIR={up:["📈 вверх","up"],up_slow:["↗ медленно вверх","up"],flat:["→ на месте","eq"],down:["📉 вниз","dn"]};
+const kk=v=>!v?"—":v>=100000?Math.round(v/1000)+"к":(Math.round(v/100)/10).toLocaleString("ru-RU")+"к";
+const dm=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s||"");return m?`${m[3]}.${m[2]}`:esc(s||"")};
+function histHTML(){const H=D.hist||{};if(H.error)return `<div class="err">${esc(H.error)}</div>`;
+  const R=H.rows||[];if(!R.length)return '<div class="empty">История ещё не накопилась — появится после ближайшей синхронизации.</div>';
+  const tabs=[...new Set(R.map(r=>r.tab))];if(!tabs.includes(HT))HT=tabs[0];
+  let h=`<div class="tabs">${tabs.map(t=>`<button class="${HT===t?"p":""}" data-ht="${esc(t)}">${esc(SHORT[t]||t)}</button>`).join("")}</div>`;
+  const F=H.forecast||{},f=(F.tabs||{})[HT];
+  if(f){const [dl,dc]=DIR[f.dir]||["",""];h+=`<div class="fc"><div class="fh">🔮 Прогноз Claude от ${dm(F.at)}${dl?` <span class="tg ${dc}">${esc(dl)}</span>`:""}</div>
+    <div class="fr">${f.dec?`<span>декабрь: <b>${esc(f.dec)}</b></span>`:""}${f.jan?`<span>январь–февраль: <b>${esc(f.jan)}</b></span>`:""}</div>
+    <div class="tx">${esc(f.text||"")}</div>${F.note?`<div class="fn">${esc(F.note)}</div>`:""}</div>`}
+  const W=H.weeks||[],M=H.months||[];
+  h+=`<div class="lg">Лучшая цена закупа в наличии у дистрибьюторов, тыс ₸, по неделям (с понедельника). Ярлык ±% — на сколько подорожали или подешевели те же товары${H.bf_from?`. «≈» — восстановлено по истории изменений цен (запись с ${dm(H.bf_from)})`:""}.</div>`;
+  h+=R.filter(r=>r.tab===HT).map(r=>{const c=r.chg==null?"":`<span class="tg ${r.chg>=2?"up":r.chg<=-2?"dn":"eq"}">${r.chg>0?"+":""}${String(r.chg).replace(".",",")}% ${esc(r.since)}</span>`;   // изменение — те же товары (как во вкладках), не «самая низкая тогда и сейчас»
+    const mm=M.map((m,i)=>r.m[i]?`${esc(m.l)} <b>${r.m[i][1]?"≈":""}${kk(r.m[i][0])}</b>`:"").filter(Boolean);
+    return `<div class="hr"><div class="ph"><span class="lb">${esc(r.label)}</span>${c}<span class="hn${r.now?"":" off"}">${r.now?`${k(r.now)} ₸`:"нет у дистров"}</span></div>
+    <div class="hw" style="grid-template-columns:repeat(${W.length},minmax(0,1fr))">${W.map((w,i)=>{const x=r.w[i];return `<div title="${esc(w.l)}"><small>${esc(w.s)}</small><b class="${x&&x[1]?"ap":""}">${x?(x[1]?"≈":"")+kk(x[0]):"—"}</b></div>`}).join("")}</div>
+    ${r.now&&r.typ&&r.typ>r.now*1.1?`<div class="nb">Самое дешёвое — одно-два предложения, обычно (5 самых дешёвых) ≈ ${k(r.typ)} ₸</div>`:""}
+    ${mm.length?`<div class="hm">По месяцам: ${mm.join(" · ")}</div>`:""}</div>`}).join("");
+  return h}
 function tipsHTML(){if(D.adv_error)return `<div class="err">${esc(D.adv_error)}</div>`;
   const T=D.tips||[];if(!T.length)return '<div class="empty">Сейчас советов нет: цены спокойные, всё, что ставишь в сборки, у дистрибьюторов есть.</div>';
   const cnt={};T.forEach(t=>cnt[t.kind]=(cnt[t.kind]||0)+1);
@@ -177,15 +208,16 @@ function tipsHTML(){if(D.adv_error)return `<div class="err">${esc(D.adv_error)}<
   return h+`<div class="mut" style="margin-top:14px">Советы считаю по цифрам: цены тех же товаров 2 недели назад и сейчас, сколько штук у дистрибьюторов и у скольких, твой склад из Google Таблицы, сборки сайта и заказы за месяц. «Обычная цена» и «разбирают» появятся через несколько дней наблюдений. Сам ничего не заказываю: «Беру» — в твой список.</div>`}
 
 function render(){const sig=D.signals||[];document.getElementById("sum").textContent=`за сутки сигналов: ${D.n||0} · проверка ${D.checked||"—"}`;
-  const T=D.tabs||[];if(!["tips","sig","assort","keep"].includes(TAB)&&!T.some(t=>t.id===TAB))TAB="tips";
+  const T=D.tabs||[];if(!["tips","sig","assort","keep","hist"].includes(TAB)&&!T.some(t=>t.id===TAB))TAB="tips";
   const tc={};(D.tips||[]).forEach(t=>tc[t.tab]=(tc[t.tab]||0)+1);
   let h=listHTML();
   h+=`<div class="tabs"><button class="${TAB==="tips"?"p":""}" data-tab="tips">🧠 Советы${(D.tips||[]).length?`<span class="b">${D.tips.length}</span>`:""}</button><button class="${TAB==="sig"?"p":""}" data-tab="sig">🔔 Сигналы (${sig.length})</button>`
-    +`<button class="${TAB==="assort"?"p":""}" data-tab="assort">🧩 Ассортимент${tc.assort?`<span class="b">${tc.assort}</span>`:""}</button><button class="${TAB==="keep"?"p":""}" data-tab="keep">📋 Держать${(D.keep||[]).filter(x=>x.need>0).length?`<span class="b">${D.keep.filter(x=>x.need>0).length}</span>`:""}</button>`
+    +`<button class="${TAB==="assort"?"p":""}" data-tab="assort">🧩 Ассортимент${tc.assort?`<span class="b">${tc.assort}</span>`:""}</button><button class="${TAB==="keep"?"p":""}" data-tab="keep">📋 Держать${(D.keep||[]).filter(x=>x.need>0).length?`<span class="b">${D.keep.filter(x=>x.need>0).length}</span>`:""}</button><button class="${TAB==="hist"?"p":""}" data-tab="hist">📈 История</button>`
     +T.map(t=>`<button class="${TAB===t.id?"p":""}" data-tab="${t.id}">${esc(SHORT[t.id]||t.title)}${tc[t.id]?`<span class="b">${tc[t.id]}</span>`:""}</button>`).join("")+`</div>`;
   if(TAB==="tips")h+=tipsHTML();
   else if(TAB==="assort")h+=assortHTML();
   else if(TAB==="keep")h+=keepHTML();
+  else if(TAB==="hist")h+=histHTML();
   else if(TAB==="sig")h+=sig.length?`<div class="c s">${sig.map(sigHTML).join("")}</div>`:`<div class="empty">За неделю ничего заметного: цены как обычно. Здесь появится, когда что-то подешевеет или поступит.</div>`;
   else h+=tabHTML(T.find(t=>t.id===TAB));
   h+=`<div class="mut" style="margin-top:14px">Цены — закуп у дистрибьюторов, только то, что ставишь в сборки и продаёшь. Я ничего не заказываю: «Беру» — в твой список, заказываешь сам.</div>`;
@@ -201,6 +233,7 @@ function goRow(tab,label,seg){if(tab==="assort"){TAB=tab;LS.set("tshop_buy_tab",
   if(r){const el=document.querySelector(`[data-rid="${CSS.escape(r.rid)}"]`);if(el)el.scrollIntoView({block:"center"})}else scrollTo(0,0)}
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
   if(t.dataset.tab){TAB=t.dataset.tab;HL="";LS.set("tshop_buy_tab",TAB);render();scrollTo(0,0);return}
+  if(t.dataset.ht){HT=t.dataset.ht;LS.set("tshop_hist_tab",HT);render();return}
   if(t.dataset.go){const g=JSON.parse(t.dataset.go);return goRow(g.tab,g.label,g.seg)}
   for(const a of ["take","done","drop"])if(t.dataset[a])return act(a,JSON.parse(t.dataset[a]),t)});
 document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.open){d.open?OPEN.add(d.dataset.open):OPEN.delete(d.dataset.open)}},true);
