@@ -31,6 +31,8 @@ body{margin:0;background:#0f1013;color:#eef0f4;font:16px/1.35 system-ui,-apple-s
 .sel b{font-size:16px}.link{background:none;border:0;color:#7fb2ff;font-size:14px;padding:4px}
 #scan{width:100%;font-size:19px;padding:10px 12px;border-radius:14px;border:2px solid #e53946;background:#16181d;color:#fff;letter-spacing:.5px}
 #scan:focus{outline:none;box-shadow:0 0 0 3px #e5394655}
+#nofoc{display:none;background:#e0a800;color:#111;font-weight:700;border-radius:10px;padding:8px 10px;margin-top:6px;text-align:center}
+body.nofoc #nofoc{display:block}
 .row{display:flex;gap:6px;margin-top:6px}
 .row input{flex:1;font-size:17px;padding:10px;border-radius:10px;border:1px solid #333744;background:#16181d;color:#fff;min-width:0}
 .btn{background:#262932;color:#fff;border:0;border-radius:10px;padding:10px 12px;font-size:15px;font-weight:700}
@@ -65,7 +67,7 @@ body{margin:0;background:#0f1013;color:#eef0f4;font:16px/1.35 system-ui,-apple-s
 const LS={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
 let API="",DEV=LS.get("tshop_dev"),KEY=LS.get("tshop_pk");
 const S=JSON.parse(LS.get("tshop_sklad")||"{}");   // режим, поставщик, заказ — переживают перезагрузку
-S.mode=((S.mode==="out"||S.mode==="up")&&S.order)?S.mode:"auto";S.kb=true;   // 29.11: без экранной клавиатуры EDA57 не пишет в поле — при загрузке всегда включена
+S.mode=((S.mode==="out"||S.mode==="up")&&S.order)?S.mode:"auto";S.kb=S.nokb?false:true;
 let CARD=null,REPLAY=null;
 let INIT={suppliers:[],orders:[],recent:[],count:null},ORDER=null,CUR=null,SLOT="",SLOTNAME="",SALEITEM=null,FOUND=null,LOG=[],UNKNOWN="",REPORT=null;
 const save=()=>LS.set("tshop_sklad",JSON.stringify({mode:S.mode,supplier:S.supplier||"",order:S.order||"",nokb:S.kb?0:1}));
@@ -107,6 +109,7 @@ let AC=null;function beep(ok){try{AC=AC||new (window.AudioContext||window.webkit
 const MODES=[["auto","🏠","Главная"],["in","📥","Приход"],["out","🔧","Сборка"],["up","🔩","Апгрейд"],["sale","🛒","Продажа"],["count","📋","Пересчёт"]];
 let CHK="";
 function render(){
+  if(SLOT&&ORDER&&ORDER.rows){const r=ORDER.rows.find(x=>x.k===SLOT);if(!r||r.nosn||r.got.length+(r.boxed||0)>=r.need){SLOT="";SLOTNAME=""}}   // строка набрана — дальше не пишем в неё (29.11: серийник кулера ушёл в «Память»)
   const m=S.mode;let ctx="";CHK="";
   if(m==="in"){
     const sup=S.supplier;
@@ -136,6 +139,7 @@ function render(){
   let app=document.getElementById("app");
   if(!document.getElementById("scan")){app.innerHTML=`<div id="hd"></div>
   <input id="scan" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  <div id="nofoc">👆 Нажми на поле — без этого сканер не пишет</div>
   <div class="row" style="align-items:center"><span id="raw" class="muted" style="flex:1"></span><button class="link" data-a="kb" id="kbb"></button></div>
   <div id="res" class="res"></div><div id="chkw"></div><div id="extra"></div>
   <div class="log" id="logw"><h4>Сейчас</h4><div id="log"></div></div>`}
@@ -227,7 +231,7 @@ async function onMultiOut(codes){
   if(j.t!=="multi_out"){beep(false);render();show("bad","⛔ "+(j.msg||"Ошибка"),"");focusScan();return}
   const b=j.box,w=j.written||[];
   for(const x of w)logAdd("🔧",x.slot_name+" · "+x.sn+" → "+S.order,{out:1,order:S.order,slot:x.slot,sn:x.sn});
-  if(w.length){const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===w[0].slot);if(!r||r.got.length>=r.need){SLOT="";SLOTNAME=""}}
+  if(w.length){const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===w[0].slot);if(!r||r.done||r.got.length+(r.boxed||0)>=r.need){SLOT="";SLOTNAME=""}}
   else if(b&&(b.verdict==="ok"||b.verdict==="unsure")&&b.slot){SLOT=b.slot;SLOTNAME=b.slot_name}
   const bad=b&&!(b.verdict==="ok"||b.verdict==="unsure");
   beep(w.length>0&&!bad);render();
@@ -277,7 +281,7 @@ async function onScan2(code){
   else if(j.t==="unknown"){beep(false);UNKNOWN=j.ean;show("warn","🆕 Новый штрихкод",j.msg)}
   else if(j.t==="box"){const ok=j.verdict==="ok"||j.verdict==="unsure";if(j.slot&&ok){SLOT=j.slot;SLOTNAME=j.slot_name}beep(ok);render();show(j.verdict==="ok"?"ok":ok?"info":"bad",j.title,j.msg)}
   else if(j.t==="sn"){beep(true);logAdd("🔧",j.slot_name+" · "+j.sn+" → "+S.order,{out:1,order:S.order,slot:j.slot,sn:j.sn});
-    const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===j.slot);if(!r||r.got.length>=r.need){SLOT="";SLOTNAME=""}
+    const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===j.slot);if(!r||r.done||r.got.length+(r.boxed||0)>=r.need){SLOT="";SLOTNAME=""}
     render();show("ok","✅ "+j.slot_name+": "+j.sn,j.msg)}
   else if(j.t==="sale_item"){beep(true);SALEITEM=j;show("info","🛒 "+(j.name||"Деталь"),j.msg)}
   else if(j.t==="info"){beep(true);if(j.order)render();show("info","",j.msg)}
@@ -357,4 +361,12 @@ async function refresh(){const j=await call({act:"init"});if(j.t==="init"){INIT=
 (async()=>{lock("⏳ Подключаюсь к серверу…");if(!(await login()))return;await refresh();
   if(S.order&&(S.mode==="out"||S.mode==="up")){const j=await call({act:"order",order:S.order});if(j.order)ORDER=j.order;else S.order=""}render();setInterval(async()=>{await refresh();const picking=S.pickSup||S.pickOrd||(S.mode==="in"&&!S.supplier)||((S.mode==="out"||S.mode==="up")&&!S.order);
   if(picking&&!SALEITEM&&!FOUND&&!UNKNOWN&&!document.activeElement?.matches("#price,#phone,#cost,#model"))render()},60000)})();
+
+// 29.11 20:28: EDA57 пишет только в поле, которое получило фокус от касания пальцем (фокус кодом после загрузки Android не считает).
+// Любое касание страницы (кроме других полей) сразу ставит фокус в поле сканера — клавиатура при этом не нужна.
+let TOUCHED=false;   // касание после загрузки / возврата на страницу
+document.addEventListener("pointerdown",e=>{if(e.target.closest("input:not(#scan),textarea,select"))return;TOUCHED=true;const s=document.getElementById("scan");if(s&&document.activeElement!==s)s.focus()},true);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)TOUCHED=false});
+setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=document.activeElement;const other=a&&a.matches&&a.matches("input:not(#scan),textarea,select");
+  if(LASTRAW)TOUCHED=true;document.body.classList.toggle("nofoc",!S.kb&&!other&&(!TOUCHED||a!==s))},500);
 </script></body></html>
