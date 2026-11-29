@@ -200,7 +200,7 @@ function agMin(x){return x<1?"<1 мин":Math.round(x)+" мин"}
 function agentHTML(a,pc,cw,quiet){if(!a)return"";const k=pc,acc=a.acc,t=a.task,now=nowS();
   const run=t&&(t.st==="run"||t.st==="ask"),open=acc&&acc.alive,pend=!run&&a.pend,opening=acc&&!acc.alive&&acc.new;
   let h=`<div class="ag" data-agpc="${esc(k)}"><b>🤖 Задача для Claude</b>`;
-  if(t&&!run&&quiet)h+=`<details class="agd"><summary>Прошлая задача ${hm(t.t0)}: ${t.st==="lost"?"❌ не закончена — сервер перезапускался":t.st==="ok"?"✅ готово":t.st==="fail"?"❌ не вышло":"⚠️ с замечаниями"}</summary><div class="agt">${esc(t.text)}</div>${t.report?`<div class="agrep">${esc(t.report)}</div>`:""}</details>`;
+  if(t&&!run&&(quiet||t.st==="lost"))h+=`<details class="agd"><summary>Прошлая задача ${hm(t.t0)}: ${t.st==="lost"?"❌ не закончена — сервер перезапускался":t.st==="ok"?"✅ готово":t.st==="fail"?"❌ не вышло":"⚠️ с замечаниями"}</summary><div class="agt">${esc(t.text)}</div>${t.report?`<div class="agrep">${esc(t.report)}</div>`:""}</details>`;
   else if(t&&(run||now-(t.t1||now)<3*3600)){
     const ic={ok:"✅",run:"▶",fail:"❌",warn:"⚠️",wait:"⏳"},cm=(t.cmds||[]),cur=[...cm].reverse().find(c=>["new","sent","run"].includes(c.st));
     h+=`<div class="agt">${esc(t.text)} <small>· ${hm(t.t0)}${t.t1?" – "+hm(t.t1):""}${t.kind==="recipe"?" · готовый скрипт, без ИИ":t.model?" · "+(t.model==="opus"?"Opus":"Sonnet")+(t.esc?" → Opus":""):""}</small></div>`;
@@ -639,7 +639,7 @@ function agBusy(a){const t=a&&a.task;return !!(a&&(a.pend||(t&&["run","ask"].inc
 function agList(){const out=[],seen=new Set();
   for(const p of PCS){if(!(p.kind==="check"&&p.srv&&(p.srv.items||[]).length&&p.agent))continue;
     if(p.off&&!agBusy(p.agent))continue;seen.add(agKey(p.pc));
-    out.push({k:p.pc,a:p.agent,cw:p.off?0:(p.srv.claude?2:1),hw:[p.cpu,p.gpu].filter(Boolean).join(" · ")})}
+    out.push({k:p.pc,a:p.agent,cw:p.off?0:(p.srv.claude?2:1),q:!!p.srv.busy,hw:[p.cpu,p.gpu].filter(Boolean).join(" · ")})}
   for(const x of DG){if(!(x.shop&&x.agent)||seen.has(agKey(x.pc))||PCS.some(p=>p.srv&&!p.off&&agKey(p.pc)===agKey(x.pc)))continue;
     seen.add(agKey(x.pc));out.push({k:x.pc,a:x.agent,cw:1,hw:x.hw||""})}
   return out}
@@ -654,7 +654,7 @@ function agSide(){const el=document.getElementById("agside"),on=AGW()&&AGL.lengt
   const cr=Math.max(0,...[...document.querySelectorAll("#list > .c")].map(c=>c.getBoundingClientRect().right));
   el.style.right="auto";el.style.left=Math.max(12,Math.min(innerWidth-396,(cr||innerWidth)+14))+"px";
   const sc=el.scrollTop;
-  el.innerHTML=`<h3>🤖 Claude на ПК</h3>`+AGL.map(x=>`<div class="agp"><div class="agh"><b>${esc(x.k)}</b><small>${esc(x.hw)}</small><a data-cardjump="${esc(x.k)}">карточка ↓</a></div>${agentHTML(x.a,x.k,x.cw)}</div>`).join("");
+  el.innerHTML=`<h3>🤖 Claude на ПК</h3>`+AGL.map(x=>`<div class="agp"><div class="agh"><b>${esc(x.k)}</b><small>${esc(x.hw)}</small><a data-cardjump="${esc(x.k)}">карточка ↓</a></div>${agentHTML(x.a,x.k,x.cw,x.q)}</div>`).join("");
   el.scrollTop=sc}
 const AGSEEN=new Set((LS.get("tshop_ag_seen")||"").split(",").filter(Boolean));
 function agSeen(id){if(!id||AGSEEN.has(id))return;AGSEEN.add(id);try{localStorage.setItem("tshop_ag_seen",[...AGSEEN].slice(-40).join(","))}catch(e){}}
@@ -679,9 +679,16 @@ document.addEventListener("click",e=>{
   if(c){const card=[...document.querySelectorAll("#list .c")].find(d=>{const q=d.querySelector(".pc");return q&&q.textContent.split(" · ")[0]===c.dataset.cardjump});
     if(card){card.scrollIntoView({behavior:"smooth",block:"start"});card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash")}}});
 let AGRS;addEventListener("resize",()=>{clearTimeout(AGRS);AGRS=setTimeout(load,300)});
-function diagBlock(){const now=Date.now()/1000,live=DG.filter(x=>x.open||now-x.at<6*3600),old=DG.filter(x=>!(x.open||now-x.at<6*3600));
+// 29.11 23:04 (Алмаз: «тут всё в кашу перемешалось»): окна доступа сервисного меню мастерской (x.shop) — это наш же ПК
+// из карточки «🛠 Сервис» выше, а не удалённый клиент. Закрытые — не показываем совсем (в них нечего смотреть: «разбор ИИ
+// не нужен»), открытое при живой карточке сервиса того же ПК — тоже (мини-чат уже в карточке / панели справа). Остаётся
+// только открытое окно мастерской без карточки — отдельным блоком, не среди клиентов.
+const srvOn=pc=>PCS.some(p=>p.srv&&!p.off&&agKey(p.pc)===agKey(pc));
+function diagBlock(){const now=Date.now()/1000,cl=DG.filter(x=>!x.shop),shop=DG.filter(x=>x.shop&&x.open&&!srvOn(x.pc));
+  const live=cl.filter(x=>x.open||now-x.at<6*3600),old=cl.filter(x=>!(x.open||now-x.at<6*3600));
   const wasOpen=!!document.querySelector("#dgarch[open]");
-  return (live.length?`<div class="empty" style="padding:18px 4px 2px;text-align:left;font-size:16px;color:var(--tx)">🌐 Удалённые ПК клиентов — диагностика tshopkz.kz/help</div>`+live.map(diagCard).join(""):"")
+  return (shop.length?`<div class="empty" style="padding:18px 4px 2px;text-align:left;font-size:16px;color:var(--tx)">🛠 Окно доступа мастерской (меню сервиса закрыто)</div>`+shop.map(diagCard).join(""):"")
+   +(live.length?`<div class="empty" style="padding:18px 4px 2px;text-align:left;font-size:16px;color:var(--tx)">🌐 Удалённые ПК клиентов — диагностика tshopkz.kz/help</div>`+live.map(diagCard).join(""):"")
    +(old.length?`<details id="dgarch" style="grid-column:1/-1"${wasOpen?" open":""}><summary style="font-size:14px;padding:6px 2px">🗄 Архив удалённых проверок за 3 дня (${old.length})</summary><div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));margin-top:10px">${old.map(diagCard).join("")}</div></details>`:"")}
 function diagCard(x){
   const st=x.alive?`<span class="badge g">окно открыто · можно чинить до ${hm(x.until)}</span>`:x.open?`<span class="badge y">разрешено до ${hm(x.until)}, но окно не отвечает</span>`:x.remote?`<span class="badge">окно закрыто</span>`:`<span class="badge">только отчёт</span>`;
