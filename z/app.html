@@ -345,6 +345,7 @@ select.f{background:var(--card2);border:1px solid var(--line);border-radius:8px;
 .cneed{font-size:12.5px;color:#f15c6d;font-weight:600;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ch-sec{display:flex;justify-content:space-between;gap:8px;padding:12px 16px 6px;font-size:12.5px;font-weight:700;color:#8696a0;background:#0c1317;position:sticky;top:0;z-index:1}
 .ch-sec .sec-nd{color:#f15c6d}
+.ch-sec.sec-unr{color:#25d366}
 .ch-info{background:#111b21;border-bottom:1px solid #222d34;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
 .ch-ord{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;background:#202c33;border:0;border-left:3px solid #53bdeb;border-radius:10px;padding:7px 10px;color:#e9edef;font-size:14px}
 .ch-ord.st-pay{border-left-color:#f2b33d}.ch-ord.st-parts{border-left-color:#c4b5fd}.ch-ord.st-ready{border-left-color:#25d366}.ch-ord.st-done{border-left-color:#8696a0}
@@ -1214,10 +1215,14 @@ function chatRow(c){
     <div class="av ${c.src}">${esc(initial(cleanName(c.name)))}${c.src==="tg"?"<i>✈️</i>":""}</div>
     <div class="m"><div class="n"><span>${esc(cleanName(c.name))}</span><span class="tm">${c.lt?fmtT(c.lt):""}</span></div>
     <div class="l">${c.typing&&!c.human?'<b class="tpg">🤖 печатает…</b>':(c.lw==="bot"?"🤖 ":c.lw==="me"?"Вы: ":"")+esc(c.last)}</div>${chatStatus(c)}</div>${c.unread?'<span class="dot"></span>':""}</div>`}
-// Телефон, «Активные» — разделами по стадиям; «Просто пишут» последним (их десятки), «нужен ты» — наверху своего раздела
+// Телефон, «Активные» — разделами по стадиям; «Просто пишут» последним (их десятки), «нужен ты» — наверху своего раздела.
+// Непрочитанные — самым первым разделом «🟢 Новые сообщения» (29.11, Алмаз: «пришло 4 сообщения, не вижу от кого — надо искать»):
+// стадию видно по полоске и плашке строки; прочитал — чат возвращается в свой раздел
 const CSEC=[["buy","🛒 Ждут оплаты"],["paid","💰 Оплатил — ждёт сборки"],["work","🔧 На сборке"],["client","✅ После продажи"],["lead","💬 Просто пишут"]];
 function chatSections(list){
-  return CSEC.map(([k,t])=>{const g=list.filter(c=>chatSt(c)===k);const nd=g.filter(c=>c.grp==="need").length;
+  const nw=list.filter(c=>c.unread),rest=list.filter(c=>!c.unread);
+  const top=nw.length?`<div class="ch-sec sec-unr"><span>🟢 Новые сообщения</span><span>${nw.length}</span></div>${nw.map(chatRow).join("")}`:"";
+  return top+CSEC.map(([k,t])=>{const g=rest.filter(c=>chatSt(c)===k);const nd=g.filter(c=>c.grp==="need").length;
     return g.length?`<div class="ch-sec"><span>${t}</span><span>${nd?`<b class="sec-nd">🙋 ${nd}</b> · `:""}${g.length}</span></div>${g.map(chatRow).join("")}`:""}).join("")}
 // Компьютер, ни один чат не открыт — доска: стадии колонками слева направо, каждая колонка листается сама
 const BCOL=[["lead","💬 Просто пишут","не покупали"],["buy","🛒 Ждут оплаты","заказ есть, денег нет"],["paid","💰 Оплатил","ждёт сборки"],["work","🔧 На сборке","Windows, тест, к выдаче"],["client","✅ После продажи","купил, пишет потом"]];
@@ -1672,6 +1677,7 @@ function closeChats(){CHAT_OPEN=false;CHAT=null;document.body.classList.remove("
 document.addEventListener("click",async e=>{
   const tb=e.target.closest("[data-nav]");if(tb){if(!document.querySelector(".ovw")&&((tb.dataset.nav==="chats")===!!CHAT_OPEN)){
     if(tb.dataset.nav==="chats"&&WIDE()&&CHAT&&$("#chats").classList.contains("showchat")){if(history.state&&history.state.v==="chat")history.back();else backToList();return}   // открыт чат — «Чаты» ведут к доске
+    if(tb.dataset.nav==="chats"){const l=document.querySelector("#chl .ch-list");if(l)l.scrollTop=0}   // повторное нажатие — наверх, к «Новым» (29.11)
     refreshAll();return}closeAll();if(tb.dataset.nav==="chats"){if(!CHAT_OPEN)navPush("chats");CHAT_OPEN=true;document.body.classList.add("chatson");$("#chats").classList.add("open");renderChats();loadChats()}else closeChats();return}
   if(e.target.closest("#chatsBtn")){if(!CHAT_OPEN)navPush("chats");CHAT_OPEN=true;document.body.classList.add("chatson");$("#chats").classList.add("open");renderChats();loadChats();return}
   const dc=e.target.closest("[data-dlvcopy]");if(dc){const o=(D.orders||[]).find(x=>x.id===dc.dataset.dlvcopy);
@@ -1791,7 +1797,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="65d85330ae";
+const APPV="f83b7f5875";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
