@@ -378,4 +378,14 @@ document.addEventListener("pointerdown",e=>{if(e.target.closest("input:not(#scan
 document.addEventListener("visibilitychange",()=>{if(document.hidden)TOUCHED=false});
 setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=document.activeElement;const other=a&&a.matches&&a.matches("input:not(#scan),textarea,select");
   if(LASTRAW)TOUCHED=true;document.body.classList.toggle("nofoc",!S.kb&&!other&&(!TOUCHED||a!==s))},500);
+
+// 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
+// при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
+const APPV="8225d63fac";
+if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
+  const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
+    const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
+    if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SALEITEM&&!(a&&a.matches&&a.matches("#price,#phone,#cost,#model")))
+      location.replace(location.pathname+"?v="+m[1]+location.hash)}catch(e){}};
+  chk();setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})}
 </script></body></html>
