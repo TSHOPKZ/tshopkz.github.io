@@ -1,6 +1,676 @@
 {
- "updated": "30.11.2026 01:25",
+ "updated": "30.11.2026 01:55",
  "builds": [
+  {
+   "number": 1045,
+   "post": null,
+   "type": "kit",
+   "in_stock": true,
+   "post_price": null,
+   "post_date": null,
+   "cpu": "i5-14400F",
+   "gpu": "RTX 5060 8GB",
+   "ram": "32GB DDR4 (2×16)",
+   "ssd": "512GB NVMe",
+   "mb": "H610M",
+   "kit": "Монитор Sanc 27″ 200 Гц, клавиатура Mchose Ace 68 White, мышь AULA SC580 White, розовые наушники AULA G7, коврик",
+   "extra": [
+    "Кулер PCCooler Paladin 400",
+    "Корпус MSI Forge M100R White"
+   ],
+   "cash": 780000,
+   "installment": 920000,
+   "monthly": 38400,
+   "left": null,
+   "options": [
+    {
+     "id": "cpu",
+     "title": "Процессор",
+     "current": "i5-14400F",
+     "items": [
+      {
+       "label": "i3-12100F",
+       "delta": -39000
+      },
+      {
+       "label": "i3-13100F",
+       "delta": -20000
+      },
+      {
+       "label": "i5-13400F",
+       "delta": -1000
+      },
+      {
+       "label": "i5-12600KF",
+       "delta": 9000,
+       "need": {
+        "mb": "B760",
+        "psu": 600
+       },
+       "sub": "горячий: нужна плата получше и кулер-башня"
+      },
+      {
+       "label": "i5-13600K",
+       "delta": 31000,
+       "need": {
+        "mb": "B760",
+        "psu": 600
+       },
+       "sub": "горячий: нужна плата получше и кулер-башня"
+      },
+      {
+       "label": "i5-14600KF",
+       "delta": 37000,
+       "need": {
+        "mb": "B760",
+        "psu": 600
+       },
+       "sub": "горячий: нужна плата получше и кулер-башня"
+      },
+      {
+       "label": "i7-13700F",
+       "delta": 76000,
+       "need": {
+        "mb": "B760",
+        "psu": 600
+       },
+       "sub": "горячий: нужна плата получше и кулер-башня"
+      },
+      {
+       "label": "i7-14700F",
+       "delta": 111000,
+       "need": {
+        "mb": "B760",
+        "psu": 600
+       },
+       "sub": "горячий: нужна плата получше и кулер-башня"
+      }
+     ]
+    },
+    {
+     "id": "case",
+     "title": "Корпус",
+     "current": "MSI MAG Forge M100R White",
+     "items": [
+      {
+       "label": "Age A3",
+       "delta": -8000,
+       "sub": "чёрный, стекло, 4 вентилятора с подсветкой",
+       "img": "img/case/age-a3.jpg"
+      },
+      {
+       "label": "darkFlash DS900M",
+       "delta": 5000,
+       "sub": "панорамное стекло",
+       "img": "img/case/ds900m.jpg"
+      },
+      {
+       "label": "SAMA V40",
+       "delta": 9000,
+       "sub": "чёрный",
+       "img": "img/case/6c8b5d467a.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 14000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
+      },
+      {
+       "label": "SAMA Neview 4503",
+       "delta": 18000,
+       "sub": "панорамное стекло, 4 ARGB-вентилятора",
+       "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "Cougar Blazer",
+       "delta": 35000,
+       "sub": "открытая рама: алюминий и стекло, вентиляторы отдельно · 1 шт.",
+       "img": "img/case/30dfd66ec6.jpg"
+      },
+      {
+       "label": "Thermaltake Level 20 GT",
+       "delta": 35000,
+       "sub": "большой Full Tower, 4 стекла, 3 RGB-вентилятора (2 по 200 мм) · 1 шт.",
+       "img": "img/case/2f78365028.jpg"
+      },
+      {
+       "label": "ASUS ROG Strix Helios",
+       "delta": 46000,
+       "sub": "большой Full Tower, алюминий и стекло, 4 вентилятора, ручки · 1 шт.",
+       "img": "img/case/97ccb24c43.jpg"
+      }
+     ],
+     "img": "img/case/m100r-white.jpg"
+    },
+    {
+     "id": "cool",
+     "title": "Охлаждение процессора",
+     "current": "PCCooler Paladin 400",
+     "items": [
+      {
+       "label": "ID-Cooling Frozn A410 White",
+       "delta": 6000,
+       "sub": "белый, башня, ARGB"
+      },
+      {
+       "label": "Ocypus Delta A62",
+       "delta": 8000,
+       "sub": "двойная башня, тише и холоднее"
+      },
+      {
+       "label": "PCCooler RT620 Pro",
+       "delta": 9000,
+       "sub": "двойная башня, ARGB"
+      },
+      {
+       "label": "ID-Cooling Frozn A620",
+       "delta": 11000,
+       "sub": "двойная башня, 260 Вт"
+      }
+     ]
+    },
+    {
+     "id": "gpu",
+     "title": "Видеокарта",
+     "current": "RTX 5060 8GB",
+     "items": [
+      {
+       "label": "RTX 2060 6GB",
+       "delta": -210000
+      },
+      {
+       "label": "RTX 3050 8GB",
+       "delta": -143000
+      },
+      {
+       "label": "RTX 3060 Ti 8GB",
+       "delta": -127000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 600
+      },
+      {
+       "label": "RTX 5050 8GB",
+       "delta": -50000
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 32000,
+       "psu": 650
+      },
+      {
+       "label": "Radeon RX 9060 XT 16GB",
+       "delta": 34000,
+       "psu": 650
+      },
+      {
+       "label": "RTX 5060 Ti 16GB",
+       "delta": 185000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
+       "label": "RTX 5070 12GB",
+       "delta": 264000,
+       "psu": 700
+      },
+      {
+       "label": "RTX 5070 Ti 16GB",
+       "delta": 494000,
+       "psu": 850
+      },
+      {
+       "label": "RTX 5080 16GB",
+       "delta": 798000,
+       "psu": 850
+      }
+     ]
+    },
+    {
+     "id": "ram",
+     "title": "Оперативная память",
+     "current": "32GB DDR4 (2×16)",
+     "items": [
+      {
+       "label": "16GB DDR4 (1×16)",
+       "delta": -74000
+      },
+      {
+       "label": "16GB DDR4 (2×8)",
+       "delta": -72000
+      },
+      {
+       "label": "16GB DDR5 (1×16)",
+       "delta": -25000,
+       "ddr5": 1,
+       "sub": "плата сама заменится на такую же под DDR5"
+      },
+      {
+       "label": "16GB DDR5 (2×8)",
+       "delta": -17000,
+       "ddr5": 1,
+       "sub": "плата сама заменится на такую же под DDR5"
+      },
+      {
+       "label": "32GB DDR4 (1×32)",
+       "delta": 22000
+      },
+      {
+       "label": "32GB DDR5 (2×16)",
+       "delta": 85000,
+       "ddr5": 1,
+       "sub": "плата сама заменится на такую же под DDR5"
+      },
+      {
+       "label": "32GB DDR5 (1×32)",
+       "delta": 94000,
+       "ddr5": 1,
+       "sub": "плата сама заменится на такую же под DDR5"
+      },
+      {
+       "label": "64GB DDR4 (2×32)",
+       "delta": 185000
+      },
+      {
+       "label": "64GB DDR5 (2×32)",
+       "delta": 330000,
+       "ddr5": 1,
+       "sub": "плата сама заменится на такую же под DDR5"
+      }
+     ]
+    },
+    {
+     "id": "ssd",
+     "title": "SSD (замена)",
+     "current": "512GB NVMe",
+     "items": [
+      {
+       "label": "1TB NVMe",
+       "delta": 28000
+      },
+      {
+       "label": "2TB NVMe",
+       "delta": 99000
+      }
+     ]
+    },
+    {
+     "id": "ssd2",
+     "title": "Второй накопитель: SSD или HDD",
+     "current": "Нет",
+     "items": [
+      {
+       "label": "+ 512GB NVMe",
+       "delta": 49000
+      },
+      {
+       "label": "+ 1TB NVMe",
+       "delta": 76000
+      },
+      {
+       "label": "+ 2TB NVMe",
+       "delta": 148000
+      },
+      {
+       "label": "+ HDD 500GB",
+       "sub": "жёсткий диск под фото, фильмы, архив",
+       "delta": 25000
+      },
+      {
+       "label": "+ HDD 1TB",
+       "sub": "жёсткий диск под фото, фильмы, архив",
+       "delta": 50000
+      },
+      {
+       "label": "+ HDD 2TB",
+       "sub": "жёсткий диск под фото, фильмы, архив",
+       "delta": 80000
+      }
+     ]
+    },
+    {
+     "id": "wifi",
+     "title": "Wi-Fi",
+     "current": "Нет",
+     "items": [
+      {
+       "label": "Wi-Fi адаптер",
+       "sub": "интернет без кабеля",
+       "delta": 3000
+      },
+      {
+       "label": "Wi-Fi + Bluetooth адаптер",
+       "sub": "интернет без кабеля + беспроводные наушники, геймпад",
+       "delta": 5000
+      }
+     ]
+    },
+    {
+     "id": "lan",
+     "title": "Интернет-кабель (LAN)",
+     "current": "Нет",
+     "items": [
+      {
+       "label": "LAN-кабель 1м",
+       "sub": "интернет-кабель от роутера к компьютеру",
+       "delta": 2000
+      },
+      {
+       "label": "LAN-кабель 3м",
+       "sub": "интернет-кабель от роутера к компьютеру",
+       "delta": 2000
+      },
+      {
+       "label": "LAN-кабель 5м",
+       "sub": "интернет-кабель от роутера к компьютеру",
+       "delta": 2500
+      },
+      {
+       "label": "LAN-кабель 7м",
+       "sub": "интернет-кабель от роутера к компьютеру",
+       "delta": 3000
+      },
+      {
+       "label": "LAN-кабель 15м",
+       "sub": "интернет-кабель от роутера к компьютеру",
+       "delta": 3500
+      },
+      {
+       "label": "LAN-кабель 30м",
+       "sub": "интернет-кабель от роутера к компьютеру",
+       "delta": 5500
+      }
+     ]
+    },
+    {
+     "id": "mb",
+     "title": "Материнская плата",
+     "current": "H610M",
+     "items": [
+      {
+       "label": "B760M",
+       "delta": 11000
+      },
+      {
+       "label": "B760M WiFi",
+       "delta": 49000,
+       "sub": "Wi-Fi и Bluetooth встроены"
+      },
+      {
+       "label": "H610M DDR5",
+       "delta": 6000,
+       "ddr": 5
+      },
+      {
+       "label": "B760M DDR5",
+       "delta": 12000,
+       "ddr": 5
+      },
+      {
+       "label": "B760M WiFi DDR5",
+       "delta": 37000,
+       "ddr": 5,
+       "sub": "Wi-Fi и Bluetooth встроены"
+      }
+     ]
+    },
+    {
+     "id": "psu",
+     "title": "Блок питания",
+     "current": "БП 650W Bronze",
+     "watt": 650,
+     "min": 0,
+     "items": [
+      {
+       "label": "БП 500W",
+       "delta": -8000,
+       "watt": 500
+      },
+      {
+       "label": "БП 600W",
+       "delta": -3000,
+       "watt": 600,
+       "sub": "MSI MAG A600DN"
+      },
+      {
+       "label": "БП 850W",
+       "delta": 6000,
+       "watt": 850,
+       "sub": "PCCooler YK850, 80+ Bronze"
+      },
+      {
+       "label": "БП 750W Bronze",
+       "delta": 10000,
+       "watt": 750,
+       "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
+      },
+      {
+       "label": "БП 750W Lian Li EDGE Gold",
+       "delta": 28000,
+       "watt": 750,
+       "sub": "80+ Gold, 10 лет гарантии"
+      },
+      {
+       "label": "БП 1000W Lian Li EDGE Gold",
+       "delta": 49000,
+       "watt": 1000,
+       "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
+      }
+     ]
+    },
+    {
+     "id": "k_mon",
+     "title": "Монитор",
+     "current": "SANC M2753FPF",
+     "price": 70000,
+     "items": [
+      {
+       "label": "Не нужен",
+       "delta": -70000,
+       "remove": true
+      },
+      {
+       "label": "Acer CB242Y",
+       "sub": "23.8″ · Full HD · IPS · 120 Гц · 1 мс",
+       "delta": -15000,
+       "price": 55000
+      },
+      {
+       "label": "SANC M2444PC",
+       "sub": "23.8″ · Full HD · IPS · 200 Гц · 1 мс",
+       "delta": -10000,
+       "price": 60000
+      },
+      {
+       "label": "SANC M2553FVH",
+       "sub": "24.5″ · Full HD · IPS · 240 Гц · 1 мс",
+       "delta": -5000,
+       "price": 65000
+      },
+      {
+       "label": "Lenovo Legion 25-10",
+       "sub": "24.5″ · Full HD · IPS · 320 Гц",
+       "delta": 10000,
+       "price": 80000
+      },
+      {
+       "label": "AOC 25G4SXU",
+       "sub": "24.5″ · Full HD · IPS · 310 Гц",
+       "delta": 20000,
+       "price": 90000
+      },
+      {
+       "label": "Lenovo Legion 27″",
+       "sub": "27″ · 2K QHD 2560×1440 · IPS · 300 Гц · 0.5 мс",
+       "delta": 40000,
+       "price": 110000
+      },
+      {
+       "label": "GIGABYTE G27Q3",
+       "sub": "27″ · 2K QHD 2560×1440 · Super Speed IPS · 320 Гц · HDR400",
+       "delta": 45000,
+       "price": 115000
+      },
+      {
+       "label": "ASUS TUF 24.5″",
+       "sub": "24.5″ · Full HD · IPS · 310 Гц",
+       "delta": 25000,
+       "price": 95000
+      },
+      {
+       "label": "AOC CU34G4",
+       "sub": "34″ · 3440×1440 · VA · 180 Гц · изогнутый 1500R",
+       "delta": 85000,
+       "price": 155000
+      }
+     ]
+    },
+    {
+     "id": "k_kb",
+     "title": "Клавиатура",
+     "current": "Mchose Ace 68 White",
+     "price": 25000,
+     "items": [
+      {
+       "label": "Не нужен",
+       "delta": -25000,
+       "remove": true
+      },
+      {
+       "label": "AULA F75 White / Ice Blue",
+       "sub": "Механическая · беспроводная",
+       "delta": -3000,
+       "price": 22000
+      },
+      {
+       "label": "AULA F75 Pro Side Printed Black",
+       "sub": "Механическая · беспроводная · RGB",
+       "delta": 2000,
+       "price": 27000
+      },
+      {
+       "label": "Ajazz AK820 White / Grey",
+       "sub": "Механическая",
+       "delta": -10000,
+       "price": 15000
+      },
+      {
+       "label": "Ajazz AK820 Black",
+       "sub": "Механическая",
+       "delta": -10000,
+       "price": 15000
+      },
+      {
+       "label": "AULA F108 Pro",
+       "sub": "Механическая · полноразмерная · беспроводная (2.4G / Bluetooth) и проводная · экран и регулятор · RGB",
+       "delta": 5000,
+       "price": 30000
+      },
+      {
+       "label": "DEXP Bifrost White",
+       "sub": "Механическая · компактная 60% · проводная · белая · пудинг-кейкапы · RGB",
+       "delta": -8000,
+       "price": 17000
+      }
+     ]
+    },
+    {
+     "id": "k_ms",
+     "title": "Мышь",
+     "current": "AULA SC580 Wireless White",
+     "price": 13000,
+     "items": [
+      {
+       "label": "Не нужен",
+       "delta": -13000,
+       "remove": true
+      },
+      {
+       "label": "Logitech G102 Lightsync White",
+       "sub": "Проводная · RGB",
+       "delta": 2000,
+       "price": 15000
+      },
+      {
+       "label": "Logitech G102 Lightsync Black",
+       "sub": "Проводная · RGB",
+       "delta": 2000,
+       "price": 15000
+      },
+      {
+       "label": "AULA SC580 Wireless Black",
+       "sub": "Беспроводная",
+       "delta": -3000,
+       "price": 10000
+      },
+      {
+       "label": "AULA SC580 Wireless Red",
+       "sub": "Беспроводная",
+       "delta": -3000,
+       "price": 10000
+      },
+      {
+       "label": "Mchose A7 V2 Pro",
+       "sub": "Беспроводная · лёгкая игровая",
+       "delta": 12000,
+       "price": 25000
+      }
+     ]
+    },
+    {
+     "id": "k_hp",
+     "title": "Наушники",
+     "current": "AULA G7 Pink",
+     "price": 11000,
+     "items": [
+      {
+       "label": "Не нужен",
+       "delta": -11000,
+       "remove": true
+      },
+      {
+       "label": "AULA G7",
+       "sub": "Беспроводная гарнитура · RGB · чёрная",
+       "delta": 0,
+       "price": 11000
+      },
+      {
+       "label": "AULA G7 White",
+       "sub": "Беспроводная гарнитура · RGB · белая",
+       "delta": 0,
+       "price": 11000
+      },
+      {
+       "label": "AULA G7 PRO",
+       "sub": "Беспроводная гарнитура · RGB",
+       "delta": 5000,
+       "price": 16000
+      },
+      {
+       "label": "AULA Wind A500",
+       "sub": "Беспроводные · шумоподавление ANC · микрофон · бежевые",
+       "delta": 12000,
+       "price": 23000
+      }
+     ]
+    },
+    {
+     "id": "k_mat",
+     "title": "Коврик",
+     "current": "Коврик",
+     "price": 3000,
+     "items": [
+      {
+       "label": "Не нужен",
+       "delta": -3000,
+       "remove": true
+      }
+     ]
+    }
+   ]
+  },
   {
    "number": 1044,
    "post": "DfxD80wDGrS",
@@ -3877,6 +4547,12 @@
        "price": 9000
       },
       {
+       "label": "AULA G7 Pink",
+       "sub": "Беспроводная гарнитура · RGB · розовая",
+       "delta": 0,
+       "price": 9000
+      },
+      {
        "label": "AULA G7 PRO",
        "sub": "Беспроводная гарнитура · RGB",
        "delta": 5000,
@@ -4554,6 +5230,12 @@
       {
        "label": "AULA G7 White",
        "sub": "Беспроводная гарнитура · RGB · белая",
+       "delta": 0,
+       "price": 9000
+      },
+      {
+       "label": "AULA G7 Pink",
+       "sub": "Беспроводная гарнитура · RGB · розовая",
        "delta": 0,
        "price": 9000
       },
@@ -12892,6 +13574,12 @@
        "price": 9000
       },
       {
+       "label": "AULA G7 Pink",
+       "sub": "Беспроводная гарнитура · RGB · розовая",
+       "delta": 0,
+       "price": 9000
+      },
+      {
        "label": "AULA G7 PRO",
        "sub": "Беспроводная гарнитура · RGB",
        "delta": 5000,
@@ -13509,6 +14197,12 @@
       {
        "label": "AULA G7 White",
        "sub": "Беспроводная гарнитура · RGB · белая",
+       "delta": 0,
+       "price": 9000
+      },
+      {
+       "label": "AULA G7 Pink",
+       "sub": "Беспроводная гарнитура · RGB · розовая",
        "delta": 0,
        "price": 9000
       },
@@ -30391,6 +31085,16 @@
   },
   {
    "cat": "Наушники",
+   "name": "AULA G7 Pink",
+   "spec": "Беспроводная гарнитура · RGB · розовая",
+   "price": 15000,
+   "order": true,
+   "installment": 18000,
+   "monthly": 800,
+   "img": "img/dev/d317771206c362.jpg"
+  },
+  {
+   "cat": "Наушники",
    "name": "AULA G7 PRO",
    "spec": "Беспроводная гарнитура · RGB",
    "price": 20000,
@@ -31685,20 +32389,6 @@
    "img": "img/dev/149b9f122614a6.jpg"
   },
   {
-   "title": "Acer Aspire Lite AL15-410P",
-   "cpu": "Ryzen 5 3500U",
-   "gpu": "Встроенная графика",
-   "ram": "8GB",
-   "ssd": "512GB",
-   "screen": "15.6″",
-   "no_os": false,
-   "gaming": false,
-   "cash": 290000,
-   "installment": 342000,
-   "monthly": 14300,
-   "img": "img/dev/149b9f122614a6.jpg"
-  },
-  {
    "title": "Ninkear A15 Pro",
    "cpu": "Ryzen 5 5500U",
    "gpu": "Встроенная графика",
@@ -31711,6 +32401,20 @@
    "installment": 348000,
    "monthly": 14500,
    "img": "img/dev/0b08e165167b5c.jpg"
+  },
+  {
+   "title": "Acer Aspire Lite AL15-410P",
+   "cpu": "Ryzen 5 3500U",
+   "gpu": "Встроенная графика",
+   "ram": "8GB",
+   "ssd": "512GB",
+   "screen": "15.6″",
+   "no_os": true,
+   "gaming": false,
+   "cash": 300000,
+   "installment": 354000,
+   "monthly": 14800,
+   "img": "img/dev/588272ed789a53.jpg"
   },
   {
    "title": "Lenovo V15 G5 IRL",
@@ -32643,7 +33347,7 @@
    "img": "img/dev/c2912535c1e308.jpg"
   },
   {
-   "title": "ASUS TUF Gaming A18 FA808UH-S80",
+   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
    "cpu": "Ryzen 7 260",
    "gpu": "RTX 5050",
    "ram": "16GB",
@@ -32683,20 +33387,6 @@
    "installment": 1050000,
    "monthly": 43800,
    "img": "img/dev/12cce0c0551b94.jpg"
-  },
-  {
-   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
-   "cpu": "Ryzen 7 260",
-   "gpu": "RTX 5050",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "18″",
-   "no_os": false,
-   "gaming": true,
-   "cash": 895000,
-   "installment": 1056000,
-   "monthly": 44000,
-   "img": "img/dev/60da85fbb11876.jpg"
   },
   {
    "title": "ASUS B1503CVA-S78195X",
@@ -32851,6 +33541,20 @@
    "installment": 1215000,
    "monthly": 50700,
    "img": "img/dev/765b3c668cd21b.jpg"
+  },
+  {
+   "title": "ASUS TUF Gaming A18 FA808UH-S80",
+   "cpu": "Ryzen 7 260",
+   "gpu": "RTX 5050",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "18″",
+   "no_os": false,
+   "gaming": true,
+   "cash": 1045000,
+   "installment": 1233000,
+   "monthly": 51400,
+   "img": "img/dev/f2fa0ec2a3ac05.jpg"
   },
   {
    "title": "ASUS ROG Strix G16 G614PM-TS276W",
