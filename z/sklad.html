@@ -194,7 +194,7 @@ function drawExtra(){
   else if(FOUND){h=`<div class="cur show"><div class="n">Какой это товар?</div>${FOUND.items.map((x,i)=>`<button class="ord" data-pick="${i}">${esc(x.name)}<br><small>${esc(x.pn)}</small></button>`).join("")}
     <button class="ord" data-pick="own">✍️ Записать как «${esc(FOUND.text)}»</button></div>`}
   else if(UNKNOWN){h=`<div class="cur show"><div class="n">${/^\d{8,14}$/.test(UNKNOWN)?"Новый штрихкод "+esc(UNKNOWN):"Новая коробка"+(UNKPN?" · "+esc(UNKPN):"")}</div><small>Пикни P/N с коробки или напиши модель</small>
-    ${ESFNEW.length&&S.mode==="in"?`<div class="esf"><div class="n">📄 Это из ЭСФ? Нажми строку — запомню коробку</div>${ESFNEW.map(e=>`<button class="ord" data-esfnew="${esc(e.id)}">${esc(e.name)}<br><small>${esc(e.seller)} №${esc(e.num)} от ${esc(e.date)} · пришло ${e.got} из ${e.qty}${e.price?" · "+money(e.price):""}</small></button>`).join("")}<small class="muted">Нет в списке — найди модель ниже</small></div>`:""}
+    ${ESFNEW.length&&S.mode==="in"?`<div class="esf"><div class="n">📄 Это из ЭСФ? Нажми строку — запомню коробку</div>${ESFNEW.map(e=>`<button class="ord" data-esfnew="${esc(e.id)}">${esc(e.name)}<br><small>${esc(e.seller)} №${esc(e.num)} от ${esc(e.date)}${e.old?" · старая ЭСФ":""} · пришло ${e.got} из ${e.qty}${e.price?" · "+money(e.price):""}</small></button>`).join("")}<small class="muted">Нет в списке — найди модель ниже</small></div>`:""}
     <div class="row"><input id="model" placeholder="Модель, например RTX 5060 Palit" value="${esc(UNKMODEL)}"><button class="btn red" data-a="find">Найти</button></div>${PEND.length?`<small class="muted">Ждут модель: ${PEND.length} серийн.</small>`:""}</div>`}
   else if(REPORT&&S.mode==="count"){h=reportHTML(REPORT)}
   else if(ESFLIST&&S.mode==="in"){h=esfListHTML(ESFLIST)}
@@ -206,9 +206,9 @@ function drawExtra(){
   el.innerHTML=h}
 // 29.11: строка ЭСФ у пикнутой коробки — нашлась сама / выбрать / откуда товар без ЭСФ (sklad_web._esf_info)
 function esfHTML(c){if(S.mode!=="in")return "";
-  if(c.esf){const e=c.esf,full=e.got>=e.qty;return `<div class="esf"><div>📄 <b>ЭСФ ${esc(e.seller)}</b> №${esc(e.num)} от ${esc(e.date)}</div><small>${esc(e.name)}</small>
+  if(c.esf){const e=c.esf,full=e.got>=e.qty;return `<div class="esf"><div>📄 <b>ЭСФ ${esc(e.seller)}</b> №${esc(e.num)} от ${esc(e.date)}${e.old?" · старая ЭСФ":""}</div><small>${esc(e.name)}</small>
     <div style="margin-top:4px"><b${full?' style="color:#f5d76e"':""}>пришло ${e.got} из ${e.qty}</b>${e.price?" · закуп "+money(e.price):""}${full?" · всё пришло":""} ${e.how==="model"?' · <small class="muted">узнал по модели</small>':""} <button class="link" data-a="esfre">другая строка</button></div></div>`}
-  if(c.esf_ask&&c.esf_ask.length)return `<div class="esf"><div class="n">📄 Какая это строка ЭСФ? <small>(запомню)</small></div>${c.esf_ask.map(e=>`<button class="ord" data-esf="${esc(e.id)}">${esc(e.name)}<br><small>${esc(e.seller)} №${esc(e.num)} от ${esc(e.date)} · пришло ${e.got} из ${e.qty}${e.price?" · "+money(e.price):""}</small></button>`).join("")}<button class="ord" data-esf="none">❌ Этого нет в ЭСФ</button></div>`;
+  if(c.esf_ask&&c.esf_ask.length)return `<div class="esf"><div class="n">📄 Какая это строка ЭСФ? <small>(запомню)</small></div>${c.esf_ask.map(e=>`<button class="ord" data-esf="${esc(e.id)}">${esc(e.name)}<br><small>${esc(e.seller)} №${esc(e.num)} от ${esc(e.date)}${e.old?" · старая ЭСФ":""} · пришло ${e.got} из ${e.qty}${e.price?" · "+money(e.price):""}</small></button>`).join("")}<button class="ord" data-esf="none">❌ Этого нет в ЭСФ</button></div>`;
   if(c.esf_none||c.src)return `<div class="esf"><div class="n">${c.src?"Откуда товар:":"ЭСФ на этот товар нет — откуда он?"}</div><div class="chips">${Object.entries(SRCN).map(([k,n])=>`<button class="chip${c.src===k?" on":""}" data-src="${k}">${n}</button>`).join("")}</div>`
     +(c.src==="used"?`<div class="row" style="margin-top:6px"><input id="sell" inputmode="numeric" placeholder="Цена продажи б/у, ₸ (120 = 120 000)" value="${esc(c.sell||"")}" oninput="CUR&&(CUR.sell=this.value)"><button class="btn" data-a="usell">✔</button></div><small class="muted">${c.sell?"Бот предложит в сборке, если с новой клиент не уложится в бюджет · гарантия 1 год":"⚠️ Без цены бот это б/у не предложит"}</small>`:"")
     +`<button class="link" data-a="esfre" style="margin-top:4px">🔎 поискать в ЭСФ ещё раз</button></div>`;
@@ -454,7 +454,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="f5c0fba03c";
+const APPV="e947001ef6";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
