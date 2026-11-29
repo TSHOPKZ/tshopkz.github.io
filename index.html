@@ -3168,7 +3168,7 @@ fetch("promo.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(j=>{PROMO=j;d
 fetch(BASE+"img/gallery.json?t="+Date.now()).then(r=>r.ok?r.json():{}).then(g=>{GAL=g||{}}).catch(()=>{});
 fetch(BASE+"img/video.json?t="+Date.now()).then(r=>r.ok?r.json():{}).then(g=>{VID=g||{}}).catch(()=>{})
 .then(()=>fetch(BASE+"prices.json?t="+Date.now())).then(r=>r.json()).then(j=>{
-  D=j.builds.map((b,i)=>({i,n:b.number,type:b.type,cpu:b.cpu,gpu:b.gpu,ram:b.ram,ssd:b.ssd,cash:b.cash,inst:b.installment,month:moOf(b.installment),stock:b.in_stock,left:b.left||0,post:b.post,postPrice:b.post_price||0,postDate:b.post_date||"",mb:b.mb||"",kit:b.kit||"",extra:b.extra||[],opts:b.options||[]}));
+  D=j.builds.map((b,i)=>({i,n:b.number,type:b.type,cpu:b.cpu,gpu:b.gpu,ram:b.ram,ssd:b.ssd,cash:b.cash,inst:b.installment,month:moOf(b.installment),stock:b.in_stock,left:b.left||0,post:b.post,postPrice:b.post_price||0,postDate:b.post_date||"",mb:b.mb||"",kit:b.kit||"",extra:b.extra||[],opts:(b.options||[]).map(g=>g.items&&g.items.some(x=>x.used)?{...g,items:g.items.filter(x=>!x.used)}:g).filter(g=>!g.items||g.items.length)}));   // 30.11: б/у со склада (used) — только бот, на сайте не показываем
   (j.laptops||[]).forEach(l=>D.push({i:D.length,n:null,type:"laptop",gaming:l.gaming,title:l.title,cpu:l.cpu,gpu:l.gpu,ram:l.ram,ssd:l.ssd,screen:l.screen,no_os:l.no_os,img:l.img||"",cash:l.cash,inst:l.installment,month:moOf(l.installment),kit:"",opts:[]}));
   UPDATED=j.updated||"";MON=(j.extras||[]).filter(m=>m.cat==="Мониторы"&&!m.order);
   MON.forEach(m=>{const h=m.spec.match(/(\d+)\s*Гц/);if(h)HZ[m.name]=h[1]+"\u00a0Гц"});
