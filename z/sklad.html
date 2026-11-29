@@ -51,7 +51,8 @@ body{margin:0;background:#0f1013;color:#eef0f4;font:16px/1.35 system-ui,-apple-s
 .sn{display:flex;align-items:center;gap:4px;font:600 12px ui-monospace,monospace;color:#bff5cf}
 .sn .del{background:#3a1f24;border:0;color:#ff9aa2;border-radius:6px;padding:2px 7px;font-size:12px}.sn .del.sure{background:#e53946;color:#fff}
 .cr .cnt{font-weight:800;font-size:12px;color:#9a9eab;flex:none}
-.cr.done{border-color:#1f9d55;background:#10261a}.cr.cur{border-color:#e53946;box-shadow:0 0 0 2px #e5394655}
+.cr.done{border-color:#1f9d55;background:#10261a}.cr.nsy{border-color:#c9a227;background:#2a2410}.cr.nsr{border-color:#e53946;background:#2a1215}
+.nsb{background:#2a2d36;border:0;color:#dfe2ea;border-radius:6px;padding:3px 7px;font-size:11px;white-space:nowrap}.nsb.red{color:#ff9aa2}.nsb.on{background:#3a3420;color:#f5d76e}.nsb.sure{background:#e53946;color:#fff}.cr.cur{border-color:#e53946;box-shadow:0 0 0 2px #e5394655}
 .ohead{display:flex;align-items:center;gap:8px;font-size:14px}.ohead small{color:#9a9eab}
 .rp{background:#1b1d23;border-radius:12px;padding:10px;margin-top:10px}.rp h5{margin:10px 0 4px;font-size:14px}
 .rp .ln{font-size:13px;padding:4px 0;border-top:1px solid #262932}.rp .ln:first-of-type{border-top:0}.rp .ln b{color:#fff}.rp .sns2{font:600 11.5px ui-monospace,monospace;color:#9a9eab}
@@ -113,10 +114,11 @@ function render(){
     const list=INIT.orders.filter(o=>m==="up"?o.up:!o.up),o=ORDER&&ORDER.id===S.order?ORDER:null;
     if(o&&!S.pickOrd){
       ctx=`<div class="ohead"><span><b>${esc(o.id)}</b> · ${esc(o.client)} <small>· ${esc(o.stage)}${o.miss&&o.miss.length?" · осталось "+o.miss.length:" · всё пикнуто ✅"}</small></span><button class="link" data-a="chord" style="margin-left:auto">сменить</button></div>`;
-      CHK=`<div class="chk">${o.rows.map(r=>{const n=r.got.length,ok=n>=r.need||r.box==="ok";
-        return `<div class="cr${ok?" done":""}${SLOT===r.k?" cur":""}" data-slot="${r.k}"><span class="ic">${ok?"✅":r.opt?"▫️":"⬜"}</span><span class="nm">${esc(r.name)}</span><span class="vl">${esc(r.val)}</span>`
+      CHK=`<div class="chk">${o.rows.map(r=>{const n=r.got.length,ok=n>=r.need||r.box==="ok",ns=!ok&&r.nosn;
+        return `<div class="cr${ok?" done":ns?(r.bind?" nsr":" nsy"):""}${SLOT===r.k?" cur":""}" data-slot="${r.k}"><span class="ic">${ok?"✅":ns?(r.bind?"🔴":"🟡"):r.opt?"▫️":"⬜"}</span><span class="nm">${esc(r.name)}</span><span class="vl">${esc(r.val)}</span>`
           +(r.need>1?`<span class="cnt">${n}/${r.need}</span>`:"")
-          +`<span class="sns">${r.got.map(sn=>`<span class="sn">${esc(sn)}<button class="del" data-del="${esc(r.k)}|${esc(sn)}">✕</button></span>`).join("")}</span></div>`}).join("")}</div>`;
+          +`<span class="sns">${r.got.map(sn=>`<span class="sn">${esc(sn)}<button class="del" data-del="${esc(r.k)}|${esc(sn)}">✕</button></span>`).join("")}`
+          +(ns?`<button class="nsb on" data-nosn="${esc(r.k)}">без S/N ✕</button>`:(!ok&&!r.opt&&!n?`<button class="nsb${r.bind?" red":""}" data-nosn="${esc(r.k)}">без S/N</button>`:""))+`</span></div>`}).join("")}</div>`;
     }else{
       ctx=`<h4>Пикни штрихкод заказа на листе (вверху справа) или выбери:</h4>${list.length?list.map(x=>`<button class="ord${x.id===S.order?" on":""}" data-ord="${esc(x.id)}"><b>${esc(x.id)}</b> · ${esc(x.client)}<br><small>${esc(x.title)} · ${esc(x.stage)}</small></button>`).join(""):`<div class="muted">${m==="up"?"Апгрейдов в работе нет":"Заказов в работе нет"}</div>`}`;
     }
@@ -181,9 +183,27 @@ const MULTI_SEP=/[|;,\t\r\n]+/;let PEND=[];
 async function onScan(code){
   const parts=String(code||"").split(MULTI_SEP).map(x=>x.trim()).filter(x=>x.length>=4);
   if(parts.length>1&&(S.mode==="in"||S.mode==="count")){if(BUSY_SCAN)return;BUSY_SCAN=true;try{await onMulti(parts)}finally{BUSY_SCAN=false}return}
+  if(parts.length>1&&(S.mode==="out"||S.mode==="up")){if(BUSY_SCAN)return;BUSY_SCAN=true;try{await onMultiOut(parts)}finally{BUSY_SCAN=false}return}
   code=code.replace(/[\r\n\t]/g,"").trim();if(!code||BUSY_SCAN)return;
   LASTRAW=code;const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+code;
   show("info","⏳ "+code,"Проверяю…");BUSY_SCAN=true;try{await onScan2(code)}finally{BUSY_SCAN=false}}
+// 29.11: Multicode в «Сборке» — серийник|EAN|P/N одним пиком: коробка сверяется, серийник ложится в её строку
+async function onMultiOut(codes){
+  const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+codes.join(" | ");
+  if(!S.order){beep(false);return show("bad","Сначала выбери заказ","Пикни штрихкод заказа на листе")}
+  show("info","⏳ "+codes.length+" кода с наклейки","Разбираю…");
+  const j=await call({act:"multi",mode:S.mode,codes,order:S.order,slot:SLOT});
+  if(j.order&&j.order.id)ORDER=j.order;
+  if(j.t==="order"){const o=j.order;S.mode=o.up?"up":"out";S.order=o.id;S.pickOrd=0;SLOT=j.slot||"";SLOTNAME=j.slot_name||"";CUR=null;save();render();beep(true);show("info","📋 Заказ "+o.id+(o.client?" · "+o.client:""),j.msg);return}
+  if(j.t!=="multi_out"){beep(false);render();show("bad","⛔ "+(j.msg||"Ошибка"),"");focusScan();return}
+  const b=j.box,w=j.written||[];
+  for(const x of w)logAdd("🔧",x.slot_name+" · "+x.sn+" → "+S.order,{out:1,order:S.order,slot:x.slot,sn:x.sn});
+  if(w.length){const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===w[0].slot);if(!r||r.got.length>=r.need){SLOT="";SLOTNAME=""}}
+  else if(b&&(b.verdict==="ok"||b.verdict==="unsure")&&b.slot){SLOT=b.slot;SLOTNAME=b.slot_name}
+  const bad=b&&!(b.verdict==="ok"||b.verdict==="unsure");
+  beep(w.length>0&&!bad);render();
+  const title=w.length?"✅ "+w[0].slot_name+": "+w.map(x=>x.sn).join(", "):(b?b.title:"Связка кодов");
+  show(bad?"bad":w.length?"ok":"warn",title,(b&&!w.length?b.msg+"\n":"")+(j.msg||""));focusScan()}
 async function onMulti(codes,src){
   if(S.mode==="in"&&!S.supplier){beep(false);return show("bad","Сначала выбери, от кого пришло","")}
   REPORT=null;show("info","⏳ "+(src||"Связка")+": "+codes.length+" код"+(codes.length<5?"а":"ов"),"Разбираю…");
@@ -282,6 +302,10 @@ document.addEventListener("click",async e=>{
   if(b.dataset.del){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="убрать?";setTimeout(()=>{b.classList.remove("sure");b.textContent="✕"},3000);return}
     const [slot,sn]=b.dataset.del.split("|");const j=await call({act:"undo_out",order:S.order,slot,sn});if(j.order&&j.order.id)ORDER=j.order;
     beep(j.t!=="err");SLOT=slot;SLOTNAME=(ORDER.rows.find(x=>x.k===slot)||{}).name||"";render();show(j.t==="err"?"bad":"info","↩️ Убрал "+sn,"Пикни правильный серийник: "+SLOTNAME);return}
+  if(b.dataset.nosn){const k=b.dataset.nosn,r=(ORDER&&ORDER.rows||[]).find(x=>x.k===k);
+    if(r&&!r.nosn&&!b.classList.contains("sure")){b.classList.add("sure");b.textContent=r.bind?"ПК не узнает заказ — точно?":"точно без S/N?";setTimeout(()=>{b.classList.remove("sure");b.textContent="без S/N"},4000);return}
+    const j=await call({act:"nosn_out",order:S.order,slot:k});if(j.order&&j.order.id)ORDER=j.order;if(SLOT===k){SLOT="";SLOTNAME=""}
+    beep(j.t!=="err");render();show(j.t==="err"?"bad":"info","",j.msg);focusScan();return}
   if(b.dataset.mode){S.mode=b.dataset.mode;CUR=null;SLOT="";SALEITEM=null;FOUND=null;UNKNOWN="";REPORT=null;PEND=[];
     if(ORDER&&((S.mode==="up")!==!!ORDER.up)){ORDER=null;S.order=""}save();render();return}
   if(b.dataset.sup){S.supplier=b.dataset.sup;S.pickSup=0;CUR=null;save();render();return}
