@@ -194,6 +194,7 @@ function drawExtra(){
   else if(FOUND){h=`<div class="cur show"><div class="n">Какой это товар?</div>${FOUND.items.map((x,i)=>`<button class="ord" data-pick="${i}">${esc(x.name)}<br><small>${esc(x.pn)}</small></button>`).join("")}
     <button class="ord" data-pick="own">✍️ Записать как «${esc(FOUND.text)}»</button></div>`}
   else if(UNKNOWN){h=`<div class="cur show"><div class="n">${/^\d{8,14}$/.test(UNKNOWN)?"Новый штрихкод "+esc(UNKNOWN):"Новая коробка"+(UNKPN?" · "+esc(UNKPN):"")}</div><small>Пикни P/N с коробки или напиши модель</small>
+    ${ESFNEW.length&&S.mode==="in"?`<div class="esf"><div class="n">📄 Это из ЭСФ? Нажми строку — запомню коробку</div>${ESFNEW.map(e=>`<button class="ord" data-esfnew="${esc(e.id)}">${esc(e.name)}<br><small>${esc(e.seller)} №${esc(e.num)} от ${esc(e.date)} · пришло ${e.got} из ${e.qty}${e.price?" · "+money(e.price):""}</small></button>`).join("")}<small class="muted">Нет в списке — найди модель ниже</small></div>`:""}
     <div class="row"><input id="model" placeholder="Модель, например RTX 5060 Palit" value="${esc(UNKMODEL)}"><button class="btn red" data-a="find">Найти</button></div>${PEND.length?`<small class="muted">Ждут модель: ${PEND.length} серийн.</small>`:""}</div>`}
   else if(REPORT&&S.mode==="count"){h=reportHTML(REPORT)}
   else if(ESFLIST&&S.mode==="in"){h=esfListHTML(ESFLIST)}
@@ -241,7 +242,7 @@ let BUSY_SCAN=false,LASTRAW="";
 // 29.11: несколько кодов за раз — Multicode терминала (разделитель | ; , таб или перенос) и фото наклеек
 const MULTI_SEP=/[|;,\t\r\n]+/;let PEND=[];
 // 30.11: коробки нет в базах — модель и артикул с наклейки подставляются в поиск, серийники ждут выбора модели
-let UNKMODEL="",UNKPN="";function unkSet(j){UNKNOWN=j.ean||j.model||j.pn||"?";UNKMODEL=j.model||"";UNKPN=j.pn||"";CUR=null;FOUND=null}
+let UNKMODEL="",UNKPN="",ESFNEW=[];function unkSet(j){UNKNOWN=j.ean||j.model||j.pn||"?";UNKMODEL=j.model||"";UNKPN=j.pn||"";ESFNEW=j.esf_lines||[];CUR=null;FOUND=null}
 async function onScan(code){
   const parts=String(code||"").split(MULTI_SEP).map(x=>x.trim()).filter(x=>x.length>=4);
   if(parts.length>1&&(S.mode==="in"||S.mode==="count")){if(BUSY_SCAN)return;BUSY_SCAN=true;try{await onMulti(parts)}finally{BUSY_SCAN=false}return}
@@ -418,6 +419,10 @@ document.addEventListener("click",async e=>{
     if(j.order&&j.order.id)ORDER=j.order;beep(j.t!=="err");render();show(j.t==="err"?"bad":"ok",j.title||"",j.msg);focusScan();return}
   if(b.dataset.slot){const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===b.dataset.slot);SLOT=SLOT===b.dataset.slot?"":b.dataset.slot;SLOTNAME=r?r.name:"";render();
     if(SLOT)show("info","Пикни серийник: "+SLOTNAME,r?r.val:"");return}
+  if(b.dataset.esfnew){const j=await call({act:"esf_new",esf:b.dataset.esfnew,ean:UNKNOWN,pn:UNKPN,supplier:S.supplier});
+    if(j.t==="product"){FOUND=null;UNKNOWN="";UNKMODEL="";UNKPN="";ESFNEW=[];CUR=j;beep(true);show("ok","📦 "+j.name,j.msg);drawExtra();
+      if(PEND.length){const p=PEND;PEND=[];await onMulti(p,"Серийники ждали")}}
+    else{beep(false);show("bad",j.msg,"")}drawExtra();focusScan();return}
   if(b.dataset.pick!==undefined){const x=b.dataset.pick==="own"?{name:FOUND.text,pn:""}:FOUND.items[+b.dataset.pick];
     const j=await call({act:"pick",mode:S.mode,name:x.name,pn:x.pn||UNKPN,ean:UNKNOWN,supplier:S.supplier});FOUND=null;UNKNOWN="";UNKMODEL="";UNKPN="";
     if(j.t==="product"){CUR=j;beep(true);show("info","📦 "+j.name,j.msg);drawExtra();
@@ -449,7 +454,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="4237ce6779";
+const APPV="f5c0fba03c";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
