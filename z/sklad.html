@@ -103,7 +103,9 @@ async function login(){
     await new Promise(r=>setTimeout(r,3000));
   }
   return false}
+let LASTT=0;
 async function call(q){
+  if(q&&q.act!=="init")LASTT=Date.now();
   try{const r=await tfetch(await apiBase()+"/api/sklad",{method:"POST",headers:{"Content-Type":"text/plain","X-Dev":DEV},body:JSON.stringify(q)});
     if(r.status===403){LS.set("tshop_dev","");DEV="";location.reload();return {t:"err",msg:"Нет доступа"}}
     dot(true);return await r.json()}catch(e){API="";dot(false);return {t:"err",msg:"Нет связи с сервером — пикни ещё раз"}}}
@@ -202,7 +204,7 @@ function drawExtra(){
 // 29.11: строка ЭСФ у пикнутой коробки — нашлась сама / выбрать / откуда товар без ЭСФ (sklad_web._esf_info)
 function esfHTML(c){if(S.mode!=="in")return "";
   if(c.esf){const e=c.esf,full=e.got>=e.qty;return `<div class="esf"><div>📄 <b>ЭСФ ${esc(e.seller)}</b> №${esc(e.num)} от ${esc(e.date)}</div><small>${esc(e.name)}</small>
-    <div style="margin-top:4px"><b${full?' style="color:#f5d76e"':""}>пришло ${e.got} из ${e.qty}</b>${e.price?" · закуп "+money(e.price):""}${full?" · всё пришло":""} <button class="link" data-a="esfre">другая строка</button></div></div>`}
+    <div style="margin-top:4px"><b${full?' style="color:#f5d76e"':""}>пришло ${e.got} из ${e.qty}</b>${e.price?" · закуп "+money(e.price):""}${full?" · всё пришло":""} ${e.how==="model"?' · <small class="muted">узнал по модели</small>':""} <button class="link" data-a="esfre">другая строка</button></div></div>`}
   if(c.esf_ask&&c.esf_ask.length)return `<div class="esf"><div class="n">📄 Какая это строка ЭСФ? <small>(запомню)</small></div>${c.esf_ask.map(e=>`<button class="ord" data-esf="${esc(e.id)}">${esc(e.name)}<br><small>${esc(e.seller)} №${esc(e.num)} от ${esc(e.date)} · пришло ${e.got} из ${e.qty}${e.price?" · "+money(e.price):""}</small></button>`).join("")}<button class="ord" data-esf="none">❌ Этого нет в ЭСФ</button></div>`;
   if(c.esf_none||c.src)return `<div class="esf"><div class="n">${c.src?"Откуда товар:":"ЭСФ на этот товар нет — откуда он?"}</div><div class="chips">${Object.entries(SRCN).map(([k,n])=>`<button class="chip${c.src===k?" on":""}" data-src="${k}">${n}</button>`).join("")}</div><button class="link" data-a="esfre" style="margin-top:4px">🔎 поискать в ЭСФ ещё раз</button></div>`;
   return ""}
@@ -414,7 +416,13 @@ document.addEventListener("click",async e=>{
     if(l.undo.count&&j.t!=="err")cntBump(l.undo.fl?0:-1,-(l.undo.nw||0),-(l.undo.fl||0));
     if(j.order&&j.order.id)ORDER=j.order;if(j.t!=="err"){l.undone=1;if(j.order)render();show("info","↩️ Отменено",l.text)}else show("bad",j.msg,"");drawLog();focusScan();return}
   if(b.dataset.a)return doAct(b.dataset.a,b)});
-async function refresh(){const j=await call({act:"init"});if(j.t==="init"){INIT=j}}
+async function refresh(){const j=await call({act:"init"});if(j.t==="init"){INIT=j;verChk(j.v)}}
+// 30.11 (Алмаз пикал на старой странице без «📄 Сам по ЭСФ»): новая версия — по метке с сервера; перезагрузка только в тишине
+// (минута без пиков, ничего не вводишь, нет недописанного), одна попытка на версию — без вечной перезагрузки
+function verChk(v){const a=document.activeElement;
+  if(!v||APPV.startsWith("__")||v===APPV||LS.get("tshop_vtry")===v||Date.now()-LASTT<60000||SALEITEM||PEND.length
+    ||(a&&a.matches&&a.matches("#price,#phone,#cost,#model,#sell")))return;
+  LS.set("tshop_vtry",v);location.replace(location.pathname+"?v="+v+location.hash)}
 (async()=>{lock("⏳ Подключаюсь к серверу…");if(!(await login()))return;await refresh();
   if(S.order&&(S.mode==="out"||S.mode==="up")){const j=await call({act:"order",order:S.order});if(j.order)ORDER=j.order;else S.order=""}render();setInterval(async()=>{await refresh();const picking=S.pickSup||S.pickOrd||(S.mode==="in"&&!S.supplier)||((S.mode==="out"||S.mode==="up")&&!S.order);
   if(picking&&!SALEITEM&&!FOUND&&!UNKNOWN&&!document.activeElement?.matches("#price,#phone,#cost,#model"))render()},60000)})();
@@ -429,7 +437,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="49c326b5ba";
+const APPV="6863ce6663";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
