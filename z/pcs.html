@@ -49,6 +49,15 @@ details.tsd{margin-top:2px}details.tsd summary{font-size:12.5px}
 .agb{grid-column:2/4;height:5px;background:#22344d;border-radius:4px;overflow:hidden;position:relative}.agb i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:4px}
 .agb.mv i{left:-35%;width:35%;animation:wsl 1.4s ease-in-out infinite}.ags.ok .agb i{background:var(--ok)}
 .agn{font-size:13px;color:#9cc8ff;margin:6px 0 2px}.agn small{color:var(--mut)}
+.vd{margin:8px 0;padding:10px 12px;border:1px solid #4a3a1d;background:#1d1912;border-radius:12px}.vd.ok{border-color:#2f6f45;background:#12201a}
+.vdl{font-size:17px;font-weight:700;line-height:1.3}.vd>small{color:var(--mut)}
+.vds{margin:8px 0;font-size:13px;color:#8fd6a0}.vds>div{margin-top:3px}.vds small{display:block;color:var(--mut);margin-left:16px}
+.va{margin-top:10px;padding-top:9px;border-top:1px solid #2a2f3a}.vt{font-weight:600;display:flex;gap:8px;align-items:center}
+.vn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#2a4a7a;font-size:13px;flex:none}
+.vdd{font-size:13.5px;color:#c9c6bf;margin:4px 0 6px 30px;white-space:pre-wrap}.va .agr{margin-left:30px;flex-wrap:wrap}
+.va input{flex:1;min-width:140px;background:#0c0f14;border:1px solid var(--line);color:var(--tx);border-radius:9px;padding:7px 9px;font:inherit}
+.va .agr button:not(.go1){background:#232833;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:13px;cursor:pointer}.va .agr button:disabled{opacity:.5}
+.vof{margin-top:5px;font-size:13px}.vof small{color:var(--mut)}
 #agside{display:none}#agbar{display:none}
 @media(min-width:1100px){body.agw main{margin-right:404px}
  #agside.on{display:block;position:fixed;right:12px;top:var(--agtop,70px);max-height:calc(100vh - var(--agtop,70px) - 12px);width:384px;overflow:auto;z-index:3;background:#10141c;border:1px solid #2c3a55;border-radius:14px;padding:10px 12px;box-shadow:0 8px 28px #0009}}
@@ -233,11 +242,48 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,its=s.items||[];
   ${p.own&&p.fin?`<div class="now" style="font-weight:600">${esc(p.own)}</div>`:""}
   ${(s.cmp||[]).length?`<div class="nx"><b>📈 Было / стало</b>${s.cmp.map(x=>`<div><span>${esc(x)}</span></div>`).join("")}</div>`:""}
   ${p.fin?`<ul class="it">${li(bad,"❌","fa")}${li(w,"⚠️","wa")}${li(ok,"✅","ok")}</ul>`:""}
-  ${p.fin?(p.ai?`<details open><summary>${p.mode==="tradein"?"🧠 Подробный разбор и вердикт Claude":"🧠 Вывод Claude"}</summary><pre>${esc(p.ai)}</pre></details>`:`<div class="now">🧠 Claude разбирает итог…</div>`):""}
+  ${p.fin?(p.aiv?aiHTML(p):p.ai?`<details open><summary>${p.mode==="tradein"?"🧠 Подробный разбор и вердикт Claude":"🧠 Вывод Claude"}</summary><pre>${esc(p.ai)}</pre></details>`:`<div class="now">🧠 Claude разбирает итог…</div>`):""}
   ${p.est&&p.fin?`<details open><summary>💰 Оценка трейд-ина</summary><pre>${esc(p.est)}</pre></details>`:""}
   ${p.text&&p.fin?`<details><summary>Подробно</summary><pre>${esc(p.text)}</pre></details>`:""}
   ${s.report&&p.fin?`<div class="eta">Отчёт и ролики: ${esc(s.report)}</div>`:""}
   ${AGW()&&agShown(p.pc)?agStub(p.pc):agentHTML(p.agent,p.pc,p.off?0:(s.claude?2:1))}${cmdsHTML(p)}${acts}</div>`}
+// 29.11 19:08 (Алмаз, EZHUB-SRV: «много написал, но не дал решения — думал, будет кнопка: стресс или переустановку предложит
+// и сам сделает, или скажет заменить деталь, или что спросить клиента»): вывод Claude = диагноз одной строкой + шаги-кнопки.
+// agent — задача Claude на этом ПК (мини-чат), test — проверки сервисного меню, hand/part/reinstall — «✅ Сделал»,
+// client — вопрос (скопировать) и ответ клиента строкой. Итог каждого шага → steps на сервере → вывод пересчитывается сам.
+const AIVA={};
+function aiHTML(p){const v=p.aiv||{},pc=p.pc,a=p.agent||{},busy=agBusy(a),upd=p.aikey&&p.aidone&&p.aikey!==p.aidone,srvBusy=(p.srv||{}).busy;
+  let h=`<div class="vd${v.ready?" ok":""}"><div class="vdl">${v.ready?"✅":"🔎"} ${esc(v.diag)}</div>${v.sure?`<small>${esc(v.sure)}</small>`:""}`;
+  if(upd)h+=`<div class="agn"><span class="spin"></span>Claude пересчитывает вывод по новым данным…</div>`;
+  const st=p.steps||[];
+  if(st.length)h+=`<div class="vds"><b>Уже сделали:</b>${st.map(x=>`<div>✔ ${esc(x.what)}<small>${esc(String(x.res||"").slice(0,220))}</small></div>`).join("")}</div>`;
+  (v.acts||[]).forEach((x,i)=>{const k=pc+"|"+i;let b="",d="";
+    if(x.do==="agent"){d=esc(x.task);b=busy?`<span class="eta">Claude занят другой задачей на этом ПК</span>`:`<button class="go1" data-vact="${esc(pc)}|${i}">▶ Сделать</button>`}
+    else if(x.do==="test"){d=`${esc((x.checks||[]).map(c=>(((p.srv||{}).items||[]).find(t=>t.k===c)||{}).t||c).join(" · "))} · ~${x.min||"?"} мин${x.mult==="l"?" (долго)":""}`;
+      b=srvBusy?`<span class="eta">проверка уже идёт</span>`:`<button class="go1" data-vact="${esc(pc)}|${i}">▶ Запустить</button>`}
+    else if(x.do==="hand"){d=esc(x.how);b=`<button data-vdone="${esc(pc)}|${i}">✅ Сделал</button>`}
+    else if(x.do==="part"){d=esc(x.why)+((x.offers||[]).length?`<div class="vof">${x.offers.map(o=>`<div>${esc(o.n)} — <b>${fmt(o.p)} ₸</b> · ${esc(o.d)}${o.q?" · "+o.q+" шт":""}</div>`).join("")}<small>закуп по базе поставщиков</small></div>`:`<div class="eta">в базе поставщиков не нашёл «${esc(x.q)}»</div>`);
+      b=`<button data-vdone="${esc(pc)}|${i}">✅ Заменил</button>`}
+    else if(x.do==="client"){d=`«${esc(x.q)}»`;b=`<button data-vcp="${esc(x.q)}">📋 Скопировать</button><input data-vans="${esc(k)}" placeholder="что ответил клиент" value="${esc(AIVA[k]||"")}"><button data-vdone="${esc(pc)}|${i}">➤</button>`}
+    else if(x.do==="reinstall"){d=esc(x.why)+" <small>(по сети, через наряд)</small>";b=`<button data-vdone="${esc(pc)}|${i}">✅ Решили переставить</button>`}
+    h+=`<div class="va"><div class="vt"><span class="vn">${i+1}</span>${esc(x.t)}</div><div class="vdd">${d}</div><div class="agr">${b}</div></div>`});
+  if(!(v.acts||[]).length&&!v.ready)h+=`<div class="eta">Claude не предложил шагов — дай задачу в мини-чате.</div>`;
+  return h+`<details><summary>Подробно от Claude</summary><pre>${esc(v.text||"")}</pre></details></div>`}
+function fmt(n){return String(Math.round(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+document.addEventListener("input",e=>{const t=e.target.closest("[data-vans]");if(t)AIVA[t.dataset.vans]=t.value});
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-vcp]");if(c){navigator.clipboard.writeText(c.dataset.vcp).then(()=>toast("Скопировано"),()=>toast("Не скопировалось"));return}
+  const a=e.target.closest("[data-vact]");
+  if(a){const [pc,i]=a.dataset.vact.split("|"),p=PCS.find(x=>x.pc===pc)||{},x=((p.aiv||{}).acts||[])[+i];if(!x)return;
+    a.disabled=true;a.innerHTML='<span class="spin"></span>Отправляю…';
+    if(x.do==="agent")agSend({act:"start",pc,text:x.task});
+    else if(x.do==="test")send(pc,"servis","custom:"+(x.mult||"n")+":"+x.checks.join(","));
+    return}
+  const d=e.target.closest("[data-vdone]");
+  if(d){const [pc,i]=d.dataset.vdone.split("|"),k=pc+"|"+i,ans=(AIVA[k]||"").trim();
+    const p=PCS.find(x=>x.pc===pc)||{},x=((p.aiv||{}).acts||[])[+i]||{};
+    if(x.do==="client"&&!ans){toast("Впиши, что ответил клиент");return}
+    d.disabled=true;send(pc,"aistep",i+(ans?"|"+ans:""));delete AIVA[k];return}});
 function srvSheet(pc,mode){const p=PCS.find(x=>x.pc===pc)||{},s=p.srv||{},its=s.items||[];
   const pre=new Set(mode==="custom"?(s.sel&&s.sel.length?s.sel:[]):SRVP[mode]||[]),mu=s.mult||"n";
   sheet(`<h3>${SRVM[mode]||"Проверки"} · ${esc(pc)}</h3>${its.map(i=>`<label class="${i.on?"":"hv"}"><input type="checkbox" name="sk" value="${esc(i.k)}" data-m="${i.m}" data-x="${i.x?1:0}"${i.on?(pre.has(i.k)?" checked":""):" disabled"}><span><b>${esc(i.t)}</b><br><span style="color:var(--mut);font-size:12px">${esc(i.on?i.d:(i.why||"недоступно"))}</span></span></label>`).join("")}
@@ -555,6 +601,9 @@ function agSide(){const el=document.getElementById("agside"),on=AGW()&&AGL.lengt
   document.body.classList.toggle("agw",!!on);el.classList.toggle("on",!!on);
   if(!on){if(el.innerHTML)el.innerHTML="";return}
   const top=[...document.querySelectorAll("#tnav,header")].reduce((h,e)=>h+e.offsetHeight,0)+10;el.style.setProperty("--agtop",top+"px");
+  // 29.11 19:05 (Алмаз: «справа пусто»): на широком мониторе панель стояла у правого края, далеко от карточки, — теперь сразу за карточками
+  const cr=Math.max(0,...[...document.querySelectorAll("#list > .c")].map(c=>c.getBoundingClientRect().right));
+  el.style.right="auto";el.style.left=Math.max(12,Math.min(innerWidth-396,(cr||innerWidth)+14))+"px";
   const sc=el.scrollTop;
   el.innerHTML=`<h3>🤖 Claude на ПК</h3>`+AGL.map(x=>`<div class="agp"><div class="agh"><b>${esc(x.k)}</b><small>${esc(x.hw)}</small><a data-cardjump="${esc(x.k)}">карточка ↓</a></div>${agentHTML(x.a,x.k,x.cw)}</div>`).join("");
   el.scrollTop=sc}
@@ -607,7 +656,7 @@ async function load(){
     for(const p of ps)if(WSENT[p.pc]&&(p.wreq||SNOW-WSENT[p.pc]>90))delete WSENT[p.pc];
     if(document.getElementById("sheet").classList.contains("on"))return;   // открыт выбор — не перерисовываем под рукой
     AGRUN=[...ps,...(j.diag||[])].some(p=>p.agent&&((p.agent.task&&["run","ask"].includes(p.agent.task.st))||p.agent.pend));
-    if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".ag textarea")){DG=j.diag||[];return}   // 29.11: пишет задачу — не стираем
+    if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".ag textarea,[data-vans]")){DG=j.diag||[];return}   // 29.11: пишет задачу — не стираем
     const isRb=p=>p.off&&!p.fin&&!p.wipe&&p.ago<3600&&p.kind!=="check";
     const on=ps.filter(p=>!p.off||isRb(p)),bad=on.filter(p=>(p.problems||[]).some(x=>x.s==="FAIL")||(p.items||[]).some(x=>(x.s||"").toUpperCase()==="FAIL")||(p.st||[]).some(s=>s[1]==="failed"||s[1]==="crashed")||(isRb(p)&&p.ago>45*60));
     const nrb=on.filter(isRb).length;
