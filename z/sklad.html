@@ -153,6 +153,8 @@ function render(){
   drawExtra();drawLog();focusScan()}
 // 29.11 (Алмаз: «пикну что-то другое — он просит, для чего это, и там можно выбрать»)
 const CACT={out:"🔧 В заказ (сборка)",in:"📥 Приход на склад",sale:"🛒 Продажа",count:"📋 Пересчёт полки",rma:"🛠 В брак",tostock:"🟢 Вернуть на склад",open:"📋 Открыть заказ",unbind:"✂️ Отвязать от заказа"};
+function askRows(j){beep(false);SLOT="";SLOTNAME="";render();show("warn","❓ Что это? "+(j.ean||""),j.msg);
+  const r=document.getElementById("res");if(r&&j.choices&&j.choices.length)r.insertAdjacentHTML("beforeend",'<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">'+j.choices.map(c=>`<button class="btn" data-slot="${esc(c.k)}">${esc(c.name)}</button>`).join("")+'</div>');focusScan()}
 function cardHTML(c){
   const head=c.kind==="item"?`<div class="n">${esc(c.name||"Деталь")}</div><small>S/N ${esc(c.sn)} · ${esc(c.status)}${c.supplier?" · "+esc(c.supplier):""}${c.received&&c.received!=="—"?" · пришла "+esc(c.received):""}${c.cost?" · закуп "+money(c.cost):""}</small>`
     :c.kind==="product"?`<div class="n">${esc(c.name)}</div><small>${c.pn?"P/N "+esc(c.pn)+" · ":""}коды: ${c.codes.map(esc).join(" · ")}</small>`
@@ -228,6 +230,7 @@ async function onMultiOut(codes){
   const j=await call({act:"multi",mode:S.mode,codes,order:S.order,slot:SLOT});
   if(j.order&&j.order.id)ORDER=j.order;
   if(j.t==="order"){const o=j.order;S.mode=o.up?"up":"out";S.order=o.id;S.pickOrd=0;SLOT=j.slot||"";SLOTNAME=j.slot_name||"";CUR=null;save();render();beep(true);show("info","📋 Заказ "+o.id+(o.client?" · "+o.client:""),j.msg);return}
+  if(j.t==="ask")return askRows(j);
   if(j.t!=="multi_out"){beep(false);render();show("bad","⛔ "+(j.msg||"Ошибка"),"");focusScan();return}
   const b=j.box,w=j.written||[];
   for(const x of w)logAdd("🔧",x.slot_name+" · "+x.sn+" → "+S.order,{out:1,order:S.order,slot:x.slot,sn:x.sn});
@@ -283,6 +286,7 @@ async function onScan2(code){
   else if(j.t==="sn"){beep(true);logAdd("🔧",j.slot_name+" · "+j.sn+" → "+S.order,{out:1,order:S.order,slot:j.slot,sn:j.sn});
     const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===j.slot);if(!r||r.done||r.got.length+(r.boxed||0)>=r.need){SLOT="";SLOTNAME=""}
     render();show("ok","✅ "+j.slot_name+": "+j.sn,j.msg)}
+  else if(j.t==="ask"){askRows(j);return}
   else if(j.t==="sale_item"){beep(true);SALEITEM=j;show("info","🛒 "+(j.name||"Деталь"),j.msg)}
   else if(j.t==="info"){beep(true);if(j.order)render();show("info","",j.msg)}
   else{beep(false);if(j.order)render();show("bad","⛔ "+(j.msg||"Ошибка"),"")}
