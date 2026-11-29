@@ -65,7 +65,7 @@ body{margin:0;background:#0f1013;color:#eef0f4;font:16px/1.35 system-ui,-apple-s
 const LS={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
 let API="",DEV=LS.get("tshop_dev"),KEY=LS.get("tshop_pk");
 const S=JSON.parse(LS.get("tshop_sklad")||"{}");   // режим, поставщик, заказ — переживают перезагрузку
-S.mode=((S.mode==="out"||S.mode==="up")&&S.order)?S.mode:"auto";S.kb=S.nokb?false:true;
+S.mode=((S.mode==="out"||S.mode==="up")&&S.order)?S.mode:"auto";S.kb=true;   // 29.11: без экранной клавиатуры EDA57 не пишет в поле — при загрузке всегда включена
 let CARD=null,REPLAY=null;
 let INIT={suppliers:[],orders:[],recent:[],count:null},ORDER=null,CUR=null,SLOT="",SLOTNAME="",SALEITEM=null,FOUND=null,LOG=[],UNKNOWN="",REPORT=null;
 const save=()=>LS.set("tshop_sklad",JSON.stringify({mode:S.mode,supplier:S.supplier||"",order:S.order||"",nokb:S.kb?0:1}));
