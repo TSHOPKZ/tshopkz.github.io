@@ -1108,7 +1108,10 @@ document.addEventListener("click",e=>{
     if(act==="sell"){doAct({id:SEL,act,client:$("#sc").value,phone:$("#sp").value});return}
     if(act==="benchsend"){doAct({id:SEL,act,bid:a.dataset.bid});return}
     if(act==="depform"){const v=prompt("Сколько пришло (аванс), ₸? Остаток запишу в заказ — напомню при выдаче.");
-      const n=parseInt(String(v||"").replace(/\D/g,""),10);if(n>0)doAct({id:SEL,act:"deposit",sum:n});return}
+      const n=parseInt(String(v||"").replace(/\D/g,""),10);if(!(n>0))return;
+      /* 29.11 (PLYV): аванс рассрочкой Kaspi — остаток считаем с учётом комиссии */
+      const oi=D.orders.find(x=>x.id===SEL)||{};const inst=!!(oi.inst&&oi.inst>oi.cash)&&confirm("Аванс оплачен в рассрочку Kaspi (Red / Kredit)?\nOK — да, Отмена — Kaspi Gold / наличные");
+      doAct({id:SEL,act:"deposit",sum:n,inst:inst?1:0});return}
     if(act==="storycopy"||act==="storylink"){const o=D.orders.find(x=>x.id===SEL);if(o&&o.slink){navigator.clipboard.writeText(o.slink).then(()=>toast("🔗 Ссылка скопирована — вставь в стикер «Ссылка»"),()=>prompt("Скопируй:",o.slink))}return}
     if(act==="storyimg"){const o=D.orders.find(x=>x.id===SEL);if(!o)return;
       try{const blob=fetch(API+"/api/story/"+o.id+".png",{headers:H()}).then(r=>r.blob());
@@ -1788,7 +1791,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="2a2169c399";
+const APPV="65d85330ae";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
