@@ -1087,7 +1087,7 @@ body.sheeton .v-bar{display:none}
 
   <section class="mons usedsec" id="usedsec" hidden>
     <h2>Б/у с проверкой</h2>
-    <p class="note">Компьютеры и ноутбуки из трейд-ина. Каждый проверен в TSHOP и идёт с гарантией 1 год. На фото — этот самый компьютер, как есть.</p>
+    <p class="note">Компьютеры и ноутбуки из трейд-ина. Каждый проверен в TSHOP и идёт с гарантией 30 дней. На фото — этот самый компьютер, как есть.</p>
     <div class="v-miss" id="ugone" hidden>Этот компьютер уже продан. Ниже — что есть сейчас.</div>
     <div class="chips" id="ukind" style="margin-top:12px"></div>
     <div class="chips" id="uprice" style="margin-top:8px"></div>
@@ -2907,8 +2907,8 @@ try{Object.assign(OF,JSON.parse(localStorage.getItem("tshop_client")||"{}"))}cat
 function orderItem(it){orderSheet(null,{title:it.title,lines:it.lines||[],cash:it.cash,inst:it.inst,changes:[]})}
 
 
-// ---- Б/у с проверкой: used.json пишет личный бот (used_pcs.py). Разовые ПК и ноутбуки из трейд-ина, гарантия 1 год (решение Алмаза 30.11; было 14 дней) ----
-function uW(d){d=+d||365;return d>=365?"1 год":d+" дней"}
+// ---- Б/у с проверкой: used.json пишет личный бот (used_pcs.py). Разовые ПК и ноутбуки из трейд-ина, гарантия 30 дней (решение Алмаза 30.11; было 14 дней) ----
+function uW(d){d=+d||30;return d>=365?"1 год":d+" дней"}
 let U=[],U_OK=false,UGONE=false,CURU=null;const UF={kind:"all",price:"all"};
 const uLab=u=>"Б-"+String(u.id).padStart(2,"0");
 const uKind=u=>u.kind==="nb"?"ноутбук":"ПК";
@@ -2949,7 +2949,7 @@ document.getElementById("usedsec").addEventListener("click",e=>{const k=e.target
   if(k){UF.kind=k.dataset.uk;renderUsed();ev("bu-filtr-"+UF.kind,"Б/у: фильтр "+UF.kind)}
   if(p){UF.price=p.dataset.upr;renderUsed();ev("bu-cena-"+UF.price,"Б/у: цена "+UF.price)}});
 const CHK_SVG=`<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>`;
-function uCardHTML(u){const w=u.warranty||365,nb=u.kind==="nb",fr=new Set(u.fresh||[]);
+function uCardHTML(u){const w=u.warranty||30,nb=u.kind==="nb",fr=new Set(u.fresh||[]);
   const rows=(u.specs||[]).map(([k,v])=>`<div class="v-row"><span>${esc(k)}</span><b>${esc(v)}${fr.has(k)?` <span class="u-new">· новый</span>`:""}</b></div>`).join("");
   const chk=(nb?["Тест под нагрузкой — работает стабильно","Температуры в норме","Экран, клавиатура и порты"]:["Тест под нагрузкой — работает стабильно","Температуры процессора и видеокарты в норме","Диск, память и порты"]).map(t=>`<div class="u-chk">${CHK_SVG}<span>${t}</span></div>`).join("");
   const wa=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(`Здравствуйте! Интересует б/у ${uKind(u)} ${uLab(u)} (${u.title}) за ${fmt(u.cash)} — tshopkz.kz/#u${u.id}`)}`;
@@ -2982,7 +2982,7 @@ function openUsed(u){if(TIP_NOW)TIP_NOW.hide();CUR=null;CURU=u;HOME.hidden=true;
   const pd=VIEW.querySelector("[data-upass]");if(pd)pd.addEventListener("toggle",()=>{if(pd.open)ev("bu-pasport","Б/у: открыли все проверки")});
   document.title=`TSHOP — Б/у ${uKind(u)} ${uLab(u)}`;ev("bu-otkryli-"+u.id,"Б/у: открыли "+uLab(u))}
 function orderUsed(u){const fr=new Set(u.fresh||[]);
-  orderSheet(null,{title:`Б/у ${uKind(u)} ${uLab(u)} · ${u.title}`,used:true,warranty:u.warranty||365,changes:[],cash:u.cash,inst:u.inst||u.cash,
+  orderSheet(null,{title:`Б/у ${uKind(u)} ${uLab(u)} · ${u.title}`,used:true,warranty:u.warranty||30,changes:[],cash:u.cash,inst:u.inst||u.cash,
     lines:(u.specs||[]).map(([k,v])=>`${k}: ${v}${fr.has(k)?" (новый)":""}`).concat([`Состояние: ${u.cond||"хорошее"}`,`Б/у · проверено TSHOP · гарантия ${uW(u.warranty)}`],u.test?[`Паспорт теста ${u.test.date}: ${u.test.passed}/${u.test.total}`]:[],[`Ссылка: tshopkz.kz/#u${u.id}`])});
   ev("bu-zakaz-"+u.id,"Б/у: открыли заказ "+uLab(u))}
 VIEW.addEventListener("click",e=>{const o=e.target.closest("[data-uorder]");if(o){const u=uFind(o.dataset.uorder);if(u)orderUsed(u);return}
