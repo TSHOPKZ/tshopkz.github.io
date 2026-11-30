@@ -296,8 +296,10 @@ function agentHTML(a,pc,cw,quiet,prep){if(!a)return"";const k=pc,acc=a.acc,t=a.t
   else if(open||run||cw){
     if(!open&&!run)h+=`<div class="eta">${opening||cw===2?"⏳ Доступ открывается — окно на ПК собирает данные (1–2 мин). Задачу можно дать уже сейчас — начну сам, как только откроется.":prep?"Доступ Claude ещё не открыт — ПК в подготовке откроет его сам (после Windows, раз в 4 мин, не во время игрового теста). Задачу можно дать уже сейчас — начну, как только откроется.":"Доступ Claude ещё не открыт. Задачу можно дать уже сейчас — начну, как только окно доступа на ПК ответит. Не началось за пару минут — перезапусти SERVIS.bat."}</div>`;
     if(a.plost&&!open&&!run)h+=`<div class="agrep f">❌ «${esc(a.plost.text)}» — ${esc(a.plost.why)}</div>`;
-    h+=(run?"":`<div class="agc"><b>⚡ Готовые скрипты — сразу, без ИИ, бесплатно:</b>${(a.chips||[]).map(c=>`<button class="rc" data-agrec="${esc(k)}|${esc(c.k)}" title="~${c.m} мин">${esc(c.t)}</button>`).join("")}
-       <b>🤖 Или задача для Claude своими словами (простая — Sonnet, «почему…» — Opus):</b>${AGCH.map((c,i)=>`<button data-agchip="${esc(k)}|${i}">${c[0]}</button>`).join("")}</div>`)
+    // 01.12 (Алмаз: «большой список программ не нужен, оставь чат — я через него пишу, что сделать»): у ПК в подготовке — только поле;
+    // в сервисе готовые кнопки свёрнуты в одну строку (они бесплатные, без ИИ), раскрыть — по нажатию
+    h+=(run||prep?"":`<details class="agc dx" data-dx="${esc(k)}|rc"${DXO.has(k+"|rc")?" open":""}><summary>⚡ Готовые кнопки (без ИИ, бесплатно)</summary>${(a.chips||[]).map(c=>`<button class="rc" data-agrec="${esc(k)}|${esc(c.k)}" title="~${c.m} мин">${esc(c.t)}</button>`).join("")}
+       ${AGCH.map((c,i)=>`<button data-agchip="${esc(k)}|${i}">${c[0]}</button>`).join("")}</details>`)
      +`<textarea data-agta="${esc(k)}" placeholder="${run?"Дописать Claude по ходу (учтёт на следующем шаге)…":"Что сделать на этом ПК? Пиши как мне в чат…"}">${esc(AGD[k]||"")}</textarea>`
      +`<div class="agr"><button class="go1" data-ago="${esc(k)}">${run?"➤ Дописать":"▶ Дать задачу"}</button><span class="eta">${run?"":"рискованное (диски, файлы, перезагрузка) — только после твоего «Да» здесь"}</span></div>`}
   else h+=(a.plost?`<div class="agrep f">❌ «${esc(a.plost.text)}» — ${esc(a.plost.why)}</div>`:"")+`<div class="eta">${prep?"Доступ Claude к этому ПК закрыт — откроется сам, когда ПК будет на связи (после установки Windows).":"Доступ Claude к этому ПК закрыт. Запусти на нём SERVIS.bat — доступ откроется сам."}</div>`;
