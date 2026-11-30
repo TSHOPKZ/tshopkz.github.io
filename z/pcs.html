@@ -428,7 +428,13 @@ function cardPulse(p,wst,wq,rb,now){
   if(run)return puHTML("go",`▶ Идёт «${CMDN[run.act]||run.act}»`,"ничего не нажимать — итог появится здесь");
   const P=probs(p);
   if(P.length){const F=P.filter(x=>(x.s||"").toUpperCase()==="FAIL"),x=F[0]||P[0];return puHTML(F.length?"bad":"you",`${F.length?"Проблема":"Замечание"}: ${esc(x.t)}${P.length>1?` и ещё ${P.length-1}`:""}`,(x.n?esc(x.n):"")+(p.fin?"":" · ПК тем временем делает остальное"),fixBtn(p,P.length))}
+  // 01.12: приёмка Claude по регламенту (accept_check) — что он сейчас проверяет и чем кончилось
+  const AC=p.acc_chk||{},FXN={gametest:"игровой тест заново"},fxs=(AC.fix||[]).map(f=>f.startsWith("retest:")?"допроверка «"+(RTN[f.slice(7)]||f.slice(7))+"»":(FXN[f]||f));
+  if(AC.st==="run")return puHTML("ai","🔎 Claude проверяет по регламенту перед «Готов»",
+    ((AC.why||[]).length?"пока не сходится: "+esc(AC.why.slice(0,2).join("; ")):"тесты, программы, игры, CS2, бенчмарк, кадры ролика")+(fxs.length?" · сам запустил: "+esc(fxs.join(", ")):"")+" · ничего не нажимать");
+  if(AC.st==="fail")return puHTML("bad","Claude: приёмка не прошла — «Готов» не ставлю",esc((AC.why||[]).slice(0,2).join("; "))+(fxs.length?" · пробовал: "+esc(fxs.join(", ")):""),fixBtn(p,2));
   const L=nextList(p,wst),btns=L.map(x=>x[2]||"").join("");
+  if(AC.st==="ok"&&p.fin)return puHTML("done","✅ Claude проверил всё по регламенту — можно отдавать",((AC.warn||[]).length?"замечания: "+esc(AC.warn.slice(0,2).join("; "))+" · ":"")+(L[0]&&L[0][2]?esc(L[0][1]):""),btns);
   if(p.fin){const bad=(p.items||[]).some(x=>x.k==="test"&&(x.s||"").toUpperCase()==="FAIL")||(p.problems||[]).some(x=>x.s==="FAIL");
     const f=L[0]||["✅","Готов"];return puHTML(bad?"bad":"done",esc(f[1]),(L[1]?esc(L[1][1]):"")+(bad?"":agDone(p)),btns)}
   const ri=now?runInfo(now,p.cur0,0,now):null;
@@ -447,7 +453,8 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   if(!wst&&wq)wst="wsent";
   if(wst==="wipestart"&&p.off)wst="wiped";   // 25.11 18:53 (Алмаз): почистился и отключился — значит отдан, «чистится…» не висит   // уборка: wipestart — чистится, wiped — готов к выдаче, wipefail — не вышло
   const rb=p.off&&!p.fin&&!wst&&p.ago<3600;   // 26.11 02:45 (Алмаз): ПК сам ушёл в перезагрузку (проверка памяти, обновления) — не «нет связи»
-  const cls=wst==="wiped"?"ok":wst==="wipefail"?"bad":wst==="wsent"?(nowS()-wq>WSLATE?"warn":""):rb?(p.ago>45*60?"bad":p.ago>25*60?"warn":"rb"):p.off&&!wst?"off":fail?"bad":p.fin?"ok":warn?"warn":"";
+  const acst=(p.acc_chk||{}).st;
+  const cls=acst==="fail"&&!wst?"bad":acst==="run"&&!wst&&!p.off?"":wst==="wiped"?"ok":wst==="wipefail"?"bad":wst==="wsent"?(nowS()-wq>WSLATE?"warn":""):rb?(p.ago>45*60?"bad":p.ago>25*60?"warn":"rb"):p.off&&!wst?"off":fail?"bad":p.fin?"ok":warn?"warn":"";
   const who=p.order?`<a href="#" onclick="goOrder('${esc(p.order)}');return false" style="color:inherit">Заказ ${esc(p.order)}</a>`:p.svc?(p.svc==="trade"?"💰 Трейд-ин / выкуп":`Сервис ${esc(p.svc)}`):"Без заказа";
   let b=[];
   if(wst==="wiped")b.push(`<span class="badge g">${p.off?"почищен · отключён":"почищен · можно отдавать"}</span>`);
@@ -457,6 +464,8 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   else if(rb)b.push(p.ago>45*60?`<span class="badge r">нет связи ${Math.round(p.ago/60)} мин — глянь ПК</span>`:p.ago>25*60?`<span class="badge y">долго нет связи · ${Math.round(p.ago/60)} мин</span>`:`<span class="badge b">🔁 перезагружается · ${ago(p.ago)}</span>`);
   else if(p.off)b.push(`<span class="badge">нет связи · ${ago(p.ago)}</span>`);
   else if(fail)b.push(`<span class="badge r">ошибка</span>`);
+  else if(p.fin&&(p.acc_chk||{}).st==="run")b.push(`<span class="badge b">🔎 проверка Claude</span>`);   // 01.12: до приёмки — не «готов»
+  else if(p.fin&&(p.acc_chk||{}).st==="fail")b.push(`<span class="badge r">приёмка не прошла</span>`);
   else if(p.fin)b.push(`<span class="badge g">готов</span>`);
   else b.push(`<span class="badge">идёт · ${ago(p.ago)}</span>`);
   if(p.name)b.push(`<span class="badge">${esc(p.name)}</span>`);
@@ -700,6 +709,10 @@ document.addEventListener("click",e=>{
     const msg=p.kind==="check"?`Почини, что можно удалённо, по итогу проверки ПК ${k}: ${ln.join("; ")}. Смотри «Вывод Claude» и журнал. Железо, BIOS, замену детали не делай — напиши в отчёте, что сделать руками.`
       :P.length===1?`Почини пункт подготовки ${ln[0]}. Починил — отметь его OK в C:\\TSHOP\\work\\remote.items.json.`
       :`Почини пункты подготовки: ${ln.join("; ")}. Починил — отметь каждый OK в C:\\TSHOP\\work\\remote.items.json (тот же key).`;
+    const AW=((p.acc_chk||{}).st==="fail"&&!P.length)?(p.acc_chk.why||[]):[];
+    if(AW.length){const m2=`Приёмка по регламенту не прошла на ПК ${k}${p.order?" (заказ "+p.order+")":""}: ${AW.join("; ")}. Разберись на ПК и доделай безопасно: программы и игры поставь, игровой тест или этап стресс-теста перезапусти, если нужно. Железо и BIOS не трогай — напиши, что сделать руками.`;
+      if(fa.dataset.cpall){navigator.clipboard.writeText(`Claude, ПК ${k}: ${m2}`).then(()=>toast("Скопировано — вставь мне в чат"),()=>prompt("Скопируй:",m2));return}
+      fa.disabled=true;fa.innerHTML='<span class="spin"></span>Отдаю Claude…';agSend({act:"start",pc:k,text:m2});return}
     if(!P.length){toast("Сейчас нечего чинить");load();return}
     if(fa.dataset.cpall){navigator.clipboard.writeText(`Claude, ПК ${k}: ${msg}`).then(()=>toast("Скопировано — вставь мне в чат"),()=>prompt("Скопируй:",msg));return}
     fa.disabled=true;fa.innerHTML='<span class="spin"></span>Отдаю Claude…';agSend({act:"start",pc:k,text:msg});return}
