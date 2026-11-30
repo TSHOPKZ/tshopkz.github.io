@@ -776,10 +776,11 @@ function costHTML(o){const c=o.cost;if(!c)return "";
     <h4 style="margin:0;display:inline">💰 Себестоимость</h4> <span style="float:right;font-weight:700;color:${c.low?"#ff5562":"var(--green)"}">чистыми ${c.net>0?"+":""}${m(c.net)} · ${c.npct}%</span>
     <div class="hint" style="margin-top:4px">закуп ${m(c.cost)} · до налогов ${m(c.gross)}${c.unknown?` · <b style="color:#e5a03a">${c.unknown} без цены</b>`:""}${c.guessed?` · <b style="color:#e5a03a">${c.guessed} угадано — проверь</b>`:""} — нажми, чтобы раскрыть</div></summary>
     <div style="margin-top:8px">${c.rows.map(r=>R(`${esc(r.name)}: ${esc(r.val)}${r.src&&r.src!=="база"?`<br><small style="color:${/нет|не нашёл|без НДС|угадал/.test(r.src)?"#e5a03a":"var(--dim)"}">${esc(r.src)}</small>`:""}${r.k&&!/^(Доставка)$/.test(r.name)?`<br><a href="#" data-pcost="${esc(r.k)}" data-pval="${esc(r.val)}" data-poid="${o.id}" style="color:${r.ask?"#e5a03a":"var(--dim)"};font-size:12px">${r.ask?"✏️ Впиши свой закуп":"✏️ закуп другой?"}</a>`:""}`,(r.ask&&r.cost!=null?"≈ ":"")+m(r.cost))).join("")}
-    ${R("Закуп железа",`<b>${m(c.cost)}</b>`,"border-top:1px solid var(--line);margin-top:6px;padding-top:6px")}
-    ${R("Продаём"+(c.kaspi?" (рассрочка)":""),`<b>${m(c.sale)}</b>`)}
+    ${c.qty>1?R(`Закуп 1 ПК`,m(c.unit),"border-top:1px solid var(--line);margin-top:6px;padding-top:6px"):""}
+    ${R(c.qty>1?`Закуп железа × ${c.qty} шт`:"Закуп железа",`<b>${m(c.cost)}</b>`,c.qty>1?"":"border-top:1px solid var(--line);margin-top:6px;padding-top:6px")}
+    ${R("Продаём"+(c.kaspi?" (рассрочка)":"")+(c.qty>1?` ${c.qty} шт`+(c.disc?` (скидка ${c.disc}%)`:""):""),`<b>${m(c.sale)}</b>`)}
     ${c.kaspi?R("Комиссия Kaspi 13,1%","−"+m(c.kaspi)):""}
-    ${R("Сборщику","−"+m(c.asm))}
+    ${R("Сборщику"+(c.qty>1?` × ${c.qty}`:""),"−"+m(c.asm))}
     ${R("<b>Маржа до налогов</b>",`<b>${m(c.gross)} · ${c.pct}%</b>`)}
     ${R("НДС 16% к уплате"+(c.novat?`<br><small style="color:#e5a03a">${m(c.novat)} закупа без НДС — к зачёту не идёт</small>`:""),"−"+m(c.vat))}
     ${R("КПН 10%","−"+m(c.kpn))}
@@ -977,14 +978,15 @@ function side(o){
       <div class="row"><span>${esc(o.client||(o.src==="stock"?"Сборка на витрину":"—"))}</span>${o.phone?`<a class="phone" href="${o.wa||("tel:"+o.phone.replace(/\s/g,""))}" target="_blank" rel="noopener" title="Написать в WhatsApp">💬 ${esc(o.phone)}</a>`:""}</div>
       ${o.dlv&&o.dlv.text?"":`<div class="row"><span class="k">Доставка</span><span>${esc(o.ship)}</span></div>`}
       ${o.pay&&!(o.rcpt&&(o.rcpt.paid||o.rcpt.files&&o.rcpt.files.length))&&!(o.rcpt&&o.rcpt.kind&&/уточнить/i.test(o.pay))?`<div class="row"><span class="k">Оплата</span><span>${esc(o.pay)}</span></div>`:""}
-      ${o.cash?`<div class="row"><span class="k">Сумма</span><span><b>${money(o.cash)}</b>${o.inst?` · рассрочка ${money(o.inst)}`:""}</span></div>`:""}
+      ${o.cash&&o.qty>1?`<div class="row"><span class="k">Сумма</span><span><b>${money(o.cash)}</b> за ${o.qty} шт${o.disc?` · скидка ${o.disc}%`:""}<br><small style="color:var(--dim)">${money(Math.floor(o.cash/o.qty))} за 1 шт</small></span></div>`
+        :o.cash?`<div class="row"><span class="k">Сумма</span><span><b>${money(o.cash)}</b>${o.inst?` · рассрочка ${money(o.inst)}`:""}</span></div>`:""}
       ${o.shipFee?`<div class="row"><span class="k">${o.shipHow==="taxi"?"🚕 InDrive":"🚆 Поезд"}</span><span style="color:#ffc107;font-weight:700">${money(o.shipFee)} — клиент оплатил нам, ${o.shipHow==="taxi"?"водителю":"проводнику"} платишь ты</span></div>`:""}
       ${o.gift?`<div class="row"><span class="k">🎁 Подарок</span><span><b>${esc(o.gift)}</b> — не забыть положить</span></div>`:""}
     </div>
     ${benchTop?benchHTML(o):""}
     ${rcptHTML(o)}
     ${dlvHTML(o)}
-    <div class="blk"><h4>${esc(o.title)}</h4>${siteHTML(o)}${PE[o.id]?"":(parts||'<div class="empty">Состав не указан — нажми «📝 Изменить состав».</div>')}
+    <div class="blk"><h4>${esc(o.title)}${o.qty>1?` · <span style="color:#ffc107">× ${o.qty} шт</span>`:""}</h4>${o.qty>1?`<div class="hint" style="color:#ffc107;margin-bottom:6px">📦 ${o.qty} одинаковых компьютера(ов) — состав ниже на 1 шт, деталей закупать ×${o.qty}</div>`:""}${siteHTML(o)}${PE[o.id]?"":(parts||'<div class="empty">Состав не указан — нажми «📝 Изменить состав».</div>')}
       ${!PE[o.id]&&o.parts.length?`<div class="hint">Нажми на деталь, чтобы отметить «нет на складе» — заказ сам уйдёт в «Ждут железо».</div>`:""}
       ${peHTML(o)}</div>
     ${costHTML(o)}
@@ -1251,7 +1253,7 @@ function asideHTML(c){
       ${o.payCheck?`<div class="cw">⚠️ Квитанция ${esc(o.payCheck.bank||"")} ${money(o.payCheck.sum)} — сверь поступление</div>`:""}
       ${o.rest?`<div class="cw">💰 Аванс ${money(o.prepaid)} · остаток <b>${money(o.rest)}</b> — взять при выдаче / до отправки</div>`:""}
       ${o.gift&&o.stage!=="done"?`<div class="cw">🎁 Подарок: <b>${esc(o.gift)}</b> — положить</div>`:""}
-      <div class="xr"><span>Сумма</span><b class="xsum">${o.cash?money(o.cash):"—"}</b></div>
+      <div class="xr"><span>Сумма</span><b class="xsum">${o.cash?money(o.cash):"—"}${o.qty>1?` за ${o.qty} шт`:""}</b></div>
       ${o.inst?`<div class="xr"><span>В рассрочку</span><b>${money(o.inst)}</b></div>`:""}
       ${o.rcpt&&(o.rcpt.paid||o.rcpt.files&&o.rcpt.files.length)?"":`<div class="xr"><span>Оплата</span><b>${o.rcpt&&o.rcpt.kind?"✅ "+esc(o.rcpt.kind):o.rcpt&&o.rcpt.paid?"✅ оплачено":o.pay&&!/уточнить/i.test(o.pay)?esc(o.pay):'<i>не выбрана</i>'}</b></div>`}
       ${o.ship&&!(o.dlv&&o.dlv.text)?`<div class="xr"><span>Доставка</span><b>${esc(o.ship)}</b></div>`:""}
@@ -1867,7 +1869,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="a10a36f974";
+const APPV="28f4a5f3d8";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
