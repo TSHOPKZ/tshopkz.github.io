@@ -139,7 +139,7 @@ function render(){
     const sup=S.supplier;
     const ew=INIT.esf&&INIT.esf.docs?`<div style="margin-top:6px"><button class="btn" data-a="esflist" style="width:100%;text-align:left">📄 Ждём по ЭСФ: <b>${INIT.esf.left} шт.</b> · ${INIT.esf.docs} док.</button></div>`:"";
     ctx=(sup&&!S.pickSup?`<div class="sel"><span>От кого: <b>${esc(supName(sup))}</b></span><button class="link" data-a="chsup">сменить</button></div>`
-      :`<h4>От кого пришло?</h4><div class="chips"><button class="chip${sup==="@esf"?" on":""}" data-sup="@esf">📄 Сам по ЭСФ</button>${INIT.suppliers.map(s=>`<button class="chip${s===sup?" on":""}" data-sup="${esc(s)}">${esc(s)}</button>`).join("")}<button class="chip" data-a="othersup">✍️ Другой</button></div>`)+ew;
+      :`<h4>От кого пришло?</h4><div class="chips"><button class="chip${sup==="@esf"?" on":""}" data-sup="@esf">📄 Сам по ЭСФ</button><button class="chip${sup==="♻️ Б/у"?" on":""}" data-sup="♻️ Б/у">♻️ Б/у (весь приход)</button>${INIT.suppliers.map(s=>`<button class="chip${s===sup?" on":""}" data-sup="${esc(s)}">${esc(s)}</button>`).join("")}<button class="chip" data-a="othersup">✍️ Другой</button></div>`)+ew;
   }else if(m==="out"||m==="up"){
     const list=INIT.orders.filter(o=>m==="up"?o.up:!o.up),o=ORDER&&ORDER.id===S.order?ORDER:null;
     if(o&&!S.pickOrd){
@@ -280,7 +280,8 @@ function esfListHTML(L){
     +d.lines.map(l=>`<div class="ln"><b class="${l.got>=l.qty?"ok":""}">${l.got}/${l.qty}</b> · ${esc(l.name)}</div>`).join("")+`</div>`).join("")
     +`<div class="muted" style="margin-top:6px">«Закрыть» — всё пришло или ЭСФ не наша: больше не жду и не напоминаю.</div></div>`}
 function curMerge(p){const same=CUR&&p&&CUR.pkey===p.pkey,keep=same?{esf:CUR.esf,src:CUR.src,cost:CUR.cost,esf_ask:CUR.esf_ask,esf_none:CUR.esf_none,sell:CUR.sell}:{};
-  CUR=Object.assign({},p);if(same&&!p.esf&&!p.esf_ask&&!p.esf_none)Object.assign(CUR,keep)}
+  CUR=Object.assign({},p);if(same&&!p.esf&&!p.esf_ask&&!p.esf_none)Object.assign(CUR,keep);
+  if(same&&CUR.src==="used"&&keep.sell&&!CUR.sell)CUR.sell=keep.sell}   // 01.12: «♻️ Б/у (весь приход)» — цена продажи не теряется между пиками
 const curEsf=()=>CUR?{esf:CUR.esf?CUR.esf.id:"",src:CUR.src||"",sell:CUR.src==="used"?(CUR.sell||""):""}:{};
 function reportHTML(r){if(!r.count)return `<div class="rp">${esc(r.msg||"Пересчёт ещё не начат")}</div>`;
   const ln=(a,b)=>`<div class="ln">${a}${b?`<div class="sns2">${b}</div>`:""}</div>`;
@@ -592,7 +593,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="47c491c42a";
+const APPV="9f83533336";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
