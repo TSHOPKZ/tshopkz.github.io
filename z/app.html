@@ -322,6 +322,15 @@ select.f{background:var(--card2);border:1px solid var(--line);border-radius:8px;
 .mm-bg.iv{background:rgba(0,0,0,.92);align-items:center;flex-direction:column;gap:14px}
 .mm-bg.iv img{max-width:96vw;max-height:84vh;object-fit:contain;border-radius:6px}
 .iv-dl{color:#8696a0;font-size:14px}
+/* 30.11: плеер видео теста поверх приложения — под окном вопроса .ask (50), над чатами (30) и карточкой (10) */
+#bvw{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+#bvw .bvb{width:min(960px,100%);max-height:100%;display:flex;flex-direction:column;gap:8px}
+#bvw .bvh{display:flex;align-items:center;gap:8px;color:#fff;font-size:15px}
+#bvw .bvx{margin-left:auto;background:#2a2d36;border:0;color:#fff;border-radius:50%;width:36px;height:36px;font-size:16px;cursor:pointer;flex:none}
+#bvw video{width:100%;max-height:70vh;max-height:calc(100dvh - 200px);background:#000;border-radius:10px}
+#bvw .bvl{color:#e9edef;font-size:14px}#bvw .bvl.dim{color:#8696a0;font-size:13px}
+#bvw .bva{display:flex;gap:8px;flex-wrap:wrap}#bvw .bva .btn{flex:1;min-width:130px;justify-content:center}
+.blk.bpend{border-color:#f2b33d;background:rgba(242,179,61,.08)}
 .chats .chv{position:relative}
 .cdown{position:absolute;right:14px;bottom:150px;width:42px;height:42px;border-radius:50%;border:0;background:#202c33;color:#e9edef;font-size:24px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.4);z-index:3}
 .cdown[hidden]{display:none}
@@ -838,7 +847,7 @@ async function load(){
     D=await r.json();
     if(!CHAT_OPEN)render();else NEED_RENDER=true;      // под открытыми «Чатами» доску не перерисовываем — иначе экран подпрыгивает
     if(!CHATS.length){await loadChats();hashChat();botCount();if(location.hash==="#bot")openBot();else if(["#pcs","#content","#buy"].includes(location.hash))goNav(location.hash.slice(1));else if(location.hash==="#chats")goNav("chats")}
-    {const mo=location.hash.match(/^#order:(\w+)/);if(mo&&!window.__ho){window.__ho=1;const o=D.orders.find(x=>x.id===mo[1]);if(o)side(o)}}   // ссылка из Telegram-темы
+    hashOrder();   // ссылка из Telegram-темы (#order:КОД) и пуш (#КОД, master_push)
     $("#upd").textContent="обновлено "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
   }catch(e){API="";$("#upd").textContent="нет связи — повторю"}
 }
@@ -882,6 +891,7 @@ function cardHTML(o){
   if(o.rest)b.push(`<span class="b yel">💰 остаток ${money(o.rest)}</span>`);
   if(o.gift&&o.stage!=="done"&&o.stage!=="cancel")b.push(`<span class="b yel">🎁 ${esc(o.gift)}</span>`);
   if(o.miss)b.push(`<span class="b red">нет: ${o.miss}</span>`);
+  if((o.bench||[]).some(x=>x.pend))b.push(`<span class="b yel">🎬 видео ждёт тебя</span>`);   // 30.11: посмотреть и отправить клиенту
   if(o.hwBad&&o.hwBad.length&&ACTIVE.includes(o.stage))b.push(`<span class="b red">🚨 железо ≠ заказ</span>`);
   if(o.days>=2&&ACTIVE.includes(o.stage))b.push(`<span class="b yel">${Math.floor(o.days)} дн.</span>`);
   else if(o.days>=1&&ACTIVE.includes(o.stage))b.push(`<span class="b">${Math.floor(o.days)} дн.</span>`);
@@ -940,6 +950,7 @@ function side(o){
     o.note?`<div class="row"><span class="k">💬</span><span>${esc(o.note)}</span></div>`:"",
     o.tradein?`<div class="row"><span class="k">♻️ Трейд-ин</span><span>${esc(o.tradein)}</span></div>`:"",
     tiAiHTML(o.tiAi),tiLapHTML(o.tiLap)].join("");
+  const benchTop=(o.bench||[]).some(b=>b.pend);      // 30.11: видео ждёт решения — блок сразу под клиентом, не внизу
   const acts=[];
   if(o.payCheck){acts.push(`<div class="hint">⚠️ Оплачено по квитанции ${esc(o.payCheck.bank||"")} ${money(o.payCheck.sum)} · ${esc(o.payCheck.when||"")} — сверь поступление в Kaspi Pay</div>`);
     acts.push(`<button class="btn main" data-act="paychk">✅ Поступление есть</button>`,`<button class="btn ghost" data-act="unpaid">↩️ Не пришло</button>`)}
@@ -951,7 +962,7 @@ function side(o){
   if(o.chat)acts.push(`<button class="btn" data-openchat="${o.chat}">💬 Открыть чат с клиентом</button>`);
   if(o.wa)acts.push(`<a class="btn wa" href="${o.wa}" target="_blank" rel="noopener">💬 WhatsApp</a>`);
   if(o.payRemind)acts.push(`<a class="btn" href="${o.payRemind}" target="_blank" rel="noopener">🔔 Напомнить</a>`);
-  if(["ready","shelf","done"].includes(o.stage)&&o.src!=="stock")acts.push(`<button class="btn" data-act="actdoc">📄 Акт и гарантия (PDF)</button>`);
+  // 30.11: «📄 Акт» — своим блоком в карточке (открыть / печать / клиенту), см. actHTML
   if(o.stage!=="pay")acts.push(`<button class="btn" data-act="label">🖨 Напечатать наклейку</button>`);
   if(o.parts.length&&o.stage!=="cancel"&&o.stage!=="pay"&&!o.slink)acts.push(`<button class="btn" data-act="story">📸 Для сторис</button>`);   // после создания — блок «Для сторис» выше, кнопка не нужна
   if(o.client&&o.stage!=="cancel")acts.push(o.cwa?`<a class="btn" href="${o.cwa}" target="_blank" rel="noopener">📤 Ссылка клиенту</a>`:`<button class="btn" data-act="clink">📤 Ссылка клиенту</button>`);
@@ -970,6 +981,7 @@ function side(o){
       ${o.shipFee?`<div class="row"><span class="k">${o.shipHow==="taxi"?"🚕 InDrive":"🚆 Поезд"}</span><span style="color:#ffc107;font-weight:700">${money(o.shipFee)} — клиент оплатил нам, ${o.shipHow==="taxi"?"водителю":"проводнику"} платишь ты</span></div>`:""}
       ${o.gift?`<div class="row"><span class="k">🎁 Подарок</span><span><b>${esc(o.gift)}</b> — не забыть положить</span></div>`:""}
     </div>
+    ${benchTop?benchHTML(o):""}
     ${rcptHTML(o)}
     ${dlvHTML(o)}
     <div class="blk"><h4>${esc(o.title)}</h4>${siteHTML(o)}${PE[o.id]?"":(parts||'<div class="empty">Состав не указан — нажми «📝 Изменить состав».</div>')}
@@ -990,7 +1002,8 @@ function side(o){
     ${o.clink?`<div class="blk"><h4>Страница для клиента</h4><div class="row"><a href="${o.clink}" target="_blank" rel="noopener" style="word-break:break-all">${esc(o.clink)}</a></div><div class="hint">Клиент видит этапы, ход подготовки и тест — без закупа и внутренних заметок.</div></div>`:""}
     ${o.passport?`<div class="blk"><h4>Паспорт компьютера</h4><a class="btn" href="${pdfUrl(o.id)}" target="_blank" rel="noopener">📄 Открыть паспорт (PDF)</a>
       <div class="hint">${o.hot?"🔥 Перегрев — клиенту этот паспорт НЕ показывается и в WhatsApp не уходит, пока не допроверишь.":o.passOverall==="OK"?"✅ Чистый — клиент видит его в кабинете, когда ПК «Готов к выдаче».":"⚠️ Тест с замечаниями — клиенту этот паспорт НЕ показывается. Исправь и прогони тест заново — новый паспорт заменит этот."}</div></div>`:""}
-    ${hotHTML(o)}${benchHTML(o)}
+    ${actHTML(o)}
+    ${hotHTML(o)}${benchTop?"":benchHTML(o)}
     ${wipeHTML(o)}
     ${flashHTML(o)}
     ${hwHTML(o)}
@@ -1054,9 +1067,54 @@ function ask(q,d,ok){return new Promise(res=>{const w=document.createElement("di
   document.body.appendChild(w);setTimeout(()=>{const b=w.querySelector("[data-y]");b.disabled=true;setTimeout(()=>b.disabled=false,400)},0)})}
 // 28.11 (CQE4): перегрев по паспорту — hot_check на сервере; ролики теста — смотреть и отправить отсюда, не только из Telegram
 function hotHTML(o){if(!o.hot)return"";return `<div class="blk" style="border-color:#e53946;background:rgba(229,57,70,.12)"><h4 style="color:#ff5562">🔥 Перегрев под нагрузкой</h4><div class="row"><span>${esc(o.hot)}</span></div><div class="hint">В «Выдать» сам не ставлю, паспорт клиенту не показываю, ПК не чищу. Проверь кулер (плёнка, прижим, паста) и вентиляторы корпуса, потом «🔁 Допроверить» в «🖥 ПК в работе» — остынет, заказ сам встанет в «Выдать».</div></div>`}
-function benchHTML(o){const L=o.bench||[];if(!L.length)return"";
-  return `<div class="blk"><h4>🎬 Видео теста</h4>${L.map(b=>`<div class="row" style="display:block"><div>${esc(b.scene||"Игровой тест")} · ${esc(b.line)}</div><div class="hint" style="margin:2px 0 6px">${esc(b.at)}${b.sent?" · ✅ клиенту отправлено "+esc(b.sent):b.skip?" · 🚫 клиенту не отправляли":" · клиенту ещё не отправлено"}</div><div style="display:flex;gap:8px;flex-wrap:wrap">${b.url?`<a class="btn" href="${esc(b.url)}" target="_blank" rel="noopener">▶️ Смотреть</a>`:`<span class="hint">файл на сервере уже удалён (лежит 30 дней)</span>`}${!b.sent&&b.url?`<button class="btn ghost" data-act="benchsend" data-bid="${esc(b.id)}">📤 Отправить клиенту</button>`:""}</div></div>`).join("")}<div class="hint">Ролик лежит на сервере 30 дней. Копия навсегда — на рабочем ПК: C:\\TSHOP_NET\\Upload\\&lt;имя ПК&gt;_cs2_bench_tshop.mp4, и в Telegram «TSHOP Отчёты».</div></div>`}
+// 30.11 (Алмаз: «в Телеге смотреть неудобно, искать запаришься — открыл в заказе, посмотрел, нажал «Отправить клиенту»):
+// «▶️ Смотреть» — плеер поверх приложения (benchView), там же «📤 Отправить» / «🚫 Не отправлять»
+const benchSt=b=>b.sent?"✅ клиенту отправлено "+esc(b.sent):b.skip?"🚫 клиенту не отправляли":b.shelf?"ПК на витрине — ждёт твоего «Одобрить»":"⏳ ждёт тебя — клиенту ещё не отправлено";
+const benchSendTxt=b=>b.shelf?"✅ Одобрить":b.skip?"📤 Всё-таки отправить":"📤 Отправить клиенту";
+function benchHTML(o){const L=o.bench||[];if(!L.length)return"";const pend=L.some(b=>b.pend);
+  return `<div class="blk${pend?" bpend":""}"><h4>🎬 Видео теста${pend?" — посмотри и отправь клиенту":""}</h4>${L.map(b=>`<div class="row" style="display:block"><div>${esc(b.scene||"Игровой тест")} · ${esc(b.line)}</div><div class="hint" style="margin:2px 0 6px">${esc(b.at)} · ${benchSt(b)}</div><div style="display:flex;gap:8px;flex-wrap:wrap">${b.has?`<button class="btn${b.pend?" main":""}" data-bvopen="${esc(o.id)}|${esc(b.id)}">▶️ Смотреть${b.pend?" и отправить":""}</button>`:`<span class="hint">файл на сервере уже удалён (лежит 30 дней)</span>`}${b.has&&!b.sent?`<button class="btn ghost" data-act="benchsend" data-bid="${esc(b.id)}">${benchSendTxt(b)}</button>`:""}</div></div>`).join("")}<div class="hint">Ролик лежит на сервере 30 дней. Копия навсегда — на рабочем ПК: C:\\TSHOP_NET\\Upload\\&lt;имя ПК&gt;_cs2_bench_tshop.mp4, и в Telegram «TSHOP Отчёты».</div></div>`}
+// 30.11 (Алмаз: «акт тоже в заказ, чтобы мог отправлять по кнопке или распечатывать»): PDF делает личный бот за 10–20 с
+function actUrl(u){return API+u+"?d="+encodeURIComponent(DEV)}
+function actHTML(o){const a=o.act;if(!a||!a.can)return"";
+  const st=[];
+  if(a.pend)st.push("⏳ готовлю — 10–20 секунд");else if(a.fail)st.push("⚠️ не получился: "+esc(a.fail));else if(a.at)st.push("сделан "+esc(a.at));else st.push("ещё не сделан");
+  if(a.print)st.push(a.print.ok?"🖨 на принтере "+esc(a.print.at):"⚠️ принтер: "+esc(a.print.err));
+  if(a.sent)st.push(a.sent.ok?"📤 клиенту "+esc(a.sent.at)+(a.sent.msg&&a.sent.msg!=="отправлено"?" · "+esc(a.sent.msg):""):"⚠️ клиенту не ушло: "+esc(a.sent.msg));
+  return `<div class="blk"><h4>📄 Акт и гарантийный талон</h4>
+    <div class="hint">${a.pickup?"Самовывоз — печатается 2 листа: один клиенту, второй с его подписью тебе.":"Доставка — 1 лист в коробку, подпись клиента не нужна."}</div>
+    <div class="hint" style="margin-top:4px">${st.join(" · ")}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      ${a.url?`<a class="btn" href="${actUrl(a.url)}" target="_blank" rel="noopener">👁 Открыть</a>`:""}
+      <button class="btn" data-act="actprint">🖨 Печать</button>
+      ${a.client?`<button class="btn" data-act="actsend">📤 Клиенту</button>`:""}
+      <button class="btn ghost" data-act="actdoc">${a.url?"🔄 Обновить":"📄 Сделать акт"}</button></div>
+    <div class="hint" style="margin-top:6px">«🖨 Печать» — на принтер мастерской. «📤 Клиенту» — электронная копия с печатью и подписью в его WhatsApp${a.eurl?` (<a href="${actUrl(a.eurl)}" target="_blank" rel="noopener">какая она</a>)`:""}.${a.miss?` В копии пока нет: ${esc(a.miss)} — пришли фото на белом листе в личный бот с подписью «${esc(a.miss.split(" и ")[0])}».`:""}</div></div>`}
+// Плеер ролика поверх всего (не внутри карточки — та перерисовывается при обновлении и сбивала бы видео)
+function benchSrc(bid){return API+"/api/bench/"+encodeURIComponent(bid)+".mp4?d="+encodeURIComponent(DEV)}
+function closeBench(){const w=$("#bvw");if(!w)return;const v=w.querySelector("video");if(v)try{v.pause();v.removeAttribute("src");v.load()}catch(_){}w.remove()}
+function benchView(oid,bid){const o=(D.orders||[]).find(x=>x.id===oid);const b=o&&(o.bench||[]).find(x=>x.id===bid);if(!b){toast("Видео не найдено");return}
+  closeBench();const w=document.createElement("div");w.id="bvw";w.dataset.oid=oid;w.dataset.bid=bid;
+  w.innerHTML=`<div class="bvb"><div class="bvh"><b>🎬 ${esc(o.client||"Витрина")} · ${esc(o.id)}</b><button class="bvx" data-bv="x" title="Закрыть (Esc)">✕</button></div>
+    <video src="${benchSrc(bid)}" controls playsinline autoplay preload="auto"></video>
+    <div class="bvl">${esc(b.scene||"Игровой тест")} · ${esc(b.line)}</div><div class="bvl dim">${benchSt(b)}</div>
+    <div class="bva">${!b.sent?`<button class="btn main" data-bv="send">${benchSendTxt(b)}</button>`:""}${!b.sent&&!b.skip?`<button class="btn ghost" data-bv="skip">🚫 Не отправлять</button>`:""}<button class="btn ghost" data-bv="x">Закрыть</button></div></div>`;
+  document.body.appendChild(w);navPush("bench")}
+document.addEventListener("click",async e=>{
+  const bo=e.target.closest&&e.target.closest("[data-bvopen]");
+  if(bo){e.stopPropagation();e.preventDefault();const [oid,bid]=bo.dataset.bvopen.split("|");benchView(oid,bid);return}
+  const bv=e.target.closest&&e.target.closest("#bvw [data-bv]");const w=$("#bvw");
+  if(!w)return;
+  // клик по самому видео не трогаем — иначе перестанут работать кнопки плеера (пауза, перемотка)
+  if(!bv){if(e.target===w){e.stopPropagation();benchBack()}return}
+  e.stopPropagation();const k=bv.dataset.bv,oid=w.dataset.oid,bid=w.dataset.bid;
+  if(k==="x"){benchBack();return}
+  if(await doAct({id:oid,act:k==="send"?"benchsend":"benchskip",bid}))benchBack();
+},true);
+// закрыть плеер: шаг «bench» в истории снимает popstate (закроет плеер и больше ничего), иначе — сразу
+function benchBack(){if(history.state&&history.state.v==="bench")history.back();else closeBench()}
 const ASK={
+  benchskip:o=>["Не отправлять это видео?",`${esc(o.client||o.id)}: ни клиенту, ни в контент не уйдёт. Передумаешь — кнопка «📤 Всё-таки отправить» в заказе.`,"🚫 Не отправлять"],
+  actsend:o=>["Отправить акт клиенту?",`${esc(o.client||o.id)}: PDF с печатью и подписью уйдёт ему в WhatsApp. Не писал больше суток — уйдёт, когда ответит.`,"📤 Отправить"],
   benchsend:o=>["Отправить видео теста клиенту?",`${esc(o.client||o.id)}: ролик уйдёт клиенту в WhatsApp и контент-менеджеру (если такая связка ещё не выходила).`,"📤 Отправить"],
   next:o=>(o.rest&&o.stage==="ready")?[`⚠️ Остаток ${money(o.rest)} не получен!`,`Аванс ${money(o.prepaid)}. Сначала возьми остаток и нажми «💰 Остаток получен». Всё равно «${esc(o.next)}»?`,"Да, всё равно"]:[`${esc(o.next)}?`,`Заказ ${o.id} перейдёт на следующий этап.`],
   restpaid:o=>["Остаток получен?",`${money(o.rest)} — заказ будет оплачен полностью.`,"Да, получил"],
@@ -1080,13 +1138,14 @@ async function doAct(body,confirmText){
   try{
     const r=await fetch(await apiBase()+"/api/act",{method:"POST",headers:H({"Content-Type":"text/plain"}),body:JSON.stringify(body)});
     const j=await r.json();
-    if(!r.ok){toast("⚠️ "+(j.error||"ошибка"));return}
+    if(!r.ok){toast("⚠️ "+(j.error||"ошибка"));return false}
     const i=D.orders.findIndex(o=>o.id===j.order.id);
     if(i>=0)D.orders[i]=j.order;
     if(CHAT_OPEN)NEED_RENDER=true;else render();if(SEL===j.order.id)side(j.order);   // сразу перекладываем карточку в новую колонку
     if(CHAT_OPEN){try{loadChats()}catch(_){}}
     if(CHAT_OPEN&&CHAT)refreshChat();             // открыт чат — плашка заказа и правая колонка меняются сразу (23.11)
-    toast(body.act==="actdoc"?"📄 Акт придёт в личный бот через 10–20 секунд":body.act==="label"?"🖨 Наклейка отправлена на принтер":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
+    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?"📤 Видео уходит клиенту":body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🖨 Наклейка отправлена на принтер":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
+    return true
   }catch(e){toast("⚠️ нет связи")}
   finally{BUSY=false;if(btn)btn.classList.remove("busy");await load()}
 }
@@ -1107,7 +1166,7 @@ document.addEventListener("click",e=>{
     const act=a.dataset.act;
     if(act==="sellform"){$("#sell").innerHTML=`<div class="blk"><h4>Покупатель</h4><input class="f" id="sc" placeholder="Имя"><input class="f" id="sp" placeholder="Телефон 8 7xx xxx xx xx" inputmode="tel"><button class="btn main" style="margin-top:10px;width:100%" data-act="sell">Сохранить — ждёт оплату</button></div>`;$("#sc").focus();return}
     if(act==="sell"){doAct({id:SEL,act,client:$("#sc").value,phone:$("#sp").value});return}
-    if(act==="benchsend"){doAct({id:SEL,act,bid:a.dataset.bid});return}
+    if(act==="benchsend"||act==="benchskip"){doAct({id:SEL,act,bid:a.dataset.bid});return}
     if(act==="depform"){const v=prompt("Сколько пришло (аванс), ₸? Остаток запишу в заказ — напомню при выдаче.");
       const n=parseInt(String(v||"").replace(/\D/g,""),10);if(!(n>0))return;
       /* 29.11 (PLYV): аванс рассрочкой Kaspi — остаток считаем с учётом комиссии */
@@ -1174,6 +1233,11 @@ function rcptHTML(o,mini){const r=o&&o.rcpt;if(!r||!(r.paid||r.files&&r.files.le
   return mini?`<div class="xw rc"><div class="xsub">🧾 ${r.paid?"Оплачено":"Чек"}</div>${body}</div>`:`<div class="blk rc"><h4>🧾 ${r.paid?"Оплачено":"Чек оплаты"}</h4>${body}</div>`}
 function siteHTML(o){const s=o&&o.site;if(!s||!s.num)return "";        // фото сборки и ссылка на сайт с заменами клиента
   return `<a class="sitec" href="${esc(s.url)}" target="_blank" rel="noopener"><img src="${esc(s.photo)}" loading="lazy" alt="" onerror="this.remove()"><span>№${s.num} на сайте${s.changed?" · с заменами клиента":""} ↗</span></a>`}
+// 30.11 (Алмаз: «видео и акт — в чат с клиентом и в заказ, чтобы по кнопке»): правая колонка «Чатов» на компьютере
+function asideDocs(o){const L=(o.bench||[]).filter(b=>b.has),b=L.find(x=>x.pend)||L[L.length-1],a=o.act||{};let h="";
+  if(b)h+=`<div class="xw"${b.pend?' style="color:#ffc107;font-weight:700"':""}>🎬 Видео теста: ${b.pend?"ждёт тебя":b.sent?"клиенту отправлено":b.skip?"не отправляли":"есть"}<br><button class="qbtn" data-bvopen="${esc(o.id)}|${esc(b.id)}" style="margin-top:6px">▶️ Смотреть${b.pend?" и отправить":""}</button></div>`;
+  if(a.can)h+=`<div class="xbs">${a.url?`<a class="xbtn" href="${actUrl(a.url)}" target="_blank" rel="noopener">📄 Акт</a>`:""}<button class="xbtn" data-act="actprint">🖨 Печать акта</button>${a.client?`<button class="xbtn" data-act="actsend">📤 Акт клиенту</button>`:""}</div>${a.pend?'<div class="xw">⏳ акт готовлю…</div>':a.sent&&a.sent.ok?`<div class="xw">📤 акт клиенту ${esc(a.sent.at)}</div>`:""}`;
+  return h}
 function asideHTML(c){
   const os=(c.orders||[]).map(x=>D.orders.find(o=>o.id===x.id)||x).filter((o,i)=>ACTIVE.includes(o.stage)||i===0).slice(0,2);
   const ph=c.src==="wa"?String(c.id).slice(-11):"";
@@ -1196,6 +1260,7 @@ function asideHTML(c){
       ${o.dlv&&o.dlv.text?`<div class="xw">🚚 ${esc(o.dlv.text).replace(/\n/g,"<br>")}<br><button class="qbtn" data-dlvcopy="${esc(o.id)}" style="margin-top:6px">📋 Для водителя</button></div>`:""}
       ${parts?`<div class="xsub">${esc(o.title||"Состав")}</div>${siteHTML(o)}<div class="xps">${parts}</div>`:`<div class="xt">${esc(o.title||"")}</div>`}
       ${full?costHTML(o):""}
+      ${full?asideDocs(o):""}
       ${wish.length?`<div class="xw">${wish.map(esc).join("<br>")}</div>`:""}
       ${(o.addons||[]).length?`<div class="xw">➕ ${o.addons.map(x=>esc(x.name)+" "+money(x.price)+(x.paid?" ✅":" ⏳")).join("<br>➕ ")}</div>`:""}
       ${o.rest&&full?`<div class="xbs"><button class="qbtn" data-act="restpaid">💰 Остаток получен</button></div>`:""}
@@ -1274,7 +1339,7 @@ async function openChat(id,keep){
   try{const r=await fetch(await apiBase()+"/api/chat/"+id,{cache:"no-store",headers:H()});if(!r.ok){if(!keep)toast("⚠️ не открылось");return}
     if(keep&&CHAT!==id)return;            // пока грузилось, вышел из чата — не открываем обратно
     const j=await r.json();PEND=PEND.filter(p=>p.chat!==id||!pendMatch(p,j.msgs));const pend=PEND.filter(p=>p.chat===id);
-    const sig=JSON.stringify([(j.chat.orders||[]).map(o=>[o.id,o.stage,o.pay,o.rest,o.cash]),j.msgs.length,j.chat.human,(j.msgs[j.msgs.length-1]||{}).t,j.chat.dossier,j.chat.card,j.msgs.map(m=>m.st||"").join(""),pend.map(p=>p.id+p.st)]);
+    const sig=JSON.stringify([(j.chat.orders||[]).map(o=>{const f=(D.orders||[]).find(x=>x.id===o.id)||{};return [o.id,o.stage,o.pay,o.rest,o.cash,f.bench,f.act]}),j.msgs.length,j.chat.human,(j.msgs[j.msgs.length-1]||{}).t,j.chat.dossier,j.chat.card,j.msgs.map(m=>m.st||"").join(""),pend.map(p=>p.id+p.st)]);
     if(keep&&document.activeElement&&document.activeElement.id==="cnote")return;   // пишет заметку — не перерисовываем
     if(keep&&REC)return;                                                            // идёт запись голосового
     if(keep&&[...document.querySelectorAll("#cmsgs audio,#cmsgs video")].some(a=>!a.paused))return;   // слушает голосовое
@@ -1310,7 +1375,7 @@ async function openChat(id,keep){
       ${ph?`<a class="btn wa" style="padding:7px 10px" href="tel:${ph}">📞</a>`:""}</div>
       <div class="ch-info">
       ${(c.orders||[]).filter((o,i)=>ACTIVE.includes(o.stage)||i===0).slice(0,2).map(o=>{const w=[o.payCheck?"⚠️ проверить оплату":"",o.miss?"нет деталей: "+o.miss:""].filter(Boolean).join(" · ");
-        return `<button class="ch-ord ${stageCls(o.stage)}" data-openorder="${o.id}"><span class="oi">${o.emoji} <b>${o.id}</b> · ${esc(o.stageName)}${o.cash&&o.stage!=="done"?" · "+money(o.cash):""}${o.pay?" · "+esc(o.pay):""}</span><span class="ot">${esc(o.title)}</span>${w?`<span class="cw">${esc(w)}</span>`:""}${o.rest&&o.stage!=="pay"?`<span class="cw" style="color:#ff6b6b">💰 Остаток ${money(o.rest)} не оплачен — взять при выдаче</span>`:""}${o.gift&&o.stage!=="done"&&o.stage!=="cancel"?`<span class="cw">🎁 Подарок: ${esc(o.gift)}</span>`:""}</button>`}).join("")}
+        return `<button class="ch-ord ${stageCls(o.stage)}" data-openorder="${o.id}"><span class="oi">${o.emoji} <b>${o.id}</b> · ${esc(o.stageName)}${o.cash&&o.stage!=="done"?" · "+money(o.cash):""}${o.pay?" · "+esc(o.pay):""}</span><span class="ot">${esc(o.title)}</span>${w?`<span class="cw">${esc(w)}</span>`:""}${o.rest&&o.stage!=="pay"?`<span class="cw" style="color:#ff6b6b">💰 Остаток ${money(o.rest)} не оплачен — взять при выдаче</span>`:""}${o.gift&&o.stage!=="done"&&o.stage!=="cancel"?`<span class="cw">🎁 Подарок: ${esc(o.gift)}</span>`:""}${((D.orders||[]).find(x=>x.id===o.id)||o).bench&&((D.orders||[]).find(x=>x.id===o.id)||o).bench.some(b=>b.pend)?`<span class="cw" style="color:#ffc107">🎬 Видео теста ждёт — нажми, посмотри и отправь</span>`:""}</button>`}).join("")}
       ${c.dossier?`<div class="ch-brief">${esc((dossierLite(c.dossier).split(/(?<=[.!?])\s|\n/)[0]||"").slice(0,140))}</div>`:""}
       <div class="ch-ai"><button data-ch="sum">⚡ О чём речь</button><button data-ch="dz">📋 Досье${c.note?" · 📝":""}</button></div>
       ${AISUM[c.id]?`<div class="ai-card">${esc(AISUM[c.id])}<button class="x2" data-ch="sumx">✕</button></div>`:""}</div>
@@ -1403,6 +1468,7 @@ window.addEventListener("message",e=>{if(e.origin!==location.origin||!e.data)ret
   if(e.data.bot==="chat"){closeBot();location.hash="#chat:"+e.data.id;if(typeof hashChat==="function")hashChat();return}
   if(e.data.pcs==="order"){closePcs();const o=(D.orders||[]).find(x=>x.id===e.data.id);if(o)side(o);else toast("Заказ "+e.data.id+" не в списке активных")}});
 window.addEventListener("popstate",()=>{
+  if($("#bvw")){closeBench();return}          // 30.11: плеер видео теста — закрываем только его
   if($("#pcsw")){closePcs();return}
   if($("#botw")){closeBot();return}
   if(document.querySelector(".tabw")){closeTabs();return}
@@ -1765,6 +1831,10 @@ document.addEventListener("dragover",e=>{const v=$("#chv");if(CHAT&&v&&v.contain
 document.addEventListener("dragleave",e=>{const v=$("#chv");if(v&&!v.contains(e.relatedTarget))v.classList.remove("chdrop")});
 document.addEventListener("drop",e=>{const v=$("#chv");if(!CHAT||!v||!v.contains(e.target))return;e.preventDefault();v.classList.remove("chdrop");
   const fs=[...(e.dataTransfer&&e.dataTransfer.files||[])];if(fs.length)chatFiles(fs)});
+// 30.11: пуш «🎬 Видео теста» открывает сразу заказ — #order:КОД; master_push с oid даёт #КОД (раньше заказ так не открывался)
+function hashOrder(){const mo=location.hash.match(/^#(?:order:)?([A-Z0-9]{4,8})$/);if(!mo||window.__ho===location.hash||!D.orders)return;
+  const o=D.orders.find(x=>x.id===mo[1]);if(o){window.__ho=location.hash;if(CHAT_OPEN)closeChats();side(o)}}
+window.addEventListener("hashchange",()=>{if(!/^#(?:order:)?[A-Z0-9]{4,8}$/.test(location.hash))window.__ho="";hashOrder()});
 function hashChat(){const m=location.hash.match(/^#chat:(-?\d+)/);if(m)openChat(m[1])}
 window.addEventListener("hashchange",hashChat);
 setInterval(()=>{if(READY&&!document.hidden){liveStart();if(!SSE_OK)loadChats()}},5000);
@@ -1786,7 +1856,7 @@ document.addEventListener("pointerdown",e=>{const b=e.target.closest('[data-ch="
   if(history.state&&history.state.v==="chat"){history.back();return}
   $("#chats").classList.remove("showchat");document.body.classList.remove("inchat");CHAT=null;CHAT_SIG="";SHELL_SIG="";REPLY=null;try{document.activeElement&&document.activeElement.blur()}catch(_){}renderChats();loadChats()},{passive:false});   // открытый чат — почти мгновенно
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&READY){liveReset();loadChats();if(CHAT_OPEN&&CHAT)openChat(CHAT,true)}});
-document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(document.querySelector(".mm-bg")){closeMenus();return}
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if($("#bvw")){benchBack();return}if(document.querySelector(".mm-bg")){closeMenus();return}
   if(SEL||document.body.classList.contains("sideopen")){closeSide();return}
   if(WIDE()&&CHAT_OPEN&&CHAT&&$("#chats").classList.contains("showchat")){const t=$("#ctext");if(t&&t.value.trim())return;
     if(history.state&&history.state.v==="chat")history.back();else backToList();return}
@@ -1797,7 +1867,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="f83b7f5875";
+const APPV="a10a36f974";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
