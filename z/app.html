@@ -1119,7 +1119,7 @@ const ASK={
   benchskip:o=>["Не отправлять это видео?",`${esc(o.client||o.id)}: ни клиенту, ни в контент не уйдёт. Передумаешь — кнопка «📤 Всё-таки отправить» в заказе.`,"🚫 Не отправлять"],
   actsend:o=>["Отправить акт клиенту?",`${esc(o.client||o.id)}: PDF с печатью и подписью уйдёт ему в WhatsApp. Не писал больше суток — уйдёт, когда ответит.`,"📤 Отправить"],
   benchsend:o=>["Отправить видео теста клиенту?",`${esc(o.client||o.id)}: ролик уйдёт клиенту в WhatsApp и контент-менеджеру (если такая связка ещё не выходила).`,"📤 Отправить"],
-  next:o=>(o.rest&&o.stage==="ready")?[`⚠️ Остаток ${money(o.rest)} не получен!`,`Аванс ${money(o.prepaid)}. Сначала возьми остаток и нажми «💰 Остаток получен». Всё равно «${esc(o.next)}»?`,"Да, всё равно"]:[`${esc(o.next)}?`,`Заказ ${o.id} перейдёт на следующий этап.`],
+  next:o=>[`${esc(o.next)}?`,`Заказ ${o.id} перейдёт на следующий этап.`],
   restpaid:o=>["Остаток получен?",`${money(o.rest)} — заказ будет оплачен полностью.`,"Да, получил"],
   back:o=>["Вернуть на шаг назад?",`Заказ ${o.id}: этап «${esc(o.stageName)}» откатится назад.`],
   paid:o=>["Оплата пришла?",`Заказ ${o.id} уйдёт в работу${o.cash?" · "+money(o.cash):""}. Проверь чек в Kaspi.`,"Да, оплачено"],
@@ -1136,7 +1136,11 @@ async function doAct(body,confirmText){
   const o=D.orders.find(x=>x.id===body.id);
   if(body.act==="miss"&&o){const p=o.parts.find(x=>x.n===body.n);
     if(p&&!(await ask(p.miss?"Деталь есть на складе?":"Нет на складе?",`${esc(p.name)}: ${esc(p.val)}`,p.miss?"Да, есть":"Да, нет")))return}
-  else if(ASK[body.act]&&o){const [q,d,ok]=ASK[body.act](o);if(!(await ask(q,d,ok)))return}
+  else if(body.act==="next"&&o&&o.rest&&o.stage==="ready"){   // 01.12: с долгом «Выдан» не ставится (сервер тоже не даст)
+    if(await ask(`⛔ Остаток ${money(o.rest)} не получен`,`Аванс ${money(o.prepaid)}. «Выдан» — только после остатка. Взял деньги (наличными, Kaspi, пришёл чек)?`,"💰 Да, остаток получен"))
+      return doAct({act:"restpaid",id:o.id,noask:1});
+    return}
+  else if(ASK[body.act]&&o&&!body.noask){const [q,d,ok]=ASK[body.act](o);if(!(await ask(q,d,ok)))return}
   BUSY=true;const btn=LASTBTN;if(btn)btn.classList.add("busy");   // нажатая кнопка сразу тускнеет — видно, что нажалось
   try{
     const r=await fetch(await apiBase()+"/api/act",{method:"POST",headers:H({"Content-Type":"text/plain"}),body:JSON.stringify(body)});
@@ -1875,7 +1879,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="dd7bb18a3f";
+const APPV="6a4c7f8631";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
