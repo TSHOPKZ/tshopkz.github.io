@@ -139,7 +139,7 @@ function render(){
     const sup=S.supplier;
     const ew=INIT.esf&&INIT.esf.docs?`<div style="margin-top:6px"><button class="btn" data-a="esflist" style="width:100%;text-align:left">📄 Ждём по ЭСФ: <b>${INIT.esf.left} шт.</b> · ${INIT.esf.docs} док.</button></div>`:"";
     ctx=(sup&&!S.pickSup?`<div class="sel"><span>От кого: <b>${esc(supName(sup))}</b></span><button class="link" data-a="chsup">сменить</button></div>`
-      :`<h4>От кого пришло?</h4><div class="chips"><button class="chip${sup==="@esf"?" on":""}" data-sup="@esf">📄 Сам по ЭСФ</button><button class="chip${sup==="♻️ Б/у"?" on":""}" data-sup="♻️ Б/у">♻️ Б/у (весь приход)</button>${INIT.suppliers.map(s=>`<button class="chip${s===sup?" on":""}" data-sup="${esc(s)}">${esc(s)}</button>`).join("")}<button class="chip" data-a="othersup">✍️ Другой</button></div>`)+ew;
+      :`<h4>От кого пришло?</h4><div class="chips"><button class="chip${sup==="@esf"?" on":""}" data-sup="@esf">📄 Сам по ЭСФ</button><button class="chip${sup==="♻️ Б/у"?" on":""}" data-sup="♻️ Б/у">♻️ Б/у (весь приход)</button><button class="chip${sup==="📦 Без документов"?" on":""}" data-sup="📦 Без документов">📦 Без документов (весь приход)</button>${INIT.suppliers.map(s=>`<button class="chip${s===sup?" on":""}" data-sup="${esc(s)}">${esc(s)}</button>`).join("")}<button class="chip" data-a="othersup">✍️ Другой</button></div>`)+ew;
   }else if(m==="out"||m==="up"){
     const list=INIT.orders.filter(o=>m==="up"?o.up:!o.up),o=ORDER&&ORDER.id===S.order?ORDER:null;
     if(o&&!S.pickOrd){
@@ -593,7 +593,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="9f83533336";
+const APPV="2b4ffae9b9";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
