@@ -7,7 +7,11 @@
 header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 header b{font-size:18px}header .sum{color:#c9c6bf;font-size:15px}header .sum i{font-style:normal;font-weight:700;color:var(--tx)}header .sum .r{color:#ff8c8a}
 header a.back{font-size:15px;padding:6px 12px;border:1px solid var(--line);border-radius:9px;color:var(--tx);text-decoration:none}
-main{padding:16px;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+main{padding:16px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));align-items:start}
+/* 30.11 (Алмаз: «всё не влазит в один столбик»): один-два ПК — карточка на всю ширину, внутри две колонки: слева этапы, справа что дальше / ролики / кнопки */
+.c{container-type:inline-size}.cb{display:flex;flex-direction:column}
+@container (min-width:860px){.cb{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"l t" "l b";grid-template-rows:auto 1fr;column-gap:22px;align-items:start}.cl{grid-area:l}.ct{grid-area:t}.cbt{grid-area:b}}
+details.okd>summary{list-style:none}details.okd>summary::-webkit-details-marker{display:none}.okd .sr .nm{color:#8fd6a0}.okd .sr .rt b{color:#9cc8ff;font-weight:400;text-decoration:underline}
 @media(max-width:600px){main{grid-template-columns:1fr;padding:10px}}
 .c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;border-left:5px solid var(--blue)}
 .c.ok{border-left-color:var(--ok)}.c.bad{border-left-color:var(--bad)}.c.warn{border-left-color:var(--warn)}.c.off{opacity:.55;border-left-color:#555}
@@ -389,15 +393,15 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   <div class="bar"><i style="width:${Math.max(2,Math.min(100,p.pct||0))}%"></i></div>
   <div class="eta">${p.pct||0}%${p.eta&&!p.fin?` · готов примерно к ${esc(p.eta)}`:""}${nx&&!p.fin?` · дальше: ${esc(nx[0])}`:""}</div>
   ${now&&!rb?`<div class="now">▶ ${esc(now)}</div>`:""}
-  ${nextHTML(p,wst)}
-  ${benchPc(p)}
-  ${itemsHTML(p,now,rb)||(st?`<ul class="st">${st}</ul>`:"")}
-  ${(p.items||[]).length?"":pr(bad,"")+pr(w,"w")}
-  ${cmdsHTML(p)}
+  <div class="cb"><div class="ct">${nextHTML(p,wst)}
+  ${benchPc(p)}</div>
+  <div class="cl">${itemsHTML(p,now,rb)||(st?`<ul class="st">${st}</ul>`:"")}
+  ${(p.items||[]).length?"":pr(bad,"")+pr(w,"w")}</div>
+  <div class="cbt">${cmdsHTML(p)}
   ${prepAgent(p,wst)}
   ${wst==="wiped"?`<div class="need" style="background:#173222;color:#8fd6a0">✅ Почищен — всё наше удалено, можно отдавать${p.order?". Не забудь нажать «Выдан» в заказе":""}</div>`:wst==="wipestart"?wipeFlow(p,2,W.t||wq):wst==="wsent"?wipeFlow(p,1,wq):wst==="wipefail"?`<div class="pr"><b>Уборка не прошла</b> — ${esc(W.n||"")}</div>`:""}
   ${p.off||wst==="wipestart"||wst==="wiped"||wst==="wsent"?"":actsHTML(p)}
-  ${p.text?`<details><summary>Подробно</summary><pre>${esc(txt(p.text))}</pre></details>`:""}</div>`}
+  ${p.text?`<details><summary>Подробно</summary><pre>${esc(txt(p.text))}</pre></details>`:""}</div></div></div>`}
 
 // 30.11 (Алмаз 00:48: «как только установили винду — всё через окно мастерской, любой вопрос решать»): мини-чат Claude и у ПК
 // в подготовке. Свёрнут, пока задачи нет; задача идёт / Claude спрашивает / свежий отчёт — открыт сам. Замечания ⚠️/❌ сервер
@@ -467,7 +471,7 @@ function runInfo(title,startT,test,hint){const el=Math.max(0,(nowS()-(startT||no
 function testGroup(p,state,item){let r=testRows(p),tpl=false;
   if(!r.length&&(NORMS.test_tpl||[]).length){r=NORMS.test_tpl.map(t=>({t,s:"WAIT",m:0,n:""}));tpl=true}
   const tot=r.reduce((a,x)=>a+normMin(x.t,1),0)||normMin("Стресс-тест");
-  let doneM=0;const sub=r.map(x=>{const k=nk(x.t),m=normMin(x.t,1);
+  let doneM=0;const okR=[];const sub=r.map(x=>{const k=nk(x.t),m=normMin(x.t,1);
     const fz=(p.fast||{})[k];   // 26.11: этап прошёл подозрительно быстро (pc_live._timing)
     if(fz&&(x.s==="OK"||x.s==="WARN")){doneM+=m;return bar("s-wa","⚡",x.t,100,`за ${fm(fz[0])} из ${fz[1]} мин`,`<small class="sn">Слишком быстро — ПК повторяет этот этап сам${x.n?" · "+esc(x.n):""}</small>`)}
     const fx=()=>p.fin?`<small class="sn">${rtBtn(p,x.t)}${helpBtn(p,x.t)}<button class="cp" data-cp="${esc(p.pc)}|${esc(x.t)}">📋 Для Claude</button></small>`:"";
@@ -476,11 +480,13 @@ function testGroup(p,state,item){let r=testRows(p),tpl=false;
     const gw=(p.gw||{})[k]||[],rp=/перезапущ|повтор/i.test(x.n||"")?String(x.n).split(" · ").filter(z=>/перезапущ|повтор|не нагрузил|не открыл/i.test(z)):[];
     const gwN=(gw.length?`<small class="sn">⚠️ Сторож закрыл окно ошибки: ${esc(gw[gw.length-1]).slice(0,220)}</small>`:"")+(rp.length?`<small class="sn">🔁 ${esc(rp.join(" · "))}</small>`:"");
     if(x.s==="OK"&&(gw.length||rp.length)){doneM+=m;return bar("s-wa","⚠️",x.t,100,(x.m?`${x.m} мин`:"готово")+(rp.length&&!gw.length?" · повтор":""),gwN+(rp.length?"":`<small class="sn">Тест засчитал этап — проверь, что программа реально работала</small>`)+fx())}
+    if(x.s==="OK"){doneM+=m;okR.push(bar("s-ok","✅",x.t,100,x.m?`${x.m} мин`:"готово"));return ""}
     if(x.s==="WARN"){doneM+=m;return bar("s-wa","⚠️",x.t,100,x.m?`${x.m} мин`:"замечание",(x.n?`<small class="sn">${esc(x.n)}</small>`:"")+(gw.length?gwN.split("</small>")[0]+"</small>":"")+fx())}
     if(x.s==="FAIL"||x.s==="STOP"){doneM+=m;return bar("s-fa","❌",x.t,100,x.s==="STOP"?"оборвался":"ошибка",(x.n?`<small class="sn">${esc(x.n)}</small>`:"")+fx())}
     if(x.s==="SKIP"){doneM+=m;return bar("s-wait","⏭",x.t,0,"пропущен")}
     if(x.s==="RUN"){const ri=runInfo(x.t,(p.tr0||{})[k]||p.cur0,1);doneM+=m*ri.pct/100;return bar("s-run"+(ri.slow?" s-slow":""),gw.length?"⚠️":"▶",x.t,ri.pct,ri.txt,gw.length?gwN:"")}
     return bar("s-wait","⏳",x.t,0,`~${fm(m)} мин`)}).join("");
+  const subAll=(okR.length?okFold(okR,0,"ts","Этапы пройдены:"):"")+sub;
   const gwAny=r.some(x=>((p.gw||{})[nk(x.t)]||[]).length||(x.s==="OK"&&/перезапущ|повтор/i.test(x.n||"")));
   const bad=r.some(x=>x.s==="FAIL"||x.s==="STOP"),w=r.some(x=>x.s==="WARN")||gwAny,run=state==="run"||r.some(x=>x.s==="RUN");
   let cls,ic,pct,rt;
@@ -489,16 +495,20 @@ function testGroup(p,state,item){let r=testRows(p),tpl=false;
   else{cls="s-wait";ic="⏳";pct=0;rt=`~${fm(tot)} мин`}
   const name=(item&&item.t)||"Стресс-тест";
   const open=run||bad||w;
-  return `<li class="grp"><details class="tsd"${open?" open":""}><summary><div class="sr ${cls}"><span class="ic">${ic}</span><span class="nm">${esc(name)}</span><span class="pb"><i style="width:${pct}%"></i></span><span class="rt">${rt}</span></div></summary>${r.length?`<ul class="sp">${sub}</ul>`:`<small class="sn">этапы появятся, когда тест начнётся</small>`}${tpl?`<small class="sn">список этапов — как на прошлом ПК</small>`:""}</details>${item&&item.n&&(item.s||"").toUpperCase()!=="OK"?`<small class="sn">${esc(item.n)}</small>`:""}</li>`}
+  return `<li class="grp"><details class="tsd"${open?" open":""}><summary><div class="sr ${cls}"><span class="ic">${ic}</span><span class="nm">${esc(name)}</span><span class="pb"><i style="width:${pct}%"></i></span><span class="rt">${rt}</span></div></summary>${r.length?`<ul class="sp">${subAll}</ul>`:`<small class="sn">этапы появятся, когда тест начнётся</small>`}${tpl?`<small class="sn">список этапов — как на прошлом ПК</small>`:""}</details>${item&&item.n&&(item.s||"").toUpperCase()!=="OK"?`<small class="sn">${esc(item.n)}</small>`:""}</li>`}
 // перезагрузка, которую ПК делает сам (проверка памяти до Windows, обновления) — это не «нет связи» (Алмаз 26.11 02:45)
 function rebootInfo(p){const t=(p.now||"")+" "+(p.plan||[]).join(" ")+" "+String(p.text||"").slice(-600);
   if(/памят|memdiag|mdsched/i.test(t))return {t:"Проверка памяти (до Windows) — перезагрузка",m:15};
   return {t:"Перезагрузка — ПК вернётся сам",m:6}}
+// 30.11 (Алмаз: «чтобы программы мог сворачивать — там же всё нормально прошло»): всё, что встало без замечаний, — одной строкой
+// «✅ Готово: N», нажал — развернулось. Ошибки, замечания, то, что идёт и впереди, — как были, сразу на виду
+function okFold(rows,mins,key,label){if(rows.length<3)return rows.join("");
+  return `<li class="grp"><details class="okd" data-ok="${key}"><summary><div class="sr s-ok"><span class="ic">✅</span><span class="nm">${label} ${rows.length}</span><span class="pb"><i style="width:100%"></i></span><span class="rt">${mins>=1?fm(mins)+" мин · ":""}<b>показать</b></span></div></summary><ul class="sp">${rows.join("")}</ul></details></li>`}
 function itemsHTML(p,now,rb){
   const it=(p.items||[]).filter(x=>(x.s||"").toUpperCase()!=="SKIP");   // 25.11 18:31 (Алмаз): пропущенное не показываем
   let pl=(p.plan||[]).slice();
   if(!it.length&&!pl.length&&!testRows(p).length&&!now)return "";
-  const L=[];let testShown=false;
+  const L=[],OK=[];let testShown=false,okM=0;
   const g0=(p.gw||{})["_"]||[];   // 30.11: окно ошибки, закрытое сторожем не во время теста
   if(g0.length)L.push(`<li><small class="sn">⚠️ Сторож закрыл окно ошибки: ${esc(g0[g0.length-1]).slice(0,220)}</small></li>`);
   it.forEach(x=>{const s=(x.s||"").toUpperCase();
@@ -507,7 +517,9 @@ function itemsHTML(p,now,rb){
     const k=nk(x.t),tk=(p.tk||{})[k];
     const right=s==="FAIL"?"ошибка":s==="WARN"?"замечание":tk>=1?`готово · ${fm(tk)} мин`:"готово";
     const extra=(x.n&&s!=="OK"?`<small class="sn">${esc(x.n)}</small>`:"")+(s==="FAIL"||s==="WARN"?`<small class="sn">${p.agent&&!p.off&&!agBusy(p.agent)?`<button class="cp" data-agfix="${esc(p.pc)}|${esc(x.t)}">🤖 Починить</button> `:""}<button class="cp" data-cp="${esc(p.pc)}|${esc(x.t)}">📋 Для Claude</button></small>`:"");
+    if(s==="OK"){okM+=tk||0;OK.push(bar(cls,ic,x.t,100,right,extra));return}
     L.push(bar(cls,ic,x.t,100,right,extra))});
+  if(OK.length)L.unshift(okFold(OK,okM,"it","Готово без замечаний:"));
   if(!p.fin){
     if(rb){const ri=rebootInfo(p),el=p.ago/60,pct=Math.round(Math.min(95,el/ri.m*100));
       L.push(bar("s-run"+(el>ri.m*1.5?" s-slow":""),"🔁",ri.t,pct,el>ri.m*1.5?`нет связи ${fm(el)} мин`:`~${pct}% · вернётся ~через ${fm(Math.max(1,ri.m-el))} мин`))}
@@ -781,8 +793,9 @@ async function load(){
     const nrb=on.filter(isRb).length;
     document.getElementById("sum").innerHTML=`в работе <i>${on.length}</i>${nrb?` (перезагружается ${nrb})`:""} · готовы <i>${on.filter(p=>p.fin).length}</i> · с ошибкой <i${bad.length?' class="r"':""}>${bad.length}</i> · обновлено ${new Date().toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}`;
     try{if(IN)window.parent.postMessage({pcs:"n",n:on.length,bad:bad.length},location.origin)}catch(_){}
-    const open=new Set([...document.querySelectorAll(".c details[open]:not(.tsd):not(.agd)")].map(d=>d.closest(".c").querySelector(".pc").textContent));
+    const open=new Set([...document.querySelectorAll(".c details[open]:not(.tsd):not(.agd):not(.okd)")].map(d=>d.closest(".c").querySelector(".pc").textContent));
     const tsOpen=new Map([...document.querySelectorAll(".c details.tsd")].map(d=>[d.closest(".c").querySelector(".pc").textContent,d.open]));   // свернул/развернул стресс-тест — так и остаётся
+    const okOpen=new Map();document.querySelectorAll(".c details.okd[open]").forEach(d=>{const k=d.closest(".c").querySelector(".pc").textContent;if(!okOpen.has(k))okOpen.set(k,new Set());okOpen.get(k).add(d.dataset.ok)});   // 30.11: развернул «✅ готово» — так и остаётся
     DG=j.diag||[];AGL=agList();
     // 25.11 18:53 (Алмаз: «я его 20 минут назад отдал, а система видит»): отключённые больше 5 мин и почищенные / готовые, а также
     // молчащие больше 2 ч — в свёрнутый архив внизу, наверху только то, что сейчас в работе
@@ -792,7 +805,7 @@ async function load(){
     document.getElementById("list").innerHTML=(live.length?live.map(card).join(""):`<div class="empty">Сейчас ни один ПК не ставится</div>`)
       +(old.length?`<details id="pcarch" style="grid-column:1/-1"${wasOld?" open":""}><summary style="font-size:14px;padding:6px 2px">🗄 Отключённые и отданные ПК за 3 дня (${old.length})</summary><div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));margin-top:10px">${old.map(card).join("")}</div></details>`:"")
       +diagBlock();
-    document.querySelectorAll(".c").forEach(c=>{const k=c.querySelector(".pc").textContent;if(open.has(k)){const d=c.querySelector("details:not(.tsd):not(.agd)");if(d)d.open=true}if(tsOpen.has(k)){const d=c.querySelector("details.tsd");if(d)d.open=tsOpen.get(k)}});
+    document.querySelectorAll(".c").forEach(c=>{const k=c.querySelector(".pc").textContent;if(open.has(k)){const d=c.querySelector("details:not(.tsd):not(.agd):not(.okd)");if(d)d.open=true}if(okOpen.has(k))c.querySelectorAll("details.okd").forEach(d=>{if(okOpen.get(k).has(d.dataset.ok))d.open=true});if(tsOpen.has(k)){const d=c.querySelector("details.tsd");if(d)d.open=tsOpen.get(k)}});
     agSide();agBar();
   }catch(e){document.getElementById("sum").textContent="нет связи с сервером, пробую ещё…";API=""}}
 load();setInterval(load,10000);setInterval(()=>{if(AGRUN&&!document.hidden)load()},3000);   // 29.11: идёт задача Claude — ход обновляется раз в 3 с
