@@ -471,15 +471,20 @@ function testGroup(p,state,item){let r=testRows(p),tpl=false;
     const fz=(p.fast||{})[k];   // 26.11: этап прошёл подозрительно быстро (pc_live._timing)
     if(fz&&(x.s==="OK"||x.s==="WARN")){doneM+=m;return bar("s-wa","⚡",x.t,100,`за ${fm(fz[0])} из ${fz[1]} мин`,`<small class="sn">Слишком быстро — ПК повторяет этот этап сам${x.n?" · "+esc(x.n):""}</small>`)}
     const fx=()=>p.fin?`<small class="sn">${rtBtn(p,x.t)}${helpBtn(p,x.t)}<button class="cp" data-cp="${esc(p.pc)}|${esc(x.t)}">📋 Для Claude</button></small>`:"";
-    if(x.s==="OK"){doneM+=m;return bar("s-ok","✅",x.t,100,(x.m?`${x.m} мин`:"готово")+(p.fin?rtBtn(p,x.t,1):""))}
-    if(x.s==="WARN"){doneM+=m;return bar("s-wa","⚠️",x.t,100,x.m?`${x.m} мин`:"замечание",(x.n?`<small class="sn">${esc(x.n)}</small>`:"")+fx())}
+    // 30.11 (PLYV, Алмаз: «в телеге ошибка, а в мастерской всё норм»): окно ошибки, которое закрыл сторож (gw), и повтор этапа
+    // самим тестом («перезапущен в окне», «повтор») — у зелёного этапа видно ⚠️ и что было; не прячем под ✅
+    const gw=(p.gw||{})[k]||[],rp=/перезапущ|повтор/i.test(x.n||"")?String(x.n).split(" · ").filter(z=>/перезапущ|повтор|не нагрузил|не открыл/i.test(z)):[];
+    const gwN=(gw.length?`<small class="sn">⚠️ Сторож закрыл окно ошибки: ${esc(gw[gw.length-1]).slice(0,220)}</small>`:"")+(rp.length?`<small class="sn">🔁 ${esc(rp.join(" · "))}</small>`:"");
+    if(x.s==="OK"&&(gw.length||rp.length)){doneM+=m;return bar("s-wa","⚠️",x.t,100,(x.m?`${x.m} мин`:"готово")+(rp.length&&!gw.length?" · повтор":""),gwN+(rp.length?"":`<small class="sn">Тест засчитал этап — проверь, что программа реально работала</small>`)+fx())}
+    if(x.s==="WARN"){doneM+=m;return bar("s-wa","⚠️",x.t,100,x.m?`${x.m} мин`:"замечание",(x.n?`<small class="sn">${esc(x.n)}</small>`:"")+(gw.length?gwN.split("</small>")[0]+"</small>":"")+fx())}
     if(x.s==="FAIL"||x.s==="STOP"){doneM+=m;return bar("s-fa","❌",x.t,100,x.s==="STOP"?"оборвался":"ошибка",(x.n?`<small class="sn">${esc(x.n)}</small>`:"")+fx())}
     if(x.s==="SKIP"){doneM+=m;return bar("s-wait","⏭",x.t,0,"пропущен")}
-    if(x.s==="RUN"){const ri=runInfo(x.t,(p.tr0||{})[k]||p.cur0,1);doneM+=m*ri.pct/100;return bar("s-run"+(ri.slow?" s-slow":""),"▶",x.t,ri.pct,ri.txt)}
+    if(x.s==="RUN"){const ri=runInfo(x.t,(p.tr0||{})[k]||p.cur0,1);doneM+=m*ri.pct/100;return bar("s-run"+(ri.slow?" s-slow":""),gw.length?"⚠️":"▶",x.t,ri.pct,ri.txt,gw.length?gwN:"")}
     return bar("s-wait","⏳",x.t,0,`~${fm(m)} мин`)}).join("");
-  const bad=r.some(x=>x.s==="FAIL"||x.s==="STOP"),w=r.some(x=>x.s==="WARN"),run=state==="run"||r.some(x=>x.s==="RUN");
+  const gwAny=r.some(x=>((p.gw||{})[nk(x.t)]||[]).length||(x.s==="OK"&&/перезапущ|повтор/i.test(x.n||"")));
+  const bad=r.some(x=>x.s==="FAIL"||x.s==="STOP"),w=r.some(x=>x.s==="WARN")||gwAny,run=state==="run"||r.some(x=>x.s==="RUN");
   let cls,ic,pct,rt;
-  if(state==="done"){const s=(item&&item.s||"").toUpperCase();cls=s==="FAIL"?"s-fa":s==="WARN"?"s-wa":"s-ok";ic=s==="FAIL"?"❌":s==="WARN"?"⚠️":"✅";pct=100;rt=(p.tk||{})[nk(item.t)]>=1?`готово · ${fm(p.tk[nk(item.t)])} мин`:"готово"}
+  if(state==="done"){const s=(item&&item.s||"").toUpperCase();cls=s==="FAIL"?"s-fa":(s==="WARN"||gwAny)?"s-wa":"s-ok";ic=s==="FAIL"?"❌":(s==="WARN"||gwAny)?"⚠️":"✅";pct=100;rt=(p.tk||{})[nk(item.t)]>=1?`готово · ${fm(p.tk[nk(item.t)])} мин`:"готово"}
   else if(run){pct=Math.round(Math.min(99,doneM/tot*100));const left=Math.max(1,tot-doneM);cls="s-run"+(bad?" s-fa":"");ic=bad?"❌":"▶";rt=`${pct}% · ещё ~${fm(left)} мин`}
   else{cls="s-wait";ic="⏳";pct=0;rt=`~${fm(tot)} мин`}
   const name=(item&&item.t)||"Стресс-тест";
@@ -494,6 +499,8 @@ function itemsHTML(p,now,rb){
   let pl=(p.plan||[]).slice();
   if(!it.length&&!pl.length&&!testRows(p).length&&!now)return "";
   const L=[];let testShown=false;
+  const g0=(p.gw||{})["_"]||[];   // 30.11: окно ошибки, закрытое сторожем не во время теста
+  if(g0.length)L.push(`<li><small class="sn">⚠️ Сторож закрыл окно ошибки: ${esc(g0[g0.length-1]).slice(0,220)}</small></li>`);
   it.forEach(x=>{const s=(x.s||"").toUpperCase();
     if(x.k==="test"){L.push(testGroup(p,"done",x));testShown=true;return}
     const cls=s==="OK"?"s-ok":s==="FAIL"?"s-fa":s==="WARN"?"s-wa":"s-ok",ic=s==="OK"?"✅":s==="FAIL"?"❌":s==="WARN"?"⚠️":"•";
