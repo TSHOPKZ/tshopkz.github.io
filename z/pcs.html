@@ -85,6 +85,12 @@ body.agbon main{padding-bottom:76px}.ag.flash,.c.flash{animation:agf 1.8s}@keyfr
 .agrep{margin:8px 0 4px;padding:9px 11px;border-radius:10px;background:#173222;color:#cdeed6;font-size:14px;white-space:pre-wrap}.agrep.w{background:#2a2312;color:#f3dca2}.agrep.f{background:#2a1616;color:#ffc9c7}
 .cp{margin-left:auto;flex:none;font-size:12px;padding:2px 8px;border-radius:8px;border:1px solid #5a2a2a;background:#2a1616;color:#ff8c8a;cursor:pointer}
 .cp.rt{border-color:#2f4f7a;background:#16202e;color:#8fbcf0}.cp.hp{border-color:#6a5a1f;background:#2a2512;color:#f3c35c}.sn .cp{margin:5px 6px 0 0}.rt .cp{margin:0 0 0 6px;padding:0 6px}
+.bvp .mut,#pbv .mut{color:var(--mut);font-size:13px}.bvp .agr .mut{margin-left:4px}
+.bvp{margin:8px 0;padding:10px 12px;border-radius:12px;background:#141a24;border:1px solid #2c3a55}.bvp>b{display:block;color:#9cc8ff;margin-bottom:4px}.bvp.on{border-color:#f2b33d;background:#2a2312}.bvp.on>b{color:#ffd27a}
+#pbv{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:10px}
+#pbv .pbvb{width:min(960px,100%);display:flex;flex-direction:column;gap:8px}#pbv video{width:100%;max-height:70vh;max-height:calc(100dvh - 190px);background:#000;border-radius:10px}
+#pbv .pbvh{display:flex;align-items:center;gap:8px;color:#fff}#pbv .pbvh button{margin-left:auto;background:#2a2d36;color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:16px;cursor:pointer}
+#pbv .agr button:not(.go1):not(.dn){background:#232833;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:7px 12px;font-size:14px;cursor:pointer}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.acts button{background:#232833;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:13px;cursor:pointer}
 .acts button:hover{border-color:#4a9eff}.acts button.dn{color:#ff8c8a}
 .cm{margin-top:8px;font-size:12.5px;color:var(--mut)}.cm div{padding:1px 0}.cm .run{color:#7fb6ff}.cm .ok{color:#8fd6a0}.cm .fail,.cm .lost{color:#ff8c8a}
@@ -384,6 +390,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   <div class="eta">${p.pct||0}%${p.eta&&!p.fin?` · готов примерно к ${esc(p.eta)}`:""}${nx&&!p.fin?` · дальше: ${esc(nx[0])}`:""}</div>
   ${now&&!rb?`<div class="now">▶ ${esc(now)}</div>`:""}
   ${nextHTML(p,wst)}
+  ${benchPc(p)}
   ${itemsHTML(p,now,rb)||(st?`<ul class="st">${st}</ul>`:"")}
   ${(p.items||[]).length?"":pr(bad,"")+pr(w,"w")}
   ${cmdsHTML(p)}
@@ -535,6 +542,33 @@ function nextHTML(p,wst){
   return `<div class="nx"><b>👉 Что дальше</b>${L.map(x=>`<div>${x[0]} <span>${x[1]}</span>${x[2]||""}</div>`).join("")}</div>`}
 function actsHTML(p){const b=(a,t,c)=>`<button data-act="${a}" data-pc="${esc(p.pc)}"${c?` class="${c}"`:""}>${t}</button>`;
   return `<div class="acts">${p.order?`<button onclick="goOrder('${esc(p.order)}')" style="border-color:#2f6f45;color:#8fd6a0">📦 Открыть заказ ${esc(p.order)}</button>`:""}${p.order?b("bind","🔁 Сменить заказ")+b("unbind","✂️ Отвязать","dn"):p.svc?"":b("bind","🔗 Привязать к заказу")}${(p.games||[]).length?b("games","🎮 Игры"):""}${b("app","📦 Программа")}${p.office?"":b("gametest","🎯 Игровой тест")}${p.order&&p.fin?b("wipe","🧹 Почистить к выдаче","dn"):b("rush",p.fin?"🧹 Почистить к выдаче":"⚡ Срочно отдать","dn")}${b("reboot","🔄 Перезагрузить","dn")}${b("off","⏻ Выключить","dn")}</div>`}
+// 30.11 (Алмаз: «видео теста в Телеге смотреть неудобно — открыл, посмотрел, нажал «Отправить клиенту»): ролик в карточке ПК.
+// Плеер — поверх окна (не в карточке: она перерисовывается и сбивала бы видео). Отправка — тот же act benchsend, что в заказе
+function benchPc(p){const L=p.bench||[];if(!L.length||!p.order)return "";const b=L.find(x=>x.pend)||L[L.length-1];
+  return `<div class="bvp${b.pend?" on":""}"><b>🎬 Видео теста${b.pend?" готово — посмотри и отправь клиенту":""}</b><div class="mut">${esc(b.line)}</div>
+  <div class="agr"><button class="go1" data-bvw="${esc(p.order)}|${esc(b.id)}">▶️ Смотреть${b.pend?" и отправить":""}</button><span class="mut">${b.sent?"✅ клиенту отправлено "+esc(b.sent):b.skip?"🚫 не отправляли":b.shelf?"витрина — ждёт «Одобрить»":""}</span></div></div>`}
+let PBV=null;      // {oid,bid,ask}
+function pbvHTML(){const p=PCS.find(x=>x.order===PBV.oid)||{},b=(p.bench||[]).find(x=>x.id===PBV.bid)||{};
+  const send=b.shelf?"✅ Одобрить":b.skip?"📤 Всё-таки отправить":"📤 Отправить клиенту",who=p.bwho||"клиенту";
+  const btns=b.sent?"":PBV.ask==="send"?`<button class="go1" data-pbv="sendy">✅ Да, ${b.shelf?"одобрить":"отправить "+esc(who)}</button><button data-pbv="no">↩️ Назад</button>`
+    :PBV.ask==="skip"?`<button class="dn" data-pbv="skipy">🚫 Да, не отправлять</button><button data-pbv="no">↩️ Назад</button>`
+    :`<button class="go1" data-pbv="send">${send}</button>${b.skip?"":`<button class="dn" data-pbv="skip">🚫 Не отправлять</button>`}`;
+  return `<div class="pbvh"><b>🎬 ${esc(p.bwho||"Витрина")} · ${esc(PBV.oid)}</b><button data-pbv="x">✕</button></div>
+    <div class="mut">${esc(b.line||"")}${b.sent?" · ✅ клиенту отправлено "+esc(b.sent):""}</div><div class="agr" id="pbvb">${btns}<button data-pbv="x">Закрыть</button></div>`}
+async function pbvOpen(oid,bid){const base=await apiBase();PBV={oid,bid,ask:""};let w=document.getElementById("pbv");if(w)w.remove();
+  w=document.createElement("div");w.id="pbv";w.innerHTML=`<div class="pbvb"><video src="${base}/api/bench/${encodeURIComponent(bid)}.mp4?d=${encodeURIComponent(DEV)}" controls playsinline autoplay preload="auto"></video><div id="pbvi">${pbvHTML()}</div></div>`;
+  document.body.appendChild(w)}
+function pbvClose(){const w=document.getElementById("pbv");if(w){const v=w.querySelector("video");try{v.pause();v.removeAttribute("src");v.load()}catch(_){}w.remove()}PBV=null}
+async function pbvAct(act){try{const b=await apiBase();const r=await fetch(b+"/api/act",{method:"POST",headers:{"X-Dev":DEV,"Content-Type":"text/plain"},body:JSON.stringify({id:PBV.oid,act,bid:PBV.bid})});
+  const j=await r.json().catch(()=>({}));if(r.ok&&!j.error){toast(act==="benchsend"?"📤 Видео уходит клиенту — итог придёт в бот заказов":"🚫 Видео не отправляем");pbvClose();load()}else toast("❌ "+(j.error||"не вышло"))}catch(e){toast("❌ нет связи с сервером")}}
+document.addEventListener("click",e=>{const o=e.target.closest&&e.target.closest("[data-bvw]");
+  if(o){e.stopPropagation();const [oid,bid]=o.dataset.bvw.split("|");pbvOpen(oid,bid);return}
+  const k=e.target.closest&&e.target.closest("#pbv [data-pbv]");if(!k){if(e.target.id==="pbv"){e.stopPropagation();pbvClose()}return}
+  e.stopPropagation();const a=k.dataset.pbv;
+  if(a==="x"){pbvClose();return}
+  if(a==="send"||a==="skip"||a==="no"){PBV.ask=a==="no"?"":a;document.getElementById("pbvi").innerHTML=pbvHTML();return}
+  if(a==="sendy")pbvAct("benchsend");else if(a==="skipy")pbvAct("benchskip")},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("pbv"))pbvClose()});
 function toast(t){const e=document.getElementById("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3500)}
 function sheet(h){document.getElementById("sbox").innerHTML=h;document.getElementById("sheet").classList.add("on")}
 function close_(){document.getElementById("sheet").classList.remove("on")}
