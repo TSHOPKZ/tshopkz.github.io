@@ -323,7 +323,8 @@ async function onMultiOut(codes){
   show(bad?"bad":w.length?"ok":"warn",title,(b&&!w.length?b.msg+"\n":"")+(j.msg||""));focusScan()}
 async function onMulti(codes,src){
   if(S.mode==="in"&&!S.supplier){beep(false);return show("bad","Сначала выбери, от кого пришло","")}
-  REPORT=null;show("info","⏳ "+(src||"Связка")+": "+codes.length+" код"+(codes.length<5?"а":"ов"),"Разбираю…");
+  REPORT=null;{const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+codes.join(" | ")}
+  show("info","⏳ "+(src||"Связка")+": "+codes.length+" код"+(codes.length<5?"а":"ов"),"Разбираю…");
   const j=await call(Object.assign({act:"multi",mode:S.mode,codes,supplier:S.supplier,cur:CUR&&CUR.pkey,cost:CUR&&CUR.cost},S.mode==="in"?curEsf():{}));
   if(j.t==="unknown"){beep(false);unkSet(j);for(const c of j.hold||[])if(!PEND.includes(c))PEND.push(c);show("warn","🆕 Новая коробка",j.msg);drawExtra();focusScan();return}
   if(j.t!=="multi"){beep(false);show("bad","⛔ "+(j.msg||"Ошибка"),"");focusScan();return}
@@ -521,7 +522,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="421caa51e9";
+const APPV="e86e5aee73";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
