@@ -306,7 +306,7 @@ const MULTI_SEP=/[|;,\t\r\n]+/;let PEND=[];
 let UNKMODEL="",UNKPN="",ESFNEW=[],ESFQ="";function unkSet(j){UNKNOWN=j.ean||j.model||j.pn||"?";UNKMODEL=j.model||"";UNKPN=j.pn||"";ESFNEW=j.esf_lines||[];CUR=null;FOUND=null}
 function cartAdd(j){if(CART.some(x=>(j.iid&&x.iid===j.iid)||(j.sn&&x.sn===j.sn))){sound("dup","уже в корзине");show("warn","🔁 Уже в корзине",j.name||"");return}
   SALEDONE=null;CART.push({iid:j.iid||0,sn:j.sn||"",pkey:j.pkey||"",name:j.name||"",cost:j.cost||0,cash:j.cash||0,how:j.how||"none",guess:j.cost_guess});STOTAL=null;
-  sound(j.cash?"ok":"ask",j.cash?"":"впиши цену");show(j.cash?"ok":"warn","🛒 "+(j.name||"Деталь"),j.cash?"В корзине · "+money(j.cash)+(j.how==="site"?" (как на сайте)":" (закуп +15%)"):"Цену не знаю — впиши сам");drawExtra()}
+  sound(j.cash?"ok":"ask",j.cash?"":"впиши цену");show(j.cash?"ok":"warn","🛒 "+(j.name||"Деталь"),j.cash?"В корзине · "+money(j.cash)+(j.how==="site"?" (как на сайте)":j.how==="market"?" (рынок +15%)":" (закуп +15%)"):"Цену не знаю — впиши сам");drawExtra()}
 function instOf(v){return v>0?Math.ceil(v*1.15/1000)*1000:0}
 function itemPrice(x){return PAY==="inst"?(x.inst_m!=null?x.inst_m:instOf(+x.cash||0)):(+x.cash||0)}
 function cartSum(){const g=CART.reduce((a,x)=>a+itemPrice(x),0),t=TIN.reduce((a,x)=>a+(+x.sum||0),0);return Math.max(0,g-t)}
@@ -592,7 +592,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="bc63cdff87";
+const APPV="47c491c42a";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
