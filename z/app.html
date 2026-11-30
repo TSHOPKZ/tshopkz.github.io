@@ -1358,6 +1358,8 @@ async function openChat(id,keep){
         return sep+`<div class="mg note1" data-openorder="${esc(id)}">📦 ${esc(id)} → ${esc(st||"новый заказ")}<span>${new Date(m.t*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</span></div>`}
       if(m.w==="note"&&/^📸 В примеры/.test(m.x||"")){const gm=(m.x||"").match(/\[пример (\w+)\]$/),tx=(m.x||"").replace(/\s*\[пример \w+\]$/,"");   // фото ПК в примеры другим клиентам (pc_gallery)
         return sep+`<div class="mg note">🔒 ${noteHTML(tx)}${gm?`<div><button class="unl" data-ungal="${esc(gm[1])}">✖️ Не показывать</button></div>`:""}<div class="tm">${new Date(m.t*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</div></div>`}
+      if(m.w==="note"&&/^📄 КП/.test(m.x||"")){const km=(m.x||"").match(/\[кп (\w+)\]$/),tx=(m.x||"").replace(/\s*\[кп \w+\]$/,"");   // КП на фирму ждёт «Отправить» (kp_doc)
+        return sep+`<div class="mg note">🔒 ${noteHTML(tx)}${m.doc?`<div><a class="cdoc" href="${esc(API+"/api/chatmedia/"+m.doc+"?d="+encodeURIComponent(DEV))}" target="_blank" rel="noopener">📎 Открыть ${esc(m.dn||"КП")}</a></div>`:""}${km?`<div><button class="unl" data-kpsend="${esc(km[1])}">📤 Отправить клиенту</button> <button class="unl" data-kpno="${esc(km[1])}">✖️ Не отправлять</button></div>`:""}<div class="tm">${new Date(m.t*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</div></div>`}
       if(m.w==="note"&&/^📚 Запомнил/.test(m.x||"")){const lm=(m.x||"").match(/\[урок (\w+)\]$/),tx=(m.x||"").replace(/\s*\[урок \w+\]$/,"");   // бот запомнил ответ Алмаза (owner_learn)
         return sep+`<div class="mg note">🔒 ${noteHTML(tx)}${lm?`<div><button class="unl" data-unlearn="${esc(lm[1])}">✖️ Не запоминать</button></div>`:""}<div class="tm">${new Date(m.t*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</div></div>`}
       if(m.w==="note"&&(m.x||"").length>200){const x=m.x||"",cut=x.split("\n")[0].slice(0,140);   // длинная заметка (что бот разглядел на фото, надзор) — свёрнута
@@ -1512,6 +1514,9 @@ function fwdSheet(q){const ql=(q||"").toLowerCase();
   const i=$("#fwdq");if(i){i.oninput=()=>{clearTimeout(i._t);i._t=setTimeout(()=>{fwdSheet(i.value);const n=$("#fwdq");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)}}}
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-ungal]");if(!b||!CHAT)return;e.stopPropagation();
   b.classList.add("busy");if(await chatPost({chat:CHAT,act:"ungal",id:b.dataset.ungal})){toast("✖️ Убрал — другим не покажем");refreshChat()}else b.classList.remove("busy")});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-kpsend],[data-kpno]");if(!b||!CHAT)return;e.stopPropagation();   // КП на фирму (kp_doc)
+  const send=!!b.dataset.kpsend;if(send&&!confirm("Отправить КП клиенту?"))return;
+  b.classList.add("busy");if(await chatPost({chat:CHAT,act:send?"kpsend":"kpno",id:b.dataset.kpsend||b.dataset.kpno})){toast(send?"📤 КП уходит клиенту":"✖️ Не отправляю");refreshChat()}else b.classList.remove("busy")});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-unlearn]");if(!b||!CHAT)return;e.stopPropagation();
   b.classList.add("busy");if(await chatPost({chat:CHAT,act:"unlearn",id:b.dataset.unlearn})){toast("✖️ Забыл — на такой вопрос бот снова спросит тебя");refreshChat()}else b.classList.remove("busy")});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-fwd]");if(!b||!FWD)return;const to=b.dataset.fwd,txt=FWD;FWD="";closeMenus();
@@ -1869,7 +1874,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="28f4a5f3d8";
+const APPV="f5e5d51c48";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
