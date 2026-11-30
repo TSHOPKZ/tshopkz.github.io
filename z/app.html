@@ -804,7 +804,7 @@ let API="",KEY="",DEV="";
 const LS={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
 // 01.12: приложение внутри окна «ПК в работе» (панель «Чат / Заказ» справа) — без своих вкладок
 const SOLO=new URLSearchParams(location.search).has("solo");if(SOLO){document.documentElement.classList.add("solo");
-  const st=document.createElement("style");st.textContent=".solo #gtabs,.solo .tabbar{display:none!important}";document.head.appendChild(st)}
+  const st=document.createElement("style");st.textContent=".solo #gtabs,.solo .tabbar{display:none!important}.solo .side{width:100vw!important;border-left:0}";document.head.appendChild(st)}
 {const k=new URLSearchParams(location.search).get("k");if(k){LS.set("tshop_pk",k);history.replaceState(null,"",location.pathname)}}
 KEY=LS.get("tshop_pk");DEV=LS.get("tshop_dev");
 async function apiBase(){if(!REMOTE)return "";if(API)return API;const j=await (await fetch("/z/api.json?"+Date.now(),{cache:"no-store"})).json();
@@ -1883,7 +1883,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="3538ec9475";
+const APPV="064b5d22d1";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
