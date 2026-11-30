@@ -15,7 +15,11 @@ details.okd>summary{list-style:none}details.okd>summary::-webkit-details-marker{
 @media(max-width:600px){main{grid-template-columns:1fr;padding:10px}}
 .c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;border-left:5px solid var(--blue)}
 .c.ok{border-left-color:var(--ok)}.c.bad{border-left-color:var(--bad)}.c.warn{border-left-color:var(--warn)}.c.off{opacity:.55;border-left-color:#555}
-.top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.ord{font-size:20px;font-weight:800}.pc{color:var(--mut);font-size:13px}
+.top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cust{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 4px}.cnm{font-size:22px;font-weight:800;color:#fff}
+.cship{font-size:14px;padding:3px 10px;border-radius:999px;background:#1d2a3a;color:#cfe3ff}.crest{font-size:13px;padding:3px 10px;border-radius:999px;background:#3a1d1d;color:#ffb3b0}
+.cbt{display:flex;gap:6px;margin-left:auto}.cbt button{font-size:14px;padding:6px 12px;border-radius:10px;border:1px solid #2f6f45;background:#14241a;color:#8fd6a0;cursor:pointer}
+.caddr{width:100%;font-size:13px;color:var(--mut)}.ord{font-size:20px;font-weight:800}.pc{color:var(--mut);font-size:13px}
 .badge{font-size:12px;padding:2px 8px;border-radius:20px;background:#262a32;color:var(--mut)}.badge.r{background:#3a1d1d;color:#ff8c8a}.badge.y{background:#3a2f15;color:#f3c35c}.badge.g{background:#173222;color:#6fd68a}
 .hw{color:var(--mut);font-size:13px;margin:4px 0 8px}
 .bar{height:10px;background:#262a32;border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--blue)}
@@ -166,6 +170,12 @@ fix();addEventListener("resize",fix)})();
 <script>
 // Окно «ПК в работе» (решение Алмаза 25.11 17:18). Данные — GET /api/pcs (pc_live.py), ПК присылают их сами раз в минуту.
 const IN=window.top!==window;
+function goChat(id){if(IN)window.parent.postMessage({pcs:"chat",id},location.origin);else location.href='/z/app.html#chat:'+id}
+// 01.12 (Алмаз: «имя клиента крупнее, сразу в чат и заказ, город, доставка или самовывоз»)
+function custHTML(p){const o=p.oinfo;if(!o||!p.order)return "";
+  const ship=o.ship||"",ic=/Самовывоз/.test(ship)?"🏠":"🚚";
+  return `<div class="cust"><span class="cnm">${esc(o.client||"Клиент")}</span><span class="cship">${ic} ${esc(ship)}${o.when?" · "+esc(o.when):""}</span>${o.rest?`<span class="crest">остаток ${Number(o.rest).toLocaleString("ru-RU")} ₸</span>`:""}
+  <span class="cbt">${o.chat?`<button onclick="goChat('${esc(o.chat)}')">💬 Чат</button>`:""}<button onclick="goOrder('${esc(p.order)}')">📦 Заказ</button></span>${o.addr?`<div class="caddr">📍 ${esc(o.addr)}</div>`:""}</div>`}
 function goOrder(id){if(IN)window.parent.postMessage({pcs:"order",id},location.origin);else location.href='/z/app.html#order:'+id}
 function goApp(){if(IN)window.parent.postMessage({pcs:"close"},location.origin);else location.href='/z/app.html'}
 const LS={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}}};
@@ -473,7 +483,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   else if(p.fin&&(p.acc_chk||{}).st==="fail")b.push(`<span class="badge r">приёмка не прошла</span>`);
   else if(p.fin)b.push(`<span class="badge g">готов</span>`);
   else b.push(`<span class="badge">идёт · ${ago(p.ago)}</span>`);
-  if(p.name)b.push(`<span class="badge">${esc(p.name)}</span>`);
+  if(p.name&&!(p.oinfo&&p.order))b.push(`<span class="badge">${esc(p.name)}</span>`);
   {const ab=accBadge(p);if(ab)b.push(ab)}
   const hw=[p.cpu,p.gpu,p.ram].filter(Boolean).map(esc).join(" · ");
   const st=(p.st||[]).map(s=>{const c=s[1]==="active"||s[1]==="running"?"a":(s[1]==="failed"||s[1]==="crashed")?"f":(s[1]==="done"||s[1]==="ok")?"d":"";
@@ -484,6 +494,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   const bad=(p.problems||[]).filter(x=>x.s==="FAIL"),w=(p.problems||[]).filter(x=>x.s==="WARN");
   const pr=(a,c)=>a.length?`<div class="pr ${c}">${a.map(x=>`<div><b>${esc(x.t)}</b>${x.n?" — "+esc(x.n):""}</div>`).join("")}</div>`:"";
   return `<div class="c ${cls}"><div class="top"><span class="ord">${who}</span><span class="pc">${esc(p.pc)}</span>${b.join("")}</div>
+  ${custHTML(p)}
   ${hw?`<div class="hw">${hw}</div>`:""}
   ${cardPulse(p,wst,wq,rb,rb?"":now)}
   <div class="bar"><i style="width:${Math.max(2,Math.min(100,p.pct||0))}%"></i></div>
