@@ -322,8 +322,8 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,lost=s.busy&&p.off,
     :puHTML("you","Ждёт тебя: выбери, что проверить","нажми кнопку ниже (или галочки на самом ПК) — пока не выберешь, ничего не происходит"));
   // мини-чат Claude: идёт задача / свежий отчёт — открыт; иначе свёрнут одной строкой (готовые скрипты и поле задачи — внутри)
   const ag=p.agent,agt=ag&&ag.task,agLive=agBusy(ag)||(agt&&agt.report&&agt.st!=="ok"&&nowS()-(agt.t1||0)<1200);
-  const agBody=AGW()&&agShown(p.pc)?agStub(p.pc):agentHTML(ag,p.pc,p.off?0:(s.claude?2:1),s.busy);
-  const agBox=!ag||agLive||(AGW()&&agShown(p.pc))?agBody:`<details class="agpw" data-agpw="${esc(p.pc)}"${AGPOPEN.has(p.pc)?" open":""}><summary>🤖 Дать задачу Claude на этом ПК${ag.acc&&ag.acc.alive?" · доступ открыт":""}${(ag.old||[]).length||agt?" · прошлые задачи":""}</summary>${agBody}</details>`;
+  const agBody=SIDE()&&agShown(p.pc)?agStub(p.pc):agentHTML(ag,p.pc,p.off?0:(s.claude?2:1),s.busy);
+  const agBox=!ag||agLive||(SIDE()&&agShown(p.pc))?agBody:`<details class="agpw" data-agpw="${esc(p.pc)}"${AGPOPEN.has(p.pc)?" open":""}><summary>🤖 Дать задачу Claude на этом ПК${ag.acc&&ag.acc.alive?" · доступ открыт":""}${(ag.old||[]).length||agt?" · прошлые задачи":""}</summary>${agBody}</details>`;
   const acts=p.off?"":`<div class="acts">${busy?`<button data-srvstop="${esc(p.pc)}" class="dn">⏹ Остановить проверку</button>`:""}${s.claude||(p.agent&&p.agent.acc&&p.agent.acc.alive)?"":`<button data-srvc="${esc(p.pc)}">🆘 Позвать Claude</button>`}<button data-srvx="${esc(p.pc)}" class="dn">✖ Закрыть сеанс на ПК</button></div>`;
   return `<div class="c ${cls}"><div class="top"><span class="ord">🛠 Сервис${s.mode?" · "+(SRVM[s.mode]||""):""}</span><span class="pc">${esc(p.pc)}</span>${st}</div>
   ${[p.cpu,p.gpu,p.ram].filter(Boolean).length?`<div class="hw">${[p.cpu,p.gpu,p.ram].filter(Boolean).map(esc).join(" · ")}</div>`:""}
@@ -483,7 +483,7 @@ function itemsTitle(p,nx){const it=(p.items||[]).filter(x=>(x.s||"").toUpperCase
 // отдаёт Claude сам через 5 мин (pc_auto.py), кнопка «🤖 Починить» у пункта — то же сразу
 const AGPOPEN=new Set();
 function prepAgent(p,wst){const a=p.agent;if(!a||wst==="wiped"||wst==="wipestart")return "";
-  if(AGW()&&agShown(p.pc))return agStub(p.pc);
+  if(SIDE()&&agShown(p.pc))return agStub(p.pc);
   const t=a.task,live=agBusy(a)||(t&&t.report&&t.st!=="ok"&&nowS()-(t.t1||0)<1200),acc=a.acc&&a.acc.alive;   // 01.12: отчёт крупно 20 мин (✅ — сразу свёрнут, итог в строке статуса)
   const body=agentHTML(a,p.pc,p.off?0:1,(p.test||{}).run,1);
   if(live)return body;
@@ -796,6 +796,9 @@ function dm(t){return new Date(t*1000).toLocaleString("ru",{day:"2-digit",month:
 // на компьютере — отдельной панелью справа (карточка ПК может уйти вниз, панель всегда на виду); на телефоне — в карточке,
 // плюс полоска внизу экрана: идёт задача / Claude спрашивает / готов отчёт → нажал — прокрутка к мини-чату
 const AGW=()=>matchMedia("(min-width:1100px)").matches;
+// 01.12 00:24 (Алмаз: «надо, чтобы видно было, что к одному компу относится — вниз или в один блок»): отдельная панель справа
+// выключена, задача Claude всегда внутри карточки своего ПК (статус — в строке сверху карточки). Вернуть панель — SIDE → AGW()
+const SIDE=()=>false;
 const agKey=pc=>String(pc||"").replace(/-SRV$/i,"").toUpperCase();
 function agBusy(a){const t=a&&a.task;return !!(a&&(a.pend||(t&&["run","ask"].includes(t.st))))}
 function agList(){const out=[],seen=new Set();
@@ -812,7 +815,7 @@ function agList(){const out=[],seen=new Set();
 let AGL=[];
 const agShown=pc=>AGL.some(x=>x.k===pc);
 function agStub(pc){const x=AGL.find(y=>y.k===pc)||{};return `<div class="agstub" data-agjump="${esc(pc)}">🤖 Claude по этому ПК — справа, блок «${esc(x.t||pc)}» →</div>`}
-function agSide(){const el=document.getElementById("agside"),on=AGW()&&AGL.length;
+function agSide(){const el=document.getElementById("agside"),on=SIDE()&&AGL.length;
   document.body.classList.toggle("agw",!!on);el.classList.toggle("on",!!on);
   if(!on){if(el.innerHTML)el.innerHTML="";return}
   const top=[...document.querySelectorAll("#tnav,header")].reduce((h,e)=>h+e.offsetHeight,0)+10;el.style.setProperty("--agtop",top+"px");
@@ -874,7 +877,7 @@ function diagCard(x){
   ${(x.auto||[]).length?`<div class="need">🤖 Помощник сам${x.asay?": "+esc(x.asay):""}</div><ul class="it">${x.auto.map(a=>`<li class="${a.st==="ok"?"ok":a.st==="fail"?"fa":a.st==="warn"?"wa":"ru"}"><span class="ic">${a.st==="ok"?"✅":a.st==="fail"?"❌":a.st==="warn"?"⚠️":"▶"}</span><span>${esc(a.r)}${a.res?` — ${esc(a.res)}`:""}</span></li>`).join("")}</ul>`:""}
   ${x.amaster?`<div class="now" style="color:#ffb3b0">🛠 Нужен мастер: ${esc(x.amaster)}</div>`:""}
   ${x.outs?`<div class="eta">команд выполнено: ${x.outs}</div>`:""}
-  ${x.shop&&!PCS.some(p=>(p.srv||(p.kind!=="check"&&p.agent))&&!p.off&&String(p.pc).replace(/-SRV$/i,"").toUpperCase()===String(x.pc||"").toUpperCase())?(AGW()&&agShown(x.pc)?agStub(x.pc):agentHTML(x.agent,x.pc,1)):""}
+  ${x.shop&&!PCS.some(p=>(p.srv||(p.kind!=="check"&&p.agent))&&!p.off&&String(p.pc).replace(/-SRV$/i,"").toUpperCase()===String(x.pc||"").toUpperCase())?(SIDE()&&agShown(x.pc)?agStub(x.pc):agentHTML(x.agent,x.pc,1)):""}
   <div class="acts"><button data-dg="${esc(x.id)}" style="border-color:#5a2a2a;color:#ff8c8a">📋 Для Claude${x.alive?" — чинить":" — разобрать"}</button></div></div>`}
 async function load(){
   if(!DEV){document.getElementById("sum").textContent="";document.getElementById("list").innerHTML=`<div class="empty">Открой сначала приложение «TSHOP Заказы» на этом устройстве и подтверди вход — потом это окно заработает.</div>`;return}
