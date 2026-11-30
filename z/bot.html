@@ -86,11 +86,16 @@ function dayHTML(r,first){const p=r.probs||[];
 function tidyHTML(r){return `<div class="c d"><div class="k1">🧹 Чистка правил · ${esc(r.at)}</div><details><summary>Отчёт</summary><div class="tx" style="margin-top:6px">${esc(txt(r.text))}</div></details>
   ${r.backup?`<div class="btns"><button class="n" data-undo="${esc(r.backup)}">↩️ Вернуть как было</button></div>`:""}</div>`}
 const KIND={owner:"из твоего ответа клиенту",gap:"твой ответ на «чего не знал»",own:"твоими словами",lesson:"урок надзора"};
+const fm=v=>Number(v||0).toLocaleString("ru-RU").replace(/,/g," ")+" ₸";
+function priceHTML(x){return `<div class="c g"><div class="k1">💰 Цена на согласование — у дистрибьюторов нет, сравнить не с чем</div>
+  <div class="tx"><b>${esc(x.name)}</b><br>закуп ${fm(x.cost)}${x.sug?` · от закупа вышло бы ${fm(x.sug)}`:""}<br>Пока не впишешь — бот цену не называет, зовёт тебя.</div>
+  ${own(x.id,"Цена продажи наличными: 85000 или 85","price").replace(/<button data-close="[^"]*">Отмена<\/button>/,"")}</div>`}
 function render(){const d=D,m=document.getElementById("m");
   document.getElementById("sum").textContent=d.n?`ждут тебя: ${d.n}`:"всё решено ✅";
   let h=`<h2>Ждут тебя <small>${d.n?"— реши, и бот сразу начнёт так делать":""}</small></h2>`;
-  const wait=[...d.conflicts.map(confHTML),...d.gaps.map(gapHTML),...d.lessons.map(lessonHTML)];
+  const wait=[...(d.prices||[]).map(priceHTML),...d.conflicts.map(confHTML),...d.gaps.map(gapHTML),...d.lessons.map(lessonHTML)];
   h+=wait.length?wait.join(""):`<div class="empty">Нечего решать — всё разобрано ✅</div>`;
+  if((d.pdone||[]).length)h+=`<h2>Твои цены <small>— деталей без рынка; поменять — впиши новую, «0» — снять</small></h2>`+d.pdone.map(x=>`<div class="c d"><div class="tx"><b>${esc(x.name)}</b> — ${fm(x.price)} <small>(закуп ${fm(x.cost)})</small></div>${own(x.id,"Новая цена","price").replace(/<button data-close="[^"]*">Отмена<\/button>/,"")}</div>`).join("");
   if(d.days.length)h+=`<h2>Разбор переписок <small>— надзор каждый вечер после 22:00</small></h2>`+d.days.map((r,i)=>dayHTML(r,i===0)).join("");
   if(d.tidy.length)h+=`<h2>Чистка правил</h2>`+d.tidy.map(tidyHTML).join("");
   h+=`<h2>Бот уже знает <small>— последние ${d.learned.length}${d.book&&d.book.n?`, ещё ${d.book.n} в своде правил`:""}</small></h2>`;
