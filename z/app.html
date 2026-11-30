@@ -1475,6 +1475,7 @@ window.addEventListener("message",e=>{if(e.origin!==location.origin||!e.data)ret
   if(e.data.bot==="close"){closeBot();return}
   if(e.data.bot==="n"){botCount();return}
   if(e.data.bot==="chat"){closeBot();location.hash="#chat:"+e.data.id;if(typeof hashChat==="function")hashChat();return}
+  if(e.data.pcs==="chat"){closePcs();location.hash="#chat:"+e.data.id;if(typeof hashChat==="function")hashChat();return}
   if(e.data.pcs==="order"){closePcs();const o=(D.orders||[]).find(x=>x.id===e.data.id);if(o)side(o);else toast("Заказ "+e.data.id+" не в списке активных")}});
 window.addEventListener("popstate",()=>{
   if($("#bvw")){closeBench();return}          // 30.11: плеер видео теста — закрываем только его
@@ -1879,7 +1880,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="6a4c7f8631";
+const APPV="3a31575e8e";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
