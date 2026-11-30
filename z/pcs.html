@@ -392,7 +392,12 @@ const DXO=new Set();
 document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("dx")&&d.dataset.dx){d.open?DXO.add(d.dataset.dx):DXO.delete(d.dataset.dx)}},true);
 function dxBox(pc,key,title,body){if(!body)return "";const id=pc+"|"+key;return `<details class="dx" data-dx="${esc(id)}"${DXO.has(id)?" open":""}><summary>${title}</summary>${body}</details>`}
 function puHTML(c,t,sub,btns){return `<div class="pu ${c}"><span class="dot"></span><div class="pt">${t}${sub?`<small>${sub}</small>`:""}</div>${btns||""}</div>`}
-const probs=p=>(p.items||[]).filter(x=>x.k!=="test"&&["FAIL","WARN"].includes((x.s||"").toUpperCase()));
+const probs=p=>(p.items||[]).filter(x=>x.k!=="test"&&["FAIL","WARN"].includes((x.s||"").toUpperCase())&&!itLater(x,p));
+// 01.12 (Y8KG: «Игры из заказа: Steam — поставить вручную» на середине подготовки звало нажать «Claude, исправь»): замечание,
+// которое скрипт ещё сам закроет (игры — до конца подготовки, программа — пока её этап «впереди»), не «проблема». Как pc_auto._later
+const GAME_K=/^(games?|order_games|game_.*|riot|roblox|minecraft)$/,gn_=t=>String(t||"").toLowerCase().replace(/[^a-z0-9а-яё]/g,"");
+function itLater(x,p){if(p.fin)return false;if(GAME_K.test(String(x.k||"")))return true;const t=gn_(x.t);
+  return (p.plan||[]).some(q=>{const g=gn_(q);return t&&g&&(t.includes(g)||g.includes(t))})}
 function agShort(s){s=String(s||"").replace(/^Сам \(без Алмаза\):\s*/,"");const m=s.match(/«[^»]+»/g);
   if(/^почини/i.test(s)&&m)return m.slice(0,3).map(x=>x.slice(1,-1)).join(", ")+(m.length>3?"…":"");return s.length>90?s.slice(0,88)+"…":s}
 // пункты, которые Claude починил (его задача «почини … «пункт» …» закончилась ✅/⚠️ и пункт теперь OK) — {название: когда}
