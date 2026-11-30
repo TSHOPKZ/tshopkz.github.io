@@ -111,10 +111,21 @@ async function call(q,ms){
     if(r.status===403){LS.set("tshop_dev","");DEV="";location.reload();return {t:"err",msg:"Нет доступа"}}
     dot(true);return await r.json()}catch(e){API="";dot(false);return {t:"err",msg:"Нет связи с сервером — пикни ещё раз"}}}
 function dot(on){const d=document.querySelector(".dot");if(d)d.classList.toggle("on",on)}
-// звук: верно — короткий высокий, ошибка — два низких
-let AC=null;function beep(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const seq=ok?[[1400,.09]]:[[300,.18],[220,.22]];let t=AC.currentTime;
-  for(const [f,d] of seq){const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type="square";g.gain.value=.15;o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);t+=d+.06}}catch(e){}
-  try{navigator.vibrate&&navigator.vibrate(ok?60:[120,80,160])}catch(e){}}
+// звук (01.12, Алмаз: «чтобы различал на слух»): записал — один короткий высокий «пик»;
+// уже есть в базе — два быстрых средних «пи-пи»; новый / не знаю, что это / ждёт выбора — три вверх «пи-пи-пи?»;
+// ошибка, не то — два низких «бу-у». Кроме «записал» — ещё голосом одно-два слова (если в терминале есть русский голос).
+let AC=null;const SND={ok:[[1400,.09]],dup:[[900,.07],[900,.07]],ask:[[700,.08],[1000,.08],[1400,.1]],bad:[[300,.18],[220,.22]]},
+  SAY={dup:"уже есть",ask:"проверь",bad:"не то"},VIB={ok:60,dup:[40,60,40],ask:[40,50,40,50,80],bad:[120,80,160]};
+function sound(k,word){k=SND[k]?k:"bad";try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;
+  for(const [f,d] of SND[k]){const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type="square";g.gain.value=.15;o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);t+=d+.05}}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate(VIB[k])}catch(e){}
+  if(k!=="ok")setTimeout(()=>say(word||SAY[k]),k==="ask"?380:300)}
+function say(w){try{const ss=window.speechSynthesis;if(!ss||!w)return;const v=ss.getVoices().find(x=>/^ru/i.test(x.lang));if(!v)return;
+  ss.cancel();const u=new SpeechSynthesisUtterance(w);u.voice=v;u.lang=v.lang;u.rate=1.25;ss.speak(u)}catch(e){}}
+try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
+function beep(ok){sound(ok?"ok":"bad")}
+// ответ сервера → какой звук: «уже есть» отдельно от ошибки
+function sndOf(j){const m=String((j&&j.msg)||"");if(/уже есть|уже пикал|уже в базе|Уже в браке|Уже отдан/i.test(m))return "dup";return "bad"}
 // 29.11 (Алмаз: «всё, что есть, пропикать»): 📋 Пересчёт — старые остатки на полках в ту же базу склада (sklad_web._scan_count)
 const MODES=[["auto","🏠","Главная"],["in","📥","Приход"],["out","🔧","Сборка"],["up","🔩","Апгрейд"],["sale","🛒","Продажа"],["count","📋","Пересчёт"],["rma","🛠","Брак"]];
 let CHK="";
@@ -328,10 +339,10 @@ async function onMulti(codes,src){
   REPORT=null;{const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+codes.join(" | ")}
   show("info","⏳ "+(src||"Связка")+": "+codes.length+" код"+(codes.length<5?"а":"ов"),"Разбираю…");
   const j=await call(Object.assign({act:"multi",mode:S.mode,codes,supplier:S.supplier,cur:CUR&&CUR.pkey,cost:CUR&&CUR.cost,one:src?0:1},S.mode==="in"?curEsf():{}));   // one: один пик сканера = одна наклейка (01.12)
-  if(j.t==="unknown"){beep(false);unkSet(j);for(const c of j.hold||[])if(!PEND.includes(c))PEND.push(c);show("warn","🆕 Новая коробка",j.msg);drawExtra();focusScan();return}
+  if(j.t==="unknown"){sound("ask","новая коробка");unkSet(j);for(const c of j.hold||[])if(!PEND.includes(c))PEND.push(c);show("warn","🆕 Новая коробка",j.msg);drawExtra();focusScan();return}
   if(j.t!=="multi"){beep(false);show("bad","⛔ "+(j.msg||"Ошибка"),"");focusScan();return}
   if(j.product)curMerge(j.product);
-  if(j.hold&&j.hold.length){for(const c of j.hold)if(!PEND.includes(c))PEND.push(c);beep(false);show("warn","📦 "+(j.name||"Товар"),j.msg+"\nЖдут выбора: "+PEND.length+" серийн.");drawExtra();focusScan();return}
+  if(j.hold&&j.hold.length){for(const c of j.hold)if(!PEND.includes(c))PEND.push(c);sound("ask","выбери строку");show("warn","📦 "+(j.name||"Товар"),j.msg+"\nЖдут выбора: "+PEND.length+" серийн.");drawExtra();focusScan();return}
   if(S.mode==="in"&&j.product&&j.product.esf&&CUR)CUR.esf=j.product.esf;
   let n=0,nw=0;const bad=[];
   for(const it of j.items){if(it.t==="added"){n++;if(it.new)nw++;
@@ -340,7 +351,8 @@ async function onMulti(codes,src){
     else if(it.t!=="info"||!/уже пикал/.test(it.msg))bad.push(it.code+": "+it.msg)}
   if(S.mode==="count"&&(n||bad.length))cntBump(n,nw,j.items.filter(x=>x.t==="warn").length);
   if(CUR&&j.product)CUR.stock=j.product.stock;
-  beep(n>0&&!bad.length);show(bad.length?"warn":"ok",(n?"✅ ":"")+(j.name||"Связка кодов"),j.msg+(bad.length?"\n"+bad.slice(0,6).join("\n"):""));
+  const dupOnly=!n&&bad.length&&bad.every(x=>/уже есть|уже пикал/i.test(x));
+  sound(n>0&&!bad.length?"ok":dupOnly?"dup":n>0||j.items.some(x=>x.t==="warn")?"ask":"bad");show(bad.length&&!dupOnly?"warn":dupOnly?"info":"ok",(n?"✅ ":dupOnly?"🔁 Уже в базе · ":"")+(j.name||"Связка кодов"),j.msg+(bad.length?"\n"+bad.slice(0,6).join("\n"):""));
   drawExtra();focusScan()}
 // фото наклеек: камера терминала, коды читает сам браузер (BarcodeDetector) — 12 серийников с большой коробки за раз
 async function photoCodes(file){
@@ -365,26 +377,26 @@ async function onScan2(code){
   const j=await call(Object.assign({act:"scan",mode:S.mode,code,supplier:S.supplier,order:S.order,cur:CUR&&CUR.pkey,cost:CUR&&CUR.cost,slot:SLOT},S.mode==="in"?curEsf():{}));
   if(S.mode==="count"&&REPORT){REPORT=null}
   if(S.mode==="count"&&j.t==="added"){beep(true);show("ok","✅ "+(j.sn||"без серийника"),j.name+"\n"+j.msg);logAdd("📋",(j.sn||"без S/N")+" · "+j.name,{count:1,iid:j.iid,nw:j.new?1:0});if(CUR&&j.stock)CUR.stock=j.stock;cntBump(1,j.new?1:0);drawExtra();focusScan();return}
-  if(S.mode==="count"&&j.t==="warn"){beep(false);show("warn",(j.sn||"")+" · "+(j.name||""),j.msg);logAdd("⚠️",j.sn+" · "+j.name+" — проверь",{count:1,iid:j.iid,fl:1});cntBump(0,0,1);focusScan();return}
+  if(S.mode==="count"&&j.t==="warn"){sound("ask");show("warn",(j.sn||"")+" · "+(j.name||""),j.msg);logAdd("⚠️",j.sn+" · "+j.name+" — проверь",{count:1,iid:j.iid,fl:1});cntBump(0,0,1);focusScan();return}
   UNKNOWN="";FOUND=null;if(j.t==="product"||j.t==="added")ESFLIST=null;
   if(S.mode==="auto"&&j.t!=="order")return onWhat(j);
   if(j.order&&j.order.id){ORDER=j.order}
   if(j.t==="order"){const o=j.order;S.mode=o.up?"up":"out";S.order=o.id;S.pickOrd=0;SLOT=j.slot||"";SLOTNAME=j.slot_name||"";CUR=null;SALEITEM=null;save();render();beep(true);
     show("info","📋 Заказ "+o.id+(o.client?" · "+o.client:""),j.msg);if(REPLAY)setTimeout(replay,300);return}
   if(j.t==="err"&&j.need_box&&(S.mode==="in"||S.mode==="count")){if(!PEND.includes(code))PEND.push(code);beep(true);show("info","🔖 "+code,j.msg+(PEND.length>1?"\nЖдут коробку: "+PEND.length:""));drawExtra();focusScan();return}
-  if(j.t==="err"&&j.need_src&&S.mode==="in"){if(!PEND.includes(code))PEND.push(code);beep(false);show("warn","🔖 "+code,j.msg+(PEND.length>1?"\nЖдут: "+PEND.length:""));drawExtra();focusScan();return}
+  if(j.t==="err"&&j.need_src&&S.mode==="in"){if(!PEND.includes(code))PEND.push(code);sound("ask","выбери строку");show("warn","🔖 "+code,j.msg+(PEND.length>1?"\nЖдут: "+PEND.length:""));drawExtra();focusScan();return}
   if(j.t==="product"&&PEND.length&&(S.mode==="in"||S.mode==="count")){CUR=j;SALEITEM=null;const p=PEND;PEND=[];drawExtra();await onMulti(p,"Серийники до коробки");return}
-  if(j.t==="product"){CUR=j;SALEITEM=null;beep(true);show(j.esf_ask||j.esf_none?"warn":"info","📦 "+j.name,j.msg)}
+  if(j.t==="product"){CUR=j;SALEITEM=null;sound(j.esf_ask||j.esf_none?"ask":"ok");show(j.esf_ask||j.esf_none?"warn":"info","📦 "+j.name,j.msg)}
   else if(j.t==="added"){beep(true);show("ok","✅ "+(j.sn||"без серийника"),j.name+"\n"+j.msg);logAdd("📥",(j.sn||"без S/N")+" · "+j.name,{iid:j.iid});if(CUR){CUR.stock=j.stock;esfAfter(j)}}
-  else if(j.t==="unknown"){beep(false);unkSet(j);show("warn",j.ean?"🆕 Новый штрихкод":"🆕 Новая коробка",j.msg)}
+  else if(j.t==="unknown"){sound("ask",j.ean?"новый штрихкод":"новая коробка");unkSet(j);show("warn",j.ean?"🆕 Новый штрихкод":"🆕 Новая коробка",j.msg)}
   else if(j.t==="box"){const ok=j.verdict==="ok"||j.verdict==="unsure";if(j.slot&&ok){SLOT=j.slot;SLOTNAME=j.slot_name}beep(ok);render();show(j.verdict==="ok"?"ok":ok?"info":"bad",j.title,j.msg)}
   else if(j.t==="sn"){beep(true);logAdd("🔧",j.slot_name+" · "+j.sn+" → "+S.order,{out:1,order:S.order,slot:j.slot,sn:j.sn});
     const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===j.slot);if(!r||r.done||r.got.length+(r.boxed||0)>=r.need){SLOT="";SLOTNAME=""}
     render();show("ok","✅ "+j.slot_name+": "+j.sn,j.msg)}
   else if(j.t==="ask"){askRows(j);return}
   else if(j.t==="sale_item"){beep(true);SALEITEM=j;show("info","🛒 "+(j.name||"Деталь"),j.msg)}
-  else if(j.t==="info"){beep(true);if(j.order)render();show("info","",j.msg)}
-  else{beep(false);if(j.order)render();show("bad","⛔ "+(j.msg||"Ошибка"),"")}
+  else if(j.t==="info"){sound(/уже пикал|уже есть/i.test(j.msg||"")?"dup":"ok");if(j.order)render();show("info","",j.msg)}
+  else{const k=sndOf(j);sound(k);if(j.order)render();show(k==="dup"?"warn":"bad",(k==="dup"?"🔁 ":"⛔ ")+(j.msg||"Ошибка"),"")}
   drawExtra();
   if(SALEITEM){const p=document.getElementById("price");p&&p.focus()}else focusScan()}
 document.addEventListener("keydown",e=>{
@@ -524,7 +536,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="22aa14196d";
+const APPV="c816b21ab3";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
