@@ -223,10 +223,15 @@ function drawExtra(){
   else if(ESFLIST&&S.mode==="in"){h=esfListHTML(ESFLIST)}
   else if(CUR&&(S.mode==="in"||S.mode==="count")){h=`<div class="cur show"><div class="n">${esc(CUR.name)}</div><small>${CUR.pn?"P/N "+esc(CUR.pn)+" · ":""}на складе ${CUR.stock} шт.</small>${esfHTML(CUR)}
     <div class="row"><input id="cost" inputmode="numeric" placeholder="Закуп за 1 шт." value="${CUR.cost?Math.round(CUR.cost):""}"><button class="btn" data-a="cost">💰</button><button class="btn" data-a="nosn">➕ Без S/N</button></div>
-    <div class="row"><button class="btn" data-a="photo" style="flex:1">📷 Фото наклеек — все серийники сразу</button></div></div>`}
+    <div class="row"><button class="btn" data-a="sns" style="flex:1">📋 Что на складе (${CUR.stock})</button><button class="btn" data-a="photo" style="flex:1">📷 Фото наклеек</button></div>${SNS&&SNS.pk===CUR.pkey?snsHTML(SNS):""}</div>`}
   else if(S.mode==="in"||S.mode==="count"){h=`<div class="row"><button class="btn" data-a="photo" style="flex:1">📷 Фото наклеек — коробка и серийники сразу</button></div>`+(PEND.length?`<div class="muted" style="margin-top:6px">🔖 Ждут коробку: ${PEND.map(esc).join(", ")} <button class="link" data-a="nopend">сбросить</button></div>`:"")}
   else if(S.mode!=="in"&&S.mode!=="sale"&&SLOT&&!ORDER){h=`<div class="cur show"><small>Сейчас пикаешь:</small> <span class="n">${esc(SLOTNAME||SLOT)}</span> <button class="link" data-a="noslot">сбросить</button></div>`}
   el.innerHTML=h}
+// 01.12 (Алмаз: «как с терминала посмотреть, какие серийники записал») — список по товару (sklad_web._sns)
+let SNS=null;
+function snsHTML(x){if(!x.items.length)return `<div class="muted" style="margin-top:6px">На складе пусто</div>`;
+  return `<div class="esf" style="margin-top:8px"><div class="n">На складе ${x.items.length} шт.</div>${x.items.map((r,i)=>`<div class="li"><span>${i+1}.</span><span><b>${esc(r.sn||"без S/N")}</b><br><small class="muted">${esc(r.at)} · ${esc(r.doc)}${r.cost?" · "+money(r.cost):""}</small></span><button class="x" data-snsdel="${r.iid}" data-snsn="${esc(r.sn||"без S/N")}">🗑</button></div>`).join("")}
+  <small class="muted">🗑 — только для ошибочного пика: убирает запись из базы</small></div>`}
 // 30.11 (Алмаз: «пикаю — он примерно показывает, где и в какое время я покупал») — 🛠 Брак (sklad_web._scan_rma, rma_lookup)
 let RMA=null,RMALIST=null,RMAN=0,RMAQ="";
 const rmaBuy=e=>`<button class="ord rmab" data-rmabuy="${esc(e.id)}"><b>${esc(e.seller)}</b> · ЭСФ №${esc(e.num)} от ${esc(e.date)}<br><small>${esc(e.name)}</small><br><small class="${e.warn?"w"+e.warn:"muted"}">${esc(e.age)}${e.price?" · "+money(e.price):""}${e.qty>1?" · "+e.qty+" шт.":""}${e.how==="model"?" · похоже по модели":""}</small></button>`;
@@ -279,7 +284,7 @@ function esfListHTML(L){
   return `<div class="esfl"><div class="sel"><b>📄 Ждём по ЭСФ</b><button class="link" data-a="noesflist">закрыть</button></div>`+L.map(d=>`<div class="d"><div class="sel"><span><b>${esc(d.seller)}</b> №${esc(d.num)} от ${esc(d.date)}<br><small class="muted">пришло ${d.got} из ${d.need}</small></span><button class="link" data-esfclose="${esc(d.reg)}">✔ Закрыть</button></div>`
     +d.lines.map(l=>`<div class="ln"><b class="${l.got>=l.qty?"ok":""}">${l.got}/${l.qty}</b> · ${esc(l.name)}</div>`).join("")+`</div>`).join("")
     +`<div class="muted" style="margin-top:6px">«Закрыть» — всё пришло или ЭСФ не наша: больше не жду и не напоминаю.</div></div>`}
-function curMerge(p){const same=CUR&&p&&CUR.pkey===p.pkey,keep=same?{esf:CUR.esf,src:CUR.src,cost:CUR.cost,esf_ask:CUR.esf_ask,esf_none:CUR.esf_none,sell:CUR.sell}:{};
+function curMerge(p){SNS=null;const same=CUR&&p&&CUR.pkey===p.pkey,keep=same?{esf:CUR.esf,src:CUR.src,cost:CUR.cost,esf_ask:CUR.esf_ask,esf_none:CUR.esf_none,sell:CUR.sell}:{};
   CUR=Object.assign({},p);if(same&&!p.esf&&!p.esf_ask&&!p.esf_none)Object.assign(CUR,keep);
   if(same&&CUR.src==="used"&&keep.sell&&!CUR.sell)CUR.sell=keep.sell}   // 01.12: «♻️ Б/у (весь приход)» — цена продажи не теряется между пиками
 const curEsf=()=>CUR?{esf:CUR.esf?CUR.esf.id:"",src:CUR.src||"",sell:CUR.src==="used"?(CUR.sell||""):""}:{};
@@ -502,6 +507,7 @@ async function doAct(a,el){
   if(a==="chord"){S.pickOrd=1;render();return}
   if(a==="noslot"){SLOT="";SLOTNAME="";drawExtra();focusScan();return}
   if(a==="nosale"){SALEITEM=null;drawExtra();show("info","","Продажа отменена");focusScan();return}
+  if(a==="sns"){if(SNS&&SNS.pk===CUR.pkey){SNS=null;render();focusScan();return}const j=await call({act:"sns",cur:CUR.pkey});if(j.t==="err"){show("bad","",j.msg);return}SNS={pk:CUR.pkey,items:j.items};CUR.stock=j.items.length;render();focusScan();return}
   if(a==="cost"){const v=document.getElementById("cost").value;const j=await call({act:"cost",cur:CUR.pkey,cost:v});if(j.cost)CUR.cost=j.cost;beep(j.t!=="err");show(j.t==="err"?"bad":"info","",j.msg);focusScan();return}
   if(a==="nosn"){const j=await call(Object.assign({act:"nosn",mode:S.mode,cur:CUR.pkey,supplier:S.supplier,cost:CUR.cost},S.mode==="in"?curEsf():{}));beep(j.t!=="err");
     if(j.t==="added"){CUR.stock=j.stock;esfAfter(j);show("ok","✅ "+j.msg,j.name);
@@ -525,6 +531,9 @@ async function doAct(a,el){
 document.addEventListener("click",async e=>{
   const b=e.target.closest("button,[data-slot]");
   if(!b){setTimeout(focusScan,50);return}
+  if(b.dataset.snsdel){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="удалить?";setTimeout(()=>{b.classList.remove("sure");b.textContent="🗑"},3000);return}
+    const j=await call({act:"undo",iid:+b.dataset.snsdel});beep(j.t!=="err");show(j.t==="err"?"bad":"ok","🗑 "+b.dataset.snsn,j.t==="err"?j.msg:"Удалён из базы");
+    if(CUR){const k=await call({act:"sns",cur:CUR.pkey});if(k.items){SNS={pk:CUR.pkey,items:k.items};CUR.stock=k.items.length}}render();focusScan();return}
   if(b.dataset.del){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="убрать?";setTimeout(()=>{b.classList.remove("sure");b.textContent="✕"},3000);return}
     const [slot,sn]=b.dataset.del.split("|");const j=await call({act:"undo_out",order:S.order,slot,sn});if(j.order&&j.order.id)ORDER=j.order;
     beep(j.t!=="err");SLOT=slot;SLOTNAME=(ORDER.rows.find(x=>x.k===slot)||{}).name||"";render();show(j.t==="err"?"bad":"info","↩️ Убрал "+sn,"Пикни правильный серийник: "+SLOTNAME);return}
@@ -593,7 +602,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="47680e1592";
+const APPV="05f80e1fba";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
