@@ -1,5 +1,5 @@
 {
- "updated": "30.11.2026 17:36",
+ "updated": "30.11.2026 17:41",
  "builds": [
   {
    "number": 1045,
@@ -150,22 +150,22 @@
      "items": [
       {
        "label": "ID-Cooling Frozn A410 White",
-       "delta": 6000,
+       "delta": 7000,
        "sub": "белый, башня, ARGB"
       },
       {
        "label": "Ocypus Delta A62",
-       "delta": 8000,
+       "delta": 9000,
        "sub": "двойная башня, тише и холоднее"
       },
       {
        "label": "PCCooler RT620 Pro",
-       "delta": 9000,
+       "delta": 11000,
        "sub": "двойная башня, ARGB"
       },
       {
        "label": "ID-Cooling Frozn A620",
-       "delta": 11000,
+       "delta": 12000,
        "sub": "двойная башня, 260 Вт"
       }
      ]
@@ -769,6 +769,11 @@
      "current": "DeepCool AG400",
      "items": [
       {
+       "label": "PCCooler Paladin 400",
+       "delta": -1000,
+       "sub": "башня, ARGB"
+      },
+      {
        "label": "ID-Cooling Frozn A410 White",
        "delta": 5000,
        "sub": "белый, башня, ARGB"
@@ -1149,7 +1154,7 @@
      "items": [
       {
        "label": "PCCooler Paladin 400",
-       "delta": -1000,
+       "delta": -2000,
        "sub": "башня, ARGB"
       },
       {
@@ -1547,7 +1552,7 @@
      "items": [
       {
        "label": "PCCooler Paladin 400",
-       "delta": -4000,
+       "delta": -5000,
        "sub": "башня, ARGB"
       },
       {
@@ -2388,7 +2393,7 @@
      "items": [
       {
        "label": "PCCooler Paladin 400",
-       "delta": -9000,
+       "delta": -10000,
        "sub": "башня, ARGB"
       },
       {
@@ -4742,6 +4747,11 @@
      "title": "Охлаждение процессора",
      "current": "DeepCool AG400",
      "items": [
+      {
+       "label": "PCCooler Paladin 400",
+       "delta": -1000,
+       "sub": "башня, ARGB"
+      },
       {
        "label": "ID-Cooling Frozn A410 White",
        "delta": 5000,
@@ -33377,7 +33387,7 @@
    "img": "img/dev/c2912535c1e308.jpg"
   },
   {
-   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
+   "title": "ASUS TUF Gaming A18 FA808UH-S80",
    "cpu": "Ryzen 7 260",
    "gpu": "RTX 5050",
    "ram": "16GB",
@@ -33417,6 +33427,20 @@
    "installment": 1050000,
    "monthly": 43800,
    "img": "img/dev/12cce0c0551b94.jpg"
+  },
+  {
+   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
+   "cpu": "Ryzen 7 260",
+   "gpu": "RTX 5050",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "18″",
+   "no_os": false,
+   "gaming": true,
+   "cash": 895000,
+   "installment": 1056000,
+   "monthly": 44000,
+   "img": "img/dev/60da85fbb11876.jpg"
   },
   {
    "title": "ASUS B1503CVA-S78195X",
@@ -33557,20 +33581,6 @@
    "installment": 1215000,
    "monthly": 50700,
    "img": "img/dev/765b3c668cd21b.jpg"
-  },
-  {
-   "title": "ASUS TUF Gaming A18 FA808UH-S80",
-   "cpu": "Ryzen 7 260",
-   "gpu": "RTX 5050",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "18″",
-   "no_os": false,
-   "gaming": true,
-   "cash": 1045000,
-   "installment": 1233000,
-   "monthly": 51400,
-   "img": "img/dev/f2fa0ec2a3ac05.jpg"
   },
   {
    "title": "ASUS ROG Strix G16 G614PM-TS276W",
