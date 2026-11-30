@@ -1,5 +1,5 @@
 {
- "updated": "30.11.2026 05:44",
+ "updated": "30.11.2026 10:00",
  "builds": [
   {
    "number": 1045,
@@ -32614,17 +32614,17 @@
    "img": "img/dev/398d736f5fa862.jpg"
   },
   {
-   "title": "ASUS Vivobook 15 X1504MA-BQ257W",
+   "title": "ASUS VivoBook 15 X1504MA-BQ257W",
    "cpu": "Core 5 320",
    "gpu": "Встроенная графика",
    "ram": "16GB",
    "ssd": "512GB",
-   "screen": "15.6″ 60 Гц",
+   "screen": "15.6″",
    "no_os": false,
    "gaming": false,
-   "cash": 485000,
-   "installment": 572000,
-   "monthly": 23900,
+   "cash": 500000,
+   "installment": 590000,
+   "monthly": 24600,
    "img": "img/dev/7af6a9d4a33908.jpg"
   },
   {
@@ -32696,6 +32696,20 @@
    "installment": 649000,
    "monthly": 27100,
    "img": "img/dev/07302fe0398e68.jpg"
+  },
+  {
+   "title": "ASUS Zenbook 14 UM3406GA-QD049",
+   "cpu": "Ryzen AI 5 430",
+   "gpu": "Встроенная графика",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "14″",
+   "no_os": true,
+   "gaming": false,
+   "cash": 550000,
+   "installment": 649000,
+   "monthly": 27100,
+   "img": "img/dev/eff480d6431bfb.jpg"
   },
   {
    "title": "ASUS Zenbook 14 UX3480KA-U1092W",
@@ -32907,6 +32921,20 @@
    "img": "img/dev/ab1cfa88efadf4.jpg"
   },
   {
+   "title": "APPLE MacBook Air 13-inch",
+   "cpu": "Apple M5",
+   "gpu": "Встроенная графика",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "",
+   "no_os": false,
+   "gaming": false,
+   "cash": 695000,
+   "installment": 820000,
+   "monthly": 34200,
+   "img": "img/dev/765b3c668cd21b.jpg"
+  },
+  {
    "title": "Lenovo ThinkPad E14 Gen 7",
    "cpu": "Ryzen 7 250",
    "gpu": "Встроенная графика",
@@ -32919,20 +32947,6 @@
    "installment": 826000,
    "monthly": 34500,
    "img": "img/dev/51f8d861623118.jpg"
-  },
-  {
-   "title": "APPLE MacBook Air 13-inch",
-   "cpu": "Apple M5",
-   "gpu": "Встроенная графика",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "",
-   "no_os": false,
-   "gaming": false,
-   "cash": 705000,
-   "installment": 832000,
-   "monthly": 34700,
-   "img": "img/dev/765b3c668cd21b.jpg"
   },
   {
    "title": "MSI Cyborg 15 B2RWEKG-1052XKZ",
@@ -33072,20 +33086,6 @@
    "installment": 891000,
    "monthly": 37200,
    "img": "img/dev/36dca59d9dce60.jpg"
-  },
-  {
-   "title": "MSI Cyborg 17 B2RWEKG-294XKZ",
-   "cpu": "Core 7 240H",
-   "gpu": "RTX 5050",
-   "ram": "16GB",
-   "ssd": "1TB",
-   "screen": "17.3″ 144 Гц",
-   "no_os": true,
-   "gaming": true,
-   "cash": 755000,
-   "installment": 891000,
-   "monthly": 37200,
-   "img": "img/dev/981c9abe26f64f.jpg"
   },
   {
    "title": "Gigabyte Gaming A16 (3VHK3KZ894SD)",
@@ -33321,6 +33321,20 @@
    "img": "img/dev/b13d5e0ed32ff2.jpg"
   },
   {
+   "title": "APPLE MacBook Air 15-inch",
+   "cpu": "Apple M5",
+   "gpu": "Встроенная графика",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "",
+   "no_os": false,
+   "gaming": false,
+   "cash": 845000,
+   "installment": 997000,
+   "monthly": 41600,
+   "img": "img/dev/7e380ca354c071.jpg"
+  },
+  {
    "title": "ASUS P5605CAA-MB0260X",
    "cpu": "Core Ultra 7 256H",
    "gpu": "Встроенная графика",
@@ -33430,20 +33444,6 @@
    "cash": 965000,
    "installment": 1138000,
    "monthly": 47500,
-   "img": "img/dev/7e380ca354c071.jpg"
-  },
-  {
-   "title": "APPLE MacBook Air 15-inch",
-   "cpu": "Apple M5",
-   "gpu": "Встроенная графика",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "",
-   "no_os": false,
-   "gaming": false,
-   "cash": 975000,
-   "installment": 1150000,
-   "monthly": 48000,
    "img": "img/dev/7e380ca354c071.jpg"
   },
   {
@@ -33903,6 +33903,19 @@
    "installment": 1663000,
    "monthly": 69300,
    "img": "img/dev/f319b3cf3d6f56.jpg"
+  },
+  {
+   "title": "ASUS ROG Strix G16 G614PP-TS237W",
+   "cpu": "Ryzen 9 8940HX",
+   "gpu": "RTX 5070",
+   "ram": "32GB",
+   "ssd": "512GB",
+   "screen": "16″ 300 Гц",
+   "no_os": false,
+   "gaming": true,
+   "cash": 1440000,
+   "installment": 1699000,
+   "monthly": 70800
   },
   {
    "title": "ASUS ROG Strix G18 G815LP-TT229W",
