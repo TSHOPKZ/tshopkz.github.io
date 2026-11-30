@@ -532,7 +532,7 @@ function itemsHTML(p,now,rb){
   return `<ul class="sp">${L.join("")}</ul>`}
 const CMDN={servis:"Сервис",retest:"Допроверка этапа",steam:"Скачать из Steam",mode:"Режим",svc:"Сервис",rush:"Срочно отдать",games:"Игры",app:"Программа",gametest:"Игровой тест",off:"Выключить",reboot:"Перезагрузить",bind:"Привязать к",unbind:"Отвязать"};
 const CMDS={new:"⏳ ждёт ПК",run:"▶ выполняется",ok:"✅ готово",fail:"❌ не вышло",lost:"⚠️ не дошла"};
-function cmdsHTML(p){const c=(p.cmds||[]).filter(x=>Date.now()/1000-x.t<6*3600),hp=(p.help||[]).map(h=>`<div class="run">🆘 Claude позван · «${esc(h.stage)}» · ${hm(h.t)} — смотрит заявки раз в час</div>`).join("");if(!c.length)return hp?`<div class="cm">${hp}</div>`:"";
+function cmdsHTML(p){const c=(p.cmds||[]).filter(x=>Date.now()/1000-x.t<6*3600),hp=(p.help||[]).map(h=>`<div class="run">🆘 Claude позван · «${esc(h.stage)}» · ${hm(h.t)} — взялся сразу, ход в «🤖 Задача для Claude»</div>`).join("");if(!c.length)return hp?`<div class="cm">${hp}</div>`:"";
   return `<div class="cm">${hp}${c.slice(-4).map(x=>`<div class="${x.st}">${CMDS[x.st]||x.st} · ${CMDN[x.act]||x.act}${x.act==="app"&&APPS[x.arg]?" "+esc(APPS[x.arg]):x.act==="bind"?" "+esc(x.arg):""}${x.n?" — "+esc(x.n):""}</div>`).join("")}</div>`}
 // 25.11 20:16 (Алмаз: «не совсем понятно, что делать дальше — просто стоит и всё»): блок «👉 Что дальше» — один-два шага с кнопкой.
 // Состояние теста с ПК — p.gs {g: не хватает только игрового теста, v: не хватает только роликов} (TSHOP.ps1 .14+), у старых версий — по тексту строки теста.
