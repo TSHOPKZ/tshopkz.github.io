@@ -15,7 +15,7 @@ body{margin:0;background:#0f1013;color:#eef0f4;font:16px/1.35 system-ui,-apple-s
 .top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .logo{font:900 italic 22px system-ui}.logo b{color:#e53946}
 .dot{width:10px;height:10px;border-radius:50%;background:#555;margin-left:auto}.dot.on{background:#2ecc71}
-.modes{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:6px}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:6px}
 .modes button{background:#1b1d23;color:#cfd3dc;border:2px solid #2a2d36;border-radius:10px;padding:6px 1px;font-size:12px;font-weight:700}
 .card .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.card .acts button{padding:12px 6px;font-size:14px}
 .modes button.on{border-color:#e53946;color:#fff;background:#2a1a1d}
@@ -63,6 +63,7 @@ body.nofoc #nofoc{display:block}
 .esf{background:#151c27;border:1px solid #2a3d5a;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:14px}.esf small{color:#9fb3cf}.esf .n{margin-bottom:6px}
 .esfl{background:#1b1d23;border-radius:12px;padding:10px;margin-top:10px}.esfl .d{border-top:1px solid #262932;padding:8px 0}.esfl .d:first-of-type{border-top:0}
 .esfl .ln{font-size:13px;color:#cfd3dc;padding:2px 0}.esfl .ln b{color:#fff}.esfl .ok{color:#8fe0a4}
+.w1{color:#f5d76e}.w2{color:#ff9aa2}.rmab{text-align:left}.rmab b{color:#fff}
 .lock{max-width:440px;margin:60px auto;text-align:center;font-size:16px;line-height:1.5}
 </style></head><body>
 <div id="app"></div>
@@ -115,7 +116,7 @@ let AC=null;function beep(ok){try{AC=AC||new (window.AudioContext||window.webkit
   for(const [f,d] of seq){const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type="square";g.gain.value=.15;o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);t+=d+.06}}catch(e){}
   try{navigator.vibrate&&navigator.vibrate(ok?60:[120,80,160])}catch(e){}}
 // 29.11 (Алмаз: «всё, что есть, пропикать»): 📋 Пересчёт — старые остатки на полках в ту же базу склада (sklad_web._scan_count)
-const MODES=[["auto","🏠","Главная"],["in","📥","Приход"],["out","🔧","Сборка"],["up","🔩","Апгрейд"],["sale","🛒","Продажа"],["count","📋","Пересчёт"]];
+const MODES=[["auto","🏠","Главная"],["in","📥","Приход"],["out","🔧","Сборка"],["up","🔩","Апгрейд"],["sale","🛒","Продажа"],["count","📋","Пересчёт"],["rma","🛠","Брак"]];
 let CHK="";
 function render(){
   if(SLOT&&ORDER&&ORDER.rows){const r=ORDER.rows.find(x=>x.k===SLOT);if(!r||r.nosn||r.got.length+(r.boxed||0)>=r.need){SLOT="";SLOTNAME=""}}   // строка набрана — дальше не пишем в неё (29.11: серийник кулера ушёл в «Память»)
@@ -141,10 +142,13 @@ function render(){
     ctx=k?`<div class="sel"><span>Пересчёт с <b>${esc(k.started)}</b><br><small class="muted">пикнуто ${k.n}${k.new?" · новых в базе "+k.new:""}${k.flag?" · ⚠️ проверить "+k.flag:""}</small></span>
       <span><button class="btn" data-a="report">📊 Итоги</button> <button class="link" data-a="cnew">новый</button></span></div>`
       :`<div class="muted">Пикай всё, что лежит на полках: штрихкод коробки, потом серийники (нет серийника — «➕ Без S/N»). Серийник уже в базе — просто отметится. Первый пик начнёт пересчёт.</div>`;
+  }else if(m==="rma"){
+    ctx=`<div class="row"><button class="btn" data-a="rmalist" style="flex:1;text-align:left">📋 Брак по поставщикам${RMAN?": <b>"+RMAN+" шт.</b>":""}</button></div>`
+      +(RMA?rmaHTML(RMA):`<div class="muted" style="margin-top:6px">Пикни серийник бракованной детали (или коробку и серийник). Покажу, где и когда брал по ЭСФ. В брак — только кнопкой.</div>`);
   }else if(m==="auto"){
     ctx=CARD?cardHTML(CARD):`<div class="muted">Пикай что угодно. <b>Лист заказа</b> — сразу откроется заказ. <b>Деталь или коробка</b> — покажу, что это и где она по базе, и спрошу, что с ней делать.</div>`;
   }else ctx=`<div class="muted">Пикни серийник детали (или штрихкод коробки, если серийника нет) — впишешь цену и телефон.</div>`;
-  const hint={in:"Пикни штрихкод коробки, потом серийники",out:S.order?(SLOT?"Пикни серийник: "+(SLOTNAME||SLOT):"Пикни коробку или строку на листе"):"Пикни штрихкод заказа на листе",up:S.order?(SLOT?"Пикни серийник: "+(SLOTNAME||SLOT):"Пикни коробку детали"):"Пикни штрихкод заказа",auto:"Пикни лист заказа или любую деталь",sale:"Пикни серийник",count:CUR?"Пикни серийник: "+CUR.name.slice(0,30):"Пикни коробку или серийник"}[m];
+  const hint={in:"Пикни штрихкод коробки, потом серийники",out:S.order?(SLOT?"Пикни серийник: "+(SLOTNAME||SLOT):"Пикни коробку или строку на листе"):"Пикни штрихкод заказа на листе",up:S.order?(SLOT?"Пикни серийник: "+(SLOTNAME||SLOT):"Пикни коробку детали"):"Пикни штрихкод заказа",auto:"Пикни лист заказа или любую деталь",rma:RMA&&RMA.pkey&&!RMA.sn&&!RMA.nosn?"Пикни серийник детали":"Пикни серийник бракованной детали",sale:"Пикни серийник",count:CUR?"Пикни серийник: "+CUR.name.slice(0,30):"Пикни коробку или серийник"}[m];
   // поле сканера не пересоздаём: пересоздание закрывает клавиатуру, и сканер перестаёт писать
   let app=document.getElementById("app");
   if(!document.getElementById("scan")){app.innerHTML=`<div id="hd"></div>
@@ -175,6 +179,7 @@ function cardHTML(c){
 function replay(){const c=REPLAY;REPLAY=null;if(!c||!c.length)return;show("info","↪ "+c.join(" | "),"Пикаю заново в этом режиме…");onScan(c.join("|"))}
 async function cardAct(a){const c=CARD;if(!c)return;
   if(a==="x"){CARD=null;render();show("info","","Хорошо, ничего не делаю");return}
+  if(a==="rma"){CARD=null;REPLAY=c.codes;S.mode="rma";RMA=null;save();rmaCount();render();replay();return}
   if(a==="rma"||a==="tostock"){const j=await call({act:"status",iid:c.iid,to:a==="rma"?"rma":"stock"});beep(j.t!=="err");show(j.t==="err"?"bad":"ok","",j.msg);if(j.t!=="err"){CARD=null;render()}return}
   if(a==="usedprice"){const v=prompt("Цена продажи б/у, ₸ (120 = 120 000)",c.sell?String(c.sell):"");if(!v){focusScan();return}
     const j=await call({act:"sellprice",iid:c.iid,sell:v});beep(j.t!=="err");show(j.t==="err"?"bad":"ok","",j.msg);if(j.t!=="err"){CARD=null;render()}return}
@@ -196,6 +201,7 @@ function drawExtra(){
   else if(UNKNOWN){h=`<div class="cur show"><div class="n">${/^\d{8,14}$/.test(UNKNOWN)?"Новый штрихкод "+esc(UNKNOWN):"Новая коробка"+(UNKPN?" · "+esc(UNKPN):"")}</div><small>Пикни P/N с коробки или напиши модель</small>
     ${S.mode==="in"?`<div class="esf"><div class="n">📄 Это из ЭСФ? Нажми строку — запомню коробку</div>${ESFNEW.map(e=>`<button class="ord" data-esfnew="${esc(e.id)}">${esc(e.name)}<br><small>${esc(e.seller)} №${esc(e.num)} от ${esc(e.date)}${e.old?" · старая ЭСФ":""} · пришло ${e.got} из ${e.qty}${e.price?" · "+money(e.price):""}</small></button>`).join("")}<div class="row" style="margin-top:6px"><input id="esfq" placeholder="🔎 Поиск в ЭСФ за 1,5 года: B650M, Азерти…" value="${esc(ESFQ)}"><button class="btn" data-a="esffind">Найти</button></div><small class="muted">Нет в ЭСФ — найди модель ниже</small></div>`:""}
     <div class="row"><input id="model" placeholder="Модель, например RTX 5060 Palit" value="${esc(UNKMODEL)}"><button class="btn red" data-a="find">Найти</button></div>${PEND.length?`<small class="muted">Ждут модель: ${PEND.length} серийн.</small>`:""}</div>`}
+  else if(RMALIST&&S.mode==="rma"){h=rmaListHTML(RMALIST)}
   else if(REPORT&&S.mode==="count"){h=reportHTML(REPORT)}
   else if(ESFLIST&&S.mode==="in"){h=esfListHTML(ESFLIST)}
   else if(CUR&&(S.mode==="in"||S.mode==="count")){h=`<div class="cur show"><div class="n">${esc(CUR.name)}</div><small>${CUR.pn?"P/N "+esc(CUR.pn)+" · ":""}на складе ${CUR.stock} шт.</small>${esfHTML(CUR)}
@@ -204,6 +210,35 @@ function drawExtra(){
   else if(S.mode==="in"||S.mode==="count"){h=`<div class="row"><button class="btn" data-a="photo" style="flex:1">📷 Фото наклеек — коробка и серийники сразу</button></div>`+(PEND.length?`<div class="muted" style="margin-top:6px">🔖 Ждут коробку: ${PEND.map(esc).join(", ")} <button class="link" data-a="nopend">сбросить</button></div>`:"")}
   else if(S.mode!=="in"&&S.mode!=="sale"&&SLOT&&!ORDER){h=`<div class="cur show"><small>Сейчас пикаешь:</small> <span class="n">${esc(SLOTNAME||SLOT)}</span> <button class="link" data-a="noslot">сбросить</button></div>`}
   el.innerHTML=h}
+// 30.11 (Алмаз: «пикаю — он примерно показывает, где и в какое время я покупал») — 🛠 Брак (sklad_web._scan_rma, rma_lookup)
+let RMA=null,RMALIST=null,RMAN=0,RMAQ="";
+const rmaBuy=e=>`<button class="ord rmab" data-rmabuy="${esc(e.id)}"><b>${esc(e.seller)}</b> · ЭСФ №${esc(e.num)} от ${esc(e.date)}<br><small>${esc(e.name)}</small><br><small class="${e.warn?"w"+e.warn:"muted"}">${esc(e.age)}${e.price?" · "+money(e.price):""}${e.qty>1?" · "+e.qty+" шт.":""}${e.how==="model"?" · похоже по модели":""}</small></button>`;
+function rmaHTML(c){const done=c.status==="rma"||c.status==="back";
+  const head=`<div class="n">${esc(c.name||"Деталь не в базе")}</div><small>${c.sn?"S/N "+esc(c.sn):c.nosn?"без серийника":"⚠️ серийник не пикнут"}${c.pn?" · P/N "+esc(c.pn):""}${c.where?" · "+esc(c.where):""}${c.supplier?" · "+esc(c.supplier):""}${c.received&&c.received!=="—"?" · пришла "+esc(c.received):""}${c.cost?" · закуп "+money(c.cost):""}</small>`;
+  const buys=(c.buys||[]).length?`<div class="esf"><div class="n">📄 ${c.exact?"Пришла по этой ЭСФ":"Где брал — нажми строку, отправлю в брак"}</div>${c.buys.map(rmaBuy).join("")}</div>`:"";
+  return `<div class="cur show card">${head}<div style="margin-top:6px">${esc(c.msg||"").replace(/\n/g,"<br>")}</div>${buys}
+    <div class="row" style="margin-top:6px"><input id="rmaq" placeholder="🔎 Модель или поставщик: B650M, Азерти…" value="${esc(RMAQ)}"><button class="btn" data-a="rmafind">Найти</button></div>
+    <div class="acts">${done?`<button class="btn" data-rmacancel="${c.iid}">↩️ Убрать из брака</button>`:`<button class="btn" data-a="rmanoesf">🛠 В брак без ЭСФ</button>`}${!c.sn&&!c.nosn&&!done?`<button class="btn" data-a="rmanosn">Без серийника</button>`:""}<button class="btn" data-a="rmax">✖ Отмена</button></div></div>`}
+function rmaListHTML(L){const g=L.groups||[];
+  let h=`<div class="esfl"><div class="sel"><b>🛠 Брак по поставщикам</b><button class="link" data-a="normalist">закрыть</button></div>`;
+  if(!g.length)h+=`<div class="ok">Брака нет ✅</div>`;
+  h+=g.map((x,gi)=>`<div class="d"><div class="sel"><span><b>${esc(x.supplier)}</b> · ${x.items.length} шт.</span></div>
+    <div class="row" style="flex-wrap:wrap;gap:6px;margin:4px 0"><button class="btn" data-rmacopy="${gi}">📋 Скопировать</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(x.text)}" target="_blank" style="text-decoration:none">💬 WhatsApp</a><button class="btn" data-rmasentall="${gi}">↩️ Отдал всё</button></div>`
+    +x.items.map(i=>`<div class="ln"><b>${esc(i.name)}</b><div class="sns2" style="font:600 12px ui-monospace,monospace;color:#9a9eab">S/N ${esc(i.sn||"—")}</div><small>${i.esf?"ЭСФ №"+esc(i.esf.num)+" от "+esc(i.esf.date):i.date?"пришла "+esc(i.date):"дата неизвестна"}${i.age?` · <span class="${i.warn?"w"+i.warn:""}">${esc(i.age)}</span>`:""}${i.order?" · из заказа "+esc(i.order):""}</small>
+      <div><button class="link" data-rmasent="${i.iid}">↩️ отдал</button> <button class="link" data-rmacancel="${i.iid}">✕ убрать</button></div></div>`).join("")+`</div>`).join("");
+  if((L.back||[]).length)h+=`<details><summary class="muted" style="margin-top:8px">Отдано поставщикам за 90 дней (${L.back.length})</summary>${L.back.map(i=>`<div class="ln">${esc(i.name)}<br><small class="muted">S/N ${esc(i.sn||"—")} · ${esc(i.supplier)} · отдал ${esc(i.moved)}</small></div>`).join("")}</details>`;
+  return h+`<div class="muted" style="margin-top:6px">Срок гарантии поставщика не знаю — показываю, сколько прошло с ЭСФ: жёлтым от 10 мес., красным больше года.</div></div>`}
+async function rmaCount(){const j=await call({act:"rma_list"});if(j.t==="rma_list"){RMAN=j.n;if(RMALIST)RMALIST=j;render()}}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}}
+async function onRma(j,code){
+  if(j.t==="order")return onWhat(j);
+  if(j.t!=="rma"){beep(false);show("bad","⛔ "+(j.msg||"Ошибка"),"");return}
+  RMA=j;RMAQ="";beep(true);render();show(j.status==="rma"||j.status==="back"?"warn":"info",(j.sn?"🛠 "+j.sn:"📦 "+(j.name||"")),j.buys&&j.buys.length?"Строки ЭСФ ниже":"");focusScan()}
+async function rmaAdd(eid){const c=RMA;if(!c)return;
+  if(!c.sn&&!c.nosn&&!c.iid){beep(false);return show("warn","Сначала серийник","Пикни серийник детали или нажми «Без серийника»")}
+  const j=await call({act:"rma_add",sn:c.sn||"",pkey:c.pkey||"",iid:c.iid||0,esf:eid||"",name:c.name||RMAQ});
+  beep(j.t!=="err");if(j.t==="err")return show("bad",j.msg,"");
+  logAdd("🛠",(c.sn||"без S/N")+" · "+(c.name||RMAQ||""),null);RMA=null;RMAQ="";show("ok","",j.msg);rmaCount();render()}
 // 29.11: строка ЭСФ у пикнутой коробки — нашлась сама / выбрать / откуда товар без ЭСФ (sklad_web._esf_info)
 function esfHTML(c){if(S.mode!=="in")return "";
   if(c.esf){const e=c.esf,full=e.got>=e.qty;return `<div class="esf"><div>📄 <b>ЭСФ ${esc(e.seller)}</b> №${esc(e.num)} от ${esc(e.date)}${e.old?" · старая ЭСФ":""}</div><small>${esc(e.name)}</small>
@@ -236,7 +271,7 @@ function drawLog(){const el=document.getElementById("log");if(!el)return;
   el.innerHTML=LOG.length?LOG.slice(0,15).map((l,i)=>`<div class="li${l.undone?" undone":""}"><span>${l.ic}</span><span>${esc(l.text)}</span>${l.undo&&!l.undone?`<button class="x" data-undo="${i}">↩️</button>`:""}</div>`).join("")
     :`<div class="muted">Пока пусто</div>`}
 function show(kind,title,text){const r=document.getElementById("res");if(!r)return;r.className="res show "+kind;r.innerHTML=(title?`<div class="t">${esc(title)}</div>`:"")+esc(text||"").replace(/\n/g,"<br>")}
-function focusScan(){const s=document.getElementById("scan");if(s&&!document.activeElement?.matches("#price,#phone,#cost,#model,#sell,#esfq"))s.focus()}
+function focusScan(){const s=document.getElementById("scan");if(s&&!document.activeElement?.matches("#price,#phone,#cost,#model,#sell,#esfq,#rmaq"))s.focus()}
 function logAdd(ic,text,undo){LOG.unshift({ic,text,undo});drawLog()}
 let BUSY_SCAN=false,LASTRAW="";
 // 29.11: несколько кодов за раз — Multicode терминала (разделитель | ; , таб или перенос) и фото наклеек
@@ -248,6 +283,8 @@ async function onScan(code){
   if(parts.length>1&&(S.mode==="in"||S.mode==="count")){if(BUSY_SCAN)return;BUSY_SCAN=true;try{await onMulti(parts)}finally{BUSY_SCAN=false}return}
   if(S.mode==="auto"&&parts.length>1){if(BUSY_SCAN)return;BUSY_SCAN=true;try{const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+parts.join(" | ");
       const j=await call({act:"multi",mode:"auto",codes:parts});await onWhat(j)}finally{BUSY_SCAN=false}return}
+  if(S.mode==="rma"&&parts.length>1){if(BUSY_SCAN)return;BUSY_SCAN=true;try{const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+parts.join(" | ");
+      const j=await call({act:"multi",mode:"rma",codes:parts,pend:RMA&&!RMA.pkey?RMA.sn:"",cur:RMA&&RMA.pkey&&!RMA.sn?RMA.pkey:""});await onRma(j)}finally{BUSY_SCAN=false}return}
   if(parts.length>1&&(S.mode==="out"||S.mode==="up")){if(BUSY_SCAN)return;BUSY_SCAN=true;try{await onMultiOut(parts)}finally{BUSY_SCAN=false}return}
   code=code.replace(/[\r\n\t]/g,"").trim();if(!code||BUSY_SCAN)return;
   LASTRAW=code;const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+code;
@@ -310,6 +347,7 @@ async function esfSet(j){if(j.t!=="esf_set"){beep(false);show("bad",j.msg||"Ош
   beep(true);drawExtra();show(j.esf?"ok":"info","",j.msg);
   if(j.esf&&PEND.length){const p=PEND;PEND=[];await onMulti(p,"Серийники ждали")}focusScan()}
 async function onScan2(code){
+  if(S.mode==="rma"){const j=await call({act:"scan",mode:"rma",code,pend:RMA&&!RMA.pkey&&!RMA.iid?RMA.sn:"",cur:RMA&&RMA.pkey&&!RMA.sn&&!RMA.iid?RMA.pkey:""});return onRma(j,code)}
   if(S.mode==="in"&&!S.supplier){beep(false);return show("bad","Сначала выбери, от кого пришло","")}
 
   const j=await call(Object.assign({act:"scan",mode:S.mode,code,supplier:S.supplier,order:S.order,cur:CUR&&CUR.pkey,cost:CUR&&CUR.cost,slot:SLOT},S.mode==="in"?curEsf():{}));
@@ -342,7 +380,8 @@ document.addEventListener("keydown",e=>{
   else if(e.target.id==="price"&&e.key==="Enter"){e.preventDefault();document.getElementById("phone").focus()}
   else if(e.target.id==="phone"&&e.key==="Enter"){e.preventDefault();doAct("sell")}
   else if(e.target.id==="cost"&&e.key==="Enter"){e.preventDefault();doAct("cost")}
-  else if(e.target.id==="model"&&e.key==="Enter"){e.preventDefault();doAct("find")}});
+  else if(e.target.id==="model"&&e.key==="Enter"){e.preventDefault();doAct("find")}
+  else if(e.target.id==="rmaq"&&e.key==="Enter"){e.preventDefault();doAct("rmafind")}});
 // клавиши сканера мимо поля (фокус ушёл) — собираем сами, Enter = пик
 let KB="",KBT=0;document.addEventListener("keydown",e=>{
   if(e.target&&e.target.matches&&e.target.matches("input,textarea"))return;
@@ -364,6 +403,14 @@ document.addEventListener("pointerdown",e=>{const t=e.target;if(t.closest&&t.clo
 async function doAct(a,el){
   if(a==="kb"){S.kb=!S.kb;save();const sc=document.getElementById("scan");sc&&sc.blur();render();setTimeout(()=>{const x=document.getElementById("scan");x&&x.focus()},50);return}
   if(a==="chsup"){S.pickSup=1;render();return}
+  if(a==="rmalist"){show("info","⏳ Собираю список…","");const j=await call({act:"rma_list"});if(j.t==="rma_list"){RMALIST=j;RMAN=j.n;render();show("info","",j.n?"Брак ниже, по поставщикам":"Брака нет")}else{beep(false);show("bad",j.msg||"Ошибка","")}return}
+  if(a==="normalist"){RMALIST=null;render();return}
+  if(a==="rmax"){RMA=null;RMAQ="";render();show("info","","Хорошо, ничего не делаю");return}
+  if(a==="rmanosn"&&RMA){RMA.nosn=1;render();show("info","","Без серийника — выбери строку ЭСФ");return}
+  if(a==="rmafind"&&RMA){const t=(document.getElementById("rmaq")||{}).value||"";RMAQ=t;const j=await call({act:"rma_find",text:t});
+    if(j.t==="rma_found"&&j.buys.length){RMA.buys=j.buys;RMA.exact=false;render();show("info","",j.msg)}else{beep(false);show("bad",j.msg||"Не нашёл","")}return}
+  if(a==="rmanoesf"&&RMA){if(!RMA.pkey&&!RMA.iid){RMAQ=(document.getElementById("rmaq")||{}).value||RMAQ;if(!RMAQ.trim()){beep(false);return show("warn","Что это за деталь?","Напиши модель в поле поиска — так и запишу")}}
+    return rmaAdd("")}
   if(a==="esffind"){const t=(document.getElementById("esfq")||{}).value||"";ESFQ=t;const j=await call({act:"esf_find",text:t});
     if(j.t==="esf_found"&&j.lines.length){ESFNEW=j.lines;drawExtra();show("info","",j.msg)}else{beep(false);show("bad",j.msg||"Не нашёл","")}return}
   if(a==="usell"&&CUR){const v=(document.getElementById("sell")||{}).value||"";CUR.sell=v;drawExtra();
@@ -404,8 +451,15 @@ document.addEventListener("click",async e=>{
     if(r&&!r.nosn&&!b.classList.contains("sure")){b.classList.add("sure");b.textContent=r.bind?"ПК не узнает заказ — точно?":"точно без S/N?";setTimeout(()=>{b.classList.remove("sure");b.textContent="без S/N"},4000);return}
     const j=await call({act:"nosn_out",order:S.order,slot:k});if(j.order&&j.order.id)ORDER=j.order;if(SLOT===k){SLOT="";SLOTNAME=""}
     beep(j.t!=="err");render();show(j.t==="err"?"bad":"info","",j.msg);focusScan();return}
-  if(b.dataset.mode){S.mode=b.dataset.mode;CARD=null;REPLAY=null;CUR=null;SLOT="";SALEITEM=null;FOUND=null;UNKNOWN="";REPORT=null;PEND=[];ESFLIST=null;
-    if(ORDER&&((S.mode==="up")!==!!ORDER.up)){ORDER=null;S.order=""}save();render();return}
+  if(b.dataset.mode){S.mode=b.dataset.mode;CARD=null;REPLAY=null;CUR=null;SLOT="";SALEITEM=null;FOUND=null;UNKNOWN="";REPORT=null;PEND=[];ESFLIST=null;RMA=null;RMALIST=null;RMAQ="";
+    if(ORDER&&((S.mode==="up")!==!!ORDER.up)){ORDER=null;S.order=""}save();render();if(S.mode==="rma")rmaCount();return}
+  if(b.dataset.rmabuy)return rmaAdd(b.dataset.rmabuy);
+  if(b.dataset.rmacopy!==undefined){const g=RMALIST&&RMALIST.groups[+b.dataset.rmacopy];if(!g)return;const ok=await copyText(g.text);beep(ok);show(ok?"ok":"bad","",ok?"📋 Скопировал — вставь поставщику":"Не скопировалось — нажми 💬 WhatsApp");focusScan();return}
+  if(b.dataset.rmasent||b.dataset.rmasentall!==undefined){const iids=b.dataset.rmasent?[+b.dataset.rmasent]:RMALIST.groups[+b.dataset.rmasentall].items.map(i=>i.iid);
+    if(!b.classList.contains("sure")){b.classList.add("sure");const t=b.textContent;b.textContent="точно отдал?";setTimeout(()=>{b.classList.remove("sure");b.textContent=t},4000);return}
+    const j=await call({act:"rma_sent",iids});beep(j.t!=="err");show(j.t==="err"?"bad":"ok","",j.msg);RMALIST=RMALIST||{};await rmaCount();return}
+  if(b.dataset.rmacancel){if(!b.classList.contains("sure")){b.classList.add("sure");const t=b.textContent;b.textContent="точно убрать?";setTimeout(()=>{b.classList.remove("sure");b.textContent=t},4000);return}
+    const j=await call({act:"rma_cancel",iid:+b.dataset.rmacancel});beep(j.t!=="err");show("info","",j.msg);RMA=null;await rmaCount();render();return}
   if(b.dataset.sup){S.supplier=b.dataset.sup;S.pickSup=0;CUR=null;save();render();if(REPLAY)replay();return}
   if(b.dataset.ord){S.order=b.dataset.ord;S.pickOrd=0;SLOT="";save();const j=await call({act:"order",order:S.order});if(j.order)ORDER=j.order;render();if(REPLAY)replay();return}
   if(b.dataset.cact)return cardAct(b.dataset.cact);
@@ -440,11 +494,11 @@ async function refresh(){const j=await call({act:"init"});if(j.t==="init"){INIT=
 // (минута без пиков, ничего не вводишь, нет недописанного), одна попытка на версию — без вечной перезагрузки
 function verChk(v){const a=document.activeElement;
   if(!v||APPV.startsWith("__")||v===APPV||LS.get("tshop_vtry")===v||Date.now()-LASTT<60000||SALEITEM||PEND.length
-    ||(a&&a.matches&&a.matches("#price,#phone,#cost,#model,#sell,#esfq")))return;
+    ||(a&&a.matches&&a.matches("#price,#phone,#cost,#model,#sell,#esfq,#rmaq")))return;
   LS.set("tshop_vtry",v);location.replace(location.pathname+"?v="+v+location.hash)}
 (async()=>{lock("⏳ Подключаюсь к серверу…");if(!(await login()))return;await refresh();
   if(S.order&&(S.mode==="out"||S.mode==="up")){const j=await call({act:"order",order:S.order});if(j.order)ORDER=j.order;else S.order=""}render();setInterval(async()=>{await refresh();const picking=S.pickSup||S.pickOrd||(S.mode==="in"&&!S.supplier)||((S.mode==="out"||S.mode==="up")&&!S.order);
-  if(picking&&!SALEITEM&&!FOUND&&!UNKNOWN&&!document.activeElement?.matches("#price,#phone,#cost,#model,#sell,#esfq"))render()},60000)})();
+  if(picking&&!SALEITEM&&!FOUND&&!UNKNOWN&&!document.activeElement?.matches("#price,#phone,#cost,#model,#sell,#esfq,#rmaq"))render()},60000)})();
 
 // 29.11 20:28: EDA57 пишет только в поле, которое получило фокус от касания пальцем (фокус кодом после загрузки Android не считает).
 // Любое касание страницы (кроме других полей) сразу ставит фокус в поле сканера — клавиатура при этом не нужна.
@@ -456,11 +510,11 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="83487dadc7";
+const APPV="8be0bd9fff";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
-    if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SALEITEM&&!(a&&a.matches&&a.matches("#price,#phone,#cost,#model,#sell,#esfq")))
+    if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SALEITEM&&!(a&&a.matches&&a.matches("#price,#phone,#cost,#model,#sell,#esfq,#rmaq")))
       location.replace(location.pathname+"?v="+m[1]+location.hash)}catch(e){}};
   chk();setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})}
 </script></body></html>
