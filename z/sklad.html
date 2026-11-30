@@ -382,6 +382,8 @@ async function onMulti(codes,src){
     else if(it.t!=="info"||!/уже пикал/.test(it.msg))bad.push(it.code+": "+it.msg)}
   if(S.mode==="count"&&(n||bad.length))cntBump(n,nw,j.items.filter(x=>x.t==="warn").length);
   if(CUR&&j.product)CUR.stock=j.product.stock;
+  if(!n&&!bad.length&&/Серийников среди кодов нет/.test(j.msg||"")){   // 01.12: сканер не захватил SN — громко, не «тихо ок»
+    sound("bad","нет серийника");show("bad","⚠️ Серийник не прочитался",(j.name||"")+"\nНаведи на строку SN… (15–20 см, ровно, без блика) и пикни ещё раз");drawExtra();focusScan();return}
   const dupOnly=!n&&bad.length&&bad.every(x=>/уже есть|уже пикал/i.test(x));
   sound(n>0&&!bad.length?"ok":dupOnly?"dup":n>0||j.items.some(x=>x.t==="warn")?"ask":"bad");show(bad.length&&!dupOnly?"warn":dupOnly?"info":"ok",(n?"✅ ":dupOnly?"🔁 Уже в базе · ":"")+(j.name||"Связка кодов"),j.msg+(bad.length?"\n"+bad.slice(0,6).join("\n"):""));
   drawExtra();focusScan()}
@@ -590,7 +592,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="71df2b5801";
+const APPV="bc63cdff87";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
