@@ -166,7 +166,7 @@ function render(){
   document.getElementById("chkw").innerHTML=CHK;document.getElementById("logw").style.display=CHK?"none":"";
   drawExtra();drawLog();focusScan()}
 // 29.11 (Алмаз: «пикну что-то другое — он просит, для чего это, и там можно выбрать»)
-const CACT={out:"🔧 В заказ (сборка)",in:"📥 Приход на склад",sale:"🛒 Продажа",count:"📋 Пересчёт полки",rma:"🛠 Брак / где брал",tostock:"🟢 Вернуть на склад",open:"📋 Открыть заказ",unbind:"✂️ Отвязать от заказа",usedprice:"💵 Цена б/у"};
+const CACT={out:"🔧 В заказ (сборка)",in:"📥 Приход на склад",sale:"🛒 Продажа",count:"📋 Пересчёт полки",rma:"🛠 Брак / где брал",tostock:"🟢 Вернуть на склад",open:"📋 Открыть заказ",unbind:"✂️ Отвязать от заказа",usedprice:"💵 Цена б/у",del:"🗑 Удалить из базы (пикнул по ошибке)"};
 let ASKQR="",ASKSN=[];
 function askRows(j){beep(false);SLOT="";SLOTNAME="";ASKQR=j.qr?j.ean:"";ASKSN=j.sns||[];render();show("warn","❓ Что это? "+(j.ean||""),j.msg);
   const r=document.getElementById("res");if(r&&j.choices&&j.choices.length)r.insertAdjacentHTML("beforeend",'<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">'+j.choices.map(c=>`<button class="btn" data-slot="${esc(c.k)}">${esc(c.name)}</button>`).join("")+'</div>');focusScan()}
@@ -181,6 +181,8 @@ async function cardAct(a){const c=CARD;if(!c)return;
   if(a==="x"){CARD=null;render();show("info","","Хорошо, ничего не делаю");return}
   if(a==="rma"){CARD=null;REPLAY=c.codes;S.mode="rma";RMA=null;save();rmaCount();render();replay();return}
   if(a==="rma"||a==="tostock"){const j=await call({act:"status",iid:c.iid,to:a==="rma"?"rma":"stock"});beep(j.t!=="err");show(j.t==="err"?"bad":"ok","",j.msg);if(j.t!=="err"){CARD=null;render()}return}
+  if(a==="del"){if(!confirm("Удалить "+c.sn+" из базы склада? Это для ошибочного пика."))return focusScan();
+    const j=await call({act:"undo",iid:c.iid});beep(j.t!=="err");CARD=null;render();show(j.t==="err"?"bad":"ok","🗑 "+c.sn,j.t==="err"?j.msg:"Удалён из базы");focusScan();return}
   if(a==="usedprice"){const v=prompt("Цена продажи б/у, ₸ (120 = 120 000)",c.sell?String(c.sell):"");if(!v){focusScan();return}
     const j=await call({act:"sellprice",iid:c.iid,sell:v});beep(j.t!=="err");show(j.t==="err"?"bad":"ok","",j.msg);if(j.t!=="err"){CARD=null;render()}return}
   if(a==="unbind"){if(!c.slot){beep(false);return show("bad","Не нашёл строку в заказе","Открой заказ и убери ✕")}
@@ -522,7 +524,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="e848ff4a13";
+const APPV="22aa14196d";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
