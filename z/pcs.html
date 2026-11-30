@@ -21,9 +21,13 @@ details.okd>summary{list-style:none}details.okd>summary::-webkit-details-marker{
 .cbt{display:flex;gap:6px;margin-left:auto}.cbt button{font-size:14px;padding:6px 12px;border-radius:10px;border:1px solid #2f6f45;background:#14241a;color:#8fd6a0;cursor:pointer}
 .caddr{width:100%;font-size:13px;color:var(--mut)}
 #sdw{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);z-index:9000;background:#0b0f14;border-left:1px solid #26303c;box-shadow:-12px 0 30px #0009;display:none;flex-direction:column}
-#sdw.on{display:flex}#sdw .sdh{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #26303c}#sdw .sdh b{flex:1;font-size:15px}
-#sdw .sdh button{font-size:18px;background:none;border:1px solid #3a4656;color:#ddd;border-radius:8px;padding:2px 10px;cursor:pointer}#sdw iframe{flex:1;border:0;width:100%}
-@media(min-width:1100px){body.sdon{padding-right:560px}}.ord{font-size:20px;font-weight:800}.pc{color:var(--mut);font-size:13px}
+#sdw.on{display:flex}#sdw.two{width:min(1120px,72vw)}
+#sdw .sdh{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #26303c}
+#sdw .sdh button{font-size:14px;background:#141b24;border:1px solid #3a4656;color:#cfd8e3;border-radius:9px;padding:5px 12px;cursor:pointer}
+#sdw .sdh button.on{background:#1d3a2a;border-color:#2f6f45;color:#9fe0b0}#sdw .sdh .x{font-size:18px;padding:2px 10px}
+#sdw.two .sdh [data-sdt]{pointer-events:none}[hidden]{display:none!important}
+#sdw .sdb{flex:1;display:flex;min-height:0}#sdw iframe{flex:1;border:0;width:100%;min-width:0}#sdw.two iframe+iframe{border-left:1px solid #26303c}
+@media(min-width:1100px){body.sdon{padding-right:560px}}@media(min-width:1300px){body.sdtwo{padding-right:min(1120px,72vw)}}.ord{font-size:20px;font-weight:800}.pc{color:var(--mut);font-size:13px}
 .badge{font-size:12px;padding:2px 8px;border-radius:20px;background:#262a32;color:var(--mut)}.badge.r{background:#3a1d1d;color:#ff8c8a}.badge.y{background:#3a2f15;color:#f3c35c}.badge.g{background:#173222;color:#6fd68a}
 .hw{color:var(--mut);font-size:13px;margin:4px 0 8px}
 .bar{height:10px;background:#262a32;border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--blue)}
@@ -174,22 +178,34 @@ fix();addEventListener("resize",fix)})();
 <script>
 // Окно «ПК в работе» (решение Алмаза 25.11 17:18). Данные — GET /api/pcs (pc_live.py), ПК присылают их сами раз в минуту.
 const IN=window.top!==window;
-// 01.12 (Алмаз: «чтобы это окно не закрывалось, а чат и заказ рядом открывались»): панель справа поверх окна ПК,
-// внутри — то же приложение в режиме solo (без вкладок): #chat:ID / #order:КОД. Окно ПК не закрывается и обновляется дальше.
-function sideOpen(hash,title){let d=document.getElementById("sdw");
-  if(!d){d=document.createElement("div");d.id="sdw";d.innerHTML=`<div class="sdh"><b></b><button title="Закрыть (Esc)">✕</button></div><iframe></iframe>`;
-    document.body.appendChild(d);d.querySelector("button").onclick=sideClose}
-  d.querySelector("b").textContent=title;const f=d.querySelector("iframe"),u="/z/app.html?solo=1"+hash;
-  if(f.dataset.u!==u){f.dataset.u=u;f.src=u}d.classList.add("on");document.body.classList.add("sdon")}
-function sideClose(){const d=document.getElementById("sdw");if(d)d.classList.remove("on");document.body.classList.remove("sdon")}
+// 01.12 02:30 (Алмаз: «на компе места много — чтобы заказ и чат вставали рядом»): на широком экране панель шире и в ней
+// две половины — заказ и чат клиента; на телефоне — одна, сверху переключатель «📦 Заказ / 💬 Чат».
+const ORD_CHAT={};let SD={o:"",c:"",f:"o"};
+const SDW=()=>window.matchMedia("(min-width:1300px)").matches;
+function sdFrame(k,hash){const f=document.querySelector(`#sdw iframe[data-k="${k}"]`);if(!f)return;const u=hash?"/z/app.html?solo=1"+hash:"";
+  if(f.dataset.u!==u){f.dataset.u=u;f.src=u||"about:blank"}}
+function sdLay(){const d=document.getElementById("sdw");if(!d)return;const two=SDW()&&SD.o&&SD.c;
+  d.classList.toggle("two",!!two);d.querySelectorAll("[data-sdt]").forEach(b=>{const k=b.dataset.sdt;b.hidden=!SD[k];b.classList.toggle("on",!!(two||SD.f===k))});
+  d.querySelectorAll("iframe").forEach(f=>f.hidden=!SD[f.dataset.k]||(!two&&SD.f!==f.dataset.k));
+  document.body.classList.toggle("sdtwo",!!two)}
+function sideOpen(oid,chat,focus){let d=document.getElementById("sdw");
+  if(!d){d=document.createElement("div");d.id="sdw";
+    d.innerHTML=`<div class="sdh"><button data-sdt="o">📦 Заказ</button><button data-sdt="c">💬 Чат</button><span style="flex:1"></span><button class="x" title="Закрыть (Esc)">✕</button></div><div class="sdb"><iframe data-k="o"></iframe><iframe data-k="c"></iframe></div>`;
+    document.body.appendChild(d);d.querySelector(".x").onclick=sideClose;
+    d.querySelectorAll("[data-sdt]").forEach(b=>b.onclick=()=>{SD.f=b.dataset.sdt;sdLay()});window.addEventListener("resize",sdLay)}
+  SD={o:oid||"",c:chat||"",f:focus||(oid?"o":"c")};
+  d.querySelector('[data-sdt="o"]').textContent="📦 Заказ "+(oid||"");
+  sdFrame("o",oid?"#order:"+oid:"");sdFrame("c",chat?"#chat:"+chat:"");
+  d.classList.add("on");document.body.classList.add("sdon");sdLay()}
+function sideClose(){const d=document.getElementById("sdw");if(d)d.classList.remove("on");document.body.classList.remove("sdon","sdtwo")}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("sdon"))sideClose()});
-function goChat(id){sideOpen("#chat:"+id,"💬 Чат")}
+function goChat(id,oid){sideOpen(oid||Object.keys(ORD_CHAT).find(k=>ORD_CHAT[k]===id)||"",id,"c")}
+function goOrder(id){sideOpen(id,ORD_CHAT[id]||"","o")}
 // 01.12 (Алмаз: «имя клиента крупнее, сразу в чат и заказ, город, доставка или самовывоз»)
-function custHTML(p){const o=p.oinfo;if(!o||!p.order)return "";
+function custHTML(p){const o=p.oinfo;if(!o||!p.order)return "";if(o.chat)ORD_CHAT[p.order]=o.chat;
   const ship=o.ship||"",ic=/Самовывоз/.test(ship)?"🏠":"🚚";
   return `<div class="cust"><span class="cnm">${esc(o.client||"Клиент")}</span><span class="cship">${ic} ${esc(ship)}${o.when?" · "+esc(o.when):""}</span>${o.rest?`<span class="crest">остаток ${Number(o.rest).toLocaleString("ru-RU")} ₸</span>`:""}
-  <span class="cbt">${o.chat?`<button onclick="goChat('${esc(o.chat)}')">💬 Чат</button>`:""}<button onclick="goOrder('${esc(p.order)}')">📦 Заказ</button></span>${o.addr?`<div class="caddr">📍 ${esc(o.addr)}</div>`:""}</div>`}
-function goOrder(id){sideOpen("#order:"+id,"📦 Заказ "+id)}
+  <span class="cbt">${o.chat?`<button onclick="goChat('${esc(o.chat)}','${esc(p.order)}')">💬 Чат</button>`:""}<button onclick="goOrder('${esc(p.order)}')">📦 Заказ</button></span>${o.addr?`<div class="caddr">📍 ${esc(o.addr)}</div>`:""}</div>`}
 function goApp(){if(IN)window.parent.postMessage({pcs:"close"},location.origin);else location.href='/z/app.html'}
 const LS={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}}};
 const DEV=LS.get("tshop_dev");let API="";
