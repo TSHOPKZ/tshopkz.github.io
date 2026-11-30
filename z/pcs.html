@@ -325,7 +325,7 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,lost=s.busy&&p.off,
   const agBody=SIDE()&&agShown(p.pc)?agStub(p.pc):agentHTML(ag,p.pc,p.off?0:(s.claude?2:1),s.busy);
   const agBox=!ag||agLive||(SIDE()&&agShown(p.pc))?agBody:`<details class="agpw" data-agpw="${esc(p.pc)}"${AGPOPEN.has(p.pc)?" open":""}><summary>🤖 Дать задачу Claude на этом ПК${ag.acc&&ag.acc.alive?" · доступ открыт":""}${(ag.old||[]).length||agt?" · прошлые задачи":""}</summary>${agBody}</details>`;
   const acts=p.off?"":`<div class="acts">${busy?`<button data-srvstop="${esc(p.pc)}" class="dn">⏹ Остановить проверку</button>`:""}${s.claude||(p.agent&&p.agent.acc&&p.agent.acc.alive)?"":`<button data-srvc="${esc(p.pc)}">🆘 Позвать Claude</button>`}<button data-srvx="${esc(p.pc)}" class="dn">✖ Закрыть сеанс на ПК</button></div>`;
-  return `<div class="c ${cls}"><div class="top"><span class="ord">🛠 Сервис${s.mode?" · "+(SRVM[s.mode]||""):""}</span><span class="pc">${esc(p.pc)}</span>${st}</div>
+  return `<div class="c ${cls}"><div class="top"><span class="ord">🛠 Сервис${s.mode?" · "+(SRVM[s.mode]||""):""}</span><span class="pc">${esc(p.pc)}</span>${st}${accBadge(p)}</div>
   ${[p.cpu,p.gpu,p.ram].filter(Boolean).length?`<div class="hw">${[p.cpu,p.gpu,p.ram].filter(Boolean).map(esc).join(" · ")}</div>`:""}
   ${pu}
   ${s.warn?`<div class="need" style="background:#3a1d1d;color:#ffb3b0">${esc(s.warn)}</div>`:""}
@@ -410,6 +410,12 @@ function agPulse(p){const a=p.agent,t=a&&a.task;if(!a)return "";
   return ""}
 // свежий успех Claude (≤30 мин) — хвостом к зелёной строке
 function agDone(p){const t=p.agent&&p.agent.task;return t&&t.st==="ok"&&nowS()-(t.t1||0)<1800?` · ✅ Claude исправил: ${esc(agShort(t.text))}`:""}
+// 01.12 00:44 (Алмаз: «а где это видно, что они на связи?»): значок связи Claude с ПК в шапке карточки —
+// 🟢 на связи (окно доступа отвечает серверу), 🟡 подключается (окно открыто, собирает данные), ⚪ нет связи (ПК откроет сам)
+function accBadge(p){const a=p.agent;if(!a||p.off)return "";const c=a.acc;
+  if(c&&c.alive)return `<span class="badge g" title="Claude может работать на этом ПК прямо сейчас${c.until?" · до "+hm(c.until):""}">🟢 Claude на связи</span>`;
+  if(c&&c.new)return `<span class="badge y" title="Окно доступа открыто на ПК и собирает данные — 1–2 мин">🟡 Claude подключается</span>`;
+  return `<span class="badge" title="Окна доступа сейчас нет — ПК откроет его сам за несколько минут; задачу можно дать, она подождёт">⚪ Claude: связи нет</span>`}
 function cardPulse(p,wst,wq,rb,now){
   if(wst==="wiped")return puHTML("done","✅ Почищен — можно отдавать",p.order?"не забудь нажать «Выдан» в заказе":"");
   if(wst==="wipestart")return puHTML("go","🧹 Чистится — всё наше удаляется","через пару минут будет «можно отдавать»");
@@ -454,6 +460,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   else if(p.fin)b.push(`<span class="badge g">готов</span>`);
   else b.push(`<span class="badge">идёт · ${ago(p.ago)}</span>`);
   if(p.name)b.push(`<span class="badge">${esc(p.name)}</span>`);
+  {const ab=accBadge(p);if(ab)b.push(ab)}
   const hw=[p.cpu,p.gpu,p.ram].filter(Boolean).map(esc).join(" · ");
   const st=(p.st||[]).map(s=>{const c=s[1]==="active"||s[1]==="running"?"a":(s[1]==="failed"||s[1]==="crashed")?"f":(s[1]==="done"||s[1]==="ok")?"d":"";
     return `<li class="${c}">${ICON[s[1]]||"·"} ${esc(s[0])}</li>`}).join("");
