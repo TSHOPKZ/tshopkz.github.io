@@ -1136,6 +1136,14 @@ body.sheeton .v-bar{display:none}
 </footer></div>
 
 <script>
+// 30.11: защита от копий. Страницу открыли не на нашем адресе (бот скопировал сайт и подменил ссылки на вирус) →
+// сообщить Алмазу (сервер: clone_watch.py, адрес /cw) и сразу перекинуть человека на настоящий сайт.
+// Адреса собраны из кусков НАРОЧНО: копировщик заменяет в странице все «https://…» на свою ссылку. Не упрощать.
+(function(){try{var h=String(location.hostname||"").toLowerCase(),d=["tshopkz","kz"].join(".");
+if(!h||h===d||h==="www."+d||h===["tshopkz","github","io"].join(".")||h==="localhost"||h==="127.0.0.1"||/(^|\.)(translate\.goog|web\.archive\.org|webcache\.googleusercontent\.com)$/.test(h))return;
+var s="ht"+"tps:/"+"/",w=s+"api."+d+"/cw",b=JSON.stringify({h:h.slice(0,100),u:String(location.href).slice(0,300),r:String(document.referrer||"").slice(0,300)});
+try{if(!navigator.sendBeacon(w,b))throw 0}catch(e){try{new Image().src=w+"?h="+encodeURIComponent(h)}catch(_){}}
+location.replace(s+d+"/"+String(location.hash||""))}catch(e){}})();
 // ---- Қазақша: интерфейс переводится «на лету» по словарю. Названия железа не трогаем. ----
 const KZ={
 "по кабелю и Wi-Fi":"кабель және Wi-Fi арқылы",
