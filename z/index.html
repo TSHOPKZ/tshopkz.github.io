@@ -313,7 +313,7 @@ function gamesHTML(d){
   const sel=GS||g.sel;
   const changed=GS&&(GS.length!==g.sel.length||GS.some(x=>!g.sel.includes(x)));
   return `<div class="card" id="games"><h3>Игры — поставим бесплатно</h3>
-    <p class="sub" style="margin:0 0 8px;font-size:13px">Отметьте, какие игры установить заранее — компьютер приедет готовым к игре, без скачивания.${g.late?" Программы уже ставятся — новые игры добавим перед тестом.":""}</p>
+    <p class="sub" style="margin:0 0 8px;font-size:13px">Отметьте, какие игры установить заранее — компьютер приедет готовым к игре, без скачивания.${g.test?" Компьютер сейчас на проверке — новые игры поставим сразу после неё.":g.late?" Программы уже ставятся — новые игры добавим перед тестом.":""}</p>
     ${g.avail.map(x=>`<div class="gm${sel.includes(x)?" on":""}" data-game="${esc(x)}"><span class="bx">${sel.includes(x)?"✓":""}</span><span>${esc(x)}</span></div>`).join("")}
     ${g.other.length?`<p class="hint" style="margin:8px 0 0">Ещё в заказе: ${esc(g.other.join(", "))} — поставим через лаунчер.</p>`:""}
     <p class="hint" style="margin:8px 0 0">Нужной игры нет в списке? Напишите нам — поставим через Steam или лаунчер.</p>
