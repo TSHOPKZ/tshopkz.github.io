@@ -1,5 +1,5 @@
 {
- "updated": "30.11.2026 12:01",
+ "updated": "30.11.2026 12:30",
  "builds": [
   {
    "number": 1045,
@@ -32753,6 +32753,19 @@
    "img": "img/dev/77e6e755307a53.jpg"
   },
   {
+   "title": "MSI Cyborg 15 A13VEK-2466XKZ MS-15K1",
+   "cpu": "Core i5-13420H",
+   "gpu": "RTX 4050",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "15.6″ 144 Гц",
+   "no_os": true,
+   "gaming": true,
+   "cash": 580000,
+   "installment": 684000,
+   "monthly": 28500
+  },
+  {
    "title": "ASUS VivoBook 16 X1607CA-MB155W",
    "cpu": "Core U5-225H",
    "gpu": "Встроенная графика",
@@ -32821,19 +32834,6 @@
    "installment": 732000,
    "monthly": 30500,
    "img": "img/dev/ffc70100e7981c.jpg"
-  },
-  {
-   "title": "MSI Cyborg 15 Black Edition MS-15K1",
-   "cpu": "Core i5-13420H",
-   "gpu": "RTX 4050",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "15.6″ 144 Гц",
-   "no_os": false,
-   "gaming": true,
-   "cash": 620000,
-   "installment": 732000,
-   "monthly": 30500
   },
   {
    "title": "ASUS Vivobook 18 M1807HA-S8171W",
@@ -33890,19 +33890,6 @@
    "img": "img/dev/f319b3cf3d6f56.jpg"
   },
   {
-   "title": "ASUS ROG Strix G16 G614PP-TS237W",
-   "cpu": "Ryzen 9 8940HX",
-   "gpu": "RTX 5070",
-   "ram": "32GB",
-   "ssd": "512GB",
-   "screen": "16″ 300 Гц",
-   "no_os": false,
-   "gaming": true,
-   "cash": 1440000,
-   "installment": 1699000,
-   "monthly": 70800
-  },
-  {
    "title": "ASUS ROG Strix G18 G815LP-TT229W",
    "cpu": "Core Ultra 9 290HX",
    "gpu": "RTX 5070",
@@ -33915,6 +33902,19 @@
    "installment": 1716000,
    "monthly": 71500,
    "img": "img/dev/37720a4c8fe8f0.jpg"
+  },
+  {
+   "title": "ASUS ROG Strix G16 G614PP-TS237W",
+   "cpu": "Ryzen 9 8940HX",
+   "gpu": "RTX 5070",
+   "ram": "32GB",
+   "ssd": "512GB",
+   "screen": "16″ 300 Гц",
+   "no_os": false,
+   "gaming": true,
+   "cash": 1470000,
+   "installment": 1734000,
+   "monthly": 72300
   },
   {
    "title": "ASUS Zenbook DUO UX8407AA-SN062W",
