@@ -449,7 +449,7 @@ const probs=p=>(p.items||[]).filter(x=>x.k!=="test"&&["FAIL","WARN"].includes((x
 const GAME_K=/^(games?|order_games|game_.*|riot|roblox|minecraft)$/,gn_=t=>String(t||"").toLowerCase().replace(/[^a-z0-9а-яё]/g,"");
 function itLater(x,p){if(p.fin)return false;if(GAME_K.test(String(x.k||"")))return true;const t=gn_(x.t);
   return (p.plan||[]).some(q=>{const g=gn_(q);return t&&g&&(t.includes(g)||g.includes(t))})}
-function agShort(s){s=String(s||"").replace(/^Сам \(без Алмаза\):\s*/,"");const m=s.match(/«[^»]+»/g);
+function agShort(s){s=tShort(String(s||"")).replace(/^🤖 Сам: /,"").replace(/^Сам \(без Алмаза\):\s*/,"");const m=s.match(/«[^»]+»/g);
   if(/^почини/i.test(s)&&m)return m.slice(0,3).map(x=>x.slice(1,-1)).join(", ")+(m.length>3?"…":"");return s.length>90?s.slice(0,88)+"…":s}
 // пункты, которые Claude починил (его задача «почини … «пункт» …» закончилась ✅/⚠️ и пункт теперь OK) — {название: когда}
 function agFixed(p){const a=p.agent,out={};if(!a)return out;
