@@ -80,6 +80,11 @@ details.tsd{margin-top:2px}details.tsd summary{font-size:12.5px}
 #agside h3{margin:2px 0 8px;font-size:16px;color:#9cc8ff}.agp+.agp{margin-top:14px;padding-top:12px;border-top:1px solid #232b3a}
 .agh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:14px}.agh small{color:var(--mut)}.agh a{margin-left:auto;color:#9cc8ff;font-size:12.5px;cursor:pointer;text-decoration:underline}
 .agp .ag{margin-top:6px}.agstub{margin-top:10px;font-size:13.5px;color:#9cc8ff}
+/* 01.12 (Алмаз: «как понять, что правое окно к нему относится?»): в панели — тот же заголовок, что у карточки (Заказ LF87),
+   навёл мышь на карточку или на блок справа — оба подсвечиваются одной фиолетовой рамкой */
+.agh .agt1{font-size:16px;color:var(--tx);font-weight:700}.agh .agpc{color:var(--mut);font-size:12.5px}
+.c.lnk{box-shadow:0 0 0 2px #8f7bff}.agp.lnk{outline:2px solid #8f7bff;outline-offset:5px;border-radius:10px}
+.agstub{cursor:pointer}.agstub:hover{text-decoration:underline}
 .agpw{margin-top:10px}.agpw>summary{cursor:pointer;color:#9cc8ff;font-size:14px;padding:6px 0}.agpw[open]>summary{margin-bottom:-4px}
 #agbar.on{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:5;gap:6px}
 #agbar button{font:600 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;background:#1d4f8f;border:1px solid #4a9eff;border-radius:12px;padding:11px 12px;box-shadow:0 6px 22px #000a;cursor:pointer}
@@ -797,16 +802,16 @@ function agList(){const out=[],seen=new Set();
   for(const p of PCS){if(!(p.kind==="check"&&p.srv&&(p.srv.items||[]).length&&p.agent))continue;
     const t0=p.agent.task;if(!(agBusy(p.agent)||(t0&&t0.report&&t0.st!=="ok"&&nowS()-(t0.t1||0)<1200)))continue;   // 01.12: без задачи — свёрнуто в карточке, панель не занимает
     seen.add(agKey(p.pc));
-    out.push({k:p.pc,a:p.agent,cw:p.off?0:(p.srv.claude?2:1),q:!!p.srv.busy,hw:[p.cpu,p.gpu].filter(Boolean).join(" · ")})}
+    out.push({k:p.pc,t:"🛠 Сервис",a:p.agent,cw:p.off?0:(p.srv.claude?2:1),q:!!p.srv.busy,hw:[p.cpu,p.gpu].filter(Boolean).join(" · ")})}
   for(const p of PCS){const a=p.agent,t=a&&a.task;if(p.kind==="check"||p.kind==="bind"||!a||seen.has(agKey(p.pc)))continue;
     if(!(agBusy(a)||(t&&t.report&&t.st!=="ok"&&nowS()-(t.t1||0)<1200)))continue;seen.add(agKey(p.pc));
-    out.push({k:p.pc,a,cw:p.off?0:1,q:!!(p.test||{}).run,hw:[p.order?"Заказ "+p.order:"",p.cpu,p.gpu].filter(Boolean).join(" · "),prep:1})}
+    out.push({k:p.pc,t:p.order?"Заказ "+p.order:p.svc?(p.svc==="trade"?"💰 Трейд-ин":"Сервис "+p.svc):"Без заказа",a,cw:p.off?0:1,q:!!(p.test||{}).run,hw:[p.cpu,p.gpu].filter(Boolean).join(" · "),prep:1})}
   for(const x of DG){if(!(x.shop&&x.agent)||seen.has(agKey(x.pc))||PCS.some(p=>p.srv&&!p.off&&agKey(p.pc)===agKey(x.pc)))continue;
-    seen.add(agKey(x.pc));out.push({k:x.pc,a:x.agent,cw:1,hw:x.hw||""})}
+    seen.add(agKey(x.pc));out.push({k:x.pc,t:"🛠 Окно мастерской",a:x.agent,cw:1,hw:x.hw||""})}
   return out}
 let AGL=[];
 const agShown=pc=>AGL.some(x=>x.k===pc);
-function agStub(pc){return `<div class="agstub">🤖 Задача для Claude — в панели справа →</div>`}
+function agStub(pc){const x=AGL.find(y=>y.k===pc)||{};return `<div class="agstub" data-agjump="${esc(pc)}">🤖 Claude по этому ПК — справа, блок «${esc(x.t||pc)}» →</div>`}
 function agSide(){const el=document.getElementById("agside"),on=AGW()&&AGL.length;
   document.body.classList.toggle("agw",!!on);el.classList.toggle("on",!!on);
   if(!on){if(el.innerHTML)el.innerHTML="";return}
@@ -815,7 +820,7 @@ function agSide(){const el=document.getElementById("agside"),on=AGW()&&AGL.lengt
   const cr=Math.max(0,...[...document.querySelectorAll("#list > .c")].map(c=>c.getBoundingClientRect().right));
   el.style.right="auto";el.style.left=Math.max(12,Math.min(innerWidth-396,(cr||innerWidth)+14))+"px";
   const sc=el.scrollTop;
-  el.innerHTML=`<h3>🤖 Claude на ПК</h3>`+AGL.map(x=>`<div class="agp"><div class="agh"><b>${esc(x.k)}</b><small>${esc(x.hw)}</small><a data-cardjump="${esc(x.k)}">карточка ↓</a></div>${agentHTML(x.a,x.k,x.cw,x.q,x.prep)}</div>`).join("");
+  el.innerHTML=`<h3>🤖 Claude на ПК</h3>`+AGL.map(x=>`<div class="agp" data-agk="${esc(x.k)}"><div class="agh"><span class="agt1">${esc(x.t||x.k)}</span><span class="agpc">${esc(x.k)}</span><a data-cardjump="${esc(x.k)}">← к карточке</a><small style="width:100%">${esc(x.hw)}</small></div>${agentHTML(x.a,x.k,x.cw,x.q,x.prep)}</div>`).join("");
   el.scrollTop=sc}
 const AGSEEN=new Set((LS.get("tshop_ag_seen")||"").split(",").filter(Boolean));
 function agSeen(id){if(!id||AGSEEN.has(id))return;AGSEEN.add(id);try{localStorage.setItem("tshop_ag_seen",[...AGSEEN].slice(-40).join(","))}catch(e){}}
@@ -839,6 +844,12 @@ document.addEventListener("click",e=>{
   const c=e.target.closest("[data-cardjump]");
   if(c){const card=[...document.querySelectorAll("#list .c")].find(d=>{const q=d.querySelector(".pc");return q&&q.textContent.split(" · ")[0]===c.dataset.cardjump});
     if(card){card.scrollIntoView({behavior:"smooth",block:"start"});card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash")}}});
+// 01.12: навёл на карточку или на блок справа — подсвечиваются оба (видно, что это один ПК)
+function agLink(pc){document.querySelectorAll(".lnk").forEach(e=>e.classList.remove("lnk"));if(!pc)return;
+  const c=[...document.querySelectorAll("#list .c")].find(d=>{const q=d.querySelector(".pc");return q&&q.textContent===pc}),a=document.querySelector(`.agp[data-agk="${CSS.escape(pc)}"]`);
+  if(c&&a){c.classList.add("lnk");a.classList.add("lnk")}}
+document.addEventListener("mouseover",e=>{const a=e.target.closest&&e.target.closest(".agp[data-agk]");if(a)return agLink(a.dataset.agk);
+  const c=e.target.closest&&e.target.closest("#list .c");if(c){const q=c.querySelector(".pc");return agLink(q&&q.textContent)}agLink(null)});
 let AGRS;addEventListener("resize",()=>{clearTimeout(AGRS);AGRS=setTimeout(load,300)});
 // 29.11 23:04 (Алмаз: «тут всё в кашу перемешалось»): окна доступа сервисного меню мастерской (x.shop) — это наш же ПК
 // из карточки «🛠 Сервис» выше, а не удалённый клиент. Закрытые — не показываем совсем (в них нечего смотреть: «разбор ИИ
