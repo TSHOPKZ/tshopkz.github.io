@@ -20,6 +20,7 @@ details.okd>summary{list-style:none}details.okd>summary::-webkit-details-marker{
 .cship{font-size:14px;padding:3px 10px;border-radius:999px;background:#1d2a3a;color:#cfe3ff}.crest{font-size:13px;padding:3px 10px;border-radius:999px;background:#3a1d1d;color:#ffb3b0}
 .cbt{display:flex;gap:6px;margin-left:auto}.cbt button{font-size:14px;padding:6px 12px;border-radius:10px;border:1px solid #2f6f45;background:#14241a;color:#8fd6a0;cursor:pointer}
 .caddr{width:100%;font-size:13px;color:var(--mut)}
+.agfull{margin-top:4px;font-weight:400}.agfull>summary{cursor:pointer;color:var(--mut);font-size:12.5px;list-style:none}.agfull>summary:before{content:"▸ "}.agfull[open]>summary:before{content:"▾ "}
 #sdw{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);z-index:9000;background:#0b0f14;border-left:1px solid #26303c;box-shadow:-12px 0 30px #0009;display:none;flex-direction:column}
 #sdw.on{display:flex}#sdw.two{width:min(1120px,72vw)}
 #sdw .sdh{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #26303c}
@@ -267,13 +268,22 @@ function agMin(x){return x<1?"<1 мин":Math.round(x)+" мин"}
 // задача ждёт на сервере (a.pend, до 15 мин) и стартует сама, как только окно ответит
 // 29.11 21:45 (Алмаз: «не могу понять — завис или идёт тест»): quiet — идёт проверка сервисного меню; законченная задача
 // Claude (особенно красное «сервер перезапускался») не висит под тестом крупно — одна свёрнутая строка
+// 01.12 03:04 (Алмаз: «что он так растягивает, много воды — сократи»): задание Claude-механика — инструкция для Claude, Алмазу
+// показываем суть одной строкой (что чинит), весь текст — под «весь текст задания»
+function tShort(x){x=String(x||"");if(!/^Сам \(без Алмаза\)/.test(x))return x.length>220?x.slice(0,200)+"…":x;
+  let y=x.replace(/^Сам \(без Алмаза\):\s*/,"").split(/\s(?:Сначала посмотри|Проверь на ПК|Починил —|ПК сам перезагружается|Ярлыки:)/)[0];
+  y=y.replace(/финальная сверка заказа \S+ с этим ПК — подготовка закончилась, но не хватает:/,"доделать после подготовки:")
+   .replace(/почини замечания подготовки ПК заказа \S+:/,"починить:").replace(/\s*(?:—|:)\s*(?:⚠️|❌)[\s\S]*?(?=;\s*«|;\s*[^;:«]{2,40}:\s*(?:⚠️|❌)|;\s*ярлыки|$)/g,"").replace(/;\s*ярлыки[^:]*:/,"; ярлыки игр:")
+   .replace(/\s+/g," ").trim().replace(/[.:;,]+$/,"");
+  return "🤖 Сам: "+(y.length>170?y.slice(0,160)+"…":y)}
+function tText(x){const s=tShort(x);return s===x?esc(x):`${esc(s)}<details class="agfull"><summary>весь текст задания</summary>${esc(x)}</details>`}
 function agentHTML(a,pc,cw,quiet,prep){if(!a)return"";const k=pc,acc=a.acc,t=a.task,now=nowS();
   const run=t&&(t.st==="run"||t.st==="ask"),open=acc&&acc.alive,pend=!run&&a.pend,opening=acc&&!acc.alive&&acc.new;
   let h=`<div class="ag" data-agpc="${esc(k)}"><b>🤖 Задача для Claude</b>`;
-  if(t&&!run&&(quiet||t.st==="lost"))h+=`<details class="agd"><summary>Прошлая задача ${hm(t.t0)}: ${t.st==="lost"?"❌ не закончена — сервер перезапускался":t.st==="ok"?"✅ готово":t.st==="fail"?"❌ не вышло":"⚠️ с замечаниями"}</summary><div class="agt">${esc(t.text)}</div>${t.report?`<div class="agrep">${esc(t.report)}</div>`:""}</details>`;
+  if(t&&!run&&(quiet||t.st==="lost"||pend))h+=`<details class="agd"><summary>Прошлая задача ${hm(t.t0)}: ${t.st==="lost"?"❌ не закончена — сервер перезапускался":t.st==="ok"?"✅ готово":t.st==="fail"?"❌ не вышло":"⚠️ с замечаниями"}</summary><div class="agt">${tText(t.text)}</div>${t.report?`<div class="agrep">${esc(t.report)}</div>`:""}</details>`;
   else if(t&&(run||now-(t.t1||now)<3*3600)){
     const ic={ok:"✅",run:"▶",fail:"❌",warn:"⚠️",wait:"⏳"},cm=(t.cmds||[]),cur=[...cm].reverse().find(c=>["new","sent","run"].includes(c.st));
-    h+=`<div class="agt">${esc(t.text)} <small>· ${hm(t.t0)}${t.t1?" – "+hm(t.t1):""}${t.kind==="recipe"?" · готовый скрипт, без ИИ":t.model?" · "+(t.model==="opus"?"Opus":"Sonnet")+(t.esc?" → Opus":""):""}</small></div>`;
+    h+=`<div class="agt">${tText(t.text)} <small>· ${hm(t.t0)}${t.t1?" – "+hm(t.t1):""}${t.kind==="recipe"?" · готовый скрипт, без ИИ":t.model?" · "+(t.model==="opus"?"Opus":"Sonnet")+(t.esc?" → Opus":""):""}</small></div>`;
     let left=0;
     for(const s of t.plan||[]){const st=s.st||"wait";let r="",bar="";
       if(st==="ok"||st==="fail"||st==="warn"){r=s.a&&s.b?"готово · "+agMin((s.b-s.a)/60):"готово"}
@@ -291,7 +301,7 @@ function agentHTML(a,pc,cw,quiet,prep){if(!a)return"";const k=pc,acc=a.acc,t=a.t
     if(t.st==="lost")h+=`<div class="agrep f">Сервер перезапускался посреди задачи — дай её ещё раз.</div>`;
     if(t.report&&!run)h+=`<div class="agrep${t.st==="warn"?" w":t.st==="fail"?" f":""}">${t.st==="ok"?"✅":t.st==="fail"?"❌":"⚠️"} ${esc(t.report)}</div><div class="agr"><button class="dn" style="background:#232833;color:var(--tx);border-color:var(--line)" data-agcp="${esc(t.id)}">📋 Скопировать отчёт</button></div>`;
     if(run)h+=`<div class="agr">${t.stop?`<span class="eta">останавливаю после текущего шага…</span>`:`<button class="dn" data-agstop="${esc(t.id)}">⏹ Остановить</button>`}</div>`}
-  if(pend)h+=`<div class="agn"><span class="spin"></span>Задача ждёт доступа: «${esc(pend.text)}» — начну сам, как только окно на ПК ответит${opening?" (оно уже открыто и собирает данные)":""}. Жду ещё до ${agMin(Math.max(.5,(pend.left||0)/60))}.</div>
+  if(pend)h+=`<div class="agn"><span class="spin"></span>⏳ Ждёт доступа к ПК (начну сам, жду до ${agMin(Math.max(.5,(pend.left||0)/60))}): ${tText(pend.text)}</div>
      <div class="agr"><button class="dn" data-agcancel="${esc(k)}">✖ Отменить</button></div>`;
   else if(open||run||cw){
     if(!open&&!run)h+=`<div class="eta">${opening||cw===2?"⏳ Доступ открывается — окно на ПК собирает данные (1–2 мин). Задачу можно дать уже сейчас — начну сам, как только откроется.":prep?"Доступ Claude ещё не открыт — ПК в подготовке откроет его сам (после Windows, раз в 4 мин, не во время игрового теста). Задачу можно дать уже сейчас — начну, как только откроется.":"Доступ Claude ещё не открыт. Задачу можно дать уже сейчас — начну, как только окно доступа на ПК ответит. Не началось за пару минут — перезапусти SERVIS.bat."}</div>`;
