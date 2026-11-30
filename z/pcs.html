@@ -498,7 +498,7 @@ function itemsTitle(p,nx){const it=(p.items||[]).filter(x=>(x.s||"").toUpperCase
 // в подготовке. Свёрнут, пока задачи нет; задача идёт / Claude спрашивает / свежий отчёт — открыт сам. Замечания ⚠️/❌ сервер
 // отдаёт Claude сам через 5 мин (pc_auto.py), кнопка «🤖 Починить» у пункта — то же сразу
 const AGPOPEN=new Set();
-function prepAgent(p,wst){const a=p.agent;if(!a||wst==="wiped"||wst==="wipestart")return "";
+function prepAgent(p,wst){const a=p.agent;if(!a||wst==="wiped"||wst==="wipestart"||(wst==="wsent"&&!agBusy(a)))return "";   // 01.12: ушёл на чистку — старые отчёты Claude не висят
   if(SIDE()&&agShown(p.pc))return agStub(p.pc);
   const t=a.task,live=agBusy(a)||(t&&t.report&&t.st!=="ok"&&nowS()-(t.t1||0)<1200),acc=a.acc&&a.acc.alive;   // 01.12: отчёт крупно 20 мин (✅ — сразу свёрнут, итог в строке статуса)
   const body=agentHTML(a,p.pc,p.off?0:1,(p.test||{}).run,1);
