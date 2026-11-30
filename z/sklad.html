@@ -105,9 +105,9 @@ async function login(){
   }
   return false}
 let LASTT=0;
-async function call(q){
+async function call(q,ms){
   if(q&&q.act!=="init")LASTT=Date.now();
-  try{const r=await tfetch(await apiBase()+"/api/sklad",{method:"POST",headers:{"Content-Type":"text/plain","X-Dev":DEV},body:JSON.stringify(q)});
+  try{const r=await tfetch(await apiBase()+"/api/sklad",{method:"POST",headers:{"Content-Type":"text/plain","X-Dev":DEV},body:JSON.stringify(q)},ms);
     if(r.status===403){LS.set("tshop_dev","");DEV="";location.reload();return {t:"err",msg:"Нет доступа"}}
     dot(true);return await r.json()}catch(e){API="";dot(false);return {t:"err",msg:"Нет связи с сервером — пикни ещё раз"}}}
 function dot(on){const d=document.querySelector(".dot");if(d)d.classList.toggle("on",on)}
@@ -144,7 +144,7 @@ function render(){
       :`<div class="muted">Пикай всё, что лежит на полках: штрихкод коробки, потом серийники (нет серийника — «➕ Без S/N»). Серийник уже в базе — просто отметится. Первый пик начнёт пересчёт.</div>`;
   }else if(m==="rma"){
     ctx=`<div class="row"><button class="btn" data-a="rmalist" style="flex:1;text-align:left">📋 Брак по поставщикам${RMAN?": <b>"+RMAN+" шт.</b>":""}</button></div>`
-      +(RMA?rmaHTML(RMA):`<div class="muted" style="margin-top:6px">Пикни серийник бракованной детали (или коробку и серийник). Покажу, где и когда брал по ЭСФ. В брак — только кнопкой.</div>`);
+      +(RMA?rmaHTML(RMA):`<div class="muted" style="margin-top:6px">Пикни серийник бракованной детали (или коробку и серийник). Покажу, где и когда брал по ЭСФ. В брак — только кнопкой.</div><div class="row" style="margin-top:6px"><button class="btn" data-a="rmaphoto" style="flex:1">📷 Нет кода — сфоткать наклейку</button></div>`);
   }else if(m==="auto"){
     ctx=CARD?cardHTML(CARD):`<div class="muted">Пикай что угодно. <b>Лист заказа</b> — сразу откроется заказ. <b>Деталь или коробка</b> — покажу, что это и где она по базе, и спрошу, что с ней делать.</div>`;
   }else ctx=`<div class="muted">Пикни серийник детали (или штрихкод коробки, если серийника нет) — впишешь цену и телефон.</div>`;
@@ -217,6 +217,7 @@ function rmaHTML(c){const done=c.status==="rma"||c.status==="back";
   const head=`<div class="n">${esc(c.name||"Деталь не в базе")}</div><small>${c.sn?"S/N "+esc(c.sn):c.nosn?"без серийника":"⚠️ серийник не пикнут"}${c.pn?" · P/N "+esc(c.pn):""}${c.where?" · "+esc(c.where):""}${c.supplier?" · "+esc(c.supplier):""}${c.received&&c.received!=="—"?" · пришла "+esc(c.received):""}${c.cost?" · закуп "+money(c.cost):""}</small>`;
   const buys=(c.buys||[]).length?`<div class="esf"><div class="n">📄 ${c.exact?"Пришла по этой ЭСФ":"Где брал — нажми строку, отправлю в брак"}</div>${c.buys.map(rmaBuy).join("")}</div>`:"";
   return `<div class="cur show card">${head}<div style="margin-top:6px">${esc(c.msg||"").replace(/\n/g,"<br>")}</div>${buys}
+    <div class="row" style="margin-top:6px"><button class="btn" data-a="rmaphoto" style="flex:1">📷 Фото наклейки — сам прочитаю модель</button></div>
     <div class="row" style="margin-top:6px"><input id="rmaq" placeholder="🔎 Модель или поставщик: B650M, Азерти…" value="${esc(RMAQ)}"><button class="btn" data-a="rmafind">Найти</button></div>
     <div class="acts">${done?`<button class="btn" data-rmacancel="${c.iid}">↩️ Убрать из брака</button>`:`<button class="btn" data-a="rmanoesf">🛠 В брак без ЭСФ</button>`}${!c.sn&&!c.nosn&&!done?`<button class="btn" data-a="rmanosn">Без серийника</button>`:""}<button class="btn" data-a="rmax">✖ Отмена</button></div></div>`}
 function rmaListHTML(L){const g=L.groups||[];
@@ -234,6 +235,14 @@ async function onRma(j,code){
   if(j.t==="order")return onWhat(j);
   if(j.t!=="rma"){beep(false);show("bad","⛔ "+(j.msg||"Ошибка"),"");return}
   RMA=j;RMAQ="";beep(true);render();show(j.status==="rma"||j.status==="back"?"warn":"info",(j.sn?"🛠 "+j.sn:"📦 "+(j.name||"")),j.buys&&j.buys.length?"Строки ЭСФ ниже":"");focusScan()}
+// 30.11 (Алмаз: «на сканере камера есть — пусть фоткает, а ты сам распознаешь»): фото наклейки → сервер, Claude читает модель
+async function rmaPhoto(file){show("info","⏳ Читаю наклейку…","Секунд 10–20");
+  try{const bmp=await createImageBitmap(file),k=Math.min(1,1600/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");
+    c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+    const img=c.toDataURL("image/jpeg",.85);const j=await call({act:"rma_photo",img,sn:RMA&&!RMA.iid?(RMA.sn||""):""},60000);
+    if(j.t==="rma"&&RMA&&RMA.iid){RMA.buys=j.buys;RMA.exact=false;RMA.msg=j.msg;beep(true);render();show("info","",j.msg);return}
+    await onRma(j)}
+  catch(e){beep(false);show("bad","Фото не получилось",String(e).slice(0,120))}}
 async function rmaAdd(eid){const c=RMA;if(!c)return;
   if(!c.sn&&!c.nosn&&!c.iid){beep(false);return show("warn","Сначала серийник","Пикни серийник детали или нажми «Без серийника»")}
   const j=await call({act:"rma_add",sn:c.sn||"",pkey:c.pkey||"",iid:c.iid||0,esf:eid||"",name:c.name||RMAQ});
@@ -405,6 +414,8 @@ async function doAct(a,el){
   if(a==="chsup"){S.pickSup=1;render();return}
   if(a==="rmalist"){show("info","⏳ Собираю список…","");const j=await call({act:"rma_list"});if(j.t==="rma_list"){RMALIST=j;RMAN=j.n;render();show("info","",j.n?"Брак ниже, по поставщикам":"Брака нет")}else{beep(false);show("bad",j.msg||"Ошибка","")}return}
   if(a==="normalist"){RMALIST=null;render();return}
+  if(a==="rmaphoto"){let f=document.getElementById("rmf");if(!f){f=document.createElement("input");f.type="file";f.accept="image/*";f.capture="environment";f.id="rmf";f.style.display="none";document.body.appendChild(f);
+      f.onchange=()=>{const x=f.files&&f.files[0];f.value="";if(x)rmaPhoto(x)}}f.click();return}
   if(a==="rmax"){RMA=null;RMAQ="";render();show("info","","Хорошо, ничего не делаю");return}
   if(a==="rmanosn"&&RMA){RMA.nosn=1;render();show("info","","Без серийника — выбери строку ЭСФ");return}
   if(a==="rmafind"&&RMA){const t=(document.getElementById("rmaq")||{}).value||"";RMAQ=t;const j=await call({act:"rma_find",text:t});
@@ -510,7 +521,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="473907890e";
+const APPV="daf3fe76b6";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
