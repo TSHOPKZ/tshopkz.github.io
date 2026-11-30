@@ -60,6 +60,7 @@ body.nofoc #nofoc{display:block}
 .rp{background:#1b1d23;border-radius:12px;padding:10px;margin-top:10px}.rp h5{margin:10px 0 4px;font-size:14px}
 .rp .ln{font-size:13px;padding:4px 0;border-top:1px solid #262932}.rp .ln:first-of-type{border-top:0}.rp .ln b{color:#fff}.rp .sns2{font:600 11.5px ui-monospace,monospace;color:#9a9eab}
 .rp .d{color:#ff9aa2}.rp .u{color:#8fe0a4}
+.cart .ci{display:flex;gap:6px;align-items:center;border-bottom:1px solid #2a2d36;padding:6px 0}.cart .ci .nm{flex:1;font-size:13px}.cart .ci input{width:96px}.pm{display:flex;gap:6px;margin:8px 0}.pm button{flex:1;background:#2a2d36;border:0;color:#dfe2ea;border-radius:8px;padding:9px 4px;font-size:13px}.pm button.on{background:#1f9d55;color:#fff}.tot{font-size:20px;font-weight:700}
 .esf{background:#151c27;border:1px solid #2a3d5a;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:14px}.esf small{color:#9fb3cf}.esf .n{margin-bottom:6px}
 .esfl{background:#1b1d23;border-radius:12px;padding:10px;margin-top:10px}.esfl .d{border-top:1px solid #262932;padding:8px 0}.esfl .d:first-of-type{border-top:0}
 .esfl .ln{font-size:13px;color:#cfd3dc;padding:2px 0}.esfl .ln b{color:#fff}.esfl .ok{color:#8fe0a4}
@@ -77,6 +78,8 @@ let ESFLIST=null;
 const SRCN={wait:"⏳ ЭСФ придёт позже",used:"♻️ Б/у",nodoc:"📦 Без документов"};
 const supName=s=>s==="@esf"?"📄 сам по ЭСФ":s;
 let CARD=null,REPLAY=null;
+// 01.12 продажа в магазине: корзина, трейд-ин, способ оплаты, итог (можно поправить), чек Kaspi по QR (shop_sale.py)
+let CART=[],TIN=[],PAY="cash",STOTAL=null,SALEDONE=null,TINF=false;
 let INIT={suppliers:[],orders:[],recent:[],count:null},ORDER=null,CUR=null,SLOT="",SLOTNAME="",SALEITEM=null,FOUND=null,LOG=[],UNKNOWN="",REPORT=null;
 const save=()=>LS.set("tshop_sklad",JSON.stringify({mode:S.mode,supplier:S.supplier||"",order:S.order||"",nokb:S.kb?0:1,esfv:1}));
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -205,7 +208,8 @@ async function cardAct(a){const c=CARD;if(!c)return;
   save();render();replay()}
 function drawExtra(){
   const el=document.getElementById("extra");if(!el)return;let h="";
-  if(SALEITEM){h=`<div class="cur show"><div class="n">${esc(SALEITEM.name||"Деталь")}</div><small>${SALEITEM.sn?"S/N "+esc(SALEITEM.sn):"без серийника"}${SALEITEM.cost?" · закуп "+money(SALEITEM.cost):""}</small>
+  if(S.mode==="sale"&&!SALEITEM){h=cartHTML()}
+  else if(SALEITEM){h=`<div class="cur show"><div class="n">${esc(SALEITEM.name||"Деталь")}</div><small>${SALEITEM.sn?"S/N "+esc(SALEITEM.sn):"без серийника"}${SALEITEM.cost?" · закуп "+money(SALEITEM.cost):""}</small>
     <div class="row"><input id="price" inputmode="numeric" placeholder="Цена продажи ₸"></div>
     <div class="row"><input id="phone" inputmode="tel" placeholder="Телефон клиента (для гарантии)"></div>
     <div class="row"><button class="btn green" data-a="sell" style="flex:1">✅ Продано</button><button class="btn" data-a="nosale">Отмена</button></div></div>`}
@@ -293,13 +297,37 @@ function drawLog(){const el=document.getElementById("log");if(!el)return;
   el.innerHTML=LOG.length?LOG.slice(0,15).map((l,i)=>`<div class="li${l.undone?" undone":""}"><span>${l.ic}</span><span>${esc(l.text)}</span>${l.undo&&!l.undone?`<button class="x" data-undo="${i}">↩️</button>`:""}</div>`).join("")
     :`<div class="muted">Пока пусто</div>`}
 function show(kind,title,text){const r=document.getElementById("res");if(!r)return;r.className="res show "+kind;r.innerHTML=(title?`<div class="t">${esc(title)}</div>`:"")+esc(text||"").replace(/\n/g,"<br>")}
-function focusScan(){const s=document.getElementById("scan");if(s&&!document.activeElement?.matches("#price,#phone,#cost,#model,#sell,#esfq,#rmaq"))s.focus()}
+function focusScan(){const s=document.getElementById("scan");if(s&&!document.activeElement?.matches("#price,#phone,#cost,#model,#sell,#esfq,#rmaq,.sin"))s.focus()}
 function logAdd(ic,text,undo){LOG.unshift({ic,text,undo});drawLog()}
 let BUSY_SCAN=false,LASTRAW="";
 // 29.11: несколько кодов за раз — Multicode терминала (разделитель | ; , таб или перенос) и фото наклеек
 const MULTI_SEP=/[|;,\t\r\n]+/;let PEND=[];
 // 30.11: коробки нет в базах — модель и артикул с наклейки подставляются в поиск, серийники ждут выбора модели
 let UNKMODEL="",UNKPN="",ESFNEW=[],ESFQ="";function unkSet(j){UNKNOWN=j.ean||j.model||j.pn||"?";UNKMODEL=j.model||"";UNKPN=j.pn||"";ESFNEW=j.esf_lines||[];CUR=null;FOUND=null}
+function cartAdd(j){if(CART.some(x=>(j.iid&&x.iid===j.iid)||(j.sn&&x.sn===j.sn))){sound("dup","уже в корзине");show("warn","🔁 Уже в корзине",j.name||"");return}
+  SALEDONE=null;CART.push({iid:j.iid||0,sn:j.sn||"",pkey:j.pkey||"",name:j.name||"",cost:j.cost||0,cash:j.cash||0,how:j.how||"none",guess:j.cost_guess});STOTAL=null;
+  sound(j.cash?"ok":"ask",j.cash?"":"впиши цену");show(j.cash?"ok":"warn","🛒 "+(j.name||"Деталь"),j.cash?"В корзине · "+money(j.cash)+(j.how==="site"?" (как на сайте)":" (закуп +15%)"):"Цену не знаю — впиши сам");drawExtra()}
+function instOf(v){return v>0?Math.ceil(v*1.15/1000)*1000:0}
+function cartSum(){const g=CART.reduce((a,x)=>a+(PAY==="inst"?instOf(+x.cash||0):(+x.cash||0)),0),t=TIN.reduce((a,x)=>a+(+x.sum||0),0);return Math.max(0,g-t)}
+function cartHTML(){
+  if(SALEDONE&&!CART.length){const d=SALEDONE;return `<div class="cur show cart"><div class="n">✅ ${esc(d.id)} · ${money(d.total)}</div><small>${esc(d.msg||"")}</small>
+    ${d.paid?`<div style="margin-top:6px;color:#7ee2a8">🧾 Оплачено${d.method==="cash"?" наличными":""}</div>`:`<div style="margin-top:6px;color:#f5d76e">⏳ Ждёт чек — пикни QR на чеке Kaspi</div>`}
+    <div class="row" style="margin-top:8px"><button class="btn" data-a="snew" style="flex:1">🛒 Новая продажа</button>${d.paid&&d.method!=="cash"?"":`<button class="btn" data-a="sundo">↩️ Отменить</button>`}</div></div>`}
+  if(!CART.length&&!TIN.length){const w=(INIT.sales||[]).filter(x=>!x.paid);return w.length?`<div class="cur show"><small>Ждут чек Kaspi (пикни QR на чеке):</small>${w.map(x=>`<div style="font-size:13px;margin-top:4px">${esc(x.id)} · ${money(x.total)} · ${esc(x.method)} · ${esc(x.date.slice(0,5))} ${esc(x.date.slice(11))}</div>`).join("")}</div>`:""}
+  const tot=STOTAL!=null?STOTAL:cartSum();
+  return `<div class="cur show cart"><div class="n">🛒 Продажа · ${CART.length} шт.</div>
+  ${CART.map((x,i)=>`<div class="ci"><div class="nm">${esc(x.name.slice(0,70))}<br><small class="muted">${x.sn?"S/N "+esc(x.sn):"без S/N"}${x.cost?" · закуп "+money(x.cost)+(x.guess?" (по прайсу)":""):""}</small></div><input class="sin" data-ci="${i}" inputmode="numeric" value="${x.cash||""}" placeholder="цена ₸"><button class="nsb red" data-a="cdel" data-i="${i}">✕</button></div>`).join("")}
+  ${TIN.map((x,i)=>`<div class="ci"><div class="nm">♻️ В зачёт: ${esc(x.name)}${x.sn?"<br><small class='muted'>S/N "+esc(x.sn)+"</small>":""}</div><b>−${money(x.sum)}</b><button class="nsb red" data-a="tdel" data-i="${i}">✕</button></div>`).join("")}
+  ${TINF?`<div class="row"><input class="sin" id="tin_n" placeholder="Что сдал (видеокарта RTX 2060…)" style="flex:2"><input class="sin" id="tin_s" inputmode="numeric" placeholder="в зачёт ₸" style="flex:1"></div><div class="row"><input class="sin" id="tin_sn" placeholder="Серийник (если есть)" style="flex:1"><button class="btn green" data-a="tadd">Добавить</button></div>`:`<button class="link" data-a="tform">♻️ Трейд-ин — человек сдаёт в зачёт</button>`}
+  <div class="pm">${[["cash","💵 Наличные"],["gold","💳 Kaspi Gold"],["inst","📆 Рассрочка"]].map(([k,t])=>`<button data-a="spay" data-k="${k}" class="${PAY===k?"on":""}">${t}</button>`).join("")}</div>
+  ${PAY==="inst"?`<small class="muted">Рассрочка: +15% к каждой цене</small>`:""}
+  <div class="row" style="align-items:center"><span>К оплате</span><input class="sin tot" id="stot" inputmode="numeric" value="${tot}" style="flex:1">${STOTAL!=null?`<button class="link" data-a="stotr">пересчитать</button>`:""}</div>
+  <div class="row"><input class="sin" id="sphone" inputmode="tel" placeholder="Телефон (для гарантии, можно пусто)"></div>
+  <div class="row"><button class="btn green" data-a="screate" style="flex:1">✅ Продать</button><button class="btn" data-a="sclear">Очистить</button></div>
+  <small class="muted">Пикай следующую вещь — добавится в корзину</small></div>`}
+async function refreshSales(){const j=await call({act:"sale_recent"});if(j.recent){INIT.sales=j.recent;drawExtra()}}
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.ci!=null){const x=CART[+t.dataset.ci];if(x){x.cash=+t.value.replace(/\D/g,"")||0;if(STOTAL==null){const el=document.getElementById("stot");if(el)el.value=cartSum()}}}
+  if(t.id==="stot")STOTAL=+t.value.replace(/\D/g,"")||0});
 async function onScan(code){
   const parts=String(code||"").split(MULTI_SEP).map(x=>x.trim()).filter(x=>x.length>=4);
   if(parts.length>1&&(S.mode==="in"||S.mode==="count")){if(BUSY_SCAN)return;BUSY_SCAN=true;try{await onMulti(parts)}finally{BUSY_SCAN=false}return}
@@ -307,6 +335,8 @@ async function onScan(code){
       const j=await call({act:"multi",mode:"auto",codes:parts});await onWhat(j)}finally{BUSY_SCAN=false}return}
   if(S.mode==="rma"&&parts.length>1){if(BUSY_SCAN)return;BUSY_SCAN=true;try{const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+parts.join(" | ");
       const j=await call({act:"multi",mode:"rma",codes:parts,pend:RMA&&!RMA.pkey?RMA.sn:"",cur:RMA&&RMA.pkey&&!RMA.sn?RMA.pkey:""});await onRma(j)}finally{BUSY_SCAN=false}return}
+  if(parts.length>1&&S.mode==="sale"&&!/receipt\.kaspi\.kz/i.test(code)){if(BUSY_SCAN)return;BUSY_SCAN=true;try{const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+parts.join(" | ");
+      const j=await call({act:"multi",mode:"sale",codes:parts});if(j.t==="sale_item")cartAdd(j);else{sound(sndOf(j));show("bad","⛔ "+(j.msg||"Ошибка"),"")}drawExtra();focusScan()}finally{BUSY_SCAN=false}return}
   if(parts.length>1&&(S.mode==="out"||S.mode==="up")){if(BUSY_SCAN)return;BUSY_SCAN=true;try{await onMultiOut(parts)}finally{BUSY_SCAN=false}return}
   code=code.replace(/[\r\n\t]/g,"").trim();if(!code||BUSY_SCAN)return;
   LASTRAW=code;const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+code;
@@ -374,7 +404,7 @@ async function onScan2(code){
   if(S.mode==="rma"){const j=await call({act:"scan",mode:"rma",code,pend:RMA&&!RMA.pkey&&!RMA.iid?RMA.sn:"",cur:RMA&&RMA.pkey&&!RMA.sn&&!RMA.iid?RMA.pkey:""});return onRma(j,code)}
   if(S.mode==="in"&&!S.supplier){beep(false);return show("bad","Сначала выбери, от кого пришло","")}
 
-  const j=await call(Object.assign({act:"scan",mode:S.mode,code,supplier:S.supplier,order:S.order,cur:CUR&&CUR.pkey,cost:CUR&&CUR.cost,slot:SLOT},S.mode==="in"?curEsf():{}));
+  const j=await call(Object.assign({act:"scan",mode:S.mode,code,supplier:S.supplier,order:S.order,cur:CUR&&CUR.pkey,cost:CUR&&CUR.cost,slot:SLOT,sale:SALEDONE&&!SALEDONE.paid?SALEDONE.id:""},S.mode==="in"?curEsf():{}));
   if(S.mode==="count"&&REPORT){REPORT=null}
   if(S.mode==="count"&&j.t==="added"){beep(true);show("ok","✅ "+(j.sn||"без серийника"),j.name+"\n"+j.msg);logAdd("📋",(j.sn||"без S/N")+" · "+j.name,{count:1,iid:j.iid,nw:j.new?1:0});if(CUR&&j.stock)CUR.stock=j.stock;cntBump(1,j.new?1:0);drawExtra();focusScan();return}
   if(S.mode==="count"&&j.t==="warn"){sound("ask");show("warn",(j.sn||"")+" · "+(j.name||""),j.msg);logAdd("⚠️",j.sn+" · "+j.name+" — проверь",{count:1,iid:j.iid,fl:1});cntBump(0,0,1);focusScan();return}
@@ -394,7 +424,8 @@ async function onScan2(code){
     const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===j.slot);if(!r||r.done||r.got.length+(r.boxed||0)>=r.need){SLOT="";SLOTNAME=""}
     render();show("ok","✅ "+j.slot_name+": "+j.sn,j.msg)}
   else if(j.t==="ask"){askRows(j);return}
-  else if(j.t==="sale_item"){beep(true);SALEITEM=j;show("info","🛒 "+(j.name||"Деталь"),j.msg)}
+  else if(j.t==="sale_item"){cartAdd(j)}
+  else if(S.mode==="sale"&&j.sale){sound(j.warn?"ask":"ok");show(j.warn?"warn":"ok","🧾 Чек",j.msg);if(SALEDONE&&SALEDONE.id===j.sale)SALEDONE.paid=true;refreshSales()}
   else if(j.t==="info"){sound(/уже пикал|уже есть/i.test(j.msg||"")?"dup":"ok");if(j.order)render();show("info","",j.msg)}
   else{const k=sndOf(j);sound(k);if(j.order)render();show(k==="dup"?"warn":"bad",(k==="dup"?"🔁 ":"⛔ ")+(j.msg||"Ошибка"),"")}
   drawExtra();
@@ -425,6 +456,24 @@ let TM=null;document.addEventListener("input",e=>{if(e.target.id!=="scan")return
   if(!S.kb||scanLike||lazy)TM=setTimeout(()=>{const x=el.value;if(x.trim().length>=4){el.value="";el.dataset.len=0;el.dataset.fast=0;onScan(x)}},lazy?1200:300)});
 document.addEventListener("pointerdown",e=>{const t=e.target;if(t.closest&&t.closest("button,[data-slot]")&&document.activeElement&&document.activeElement.id==="scan")e.preventDefault()},true);
 async function doAct(a,el){
+  if(a==="spay"){PAY=el.dataset.k;STOTAL=null;drawExtra();focusScan();return}
+  if(a==="cdel"){CART.splice(+el.dataset.i,1);STOTAL=null;drawExtra();focusScan();return}
+  if(a==="tdel"){TIN.splice(+el.dataset.i,1);STOTAL=null;drawExtra();focusScan();return}
+  if(a==="tform"){TINF=true;drawExtra();const n=document.getElementById("tin_n");n&&n.focus();return}
+  if(a==="tadd"){const n=(document.getElementById("tin_n")||{}).value||"",v=+((document.getElementById("tin_s")||{}).value||"").replace(/\D/g,""),sn=(document.getElementById("tin_sn")||{}).value||"";
+    if(!n.trim()||!v){sound("bad");return show("bad","Напиши, что сдал, и сумму зачёта","")}TIN.push({name:n.trim(),sum:v,sn:sn.trim()});TINF=false;STOTAL=null;drawExtra();focusScan();return}
+  if(a==="stotr"){STOTAL=null;drawExtra();return}
+  if(a==="sclear"){CART=[];TIN=[];STOTAL=null;TINF=false;drawExtra();show("info","","Корзина пустая");focusScan();return}
+  if(a==="snew"){SALEDONE=null;CART=[];TIN=[];PAY="cash";STOTAL=null;drawExtra();focusScan();return}
+  if(a==="screate"){if(!CART.length)return show("bad","Пикни, что продаёшь","");if(CART.some(x=>!(+x.cash))){sound("bad");return show("bad","Впиши цену у каждой вещи","")}
+    const tot=+((document.getElementById("stot")||{}).value||"").replace(/\D/g,"");
+    const items=CART.map(x=>({iid:x.iid,sn:x.sn,pkey:x.pkey,name:x.name,cost:x.cost,price:PAY==="inst"?instOf(+x.cash):+x.cash}));
+    const j=await call({act:"sale_create",items,method:PAY,total:tot,phone:(document.getElementById("sphone")||{}).value||"",tradein:TIN});
+    if(j.t!=="sale"){sound("bad");return show("bad","⛔ "+(j.msg||"Ошибка"),"")}
+    sound("ok");SALEDONE={id:j.id,total:j.total,method:j.method,paid:j.paid,msg:j.msg};logAdd("🛒",j.id+" · "+money(j.total)+" · "+CART.length+" шт.",null);
+    CART=[];TIN=[];STOTAL=null;TINF=false;if(j.recent)INIT.sales=j.recent;drawExtra();show("ok","✅ "+j.id,j.msg);focusScan();return}
+  if(a==="sundo"&&SALEDONE){if(!confirm("Отменить продажу "+SALEDONE.id+"? Вещи вернутся на склад."))return;const j=await call({act:"sale_undo",sale:SALEDONE.id});
+    sound(j.t==="err"?"bad":"ok");show(j.t==="err"?"bad":"info","",j.msg);if(j.t!=="err"){SALEDONE=null}if(j.recent)INIT.sales=j.recent;drawExtra();return}
   if(a==="kb"){S.kb=!S.kb;save();const sc=document.getElementById("scan");sc&&sc.blur();render();setTimeout(()=>{const x=document.getElementById("scan");x&&x.focus()},50);return}
   if(a==="chsup"){S.pickSup=1;render();return}
   if(a==="rmalist"){show("info","⏳ Собираю список…","");const j=await call({act:"rma_list"});if(j.t==="rma_list"){RMALIST=j;RMAN=j.n;render();show("info","",j.n?"Брак ниже, по поставщикам":"Брака нет")}else{beep(false);show("bad",j.msg||"Ошибка","")}return}
@@ -520,11 +569,11 @@ async function refresh(){const j=await call({act:"init"});if(j.t==="init"){INIT=
 // (минута без пиков, ничего не вводишь, нет недописанного), одна попытка на версию — без вечной перезагрузки
 function verChk(v){const a=document.activeElement;
   if(!v||APPV.startsWith("__")||v===APPV||LS.get("tshop_vtry")===v||Date.now()-LASTT<60000||SALEITEM||PEND.length
-    ||(a&&a.matches&&a.matches("#price,#phone,#cost,#model,#sell,#esfq,#rmaq")))return;
+    ||(a&&a.matches&&a.matches("#price,#phone,#cost,#model,#sell,#esfq,#rmaq,.sin")))return;
   LS.set("tshop_vtry",v);location.replace(location.pathname+"?v="+v+location.hash)}
 (async()=>{lock("⏳ Подключаюсь к серверу…");if(!(await login()))return;await refresh();
   if(S.order&&(S.mode==="out"||S.mode==="up")){const j=await call({act:"order",order:S.order});if(j.order)ORDER=j.order;else S.order=""}render();setInterval(async()=>{await refresh();const picking=S.pickSup||S.pickOrd||(S.mode==="in"&&!S.supplier)||((S.mode==="out"||S.mode==="up")&&!S.order);
-  if(picking&&!SALEITEM&&!FOUND&&!UNKNOWN&&!document.activeElement?.matches("#price,#phone,#cost,#model,#sell,#esfq,#rmaq"))render()},60000)})();
+  if(picking&&!SALEITEM&&!FOUND&&!UNKNOWN&&!document.activeElement?.matches("#price,#phone,#cost,#model,#sell,#esfq,#rmaq,.sin"))render()},60000)})();
 
 // 29.11 20:28: EDA57 пишет только в поле, которое получило фокус от касания пальцем (фокус кодом после загрузки Android не считает).
 // Любое касание страницы (кроме других полей) сразу ставит фокус в поле сканера — клавиатура при этом не нужна.
@@ -536,11 +585,11 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="c816b21ab3";
+const APPV="221d3ff9b2";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
-    if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SALEITEM&&!(a&&a.matches&&a.matches("#price,#phone,#cost,#model,#sell,#esfq,#rmaq")))
+    if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SALEITEM&&!(a&&a.matches&&a.matches("#price,#phone,#cost,#model,#sell,#esfq,#rmaq,.sin")))
       location.replace(location.pathname+"?v="+m[1]+location.hash)}catch(e){}};
   chk();setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})}
 </script></body></html>
