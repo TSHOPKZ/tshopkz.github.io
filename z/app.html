@@ -1088,6 +1088,7 @@ function actHTML(o){const a=o.act;if(!a||!a.can)return"";
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
       ${a.url?`<a class="btn" href="${actUrl(a.url)}" target="_blank" rel="noopener">👁 Открыть</a>`:""}
       <button class="btn" data-act="actprint">🖨 Печать</button>
+      <button class="btn" data-act="shiplabel">🏷 Наклейки на коробки</button>
       ${a.client?`<button class="btn" data-act="actsend">📤 Клиенту</button>`:""}
       <button class="btn ghost" data-act="actdoc">${a.url?"🔄 Обновить":"📄 Сделать акт"}</button></div>
     <div class="hint" style="margin-top:6px">«🖨 Печать» — на принтер мастерской. «📤 Клиенту» — электронная копия с печатью и подписью в его WhatsApp${a.eurl?` (<a href="${actUrl(a.eurl)}" target="_blank" rel="noopener">какая она</a>)`:""}.${a.miss?` В копии пока нет: ${esc(a.miss)} — пришли фото на белом листе в личный бот с подписью «${esc(a.miss.split(" и ")[0])}».`:""}</div></div>`}
@@ -1146,7 +1147,7 @@ async function doAct(body,confirmText){
     if(CHAT_OPEN)NEED_RENDER=true;else render();if(SEL===j.order.id)side(j.order);   // сразу перекладываем карточку в новую колонку
     if(CHAT_OPEN){try{loadChats()}catch(_){}}
     if(CHAT_OPEN&&CHAT)refreshChat();             // открыт чат — плашка заказа и правая колонка меняются сразу (23.11)
-    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?"📤 Видео уходит клиенту":body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🖨 Наклейка отправлена на принтер":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
+    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?"📤 Видео уходит клиенту":body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🖨 Наклейка отправлена на принтер":body.act==="shiplabel"?"🏷 Наклейки на коробки уходят на принтер этикеток":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
     return true
   }catch(e){toast("⚠️ нет связи")}
   finally{BUSY=false;if(btn)btn.classList.remove("busy");await load()}
@@ -1874,7 +1875,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="f5e5d51c48";
+const APPV="dd7bb18a3f";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
