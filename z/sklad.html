@@ -72,6 +72,9 @@ body.nofoc #nofoc{display:block}
 const LS={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
 let API="",DEV=LS.get("tshop_dev"),KEY=LS.get("tshop_pk");
 const S=JSON.parse(LS.get("tshop_sklad")||"{}");   // режим, поставщик, заказ — переживают перезагрузку
+// 01.12 20:51 (Алмаз: «приложение закрыл, открыл — почему сразу «ЭСФ позже»? Он же не знает, какой товар зайдёт»):
+// при открытии «откуда» всегда «📄 Сам по ЭСФ» — нет ЭСФ, коробка сама спросит (⏳ / 📦 / ♻️)
+if(S.supplier)S.supplier="@esf";
 S.mode=((S.mode==="out"||S.mode==="up")&&S.order)?S.mode:"auto";S.kb=S.nokb?false:true;
 if(!S.supplier||!S.esfv){S.supplier="@esf";S.esfv=1}   // 29.11: в «Приходе» поставщик по умолчанию — из ЭСФ (esf_match), один раз сбрасываем прежний
 let ESFLIST=null;
@@ -219,7 +222,7 @@ function drawExtra(){
   else if(FOUND){h=`<div class="cur show"><div class="n">Какой это товар?</div>${FOUND.items.map((x,i)=>`<button class="ord" data-pick="${i}">${esc(x.name)}<br><small>${esc(x.pn)}</small></button>`).join("")}
     <button class="ord" data-pick="own">✍️ Записать как «${esc(FOUND.text)}»</button></div>`}
   else if(UNKNOWN){h=`<div class="cur show"><div class="n">${/^\d{8,14}$/.test(UNKNOWN)?"Новый штрихкод "+esc(UNKNOWN):"Новая коробка"+(UNKPN?" · "+esc(UNKPN):"")}</div><small>Пикни P/N с коробки или напиши модель</small>
-    ${S.mode==="in"&&!/^(♻️|📦|⏳)/.test(S.supplier||"")?`<div class="esf"><div class="n">📄 Это из ЭСФ? Нажми строку — запомню коробку</div><div class="row" style="margin:6px 0"><input id="esfq" placeholder="🔎 Поиск в ЭСФ: B650M-A, Азерти…" value="${esc(ESFQ)}"><button class="btn" data-a="esffind">Найти</button></div>${ESFNEW.map(e=>`<button class="ord" data-esfnew="${esc(e.id)}">${esc(e.name)}<br><small>${esc(e.seller)} №${esc(e.num)} от ${esc(e.date)}${e.old?" · старая ЭСФ":""} · пришло ${e.got} из ${e.qty}${e.price?" · "+money(e.price):""}</small></button>`).join("")}<small class="muted">Нет в ЭСФ — найди модель ниже</small></div>`:""}
+    ${S.mode==="in"&&!/^(♻️|📦|⏳)/.test(S.supplier||"")?`<div class="esf"><div class="n">📄 Это из ЭСФ? Нажми строку — запомню коробку</div><div class="row" style="margin:6px 0"><input id="esfq" placeholder="🔎 Поиск в ЭСФ: B650M-A, Азерти…" value="${esc(ESFQ)}"><button class="btn" data-a="esffind">Найти</button></div>${ESFNEW.map(e=>`<button class="ord" data-esfnew="${esc(e.id)}">${esc(e.name)}<br><small>${esc(e.seller)} №${esc(e.num)} от ${esc(e.date)}${e.old?" · старая ЭСФ":""} · пришло ${e.got} из ${e.qty}${e.price?" · "+money(e.price):""}</small></button>`).join("")}<small class="muted">Нет в ЭСФ — выбери, откуда товар:</small><div class="chips" style="margin-top:4px"><button class="chip" data-a="unkwait">⏳ ЭСФ придёт позже</button><button class="chip" data-a="unknodoc">📦 Без документов</button><button class="chip" data-a="unkused">♻️ Б/у</button></div></div>`:""}
     <div class="row"><input id="model" placeholder="Модель, например RTX 5060 Palit" value="${esc(UNKMODEL)}"><button class="btn red" data-a="find">Найти</button></div>${PEND.length?`<small class="muted">Ждут модель: ${PEND.length} серийн.</small>`:""}</div>`}
   else if(RMALIST&&S.mode==="rma"){h=rmaListHTML(RMALIST)}
   else if(REPORT&&S.mode==="count"){h=reportHTML(REPORT)}
@@ -316,7 +319,7 @@ let BUSY_SCAN=false,LASTRAW="";
 // 29.11: несколько кодов за раз — Multicode терминала (разделитель | ; , таб или перенос) и фото наклеек
 const MULTI_SEP=/[|;,\t\r\n]+/;let PEND=[];
 // 30.11: коробки нет в базах — модель и артикул с наклейки подставляются в поиск, серийники ждут выбора модели
-let UNKMODEL="",UNKPN="",ESFNEW=[],ESFQ="";function unkSet(j){UNKNOWN=j.ean||j.model||j.pn||"?";UNKMODEL=j.model||"";UNKPN=j.pn||"";ESFNEW=j.esf_lines||[];CUR=null;FOUND=null}
+let UNKMODEL="",UNKPN="",ESFNEW=[],ESFQ="",UNKCODES=[];function unkSet(j){UNKNOWN=j.ean||j.model||j.pn||"?";UNKMODEL=j.model||"";UNKPN=j.pn||"";ESFNEW=j.esf_lines||[];CUR=null;FOUND=null}
 function cartAdd(j){if(CART.some(x=>(j.iid&&x.iid===j.iid)||(j.sn&&x.sn===j.sn))){sound("dup","уже в корзине");show("warn","🔁 Уже в корзине",j.name||"");return}
   SALEDONE=null;CART.push({iid:j.iid||0,sn:j.sn||"",pkey:j.pkey||"",name:j.name||"",cost:j.cost||0,cash:j.cash||0,how:j.how||"none",guess:j.cost_guess});STOTAL=null;
   sound(j.cash&&j.how!=="nomarket"?"ok":"ask",j.cash?(j.how==="nomarket"?"проверь цену":""):"впиши цену");show(j.cash&&j.how!=="nomarket"?"ok":"warn","🛒 "+(j.name||"Деталь"),j.cash?"В корзине · "+money(j.cash)+(j.how==="site"?" (как на сайте)":j.how==="market"?" (рынок +15%)":j.how==="nomarket"?" ⚠️ у дистрибьюторов нет — это закуп +15%, проверь цену":" (закуп +15%)"):"Цену не знаю — впиши сам");drawExtra()}
@@ -383,7 +386,7 @@ async function onMulti(codes,src){
   REPORT=null;{const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+codes.join(" | ")}
   show("info","⏳ "+(src||"Связка")+": "+codes.length+" код"+(codes.length<5?"а":"ов"),"Разбираю…");
   const j=await call(Object.assign({act:"multi",mode:S.mode,codes,supplier:S.supplier,cur:CUR&&CUR.pkey,cost:CUR&&CUR.cost,one:src?0:1},S.mode==="in"?curEsf():{}));   // one: один пик сканера = одна наклейка (01.12)
-  if(j.t==="unknown"){sound("ask","новая коробка");unkSet(j);for(const c of j.hold||[])if(!PEND.includes(c))PEND.push(c);show("warn","🆕 Новая коробка",j.msg);drawExtra();focusScan();return}
+  if(j.t==="unknown"){sound("ask","новая коробка");unkSet(j);UNKCODES=codes.slice();for(const c of j.hold||[])if(!PEND.includes(c))PEND.push(c);show("warn","🆕 Новая коробка",j.msg);drawExtra();focusScan();return}
   if(j.t!=="multi"){beep(false);show("bad","⛔ "+(j.msg||"Ошибка"),"");focusScan();return}
   if(j.product)curMerge(j.product);
   if(j.hold&&j.hold.length){for(const c of j.hold)if(!PEND.includes(c))PEND.push(c);sound("ask","выбери строку");show("warn","📦 "+(j.name||"Товар"),j.msg+"\nЖдут выбора: "+PEND.length+" серийн.");drawExtra();
@@ -440,7 +443,7 @@ async function onScan2(code){
   if(j.t==="product"&&PEND.length&&(S.mode==="in"||S.mode==="count")){CUR=j;SALEITEM=null;const p=PEND;PEND=[];drawExtra();await onMulti(p,"Серийники до коробки");return}
   if(j.t==="product"){CUR=j;SALEITEM=null;sound(j.esf_ask||j.esf_none?"ask":"ok");show(j.esf_ask||j.esf_none?"warn":"info","📦 "+j.name,j.msg)}
   else if(j.t==="added"){if(j.odd){sound("ask","проверь серийник");show("warn","⚠️ "+(j.sn||""),j.name+"\n"+j.msg)}else{beep(true);show("ok","✅ "+(j.sn||"без серийника"),j.name+"\n"+j.msg)}logAdd("📥",(j.sn||"без S/N")+" · "+j.name,{iid:j.iid});if(CUR){CUR.stock=j.stock;esfAfter(j)}}
-  else if(j.t==="unknown"){sound("ask",j.ean?"новый штрихкод":"новая коробка");unkSet(j);show("warn",j.ean?"🆕 Новый штрихкод":"🆕 Новая коробка",j.msg)}
+  else if(j.t==="unknown"){sound("ask",j.ean?"новый штрихкод":"новая коробка");unkSet(j);UNKCODES=[code];show("warn",j.ean?"🆕 Новый штрихкод":"🆕 Новая коробка",j.msg)}
   else if(j.t==="box"){const ok=j.verdict==="ok"||j.verdict==="unsure";if(j.slot&&ok){SLOT=j.slot;SLOTNAME=j.slot_name}beep(ok);render();show(j.verdict==="ok"?"ok":ok?"info":"bad",j.title,j.msg)}
   else if(j.t==="sn"){beep(true);logAdd("🔧",j.slot_name+" · "+j.sn+" → "+S.order,{out:1,order:S.order,slot:j.slot,sn:j.sn});
     const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===j.slot);if(!r||r.done||r.got.length+(r.boxed||0)>=r.need){SLOT="";SLOTNAME=""}
@@ -513,9 +516,12 @@ async function doAct(a,el){
   if(a==="usell"&&CUR){const v=(document.getElementById("sell")||{}).value||"";CUR.sell=v;drawExtra();
     show(v?"info":"bad","",v?"♻️ Б/у · цена "+v+" — пикай серийники":"Впиши цену продажи");if(v&&PEND.length){const p=PEND;PEND=[];await onMulti(p,"Серийники ждали")}focusScan();return}
   if(a==="wsupother"){const n=prompt("От кого пришло?");if(n&&CUR){CUR.wsup=n.trim().slice(0,40);drawExtra();show("info","","⏳ ЭСФ позже · "+CUR.wsup+" — пикай серийники");if(PEND.length){const p=PEND;PEND=[];await onMulti(p,"Серийники ждали")}}focusScan();return}
+  // 01.12 20:51: незнакомая коробка, ЭСФ нет — выбрал «откуда» прямо в карточке → та же наклейка пикается заново в этом режиме
+  if(a==="unkwait"){REPLAY=UNKCODES.slice();UNKNOWN="";S.pickSup=1;S.pickWait=1;render();window.scrollTo(0,0);show("info","⏳ От кого пришло?","Выбери поставщика сверху — наклейку пикну заново сам");return}
+  if(a==="unknodoc"||a==="unkused"){REPLAY=UNKCODES.slice();UNKNOWN="";S.supplier=a==="unknodoc"?"📦 Без документов":"♻️ Б/у";S.pickSup=0;S.pickWait=0;CUR=null;save();render();replay();return}
   if(a==="waitpick"){S.pickWait=1;render();return}
   if(a==="waitback"){S.pickWait=0;render();return}
-  if(a==="othersup"){const n=prompt("От кого пришло?");if(n){S.supplier=(S.pickWait?WAITS+"|":"")+n.trim().slice(0,40);S.pickSup=0;S.pickWait=0;CUR=null;save()}render();return}
+  if(a==="othersup"){const n=prompt("От кого пришло?");if(n){S.supplier=(S.pickWait?WAITS+"|":"")+n.trim().slice(0,40);S.pickSup=0;S.pickWait=0;CUR=null;save()}render();if(n&&REPLAY)replay();return}
   if(a==="chord"){S.pickOrd=1;render();return}
   if(a==="noslot"){SLOT="";SLOTNAME="";drawExtra();focusScan();return}
   if(a==="nosale"){SALEITEM=null;drawExtra();show("info","","Продажа отменена");focusScan();return}
@@ -619,7 +625,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="4cd91f4d49";
+const APPV="b8553240dc";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
