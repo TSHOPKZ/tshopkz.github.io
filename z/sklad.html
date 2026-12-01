@@ -386,7 +386,8 @@ async function onMulti(codes,src){
   if(j.t==="unknown"){sound("ask","новая коробка");unkSet(j);for(const c of j.hold||[])if(!PEND.includes(c))PEND.push(c);show("warn","🆕 Новая коробка",j.msg);drawExtra();focusScan();return}
   if(j.t!=="multi"){beep(false);show("bad","⛔ "+(j.msg||"Ошибка"),"");focusScan();return}
   if(j.product)curMerge(j.product);
-  if(j.hold&&j.hold.length){for(const c of j.hold)if(!PEND.includes(c))PEND.push(c);sound("ask","выбери строку");show("warn","📦 "+(j.name||"Товар"),j.msg+"\nЖдут выбора: "+PEND.length+" серийн.");drawExtra();focusScan();return}
+  if(j.hold&&j.hold.length){for(const c of j.hold)if(!PEND.includes(c))PEND.push(c);sound("ask","выбери строку");show("warn","📦 "+(j.name||"Товар"),j.msg+"\nЖдут выбора: "+PEND.length+" серийн.");drawExtra();
+    if(/закуп/.test(j.msg||"")){const e=document.getElementById("cost");if(e){setTimeout(()=>e.focus(),50);return}}focusScan();return}
   if(S.mode==="in"&&j.product&&j.product.esf&&CUR)CUR.esf=j.product.esf;
   let n=0,nw=0;const bad=[];
   for(const it of j.items){if(it.t==="added"){n++;if(it.new)nw++;
@@ -519,7 +520,9 @@ async function doAct(a,el){
   if(a==="noslot"){SLOT="";SLOTNAME="";drawExtra();focusScan();return}
   if(a==="nosale"){SALEITEM=null;drawExtra();show("info","","Продажа отменена");focusScan();return}
   if(a==="sns"){if(SNS&&SNS.pk===CUR.pkey){SNS=null;render();focusScan();return}const j=await call({act:"sns",cur:CUR.pkey});if(j.t==="err"){show("bad","",j.msg);return}SNS={pk:CUR.pkey,items:j.items};CUR.stock=j.items.length;render();focusScan();return}
-  if(a==="cost"){const v=document.getElementById("cost").value;const j=await call({act:"cost",cur:CUR.pkey,cost:v});if(j.cost)CUR.cost=j.cost;beep(j.t!=="err");show(j.t==="err"?"bad":"info","",j.msg);focusScan();return}
+  if(a==="cost"){const v=document.getElementById("cost").value;const j=await call({act:"cost",cur:CUR.pkey,cost:v});if(j.cost)CUR.cost=j.cost;beep(j.t!=="err");show(j.t==="err"?"bad":"info","",j.msg);
+    if(j.t!=="err"&&CUR.cost&&PEND.length){const p=PEND;PEND=[];await onMulti(p,"Серийники ждали")}   // 01.12: закуп вписан — ждущие серийники пишутся сами
+    focusScan();return}
   if(a==="nosn"){const j=await call(Object.assign({act:"nosn",mode:S.mode,cur:CUR.pkey,supplier:S.supplier,cost:CUR.cost},S.mode==="in"?curEsf():{}));beep(j.t!=="err");
     if(j.t==="added"){CUR.stock=j.stock;esfAfter(j);show("ok","✅ "+j.msg,j.name);
       if(S.mode==="count"){logAdd("📋","без S/N · "+j.name,{count:1,iid:j.iid,nw:j.new?1:0});cntBump(1,j.new?1:0)}else logAdd("📥","без S/N · "+j.name,{iid:j.iid});drawExtra()}else show("bad",j.msg,"");focusScan();return}
@@ -616,7 +619,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="849a4f634b";
+const APPV="4cd91f4d49";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
