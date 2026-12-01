@@ -341,6 +341,7 @@ select.f{background:var(--card2);border:1px solid var(--line);border-radius:8px;
 .chats .ch-h .tt{cursor:pointer}
 /* карточки заказов и строка статуса в чатах */
 .qrow{display:flex;gap:8px;margin-top:9px}.qrow .qbtn{margin-top:0;flex:1}
+.qbtn.prt-ok{background:#2a3942;color:#e9edef}.prow{display:flex;gap:8px}.prow .btn{flex:1}.btn.prt{background:#ffc107;color:#0b141a;font-weight:700}
 .cbtn{border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font-size:20px;min-width:52px;padding:6px 10px;cursor:pointer}
 .qbtn{display:block;width:100%;margin-top:9px;border:0;border-radius:10px;padding:11px;font-weight:700;font-size:14px;background:#00a884;color:#0b141a}
 .qbtn:active{transform:scale(.98)}
@@ -872,8 +873,12 @@ function match(o,q){
 }
 // следующий шаг заказа одной кнопкой прямо на карточке
 function quickAct(o){if(o.stage==="pay")return["paid","✅ Оплачено"];if(o.stage==="parts")return["arrived","📦 Железо пришло"];
-  if(o.stage==="ready"&&o.prep&&o.prep.txt!==undefined&&!o.prep.done)return["prep","📦 Подготовить к выдаче"];
   if(o.next)return["next",o.next.replace(/^✅\s*/,"")];return null}
+// 02.12 (Алмаз): на «Выдать» две кнопки рядом — «✅ Выдан» (статус «Выдан») и «🖨 Распечатать» (акт + наклейки).
+// Сам ПК стал «Выдать» — акт и наклейки печатаются сами; не напечаталось — кнопка «Распечатать» подсвечена
+function canPrt(o){return o.stage==="ready"&&o.prep&&o.prep.txt!==undefined}
+function prtBtn(o,cls){const done=o.prep.done;
+  return `<button class="${cls}${done?" prt-ok":""}" data-qact="prep" data-id="${o.id}" title="Акт на A4 и наклейки на коробки">🖨 ${done?"Ещё раз":"Распечатать"}</button>`}
 function stageCls(s){return {pay:"st-pay",parts:"st-parts",build:"st-work",win:"st-work",test:"st-work",ready:"st-ready",shelf:"st-ready",done:"st-done"}[s]||""}
 // 28.11 (Алмаз: «не всегда понимаю, кто просто пишет, кто уже оплатил, кто после выдачи пишет»):
 // у каждого чата — кто клиент (c.st с сервера: buy / work / client / lead) цветной полоской слева и плашкой,
@@ -915,7 +920,7 @@ function cardHTML(o){
     <div class="top"><span class="id">${o.id}</span><span class="who">${esc(o.client||(o.src==="stock"?"витрина":"—"))}</span></div>
     <div class="what">${esc(o.title)}</div>
     ${b.length?`<div class="badges">${b.join("")}</div>`:""}
-    ${(()=>{const q=quickAct(o);const qb=q?`<button class="qbtn" data-qact="${q[0]}" data-id="${o.id}">${esc(q[1])}</button>`:"";
+    ${(()=>{const q=quickAct(o);const qb=(q?`<button class="qbtn" data-qact="${q[0]}" data-id="${o.id}">${esc(q[1])}</button>`:"")+(canPrt(o)?prtBtn(o,"qbtn"):"");
       // 24.11 17:40, Алмаз: кнопка чата прямо на карточке, рядом с главной кнопкой
       const cb=o.chat?`<button class="cbtn" data-openchat="${o.chat}" title="Чат с клиентом">💬</button>`:"";
       return qb||cb?`<div class="qrow">${qb}${cb}</div>`:""})()}
@@ -968,11 +973,10 @@ function side(o){
   if(o.stage==="pay")acts.push(`<button class="btn main" data-act="paid">✅ Оплачено — в работу</button>`,`<button class="btn ghost" data-act="depform">💰 Пришёл аванс (часть)</button>`);
   if(o.rest)acts.push(`<button class="btn main" data-act="restpaid">💰 Остаток ${money(o.rest)} получен</button>`);
   if(o.stage==="parts")acts.push(`<button class="btn main" data-act="arrived">📦 Железо пришло — собирать</button>`);
-  // 01.12: на «Выдать» сначала «📦 Подготовить к выдаче» (акт + наклейки), «Выдан» — когда клиент получил
-  const prepNow=o.stage==="ready"&&o.prep&&o.prep.txt!==undefined&&!o.prep.done;
-  if(prepNow)acts.push(`<button class="btn main" data-act="prep">📦 Подготовить к выдаче${o.prep.asked?" ещё раз":""}</button>`);
-  if(o.prep&&o.prep.txt)acts.push(`<div class="hint">📦 ${esc(o.prep.txt)}</div>`);
-  if(o.next)acts.push(`<button class="btn ${prepNow?"ghost":"main"}" data-act="next">${esc(o.next)}</button>`);
+  // 02.12 (Алмаз): на «Выдать» две кнопки рядом — «✅ Выдан» и «🖨 Распечатать»; акт и наклейки печатаются сами
+  if(o.prep&&o.prep.txt)acts.push(`<div class="hint">🖨 ${esc(o.prep.txt)}</div>`);
+  if(o.next&&canPrt(o))acts.push(`<div class="prow"><button class="btn main" data-act="next">${esc(o.next)}</button><button class="btn${o.prep.done?"":" prt"}" data-act="prep">🖨 ${o.prep.done?"Ещё раз":"Распечатать"}</button></div>`);
+  else if(o.next)acts.push(`<button class="btn main" data-act="next">${esc(o.next)}</button>`);
   if(o.stage==="shelf")acts.push(`<button class="btn main" data-act="sellform">🛒 Продан клиенту</button>`);
   if(o.chat)acts.push(`<button class="btn" data-openchat="${o.chat}">💬 Открыть чат с клиентом</button>`);
   if(o.wa)acts.push(`<a class="btn wa" href="${o.wa}" target="_blank" rel="noopener">💬 WhatsApp</a>`);
@@ -1165,7 +1169,7 @@ async function doAct(body,confirmText){
     if(CHAT_OPEN)NEED_RENDER=true;else render();if(SEL===j.order.id)side(j.order);   // сразу перекладываем карточку в новую колонку
     if(CHAT_OPEN){try{loadChats()}catch(_){}}
     if(CHAT_OPEN&&CHAT)refreshChat();             // открыт чат — плашка заказа и правая колонка меняются сразу (23.11)
-    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?"📤 Видео уходит клиенту":body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🖨 Наклейка отправлена на принтер":body.act==="shiplabel"?"🏷 Наклейки на коробки уходят на принтер этикеток":body.act==="prep"?"📦 Акт и наклейки уходят на принтер — через 20–30 секунд здесь появится ✅":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
+    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?"📤 Видео уходит клиенту":body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🖨 Наклейка отправлена на принтер":body.act==="shiplabel"?"🏷 Наклейки на коробки уходят на принтер этикеток":body.act==="prep"?"🖨 Акт и наклейки уходят на принтер — через 20–30 секунд здесь появится ✅":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
     return true
   }catch(e){toast("⚠️ нет связи")}
   finally{BUSY=false;if(btn)btn.classList.remove("busy");await load()}
@@ -1286,7 +1290,7 @@ function asideHTML(c){
       ${(o.addons||[]).length?`<div class="xw">➕ ${o.addons.map(x=>esc(x.name)+" "+money(x.price)+(x.paid?" ✅":" ⏳")).join("<br>➕ ")}</div>`:""}
       ${o.rest&&full?`<div class="xbs"><button class="qbtn" data-act="restpaid">💰 Остаток получен</button></div>`:""}
       ${o.payCheck?`<div class="xbs"><button class="qbtn" data-act="paychk">✅ Поступление есть</button><button class="xbtn" data-act="unpaid">↩️ Не пришло</button></div>`:""}
-      ${q?`<button class="qbtn" data-qact="${q[0]}" data-id="${o.id}">${esc(q[1])}</button>`:""}
+      ${q&&canPrt(o)?`<div class="xbs"><button class="qbtn" data-qact="${q[0]}" data-id="${o.id}">${esc(q[1])}</button>${prtBtn(o,"qbtn")}</div>`:q?`<button class="qbtn" data-qact="${q[0]}" data-id="${o.id}">${esc(q[1])}</button>`:""}
       <div class="xbs"><button class="xbtn" data-openorder="${o.id}">Весь заказ</button>${full&&o.stage!=="pay"?`<button class="xbtn" data-act="label">🖨 Наклейка</button>`:""}</div></div>`}).join("");
   return `${ph||win?`<div class="xl">Связь</div><div class="xd">${ph?`<a href="tel:+${ph}">📞 +${ph}</a><br>`:""}${win}</div>`:""}
     <div class="xl">Заказ</div>${oh||'<div class="xe">Заказов пока нет</div>'}
@@ -1894,7 +1898,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="fe403494b2";
+const APPV="ca735308c1";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
