@@ -1,5 +1,5 @@
 {
- "updated": "01.12.2026 17:30",
+ "updated": "01.12.2026 18:01",
  "builds": [
   {
    "number": 1045,
@@ -5169,48 +5169,48 @@
      "id": "k_kb",
      "title": "Клавиатура",
      "current": "Ajazz AK820 Black",
-     "price": 14000,
+     "price": 13000,
      "items": [
       {
        "label": "Не нужен",
-       "delta": -14000,
+       "delta": -13000,
        "remove": true
       },
       {
        "label": "AULA F75 White / Ice Blue",
        "sub": "Механическая · беспроводная",
        "delta": 7000,
-       "price": 21000
+       "price": 20000
       },
       {
        "label": "AULA F75 Pro Side Printed Black",
        "sub": "Механическая · беспроводная · RGB",
        "delta": 12000,
-       "price": 26000
+       "price": 25000
       },
       {
        "label": "Ajazz AK820 White / Grey",
        "sub": "Механическая",
        "delta": 0,
-       "price": 14000
+       "price": 13000
       },
       {
        "label": "Mchose Ace 68 White",
        "sub": "Механическая · 65%",
        "delta": 10000,
-       "price": 24000
+       "price": 23000
       },
       {
        "label": "AULA F108 Pro",
        "sub": "Механическая · полноразмерная · беспроводная (2.4G / Bluetooth) и проводная · экран и регулятор · RGB",
        "delta": 15000,
-       "price": 29000
+       "price": 28000
       },
       {
        "label": "DEXP Bifrost White",
        "sub": "Механическая · компактная 60% · проводная · белая · пудинг-кейкапы · RGB",
        "delta": 2000,
-       "price": 16000
+       "price": 15000
       }
      ]
     },
@@ -27761,23 +27761,23 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -79000
+       "delta": -80000
       },
       {
        "label": "i3-13100F",
-       "delta": -60000
+       "delta": -61000
       },
       {
        "label": "i5-13400F",
-       "delta": -42000
+       "delta": -43000
       },
       {
        "label": "i5-14400F",
-       "delta": -40000
+       "delta": -41000
       },
       {
        "label": "i5-12600KF",
-       "delta": -33000,
+       "delta": -34000,
        "need": {
         "psu": 600
        },
@@ -27785,7 +27785,7 @@
       },
       {
        "label": "i5-14600KF",
-       "delta": -14000,
+       "delta": -15000,
        "need": {
         "psu": 600
        },
@@ -27793,7 +27793,7 @@
       },
       {
        "label": "i7-13700F",
-       "delta": 29000,
+       "delta": 28000,
        "need": {
         "psu": 600
        },
@@ -27801,7 +27801,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 64000,
+       "delta": 63000,
        "need": {
         "psu": 600
        },
@@ -27809,7 +27809,7 @@
       },
       {
        "label": "i9-14900K",
-       "delta": 158000,
+       "delta": 157000,
        "sub": "вместе с водяным охлаждением 360 мм"
       }
      ]
@@ -29415,23 +29415,23 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -79000
+       "delta": -80000
       },
       {
        "label": "i3-13100F",
-       "delta": -60000
+       "delta": -61000
       },
       {
        "label": "i5-13400F",
-       "delta": -42000
+       "delta": -43000
       },
       {
        "label": "i5-14400F",
-       "delta": -40000
+       "delta": -41000
       },
       {
        "label": "i5-12600KF",
-       "delta": -33000,
+       "delta": -34000,
        "need": {
         "psu": 600
        },
@@ -29439,7 +29439,7 @@
       },
       {
        "label": "i5-14600KF",
-       "delta": -14000,
+       "delta": -15000,
        "need": {
         "psu": 600
        },
@@ -29447,7 +29447,7 @@
       },
       {
        "label": "i7-13700F",
-       "delta": 29000,
+       "delta": 28000,
        "need": {
         "psu": 600
        },
@@ -29455,7 +29455,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 64000,
+       "delta": 63000,
        "need": {
         "psu": 600
        },
@@ -29463,7 +29463,7 @@
       },
       {
        "label": "i9-14900K",
-       "delta": 158000,
+       "delta": 157000,
        "sub": "вместе с водяным охлаждением 360 мм"
       }
      ]
@@ -32597,20 +32597,6 @@
    "img": "img/dev/149b9f122614a6.jpg"
   },
   {
-   "title": "Tecno MEGABOOK K15SDA",
-   "cpu": "Ryzen 5-7430U",
-   "gpu": "Встроенная графика",
-   "ram": "8GB",
-   "ssd": "512GB",
-   "screen": "15.6″",
-   "no_os": false,
-   "gaming": false,
-   "cash": 270000,
-   "installment": 319000,
-   "monthly": 13300,
-   "img": "img/dev/087b9220345a9d.jpg"
-  },
-  {
    "title": "Ninkear A15 Pro",
    "cpu": "Ryzen 5 5500U",
    "gpu": "Встроенная графика",
@@ -32622,7 +32608,7 @@
    "cash": 295000,
    "installment": 348000,
    "monthly": 14500,
-   "img": "img/dev/c8fd0f40d1e60a.jpg"
+   "img": "img/dev/0b08e165167b5c.jpg"
   },
   {
    "title": "Acer Aspire Lite AL15-410P",
@@ -32777,6 +32763,19 @@
    "installment": 502000,
    "monthly": 21000,
    "img": "img/dev/d2d913e4a24032.jpg"
+  },
+  {
+   "title": "ASUS Vivobook 15 M1502NAQ-BQ026W",
+   "cpu": "Ryzen 7 170",
+   "gpu": "Встроенная графика",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "15.6″ 60 Гц",
+   "no_os": false,
+   "gaming": false,
+   "cash": 440000,
+   "installment": 519000,
+   "monthly": 21700
   },
   {
    "title": "MSI Modern 15 F1MXG-1061XKZ",
@@ -32961,19 +32960,6 @@
    "img": "img/dev/77e6e755307a53.jpg"
   },
   {
-   "title": "MSI Cyborg 15 A13VEK-2466XKZ MS-15K1",
-   "cpu": "Core i5-13420H",
-   "gpu": "RTX 4050",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "15.6″ 144 Гц",
-   "no_os": true,
-   "gaming": true,
-   "cash": 580000,
-   "installment": 684000,
-   "monthly": 28500
-  },
-  {
    "title": "ASUS VivoBook 16 X1607CA-MB155W",
    "cpu": "Core U5-225H",
    "gpu": "Встроенная графика",
@@ -33028,6 +33014,19 @@
    "installment": 714000,
    "monthly": 29800,
    "img": "img/dev/ab1cfa88efadf4.jpg"
+  },
+  {
+   "title": "MSI Cyborg 15 Black Edition MS-15K1",
+   "cpu": "Core i5-13420H",
+   "gpu": "RTX 4050",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "15.6″ 144 Гц",
+   "no_os": false,
+   "gaming": true,
+   "cash": 620000,
+   "installment": 732000,
+   "monthly": 30500
   },
   {
    "title": "ASUS Vivobook 18 M1807HA-S8171W",
