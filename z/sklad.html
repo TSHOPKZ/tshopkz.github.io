@@ -477,7 +477,8 @@ let TM=null;document.addEventListener("input",e=>{if(e.target.id!=="scan")return
   const now=Date.now(),gap=now-(+el.dataset.t||0);el.dataset.t=now;el.dataset.fast=(gap<60&&jump>0)?(+el.dataset.fast||0)+1:0;
   const scanLike=(+el.dataset.fast||0)>=3;
   // запасной путь: код без пробелов от 6 знаков и 1,2 с тишины — тоже отправляем (руками в это поле почти не печатают)
-  const lazy=S.kb&&!scanLike&&/^\S{6,}$/.test(v.trim());
+  // 02.12: руками печатал «50-044-», задумался — ушло обрывком. Открыта клавиатура — только Enter (↵), без «тишины»
+  const lazy=false;
   if(!S.kb||scanLike||lazy)TM=setTimeout(()=>{const x=el.value;if(x.trim().length>=4){el.value="";el.dataset.len=0;el.dataset.fast=0;onScan(x)}},lazy?1200:300)});
 document.addEventListener("pointerdown",e=>{const t=e.target;if(t.closest&&t.closest("button,[data-slot]")&&document.activeElement&&document.activeElement.id==="scan")e.preventDefault()},true);
 async function doAct(a,el){
@@ -625,7 +626,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="f51f14d3a8";
+const APPV="4899d67c36";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
