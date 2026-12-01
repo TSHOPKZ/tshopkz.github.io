@@ -334,8 +334,8 @@ function cartHTML(){
   const tot=cartSum();
   return `<div class="cur show cart"><div class="n">🛒 Продажа · ${CART.length} шт.</div>
   ${CART.map((x,i)=>`<div class="ci"><div class="nm">${esc(x.name.slice(0,70))}<br><small class="muted">${x.sn?"S/N "+esc(x.sn):"без S/N"}${x.cost?" · закуп "+money(x.cost)+(x.guess?" (по прайсу)":""):""}</small></div><input class="sin" data-ci="${i}" inputmode="numeric" value="${itemPrice(x)||""}" placeholder="цена ₸"><button class="nsb red" data-a="cdel" data-i="${i}">✕</button></div>`).join("")}
-  ${TIN.map((x,i)=>`<div class="ci"><div class="nm">♻️ В зачёт: ${esc(x.name)}${x.sn?"<br><small class='muted'>S/N "+esc(x.sn)+"</small>":""}</div><b>−${money(x.sum)}</b><button class="nsb red" data-a="tdel" data-i="${i}">✕</button></div>`).join("")}
-  ${TINF?`<div class="row"><input class="sin" id="tin_n" placeholder="Что сдал (видеокарта RTX 2060…)" style="flex:2"><input class="sin" id="tin_s" inputmode="numeric" placeholder="в зачёт ₸" style="flex:1"></div><div class="row"><input class="sin" id="tin_sn" placeholder="Серийник (если есть)" style="flex:1"><button class="btn green" data-a="tadd">Добавить</button></div>`:`<button class="link" data-a="tform">♻️ Трейд-ин — человек сдаёт в зачёт</button>`}
+  ${TIN.map((x,i)=>`<div class="ci"><div class="nm">${x.nw?"✨":"♻️"} В зачёт${x.nw?" (новое)":""}: ${esc(x.name)}${x.sn?"<br><small class='muted'>S/N "+esc(x.sn)+"</small>":""}</div><b>−${money(x.sum)}</b><button class="nsb red" data-a="tdel" data-i="${i}">✕</button></div>`).join("")}
+  ${TINF?`<div class="row"><input class="sin" id="tin_n" placeholder="Что сдал (видеокарта RTX 2060…)" style="flex:2"><input class="sin" id="tin_s" inputmode="numeric" placeholder="в зачёт ₸" style="flex:1"></div><div class="row"><input class="sin" id="tin_sn" placeholder="Серийник (если есть)" style="flex:1"><button class="btn green" data-a="tadd">Добавить</button></div><label style="display:block;margin:4px 0;font-size:14px"><input type="checkbox" id="tin_nw"> ✨ Новое, в упаковке (не б/у)</label>`:`<button class="link" data-a="tform">♻️ Трейд-ин — человек сдаёт в зачёт</button>`}
   <div class="pm">${[["cash","💵 Наличные"],["gold","💳 Kaspi Gold"],["inst","📆 Рассрочка"]].map(([k,t])=>`<button data-a="spay" data-k="${k}" class="${PAY===k?"on":""}">${t}</button>`).join("")}</div>
   ${PAY==="inst"?`<small class="muted">Рассрочка: цены уже +15%, любую можно поправить</small>`:`<small class="muted">Цена у каждой вещи своя — так и уйдёт Юле. Поправь любую</small>`}
   <div class="row" style="align-items:center;justify-content:space-between"><span>К оплате</span><b class="tot" id="stot">${money(tot)}</b></div>
@@ -486,7 +486,7 @@ async function doAct(a,el){
   if(a==="tdel"){TIN.splice(+el.dataset.i,1);STOTAL=null;drawExtra();focusScan();return}
   if(a==="tform"){TINF=true;drawExtra();const n=document.getElementById("tin_n");n&&n.focus();return}
   if(a==="tadd"){const n=(document.getElementById("tin_n")||{}).value||"",v=+((document.getElementById("tin_s")||{}).value||"").replace(/\D/g,""),sn=(document.getElementById("tin_sn")||{}).value||"";
-    if(!n.trim()||!v){sound("bad");return show("bad","Напиши, что сдал, и сумму зачёта","")}TIN.push({name:n.trim(),sum:v,sn:sn.trim()});TINF=false;STOTAL=null;drawExtra();focusScan();return}
+    if(!n.trim()||!v){sound("bad");return show("bad","Напиши, что сдал, и сумму зачёта","")}TIN.push({name:n.trim(),sum:v,sn:sn.trim(),nw:(document.getElementById("tin_nw")||{}).checked?1:0});TINF=false;STOTAL=null;drawExtra();focusScan();return}
   if(a==="stotr"){STOTAL=null;drawExtra();return}
   if(a==="sclear"){CART=[];TIN=[];STOTAL=null;TINF=false;drawExtra();show("info","","Корзина пустая");focusScan();return}
   if(a==="snew"){SALEDONE=null;CART=[];TIN=[];PAY="cash";STOTAL=null;drawExtra();focusScan();return}
@@ -625,7 +625,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="b8553240dc";
+const APPV="f51f14d3a8";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
