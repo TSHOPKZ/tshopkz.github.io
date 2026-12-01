@@ -872,6 +872,7 @@ function match(o,q){
 }
 // следующий шаг заказа одной кнопкой прямо на карточке
 function quickAct(o){if(o.stage==="pay")return["paid","✅ Оплачено"];if(o.stage==="parts")return["arrived","📦 Железо пришло"];
+  if(o.stage==="ready"&&o.prep&&o.prep.txt!==undefined&&!o.prep.done)return["prep","📦 Подготовить к выдаче"];
   if(o.next)return["next",o.next.replace(/^✅\s*/,"")];return null}
 function stageCls(s){return {pay:"st-pay",parts:"st-parts",build:"st-work",win:"st-work",test:"st-work",ready:"st-ready",shelf:"st-ready",done:"st-done"}[s]||""}
 // 28.11 (Алмаз: «не всегда понимаю, кто просто пишет, кто уже оплатил, кто после выдачи пишет»):
@@ -967,7 +968,11 @@ function side(o){
   if(o.stage==="pay")acts.push(`<button class="btn main" data-act="paid">✅ Оплачено — в работу</button>`,`<button class="btn ghost" data-act="depform">💰 Пришёл аванс (часть)</button>`);
   if(o.rest)acts.push(`<button class="btn main" data-act="restpaid">💰 Остаток ${money(o.rest)} получен</button>`);
   if(o.stage==="parts")acts.push(`<button class="btn main" data-act="arrived">📦 Железо пришло — собирать</button>`);
-  if(o.next)acts.push(`<button class="btn main" data-act="next">${esc(o.next)}</button>`);
+  // 01.12: на «Выдать» сначала «📦 Подготовить к выдаче» (акт + наклейки), «Выдан» — когда клиент получил
+  const prepNow=o.stage==="ready"&&o.prep&&o.prep.txt!==undefined&&!o.prep.done;
+  if(prepNow)acts.push(`<button class="btn main" data-act="prep">📦 Подготовить к выдаче${o.prep.asked?" ещё раз":""}</button>`);
+  if(o.prep&&o.prep.txt)acts.push(`<div class="hint">📦 ${esc(o.prep.txt)}</div>`);
+  if(o.next)acts.push(`<button class="btn ${prepNow?"ghost":"main"}" data-act="next">${esc(o.next)}</button>`);
   if(o.stage==="shelf")acts.push(`<button class="btn main" data-act="sellform">🛒 Продан клиенту</button>`);
   if(o.chat)acts.push(`<button class="btn" data-openchat="${o.chat}">💬 Открыть чат с клиентом</button>`);
   if(o.wa)acts.push(`<a class="btn wa" href="${o.wa}" target="_blank" rel="noopener">💬 WhatsApp</a>`);
@@ -1160,7 +1165,7 @@ async function doAct(body,confirmText){
     if(CHAT_OPEN)NEED_RENDER=true;else render();if(SEL===j.order.id)side(j.order);   // сразу перекладываем карточку в новую колонку
     if(CHAT_OPEN){try{loadChats()}catch(_){}}
     if(CHAT_OPEN&&CHAT)refreshChat();             // открыт чат — плашка заказа и правая колонка меняются сразу (23.11)
-    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?"📤 Видео уходит клиенту":body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🖨 Наклейка отправлена на принтер":body.act==="shiplabel"?"🏷 Наклейки на коробки уходят на принтер этикеток":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
+    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?"📤 Видео уходит клиенту":body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🖨 Наклейка отправлена на принтер":body.act==="shiplabel"?"🏷 Наклейки на коробки уходят на принтер этикеток":body.act==="prep"?"📦 Акт и наклейки уходят на принтер — через 20–30 секунд здесь появится ✅":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
     return true
   }catch(e){toast("⚠️ нет связи")}
   finally{BUSY=false;if(btn)btn.classList.remove("busy");await load()}
@@ -1252,7 +1257,7 @@ function siteHTML(o){const s=o&&o.site;if(!s||!s.num)return "";        // фот
 // 30.11 (Алмаз: «видео и акт — в чат с клиентом и в заказ, чтобы по кнопке»): правая колонка «Чатов» на компьютере
 function asideDocs(o){const L=(o.bench||[]).filter(b=>b.has),b=L.find(x=>x.pend)||L[L.length-1],a=o.act||{};let h="";
   if(b)h+=`<div class="xw"${b.pend?' style="color:#ffc107;font-weight:700"':""}>🎬 Видео теста: ${b.pend?"ждёт тебя":b.sent?"клиенту отправлено":b.skip?"не отправляли":"есть"}<br><button class="qbtn" data-bvopen="${esc(o.id)}|${esc(b.id)}" style="margin-top:6px">▶️ Смотреть${b.pend?" и отправить":""}</button></div>`;
-  if(a.can)h+=`<div class="xbs">${a.url?`<a class="xbtn" href="${actUrl(a.url)}" target="_blank" rel="noopener">📄 Акт</a>`:""}<button class="xbtn" data-act="actprint">🖨 Печать акта</button><button class="xbtn" data-act="shiplabel">🏷 Наклейки на коробки</button>${a.client?`<button class="xbtn" data-act="actsend">📤 Акт клиенту</button>`:""}</div>${a.pend?'<div class="xw">⏳ акт готовлю…</div>':a.sent&&a.sent.ok?`<div class="xw">📤 акт клиенту ${esc(a.sent.at)}</div>`:""}`;
+  if(a.can)h+=`<div class="xbs">${a.url?`<a class="xbtn" href="${actUrl(a.url)}" target="_blank" rel="noopener">📄 Акт</a>`:""}<button class="xbtn" data-act="actprint">🖨 Печать акта</button><button class="xbtn" data-act="shiplabel">🏷 Наклейки на коробки</button>${a.client?`<button class="xbtn" data-act="actsend">📤 Акт клиенту</button>`:""}</div>${o.prep&&o.prep.txt?`<div class="xw">📦 ${esc(o.prep.txt)}</div>`:""}${a.pend?'<div class="xw">⏳ акт готовлю…</div>':a.sent&&a.sent.ok?`<div class="xw">📤 акт клиенту ${esc(a.sent.at)}</div>`:""}`;
   return h}
 function asideHTML(c){
   const os=(c.orders||[]).map(x=>D.orders.find(o=>o.id===x.id)||x).filter((o,i)=>ACTIVE.includes(o.stage)||i===0).slice(0,2);
@@ -1889,7 +1894,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="eb7083247b";
+const APPV="fe403494b2";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
