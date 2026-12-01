@@ -1,5 +1,5 @@
 {
- "updated": "01.12.2026 10:01",
+ "updated": "01.12.2026 10:31",
  "builds": [
   {
    "number": 1045,
@@ -33029,7 +33029,8 @@
    "gaming": false,
    "cash": 355000,
    "installment": 419000,
-   "monthly": 17500
+   "monthly": 17500,
+   "img": "img/dev/190e7f455cf02d.jpg"
   },
   {
    "title": "Acer Aspire Lite",
@@ -33491,6 +33492,20 @@
    "monthly": 35500
   },
   {
+   "title": "Gigabyte Gaming A16 (3VHK3KZ893SD)",
+   "cpu": "Ryzen 7 260",
+   "gpu": "RTX 5060",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "16″",
+   "no_os": true,
+   "gaming": true,
+   "cash": 730000,
+   "installment": 861000,
+   "monthly": 35900,
+   "img": "img/dev/c013ee2104f9af.jpg"
+  },
+  {
    "title": "ASUS Zenbook 14 UX3480AA-U1464W",
    "cpu": "Core Ultra 7 355",
    "gpu": "Встроенная графика",
@@ -33659,20 +33674,6 @@
    "img": "img/dev/7dbfdac0435078.jpg"
   },
   {
-   "title": "Gigabyte GAMING A16 3VH",
-   "cpu": "Ryzen 7 260",
-   "gpu": "RTX 5060",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "16″ 165 Гц",
-   "no_os": true,
-   "gaming": true,
-   "cash": 770000,
-   "installment": 908000,
-   "monthly": 37900,
-   "img": "img/dev/55261ee7b2787b.jpg"
-  },
-  {
    "title": "MSI Cyborg 15 B2RWFKG-1051XKZ",
    "cpu": "Core 7 240H",
    "gpu": "RTX 5060",
@@ -33723,7 +33724,8 @@
    "gaming": true,
    "cash": 795000,
    "installment": 938000,
-   "monthly": 39100
+   "monthly": 39100,
+   "img": "img/dev/db2620be338021.jpg"
   },
   {
    "title": "MSI Katana 17 HX B14WFK-404XKZ",
@@ -33833,7 +33835,8 @@
    "gaming": true,
    "cash": 835000,
    "installment": 985000,
-   "monthly": 41100
+   "monthly": 41100,
+   "img": "img/dev/5406473e0ffe08.jpg"
   },
   {
    "title": "MSI Katana 17 HX B14WFK-403XKZ",
@@ -34681,19 +34684,6 @@
    "installment": 2895000,
    "monthly": 120700,
    "img": "img/dev/47234ccb89b448.jpg"
-  },
-  {
-   "title": "16-inch MacBook Pro with PROLED XDR display: Apple M5 Pro chip with 18-core CPU and 20-core GPU",
-   "cpu": "Apple M5",
-   "gpu": "Встроенная графика",
-   "ram": "48GB",
-   "ssd": "1TB",
-   "screen": "",
-   "no_os": false,
-   "gaming": false,
-   "cash": 2460000,
-   "installment": 2901000,
-   "monthly": 120900
   },
   {
    "title": "ASUS Rog Zephyrus GU606AX-TB092W",
