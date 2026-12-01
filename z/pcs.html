@@ -483,6 +483,8 @@ function cardPulse(p,wst,wq,rb,now){
   const ap=agPulse(p);if(ap)return ap;
   const run=(p.cmds||[]).find(c=>(c.st==="run"||c.st==="new")&&nowS()-c.t<3600);
   if(run)return puHTML("go",`▶ Идёт «${CMDN[run.act]||run.act}»`,"ничего не нажимать — итог появится здесь");
+  if(hasHold(p)){const h=p.hold;return puHTML("you","⏸ Тест на паузе: "+esc(holdWhy(h)),[h.at?"этап «"+esc(h.at)+"»":"",h.t?"с "+hm(h.t):"","почини и нажми «🔁 Допроверить» — тест продолжится"].filter(Boolean).join(" · "),resumeBtn(p))}
+  {const H=hotRows(p);if(H.length&&canStop(p))return puHTML("bad","🔥 Перегрев на тесте: "+esc(H[0].t),esc(String(H[0].n||"").split(" · ")[0])+" · останови тест и проверь кулер",stopBtn(p,1))}
   const P=probs(p);
   if(P.length){const F=P.filter(x=>(x.s||"").toUpperCase()==="FAIL"),x=F[0]||P[0];return puHTML(F.length?"bad":"you",`${F.length?"Проблема":"Замечание"}: ${esc(x.t)}${P.length>1?` и ещё ${P.length-1}`:""}`,(x.n?esc(x.n):"")+(p.fin?"":" · ПК тем временем делает остальное"),fixBtn(p,P.length))}
   // 01.12: приёмка Claude по регламенту (accept_check) — что он сейчас проверяет и чем кончилось
@@ -511,7 +513,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   if(wst==="wipestart"&&p.off)wst="wiped";   // 25.11 18:53 (Алмаз): почистился и отключился — значит отдан, «чистится…» не висит   // уборка: wipestart — чистится, wiped — готов к выдаче, wipefail — не вышло
   const rb=p.off&&!p.fin&&!wst&&p.ago<3600;   // 26.11 02:45 (Алмаз): ПК сам ушёл в перезагрузку (проверка памяти, обновления) — не «нет связи»
   const acst=(p.acc_chk||{}).st;
-  const cls=acst==="fail"&&!wst?"bad":acst==="run"&&!wst&&!p.off?"":wst==="wiped"?"ok":wst==="wipefail"?"bad":wst==="wsent"?(nowS()-wq>WSLATE?"warn":""):rb?(p.ago>45*60?"bad":p.ago>25*60?"warn":"rb"):p.off&&!wst?"off":fail?"bad":p.fin?"ok":warn?"warn":"";
+  const cls=acst==="fail"&&!wst?"bad":acst==="run"&&!wst&&!p.off?"":wst==="wiped"?"ok":wst==="wipefail"?"bad":wst==="wsent"?(nowS()-wq>WSLATE?"warn":""):rb?(p.ago>45*60?"bad":p.ago>25*60?"warn":"rb"):p.off&&!wst?"off":hasHold(p)?"warn":fail?"bad":p.fin?"ok":warn?"warn":"";
   const who=p.order?`<a href="#" onclick="goOrder('${esc(p.order)}');return false" style="color:inherit">Заказ ${esc(p.order)}</a>`:p.svc?(p.svc==="trade"?"💰 Трейд-ин / выкуп":`Сервис ${esc(p.svc)}`):"Без заказа";
   let b=[];
   if(wst==="wiped")b.push(`<span class="badge g">${p.off?"почищен · отключён":"почищен · можно отдавать"}</span>`);
@@ -520,6 +522,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   else if(wst==="wipefail")b.push(`<span class="badge r">уборка не прошла</span>`);
   else if(rb)b.push(p.ago>45*60?`<span class="badge r">нет связи ${Math.round(p.ago/60)} мин — глянь ПК</span>`:p.ago>25*60?`<span class="badge y">долго нет связи · ${Math.round(p.ago/60)} мин</span>`:`<span class="badge b">🔁 перезагружается · ${ago(p.ago)}</span>`);
   else if(p.off)b.push(`<span class="badge">нет связи · ${ago(p.ago)}</span>`);
+  else if(hasHold(p))b.push(`<span class="badge y">⏸ тест на паузе</span>`);   // 02.12: после «⏹ Остановить тест»
   else if(fail)b.push(`<span class="badge r">ошибка</span>`);
   else if(p.fin&&(p.acc_chk||{}).st==="run")b.push(`<span class="badge b">🔎 проверка Claude</span>`);   // 01.12: до приёмки — не «готов»
   else if(p.fin&&(p.acc_chk||{}).st==="fail")b.push(`<span class="badge r">приёмка не прошла</span>`);
@@ -592,7 +595,20 @@ function testRows(p){return ((p.test||{}).rows||[])}
 const RTS=[[/блок питания/i,"psu"],[/видеокарт|видеопамят|furmark|heaven|vram/i,"gpu"],[/процессор|per.?core|ядр|y-cruncher/i,"cpu"],[/памят/i,"ram"],[/диск|ssd|nvme|disk/i,"disk"]];
 const RTN={cpu:"процессор",ram:"память",gpu:"видеокарта",psu:"блок питания",disk:"диски"},RTM={cpu:20,ram:20,gpu:20,psu:20,disk:15};
 function rtScope(t){t=String(t||"");if(/^игра/i.test(t))return "";for(const [r,s] of RTS)if(r.test(t))return s;return ""}
-function canRetest(p){return (p.caps||[]).includes("retest")&&p.fin&&!p.off&&!p.gone&&!(p.cmds||[]).some(c=>(c.st==="new"||c.st==="run")&&Date.now()/1000-c.t<3600)}
+// 02.12: TSHOP.ps1 2026-12-02.1 — до этой версии ПК retest не выполнял (не было в его списке команд); тест на паузе (hold, fin=false) — допроверять можно
+const verN=v=>{const m=String(v||"").match(/(20\d\d)-(\d\d)-(\d\d)(?:\.(\d+))?/);return m?[+m[1],+m[2],+m[3],+(m[4]||0)]:null};
+function verOk(p,need){const n=verN(p.ver);if(!n)return true;for(let i=0;i<4;i++){if(n[i]!==need[i])return n[i]>need[i]}return true}
+const hasHold=p=>!!(p.hold&&(p.hold.why||p.hold.t||p.hold.at));
+const cmdBusy=p=>(p.cmds||[]).some(c=>(c.st==="new"||c.st==="run")&&Date.now()/1000-c.t<3600);
+function canRetest(p){return (p.caps||[]).includes("retest")&&verOk(p,[2026,12,2,1])&&(p.fin||hasHold(p))&&!p.off&&!p.gone&&!cmdBusy(p)}
+// 02.12 (Q4AK, Алмаз: «я бы ещё раньше остановил тест»): «⏹ Остановить тест» — пока идёт стресс-тест и ПК умеет stoptest
+const testRun=p=>!!((p.test||{}).run||testRows(p).some(x=>x.s==="RUN"));
+const HOT_RE=/горяч|перегрев|троттл/i;
+const hotRows=p=>testRows(p).filter(x=>(x.s==="WARN"||x.s==="FAIL")&&HOT_RE.test(x.n||""));
+function canStop(p){return (p.caps||[]).includes("stoptest")&&testRun(p)&&!hasHold(p)&&!p.off&&!p.gone&&!(p.cmds||[]).some(c=>c.act==="stoptest"&&(c.st==="new"||c.st==="run")&&Date.now()/1000-c.t<900)}
+const stopBtn=(p,hot)=>canStop(p)?`<button class="dn" data-act="stoptest" data-pc="${esc(p.pc)}"${hot?' data-arg="hot"':""}>⏹ Остановить тест</button>`:"";
+const resumeBtn=p=>hasHold(p)&&(p.caps||[]).includes("resumetest")&&!p.off&&!cmdBusy(p)?`<button data-act="resumetest" data-pc="${esc(p.pc)}">🔁 Допроверить</button>`:"";
+const holdWhy=h=>!h.why?"остановлен вручную":/^hot$/i.test(h.why)?"🔥 перегрев":h.why;
 function rtBtn(p,t,small){const sc=rtScope(t);if(!sc||!canRetest(p))return "";return `<button class="cp rt" data-rt="${esc(p.pc)}|${sc}" title="Допроверить этап заново — без повтора всего теста">${small?"🔁":"🔁 Допроверить"}</button>`}
 function helpBtn(p,t){return `<button class="cp hp" data-help="${esc(p.pc)}|${esc(t)}" title="Записать заявку: Claude посмотрит и исправит причину">🆘 Позвать Claude</button>`}
 function testText(p){return testRows(p).map(x=>`${(TSI[x.s]||["•"])[0]} ${x.t}${TSW[x.s]?" ("+TSW[x.s]+")":""}${x.n&&x.s!=="OK"?" — "+x.n:""}`).join("\n")}
@@ -680,7 +696,7 @@ function itemsHTML(p,now,rb){
   pl.forEach(t=>{if(/стресс/i.test(t)&&!testShown){L.push(testGroup(p,"wait",{t}));testShown=true}else L.push(bar("s-wait","⏳",t,0,`~${fm(normMin(t))} мин`))});
   if(!testShown&&testRows(p).length)L.push(testGroup(p,p.fin?"done":"run",{t:"Стресс-тест",s:"OK"}));
   return `<ul class="sp">${L.join("")}</ul>`}
-const CMDN={servis:"Сервис",retest:"Допроверка этапа",steam:"Скачать из Steam",mode:"Режим",svc:"Сервис",rush:"Срочно отдать",games:"Игры",app:"Программа",gametest:"Игровой тест",off:"Выключить",reboot:"Перезагрузить",bind:"Привязать к",unbind:"Отвязать"};
+const CMDN={stoptest:"Остановить тест",resumetest:"Допроверить после паузы",servis:"Сервис",retest:"Допроверка этапа",steam:"Скачать из Steam",mode:"Режим",svc:"Сервис",rush:"Срочно отдать",games:"Игры",app:"Программа",gametest:"Игровой тест",off:"Выключить",reboot:"Перезагрузить",bind:"Привязать к",unbind:"Отвязать"};
 const CMDS={new:"⏳ ждёт ПК",run:"▶ выполняется",ok:"✅ готово",fail:"❌ не вышло",lost:"⚠️ не дошла"};
 function cmdsHTML(p){const c=(p.cmds||[]).filter(x=>Date.now()/1000-x.t<6*3600),hp=(p.help||[]).map(h=>`<div class="run">🆘 Claude позван · «${esc(h.stage)}» · ${hm(h.t)} — взялся сразу, ход в «🤖 Задача для Claude»</div>`).join("");if(!c.length)return hp?`<div class="cm">${hp}</div>`:"";
   return `<div class="cm">${hp}${c.slice(-4).map(x=>`<div class="${x.st}">${CMDS[x.st]||x.st} · ${CMDN[x.act]||x.act}${x.act==="app"&&APPS[x.arg]?" "+esc(APPS[x.arg]):x.act==="bind"?" "+esc(x.arg):""}${x.n?" — "+esc(x.n):""}</div>`).join("")}</div>`}
@@ -693,6 +709,7 @@ function nextList(p,wst){
   const L=[];
   const run=(p.cmds||[]).find(c=>(c.st==="run"||c.st==="new")&&Date.now()/1000-c.t<3600);
   if(run)L.push(["⏳",`Идёт «${CMDN[run.act]||run.act}» — ничего не нажимать, итог появится здесь`]);
+  else if(hasHold(p))L.push(["⏸",`Тест на паузе (${esc(holdWhy(p.hold))}). Почини причину — потом «🔁 Допроверить», тест продолжится`,resumeBtn(p)]);
   else if(!p.fin){
     L.push(["⏳","Ничего не делать — ПК всё делает сам"+(p.eta?`, готов примерно к ${esc(p.eta)}`:"")]);
     if(p.wait&&!p.order&&!p.svc)L.push(["🔗","Выбери, какой это заказ (можно и позже — паспорт и ролики догонят)",btn("bind","🔗 Привязать")]);
@@ -712,7 +729,7 @@ function nextList(p,wst){
 function nextHTML(p,wst){const L=nextList(p,wst);if(!L.length)return "";
   return `<div class="nx"><b>👉 Что дальше</b>${L.map(x=>`<div>${x[0]} <span>${x[1]}</span>${x[2]||""}</div>`).join("")}</div>`}
 function actsHTML(p){const b=(a,t,c)=>`<button data-act="${a}" data-pc="${esc(p.pc)}"${c?` class="${c}"`:""}>${t}</button>`;
-  return `<div class="acts">${p.order?`<button onclick="goOrder('${esc(p.order)}')" style="border-color:#2f6f45;color:#8fd6a0">📦 Открыть заказ ${esc(p.order)}</button>`:""}${p.order?b("bind","🔁 Сменить заказ")+b("unbind","✂️ Отвязать","dn"):p.svc?"":b("bind","🔗 Привязать к заказу")}${(p.games||[]).length?b("games","🎮 Игры"):""}${b("app","📦 Программа")}${p.office?"":b("gametest","🎯 Игровой тест")}${p.order&&p.fin?b("wipe","🧹 Почистить к выдаче","dn"):b("rush",p.fin?"🧹 Почистить к выдаче":"⚡ Срочно отдать","dn")}${b("reboot","🔄 Перезагрузить","dn")}${b("off","⏻ Выключить","dn")}</div>`}
+  return `<div class="acts">${stopBtn(p,hotRows(p).length)}${resumeBtn(p)}${p.order?`<button onclick="goOrder('${esc(p.order)}')" style="border-color:#2f6f45;color:#8fd6a0">📦 Открыть заказ ${esc(p.order)}</button>`:""}${p.order?b("bind","🔁 Сменить заказ")+b("unbind","✂️ Отвязать","dn"):p.svc?"":b("bind","🔗 Привязать к заказу")}${(p.games||[]).length?b("games","🎮 Игры"):""}${b("app","📦 Программа")}${p.office?"":b("gametest","🎯 Игровой тест")}${p.order&&p.fin?b("wipe","🧹 Почистить к выдаче","dn"):b("rush",p.fin?"🧹 Почистить к выдаче":"⚡ Срочно отдать","dn")}${b("reboot","🔄 Перезагрузить","dn")}${b("off","⏻ Выключить","dn")}</div>`}
 // 30.11 (Алмаз: «видео теста в Телеге смотреть неудобно — открыл, посмотрел, нажал «Отправить клиенту»): ролик в карточке ПК.
 // Плеер — поверх окна (не в карточке: она перерисовывается и сбивала бы видео). Отправка — тот же act benchsend, что в заказе
 function benchPc(p){const L=p.bench||[];if(!L.length||!p.order)return "";const b=L.find(x=>x.pend)||L[L.length-1];
@@ -830,6 +847,10 @@ document.addEventListener("click",e=>{
   const who=p.order?"заказ "+esc(p.order):p.svc?"сервис "+esc(p.svc):esc(pc);
   const HOLD=["wipe","off","reboot","unbind","rush"].includes(act);
   const foot=t=>`<div class="row"><button class="no" data-x>Отмена</button><button class="go${HOLD?" hold":""}" data-go="${act}" data-pc="${esc(pc)}"><i></i><span style="position:relative">${HOLD?"Зажми и держи: ":""}${t}</span></button></div>`;
+  // 02.12: «⏹ Остановить тест» / «🔁 Допроверить» на паузе — с «✅ Да»
+  const yes=(t,arg)=>`<div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="${act}" data-pc="${esc(pc)}"${arg?` data-arg="${arg}"`:""}><i></i><span style="position:relative">✅ Да, ${t}</span></button></div>`;
+  if(act==="stoptest"){const hot=a.dataset.arg==="hot";sheet(`<h3>⏹ Остановить тест на ${who}?</h3><div>${hot?"🔥 Перегрев — дальше гонять нельзя. ":""}Стресс-тест прервётся и встанет на паузу, ПК останется включённым и на связи. Почини причину (${hot?"кулер: плёнка, прижим, CPU_FAN, паста":"что нужно"}) — потом «🔁 Допроверить» здесь же, тест продолжится.</div>${yes("остановить",hot?"hot":"")}`);return}
+  if(act==="resumetest"){const h=p.hold||{};sheet(`<h3>🔁 Допроверить ${who}?</h3><div>Тест на паузе: ${esc(holdWhy(h))}${h.at?", этап «"+esc(h.at)+"»":""}. ПК снимет паузу и допроверит. ПК не трогать и не выключать.</div>${yes("допроверить")}`);return}
   if(act==="games"){const hv=new Set(p.have||[]);sheet(`<h3>🎮 Игры на ${who}</h3>${(p.games||[]).map(g=>`<label class="${hv.has(g.id)?"hv":""}"><input type="checkbox" value="${esc(g.id)}"${hv.has(g.id)?" disabled checked":""}>${esc(g.n)}${hv.has(g.id)?" — уже в списке":""}</label>`).join("")}${foot("Поставить")}`);return}
   if(act==="bind"){const SN={pay:"ждёт оплаты",parts:"ждёт железо",build:"собрать",win:"Windows",test:"тест",ready:"выдать",shelf:"витрина"};
     const os_=(p.orders||[]).filter(o=>o.id!==p.order);
