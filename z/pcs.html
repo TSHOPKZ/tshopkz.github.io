@@ -23,13 +23,13 @@ span.cbt{display:flex;gap:6px;margin-left:auto}span.cbt button{font-size:14px;pa
 .caddr{width:100%;font-size:13px;color:var(--mut)}
 .agfull{margin-top:4px;font-weight:400}.agfull>summary{cursor:pointer;color:var(--mut);font-size:12.5px;list-style:none}.agfull>summary:before{content:"▸ "}.agfull[open]>summary:before{content:"▾ "}
 #sdw{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);z-index:9000;background:#0b0f14;border-left:1px solid #26303c;box-shadow:-12px 0 30px #0009;display:none;flex-direction:column}
-#sdw.on{display:flex}#sdw.two{width:min(1120px,72vw)}
+#sdw.on{display:flex}#sdw.two{width:min(1120px,72vw,calc(100vw - 560px))}@media(min-width:1100px){#sdw{width:min(560px,calc(100vw - 560px))}}
 #sdw .sdh{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #26303c}
 #sdw .sdh button{font-size:14px;background:#141b24;border:1px solid #3a4656;color:#cfd8e3;border-radius:9px;padding:5px 12px;cursor:pointer}
 #sdw .sdh button.on{background:#1d3a2a;border-color:#2f6f45;color:#9fe0b0}#sdw .sdh .x{font-size:18px;padding:2px 10px}
 #sdw.two .sdh [data-sdt]{pointer-events:none}[hidden]{display:none!important}
 #sdw .sdb{flex:1;display:flex;min-height:0}#sdw iframe{flex:1;border:0;width:100%;min-width:0}#sdw.two iframe+iframe{border-left:1px solid #26303c}
-@media(min-width:1100px){body.sdon{padding-right:560px}}@media(min-width:1300px){body.sdtwo{padding-right:min(1120px,72vw)}}.ord{font-size:20px;font-weight:800}.pc{color:var(--mut);font-size:13px}
+@media(min-width:1100px){body.sdon{padding-right:min(560px,calc(100vw - 560px))}}@media(min-width:1460px){body.sdtwo{padding-right:min(1120px,72vw,calc(100vw - 560px))}}.ord{font-size:20px;font-weight:800}.pc{color:var(--mut);font-size:13px}
 .badge{font-size:12px;padding:2px 8px;border-radius:20px;background:#262a32;color:var(--mut)}.badge.r{background:#3a1d1d;color:#ff8c8a}.badge.y{background:#3a2f15;color:#f3c35c}.badge.g{background:#173222;color:#6fd68a}
 .hw{color:var(--mut);font-size:13px;margin:4px 0 8px}
 .bar{height:10px;background:#262a32;border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--blue)}
@@ -183,7 +183,7 @@ const IN=window.top!==window;
 // 01.12 02:30 (Алмаз: «на компе места много — чтобы заказ и чат вставали рядом»): на широком экране панель шире и в ней
 // две половины — заказ и чат клиента; на телефоне — одна, сверху переключатель «📦 Заказ / 💬 Чат».
 const ORD_CHAT={};let SD={o:"",c:"",f:"o"};
-const SDW=()=>window.matchMedia("(min-width:1300px)").matches;
+const SDW=()=>window.matchMedia("(min-width:1460px)").matches;   // 02.12: карточке ПК остаётся ≥560 px, иначе заказ и чат — вкладками
 function sdFrame(k,hash){const f=document.querySelector(`#sdw iframe[data-k="${k}"]`);if(!f)return;const u=hash?"/z/app.html?solo=1"+hash:"";
   if(f.dataset.u!==u){f.dataset.u=u;f.src=u||"about:blank"}}
 function sdLay(){const d=document.getElementById("sdw");if(!d)return;const two=SDW()&&SD.o&&SD.c;
