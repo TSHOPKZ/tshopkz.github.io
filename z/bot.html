@@ -27,6 +27,8 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--mut);font-size:13.5px}
 .lr .tx{flex:1;font-size:14px}.lr .tg{font-size:11.5px;color:var(--mut);display:block;margin-bottom:2px}.lr button{flex:none;padding:4px 9px;font-size:12.5px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a3942;color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:9;max-width:90vw}
 .done{opacity:.55}
+.c.r{border-left-color:var(--ok)}.c.r.old{border-left-color:#3a3f4a}.c.r .tx{font-size:14.5px}
+.c.r summary{color:var(--tx);font-size:14px}.c.r summary .mut{margin-left:4px}
 </style></head><body data-tab="bot">
 <script>
 // 26.11 (Алмаз: «сверху панель, чтобы не нажимать назад, а сразу переходить»): общая панель переходов во всех окнах приложения
@@ -45,7 +47,7 @@ const fix=()=>{const h=n.offsetHeight;document.querySelectorAll("header").forEac
 fix();addEventListener("resize",fix)})();
 </script>
 
-<header><b>🧠 Бот учится</b><span class="sum" id="sum">загружаю…</span><a href="#" onclick="goApp();return false">← Назад</a></header>
+<header><b>🧠 Бот · отчёты Claude</b><span class="sum" id="sum">загружаю…</span><a href="#" onclick="goApp();return false">← Назад</a></header>
 <main id="m"></main><div id="toast"></div>
 <script>
 // Вкладка «🧠 Бот» (решение Алмаза 25.11): всё, чему учится клиентский бот, — здесь, а не пачкой в Telegram.
@@ -85,6 +87,19 @@ function dayHTML(r,first){const p=r.probs||[];
   return `<div class="c d"><div class="k1">🧐 ${esc(r.day||r.at)} · проверил переписок: ${r.n||0}, с промахами: ${p.length}</div>${first?body:`<details><summary>Показать</summary>${body}</details>`}</div>`}
 function tidyHTML(r){return `<div class="c d"><div class="k1">🧹 Чистка правил · ${esc(r.at)}</div><details><summary>Отчёт</summary><div class="tx" style="margin-top:6px">${esc(txt(r.text))}</div></details>
   ${r.backup?`<div class="btns"><button class="n" data-undo="${esc(r.backup)}">↩️ Вернуть как было</button></div>`:""}</div>`}
+// 01.12 (Алмаз: «в Телеграм почти не захожу»): ежедневные отчёты Claude (bot_inbox.add_reports) — здесь, Telegram только копия
+function first(t){return (txt(t).split("\n").map(x=>x.trim()).filter(Boolean)[0]||"")}
+function repHTML(r){const body=`<div class="tx">${esc(txt(r.text))}</div>`;
+  const btns=`<div class="btns">${r.new?`<button class="y" data-rread="${esc(r.id)}">👌 Прочитал</button>`:""}<button data-copy="${esc("Claude, по отчёту «"+first(r.text)+"»: делай\n\n"+txt(r.text))}">📋 Скопировать для Claude</button></div>`;
+  if(r.new)return `<div class="c r"><div class="k1">${esc(r.kind)} · ${esc(r.at)}</div>${body}${btns}</div>`;
+  return `<div class="c r old"><details><summary>${esc(r.kind)} <span class="mut">· ${esc(r.at)}</span></summary><div style="margin-top:6px">${body}${btns}</div></details></div>`}
+let REP_ALL=false;
+function repsHTML(d){const R=d.reports||[];if(!R.length)return "";
+  const nw=R.filter(r=>r.new),old=R.filter(r=>!r.new),show=REP_ALL?old:old.slice(0,5);
+  let h=`<h2>📋 Отчёты Claude <small>— надзор за продажами, контроль, контент; новые сверху${nw.length>1?` · <a href="#" data-rall="1" style="color:var(--blue)">прочитал все</a>`:""}</small></h2>`;
+  h+=nw.length?nw.map(repHTML).join(""):`<div class="empty">Новых отчётов нет ✅</div>`;
+  if(old.length)h+=show.map(repHTML).join("")+(old.length>show.length?`<div class="btns"><button data-rmore="1">Ещё ${old.length-show.length}</button></div>`:"");
+  return h}
 const KIND={owner:"из твоего ответа клиенту",gap:"твой ответ на «чего не знал»",own:"твоими словами",lesson:"урок надзора"};
 const fm=v=>Number(v||0).toLocaleString("ru-RU").replace(/,/g," ")+" ₸";
 function priceHTML(x){return `<div class="c g"><div class="k1">💰 Цена на согласование — у дистрибьюторов нет, сравнить не с чем</div>
@@ -92,9 +107,9 @@ function priceHTML(x){return `<div class="c g"><div class="k1">💰 Цена н�
   ${own(x.id,"Цена продажи наличными: 85000 или 85","price").replace(/<button data-close="[^"]*">Отмена<\/button>/,"")}</div>`}
 function render(){const d=D,m=document.getElementById("m");
   document.getElementById("sum").textContent=d.n?`ждут тебя: ${d.n}`:"всё решено ✅";
-  let h=`<h2>Ждут тебя <small>${d.n?"— реши, и бот сразу начнёт так делать":""}</small></h2>`;
+  let h=repsHTML(d)+`<h2>Ждут тебя <small>${d.n?"— реши, и бот сразу начнёт так делать":""}</small></h2>`;
   const wait=[...(d.prices||[]).map(priceHTML),...d.conflicts.map(confHTML),...d.gaps.map(gapHTML),...d.lessons.map(lessonHTML)];
-  h+=wait.length?wait.join(""):`<div class="empty">Нечего решать — всё разобрано ✅</div>`;
+  h+=wait.length?wait.join(""):`<div class="empty">Нечего решать по боту — всё разобрано ✅</div>`;
   if((d.pdone||[]).length)h+=`<h2>Твои цены <small>— деталей без рынка; поменять — впиши новую, «0» — снять</small></h2>`+d.pdone.map(x=>`<div class="c d"><div class="tx"><b>${esc(x.name)}</b> — ${fm(x.price)} <small>(закуп ${fm(x.cost)})</small></div>${own(x.id,"Новая цена","price").replace(/<button data-close="[^"]*">Отмена<\/button>/,"")}</div>`).join("");
   if(d.days.length)h+=`<h2>Разбор переписок <small>— надзор каждый вечер после 22:00</small></h2>`+d.days.map((r,i)=>dayHTML(r,i===0)).join("");
   if(d.tidy.length)h+=`<h2>Чистка правил</h2>`+d.tidy.map(tidyHTML).join("");
@@ -103,11 +118,14 @@ function render(){const d=D,m=document.getElementById("m");
     <button class="n" data-forget="${esc(x.id)}">✖️ Больше не надо</button></div>`).join("")}</div>`:`<div class="empty">Пока пусто.</div>`;
   m.innerHTML=h}
 document.addEventListener("input",e=>{const t=e.target.closest("[data-ta]");if(t)OPEN[t.dataset.ta]=t.value});
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+document.addEventListener("click",e=>{const ra=e.target.closest("[data-rall]");if(ra){e.preventDefault();send("rread","all","",null);return}
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.rread){send("rread",b.dataset.rread,"",b);return}
+  if(b.dataset.rmore){REP_ALL=true;render();return}
   if(b.dataset.open!=null){OPEN[b.dataset.open]="";render();const t=document.querySelector(`[data-ta="${CSS.escape(b.dataset.open)}"]`);if(t)t.focus();return}
   if(b.dataset.close!=null){delete OPEN[b.dataset.close];const t=document.querySelector(`[data-ta="${CSS.escape(b.dataset.close)}"]`);if(t)t.value="";render();return}
   if(b.dataset.chat){goChat(b.dataset.chat);return}
-  if(b.dataset.copy){navigator.clipboard.writeText(b.dataset.copy).then(()=>toast("Скопировал — вставь в чат"),()=>toast("Не скопировалось"));return}
+  if(b.dataset.copy){navigator.clipboard.writeText(b.dataset.copy).then(()=>toast(b.dataset.copy.startsWith("Claude,")?"Скопировал — вставь в чат «TSHOP боты»":"Скопировал — вставь в чат"),()=>toast("Не скопировалось"));return}
   if(b.dataset.undo){if(confirm("Вернуть правила как были до этой чистки?"))send("undo",b.dataset.undo,"",b);return}
   if(b.dataset.forget){if(confirm("Бот больше не будет так делать. Убрать?"))send("no",b.dataset.forget,"",b);return}
   const a=b.dataset.a,id=b.dataset.id;if(!a)return;
