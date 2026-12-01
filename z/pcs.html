@@ -543,7 +543,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   ${hw?`<div class="hw">${hw}</div>`:""}
   ${cardPulse(p,wst,wq,rb,rb?"":now)}
   <div class="bar"><i style="width:${Math.max(2,Math.min(100,p.pct||0))}%"></i></div>
-  <div class="cb"><div class="ct">${benchPc(p)}</div>
+  <div class="cb"><div class="ct">${passPc(p)}${benchPc(p)}</div>
   <div class="cl">${dxBox(p.pc,"it",itemsTitle(p,nx),itemsHTML(p,now,rb)||(st?`<ul class="st">${st}</ul>`:""))}
   ${(p.items||[]).length?"":pr(bad,"")+pr(w,"w")}</div>
   <div class="cbt">${prepAgent(p,wst)}
@@ -735,6 +735,15 @@ function actsHTML(p){const b=(a,t,c)=>`<button data-act="${a}" data-pc="${esc(p.
 function benchPc(p){const L=p.bench||[];if(!L.length||!p.order)return "";const b=L.find(x=>x.pend)||L[L.length-1];
   return `<div class="bvp${b.pend?" on":""}"><b>🎬 Видео теста${b.pend?" готово — посмотри и отправь клиенту":""}</b><div class="mut">${esc(b.line)}</div>
   <div class="agr"><button class="go1" data-bvw="${esc(p.order)}|${esc(b.id)}">▶️ Смотреть${b.pend?" и отправить":""}</button><span class="mut">${b.sent?"✅ клиенту отправлено "+esc(b.sent):b.skip?"🚫 не отправляли":b.shelf?"витрина — ждёт «Одобрить»":""}</span></div></div>`}
+// 02.12 (Алмаз: «сюда прикрепить паспорт, чтобы я видел, что всё ок»): паспорт ПК этого заказа — открыть PDF прямо из карточки
+function passPc(p){const x=p.pass;if(!x||!x.oid)return "";const d=x.at?new Date(x.at*1000):null,
+  when=d?d.toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}):"";
+  const ok=/готов|pass|ok/i.test(x.ov)&&!x.hot,bad=x.hot||/fail|ошиб|не готов/i.test(x.ov);
+  return `<div class="bvp" style="border-color:${bad?"#7a2e2e":ok?"#2f6f45":"#3a4656"}"><b>📄 Паспорт ПК${x.hot?" · 🔥 перегрев":""}</b><div class="mut">${esc(when)}${x.ov?" · "+esc(x.ov):""}</div>
+  <div class="agr"><button class="go1" data-passopen="${esc(x.oid)}">📄 Открыть паспорт</button></div></div>`}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-passopen]");if(!b)return;
+  const w=window.open("about:blank","_blank");const base=await apiBase(),u=base+"/p/"+encodeURIComponent(b.dataset.passopen)+".pdf?d="+encodeURIComponent(DEV);
+  if(w){w.opener=null;w.location.href=u}else location.href=u});   // окно открыто сразу по нажатию — блокировщик окон не мешает
 let PBV=null;      // {oid,bid,ask}
 function pbvHTML(){const p=PCS.find(x=>x.order===PBV.oid)||{},b=(p.bench||[]).find(x=>x.id===PBV.bid)||{};
   const send=b.shelf?"✅ Одобрить":b.skip?"📤 Всё-таки отправить":"📤 Отправить клиенту",who=p.bwho||"клиенту";
