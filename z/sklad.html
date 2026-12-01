@@ -279,6 +279,7 @@ function esfHTML(c){if(S.mode!=="in")return "";
     <div style="margin-top:4px"><b${full?' style="color:#f5d76e"':""}>пришло ${e.got} из ${e.qty}</b>${e.price?" · закуп "+money(e.price):""}${full?" · всё пришло":""} ${e.how==="model"?' · <small class="muted">узнал по модели</small>':""} <button class="link" data-a="esfre">другая строка</button></div></div>`}
   if(c.esf_ask&&c.esf_ask.length)return `<div class="esf"><div class="n">📄 Какая это строка ЭСФ? <small>(запомню)</small></div>${c.esf_ask.map(e=>`<button class="ord" data-esf="${esc(e.id)}">${esc(e.name)}<br><small>${esc(e.seller)} №${esc(e.num)} от ${esc(e.date)}${e.old?" · старая ЭСФ":""} · пришло ${e.got} из ${e.qty}${e.price?" · "+money(e.price):""}</small></button>`).join("")}<button class="ord" data-esf="none">❌ Этого нет в ЭСФ</button></div>`;
   if(c.esf_none||c.src)return `<div class="esf"><div class="n">${c.src?"Откуда товар:":"ЭСФ на этот товар нет — откуда он?"}</div><div class="chips">${Object.entries(SRCN).map(([k,n])=>`<button class="chip${c.src===k?" on":""}" data-src="${k}">${n}</button>`).join("")}</div>`
+    +(c.src==="wait"?(()=>{const ws=wsupOf(c);return `<div class="n" style="margin-top:6px">${ws?"От кого: <b>"+esc(ws)+"</b>":"⏳ От кого пришло? <small>(чтобы ЭСФ привязалась сама)</small>"}</div><div class="chips">${INIT.suppliers.map(x=>`<button class="chip${ws===x?" on":""}" data-wsup="${esc(x)}">${esc(x)}</button>`).join("")}<button class="chip" data-a="wsupother">✍️ Другой</button></div>`})():"")
     +(c.src==="used"?`<div class="row" style="margin-top:6px"><input id="sell" inputmode="numeric" placeholder="Цена продажи б/у, ₸ (120 = 120 000)" value="${esc(c.sell||"")}" oninput="CUR&&(CUR.sell=this.value)"><button class="btn" data-a="usell">✔</button></div><small class="muted">${c.sell?"Бот предложит в сборке, если с новой клиент не уложится в бюджет · гарантия 1 год":"⚠️ Без цены бот это б/у не предложит"}</small>`:"")
     +`<button class="link" data-a="esfre" style="margin-top:4px">🔎 поискать в ЭСФ ещё раз</button></div>`;
   return ""}
@@ -287,10 +288,13 @@ function esfListHTML(L){
   return `<div class="esfl"><div class="sel"><b>📄 Ждём по ЭСФ</b><button class="link" data-a="noesflist">закрыть</button></div>`+L.map(d=>`<div class="d"><div class="sel"><span><b>${esc(d.seller)}</b> №${esc(d.num)} от ${esc(d.date)}<br><small class="muted">пришло ${d.got} из ${d.need}</small></span><button class="link" data-esfclose="${esc(d.reg)}">✔ Закрыть</button></div>`
     +d.lines.map(l=>`<div class="ln"><b class="${l.got>=l.qty?"ok":""}">${l.got}/${l.qty}</b> · ${esc(l.name)}</div>`).join("")+`</div>`).join("")
     +`<div class="muted" style="margin-top:6px">«Закрыть» — всё пришло или ЭСФ не наша: больше не жду и не напоминаю.</div></div>`}
-function curMerge(p){SNS=null;const same=CUR&&p&&CUR.pkey===p.pkey,keep=same?{esf:CUR.esf,src:CUR.src,cost:CUR.cost,esf_ask:CUR.esf_ask,esf_none:CUR.esf_none,sell:CUR.sell}:{};
+function curMerge(p){SNS=null;const same=CUR&&p&&CUR.pkey===p.pkey,keep=same?{esf:CUR.esf,src:CUR.src,cost:CUR.cost,esf_ask:CUR.esf_ask,esf_none:CUR.esf_none,sell:CUR.sell,wsup:CUR.wsup}:{};
   CUR=Object.assign({},p);if(same&&!p.esf&&!p.esf_ask&&!p.esf_none)Object.assign(CUR,keep);
-  if(same&&CUR.src==="used"&&keep.sell&&!CUR.sell)CUR.sell=keep.sell}   // 01.12: «♻️ Б/у (весь приход)» — цена продажи не теряется между пиками
-const curEsf=()=>CUR?{esf:CUR.esf?CUR.esf.id:"",src:CUR.src||"",sell:CUR.src==="used"?(CUR.sell||""):""}:{};
+  if(same&&CUR.src==="used"&&keep.sell&&!CUR.sell)CUR.sell=keep.sell;
+  if(same&&CUR.src==="wait"&&keep.wsup&&!CUR.wsup)CUR.wsup=keep.wsup}   // 01.12: «♻️ Б/у (весь приход)» — цена продажи не теряется между пиками
+// 01.12 20:15 (Алмаз: «нажал ЭСФ позже у коробки — поставщика выбрать нет»): у «⏳» с карточки — от кого пришло
+const wsupOf=c=>c&&(c.wsup||((S.supplier||"").startsWith(WAITS)?(S.supplier.split("|")[1]||""):""));
+const curEsf=()=>CUR?{esf:CUR.esf?CUR.esf.id:"",src:CUR.src||"",sell:CUR.src==="used"?(CUR.sell||""):"",wsup:CUR.src==="wait"?wsupOf(CUR):""}:{};
 function reportHTML(r){if(!r.count)return `<div class="rp">${esc(r.msg||"Пересчёт ещё не начат")}</div>`;
   const ln=(a,b)=>`<div class="ln">${a}${b?`<div class="sns2">${b}</div>`:""}</div>`;
   let h=`<div class="rp"><div class="sel"><b>📊 Итоги пересчёта с ${esc(r.count.started)}</b><button class="link" data-a="noreport">закрыть</button></div>
@@ -507,6 +511,7 @@ async function doAct(a,el){
     if(j.t==="esf_found"&&j.lines.length){ESFNEW=j.lines;drawExtra();show("info","",j.msg)}else{beep(false);show("bad",j.msg||"Не нашёл","")}return}
   if(a==="usell"&&CUR){const v=(document.getElementById("sell")||{}).value||"";CUR.sell=v;drawExtra();
     show(v?"info":"bad","",v?"♻️ Б/у · цена "+v+" — пикай серийники":"Впиши цену продажи");if(v&&PEND.length){const p=PEND;PEND=[];await onMulti(p,"Серийники ждали")}focusScan();return}
+  if(a==="wsupother"){const n=prompt("От кого пришло?");if(n&&CUR){CUR.wsup=n.trim().slice(0,40);drawExtra();show("info","","⏳ ЭСФ позже · "+CUR.wsup+" — пикай серийники");if(PEND.length){const p=PEND;PEND=[];await onMulti(p,"Серийники ждали")}}focusScan();return}
   if(a==="waitpick"){S.pickWait=1;render();return}
   if(a==="waitback"){S.pickWait=0;render();return}
   if(a==="othersup"){const n=prompt("От кого пришло?");if(n){S.supplier=(S.pickWait?WAITS+"|":"")+n.trim().slice(0,40);S.pickSup=0;S.pickWait=0;CUR=null;save()}render();return}
@@ -564,6 +569,9 @@ document.addEventListener("click",async e=>{
   if(b.dataset.esf&&CUR){const j=await call({act:"esf_pick",cur:CUR.pkey,esf:b.dataset.esf});await esfSet(j);return}
   if(b.dataset.src&&CUR){CUR.src=b.dataset.src;CUR.esf=null;CUR.esf_ask=null;CUR.esf_none=1;beep(true);drawExtra();show("info","",CUR.src==="used"?"♻️ Б/у — впиши цену продажи и пикай серийники":SRCN[CUR.src]+" — пикай серийники");
     if(CUR.src==="used"&&!CUR.sell){const e=document.getElementById("sell");if(e)setTimeout(()=>e.focus(),50);return}   // серийники подождут цену («✔»)
+    if(CUR.src==="wait"&&!wsupOf(CUR)){show("warn","⏳ ЭСФ придёт позже","Выбери, от кого пришло (кнопки ниже), потом пикай серийники");return}
+    if(PEND.length){const p=PEND;PEND=[];await onMulti(p,"Серийники ждали")}focusScan();return}
+  if(b.dataset.wsup&&CUR){CUR.wsup=b.dataset.wsup;beep(true);drawExtra();show("info","","⏳ ЭСФ позже · "+CUR.wsup+" — впиши закуп в 💰 и пикай серийники");
     if(PEND.length){const p=PEND;PEND=[];await onMulti(p,"Серийники ждали")}focusScan();return}
   if(b.dataset.esfclose){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="точно закрыть?";setTimeout(()=>{b.classList.remove("sure");b.textContent="✔ Закрыть"},4000);return}
     const j=await call({act:"esf_close",reg:b.dataset.esfclose});if(j.t==="esf_list"){ESFLIST=j.docs;INIT.esf={docs:j.docs.length,left:j.docs.reduce((a,d)=>a+d.need-d.got,0)};render();show("info","","ЭСФ закрыта — больше не жду")}else{beep(false);show("bad",j.msg||"Ошибка","")}return}
@@ -608,7 +616,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="88d9555669";
+const APPV="849a4f634b";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
