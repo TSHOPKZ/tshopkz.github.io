@@ -76,7 +76,8 @@ S.mode=((S.mode==="out"||S.mode==="up")&&S.order)?S.mode:"auto";S.kb=S.nokb?fals
 if(!S.supplier||!S.esfv){S.supplier="@esf";S.esfv=1}   // 29.11: в «Приходе» поставщик по умолчанию — из ЭСФ (esf_match), один раз сбрасываем прежний
 let ESFLIST=null;
 const SRCN={wait:"⏳ ЭСФ придёт позже",used:"♻️ Б/у",nodoc:"📦 Без документов"};
-const supName=s=>s==="@esf"?"📄 сам по ЭСФ":s;
+const WAITS="⏳ ЭСФ придёт позже";
+const supName=s=>s==="@esf"?"📄 сам по ЭСФ":s.startsWith(WAITS)?"⏳ ЭСФ позже · "+(s.split("|")[1]||"поставщик?"):s;
 let CARD=null,REPLAY=null;
 // 01.12 продажа в магазине: корзина, трейд-ин, способ оплаты, итог (можно поправить), чек Kaspi по QR (shop_sale.py)
 let CART=[],TIN=[],PAY="cash",STOTAL=null,SALEDONE=null,TINF=false;
@@ -139,7 +140,9 @@ function render(){
     const sup=S.supplier;
     const ew=INIT.esf&&INIT.esf.docs?`<div style="margin-top:6px"><button class="btn" data-a="esflist" style="width:100%;text-align:left">📄 Ждём по ЭСФ: <b>${INIT.esf.left} шт.</b> · ${INIT.esf.docs} док.</button></div>`:"";
     ctx=(sup&&!S.pickSup?`<div class="sel"><span>От кого: <b>${esc(supName(sup))}</b></span><button class="link" data-a="chsup">сменить</button></div>`
-      :`<h4>От кого пришло?</h4><div class="chips"><button class="chip${sup==="@esf"?" on":""}" data-sup="@esf">📄 Сам по ЭСФ</button><button class="chip${sup==="♻️ Б/у"?" on":""}" data-sup="♻️ Б/у">♻️ Б/у (весь приход)</button><button class="chip${sup==="📦 Без документов"?" on":""}" data-sup="📦 Без документов">📦 Без документов (весь приход)</button><button class="chip${sup==="⏳ ЭСФ придёт позже"?" on":""}" data-sup="⏳ ЭСФ придёт позже">⏳ ЭСФ придёт позже (DNS, безнал)</button>${INIT.suppliers.map(s=>`<button class="chip${s===sup?" on":""}" data-sup="${esc(s)}">${esc(s)}</button>`).join("")}<button class="chip" data-a="othersup">✍️ Другой</button></div>`)+ew;
+      :S.pickWait?`<h4>⏳ ЭСФ придёт позже — от кого?</h4><div class="chips">${INIT.suppliers.map(x=>`<button class="chip" data-sup="${esc(WAITS+"|"+x)}">${esc(x)}</button>`).join("")}<button class="chip" data-a="othersup">✍️ Другой</button><button class="chip" data-a="waitback">↩️ Назад</button></div>`
+      :`<h4>Как пришло?</h4><div class="chips"><button class="chip${sup==="@esf"?" on":""}" data-sup="@esf">📄 Сам по ЭСФ</button><button class="chip${(sup||"").startsWith(WAITS)?" on":""}" data-a="waitpick">⏳ ЭСФ придёт позже</button><button class="chip${sup==="📦 Без документов"?" on":""}" data-sup="📦 Без документов">📦 Без документов</button><button class="chip${sup==="♻️ Б/у"?" on":""}" data-sup="♻️ Б/у">♻️ Б/у</button></div>
+      <h4>Или сразу поставщик</h4><div class="chips">${INIT.suppliers.map(s=>`<button class="chip${s===sup?" on":""}" data-sup="${esc(s)}">${esc(s)}</button>`).join("")}<button class="chip" data-a="othersup">✍️ Другой</button></div>`)+ew;
   }else if(m==="out"||m==="up"){
     const list=INIT.orders.filter(o=>m==="up"?o.up:!o.up),o=ORDER&&ORDER.id===S.order?ORDER:null;
     if(o&&!S.pickOrd){
@@ -489,7 +492,7 @@ async function doAct(a,el){
   if(a==="sundo"&&SALEDONE){if(!confirm("Отменить продажу "+SALEDONE.id+"? Вещи вернутся на склад."))return;const j=await call({act:"sale_undo",sale:SALEDONE.id});
     sound(j.t==="err"?"bad":"ok");show(j.t==="err"?"bad":"info","",j.msg);if(j.t!=="err"){SALEDONE=null}if(j.recent)INIT.sales=j.recent;drawExtra();return}
   if(a==="kb"){S.kb=!S.kb;save();const sc=document.getElementById("scan");sc&&sc.blur();render();setTimeout(()=>{const x=document.getElementById("scan");x&&x.focus()},50);return}
-  if(a==="chsup"){S.pickSup=1;render();return}
+  if(a==="chsup"){S.pickSup=1;S.pickWait=0;render();return}
   if(a==="rmalist"){show("info","⏳ Собираю список…","");const j=await call({act:"rma_list"});if(j.t==="rma_list"){RMALIST=j;RMAN=j.n;render();show("info","",j.n?"Брак ниже, по поставщикам":"Брака нет")}else{beep(false);show("bad",j.msg||"Ошибка","")}return}
   if(a==="normalist"){RMALIST=null;render();return}
   if(a==="rmaphoto"){let f=document.getElementById("rmf");if(!f){f=document.createElement("input");f.type="file";f.accept="image/*";f.capture="environment";f.id="rmf";f.style.display="none";document.body.appendChild(f);
@@ -504,7 +507,9 @@ async function doAct(a,el){
     if(j.t==="esf_found"&&j.lines.length){ESFNEW=j.lines;drawExtra();show("info","",j.msg)}else{beep(false);show("bad",j.msg||"Не нашёл","")}return}
   if(a==="usell"&&CUR){const v=(document.getElementById("sell")||{}).value||"";CUR.sell=v;drawExtra();
     show(v?"info":"bad","",v?"♻️ Б/у · цена "+v+" — пикай серийники":"Впиши цену продажи");if(v&&PEND.length){const p=PEND;PEND=[];await onMulti(p,"Серийники ждали")}focusScan();return}
-  if(a==="othersup"){const n=prompt("От кого пришло?");if(n){S.supplier=n.trim().slice(0,40);S.pickSup=0;CUR=null;save()}render();return}
+  if(a==="waitpick"){S.pickWait=1;render();return}
+  if(a==="waitback"){S.pickWait=0;render();return}
+  if(a==="othersup"){const n=prompt("От кого пришло?");if(n){S.supplier=(S.pickWait?WAITS+"|":"")+n.trim().slice(0,40);S.pickSup=0;S.pickWait=0;CUR=null;save()}render();return}
   if(a==="chord"){S.pickOrd=1;render();return}
   if(a==="noslot"){SLOT="";SLOTNAME="";drawExtra();focusScan();return}
   if(a==="nosale"){SALEITEM=null;drawExtra();show("info","","Продажа отменена");focusScan();return}
@@ -553,7 +558,7 @@ document.addEventListener("click",async e=>{
     const j=await call({act:"rma_sent",iids});beep(j.t!=="err");show(j.t==="err"?"bad":"ok","",j.msg);RMALIST=RMALIST||{};await rmaCount();return}
   if(b.dataset.rmacancel){if(!b.classList.contains("sure")){b.classList.add("sure");const t=b.textContent;b.textContent="точно убрать?";setTimeout(()=>{b.classList.remove("sure");b.textContent=t},4000);return}
     const j=await call({act:"rma_cancel",iid:+b.dataset.rmacancel});beep(j.t!=="err");show("info","",j.msg);RMA=null;await rmaCount();render();return}
-  if(b.dataset.sup){S.supplier=b.dataset.sup;S.pickSup=0;CUR=null;save();render();if(REPLAY)replay();return}
+  if(b.dataset.sup){S.supplier=b.dataset.sup;S.pickSup=0;S.pickWait=0;CUR=null;save();render();if(REPLAY)replay();return}
   if(b.dataset.ord){S.order=b.dataset.ord;S.pickOrd=0;SLOT="";save();const j=await call({act:"order",order:S.order});if(j.order)ORDER=j.order;render();if(REPLAY)replay();return}
   if(b.dataset.cact)return cardAct(b.dataset.cact);
   if(b.dataset.esf&&CUR){const j=await call({act:"esf_pick",cur:CUR.pkey,esf:b.dataset.esf});await esfSet(j);return}
@@ -603,7 +608,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="638833fc7c";
+const APPV="88d9555669";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
