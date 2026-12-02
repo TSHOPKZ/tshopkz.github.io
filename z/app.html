@@ -1025,7 +1025,7 @@ function side(o){
       <div class="hint">${o.hot?"🔥 Перегрев — клиенту этот паспорт НЕ показывается и в WhatsApp не уходит, пока не допроверишь.":o.passOverall==="OK"?"✅ Чистый — клиент видит его в кабинете, когда ПК «Готов к выдаче».":"⚠️ Тест с замечаниями — клиенту этот паспорт НЕ показывается. Исправь и прогони тест заново — новый паспорт заменит этот."}</div></div>`:""}
     ${actHTML(o)}
     ${hotHTML(o)}${benchTop?"":benchHTML(o)}
-    ${wipeHTML(o)}
+    ${reviewHTML(o)}${wipeHTML(o)}
     ${flashHTML(o)}
     ${hwHTML(o)}
     ${sn}
@@ -1063,6 +1063,11 @@ function flashHTML(o){
       :o.pcOn?`<button class="btn" style="margin-top:8px;width:100%" data-act="pcoff">⏻ Выключить ПК</button>${f.fin?`<div class="hint">Сам выключится, если 30 мин никто не трогает мышь и клавиатуру.</div>`:""}`
       :f.off?`<div class="row" style="margin-top:8px"><span>⏻ Выключен</span><span class="k">${esc(ago(f.off))}</span></div>`:""}</div>`}
 // 23.11: отдельный блок «Перед выдачей» — виден у готовых заказов всегда, даже без хода подготовки
+// 02.12 (Алмаз: «Claude рецензию ставил по всем пунктам — чтобы я видел галочку»): accept_check → o.accept.items
+function reviewHTML(o){const R=o.review;if(!R)return"";const M={ok:"✅",warn:"⚠️",fail:"❌",wait:"⏳"},it=R.items||[];
+  const h=R.st==="ok"?"✅ Рецензия Claude — можно отдавать":R.st==="fail"?"🛑 Рецензия Claude — не прошла":"🔎 Claude проверяет перед выдачей…";
+  const col=R.st==="ok"?"#2ea043":R.st==="fail"?"#e53946":"#3b82f6";
+  return `<div class="blk" style="border-color:${col}"><h4>${h}</h4>${it.length?it.map(x=>`<div class="row"><span>${M[x.s]||"•"} ${esc(x.t)}</span><span class="k" style="text-align:right;max-width:62%">${esc(x.n||"")}</span></div>`).join(""):`<div class="hint">${esc((R.why||[]).join("; ")||"смотрю тесты, программы, игры, ролик, железо")}</div>`}${R.at?`<div class="hint">${esc(R.at)}</div>`:""}</div>`}
 function wipeHTML(o){
   if(o.stage==="test"||o.stage==="win")return o.testOk&&o.stage==="test"?`<div class="blk" style="border-color:#2ea043"><h4>🟢 Тесты пройдены</h4><div class="hint">ПК не трогаю. Проверь и нажми «✅ Тест пройден» (зажми 2 с): ПК почистится, заказ встанет в «Выдать», напечатаются акт и наклейки.</div></div>`:"";
   if(!["ready","shelf"].includes(o.stage))return"";
@@ -1916,7 +1921,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="84e0697d7d";
+const APPV="de7ea5c28f";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
