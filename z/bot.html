@@ -129,7 +129,8 @@ document.addEventListener("click",e=>{const ra=e.target.closest("[data-rall]");i
   if(b.dataset.undo){if(confirm("Вернуть правила как были до этой чистки?"))send("undo",b.dataset.undo,"",b);return}
   if(b.dataset.forget){if(confirm("Бот больше не будет так делать. Убрать?"))send("no",b.dataset.forget,"",b);return}
   const a=b.dataset.a,id=b.dataset.id;if(!a)return;
-  if(["own","gap","cown"].includes(a)){const v=(OPEN[id]||"").trim();if(!v){toast("Напиши ответ");return}send(a,id,v,b);return}
+  if(["own","gap","cown","price"].includes(a)){const t=b.closest(".c")&&b.closest(".c").querySelector("textarea");   // 02.12: «price» слал пустой текст → «Не понял цену»
+    const v=((t&&t.value)||OPEN[id]||"").trim();if(!v){toast(a==="price"?"Впиши цену":"Напиши ответ");return}send(a,id,v,b);return}
   send(a,id,"",b)});
 async function load(){
   if(!DEV){document.getElementById("m").innerHTML=`<div class="empty">Открой через приложение «TSHOP Заказы».</div>`;return}
