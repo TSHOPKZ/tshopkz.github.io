@@ -1158,6 +1158,8 @@ async function doAct(body,confirmText){
     if(await ask(`⛔ Остаток ${money(o.rest)} не получен`,`Аванс ${money(o.prepaid)}. «Выдан» — только после остатка. Взял деньги (наличными, Kaspi, пришёл чек)?`,"💰 Да, остаток получен"))
       return doAct({act:"restpaid",id:o.id,noask:1});
     return}
+  else if(body.act==="next"&&o&&o.stage==="ready"&&o.hw&&!o.wiped&&!o.wipeWait){   // 02.12: чистка только по кнопке — напомнить
+    if(!(await ask("⚠️ ПК ещё не почищен","На нём остались тест, доступ Claude, вход в Steam. Сначала «🧹 Почистить ПК перед выдачей» (ниже в заказе), потом «Выдан». Отдаёшь как есть?","Да, выдать без чистки")))return}
   else if(ASK[body.act]&&o&&!body.noask){const [q,d,ok]=ASK[body.act](o);if(!(await ask(q,d,ok)))return}
   BUSY=true;const btn=LASTBTN;if(btn)btn.classList.add("busy");   // нажатая кнопка сразу тускнеет — видно, что нажалось
   try{
@@ -1898,7 +1900,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="ca735308c1";
+const APPV="59fd4ea2f2";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
