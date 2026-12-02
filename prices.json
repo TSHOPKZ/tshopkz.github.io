@@ -1,5 +1,5 @@
 {
- "updated": "02.12.2026 16:01",
+ "updated": "02.12.2026 16:31",
  "builds": [
   {
    "number": 1045,
@@ -8301,7 +8301,7 @@
      "items": [
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -74000
+       "delta": -73000
       },
       {
        "label": "16GB DDR4 (2×8)",
@@ -10457,7 +10457,7 @@
      "items": [
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -74000
+       "delta": -73000
       },
       {
        "label": "16GB DDR4 (2×8)",
@@ -12202,11 +12202,11 @@
      "current": "64GB DDR4 (2×32)",
      "items": [
       {
-       "label": "16GB DDR4 (1×16)",
-       "delta": -230000
+       "label": "16GB DDR4 (2×8)",
+       "delta": -229000
       },
       {
-       "label": "16GB DDR4 (2×8)",
+       "label": "16GB DDR4 (1×16)",
        "delta": -229000
       },
       {
@@ -14705,7 +14705,7 @@
      "items": [
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -74000
+       "delta": -73000
       },
       {
        "label": "16GB DDR4 (2×8)",
@@ -17022,11 +17022,11 @@
      "current": "64GB DDR4 (2×32)",
      "items": [
       {
-       "label": "16GB DDR4 (1×16)",
-       "delta": -230000
+       "label": "16GB DDR4 (2×8)",
+       "delta": -229000
       },
       {
-       "label": "16GB DDR4 (2×8)",
+       "label": "16GB DDR4 (1×16)",
        "delta": -229000
       },
       {
@@ -17514,7 +17514,7 @@
      "items": [
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -74000
+       "delta": -73000
       },
       {
        "label": "16GB DDR4 (2×8)",
@@ -19517,7 +19517,7 @@
      "items": [
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -74000
+       "delta": -73000
       },
       {
        "label": "16GB DDR4 (2×8)",
@@ -19946,7 +19946,7 @@
      "items": [
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -74000
+       "delta": -73000
       },
       {
        "label": "16GB DDR4 (2×8)",
@@ -20429,7 +20429,7 @@
      "items": [
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -90000
+       "delta": -89000
       },
       {
        "label": "16GB DDR4 (2×8)",
@@ -24789,7 +24789,7 @@
      "items": [
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -74000
+       "delta": -73000
       },
       {
        "label": "16GB DDR4 (2×8)",
@@ -25571,7 +25571,7 @@
      "items": [
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -74000
+       "delta": -73000
       },
       {
        "label": "16GB DDR4 (2×8)",
@@ -27463,7 +27463,7 @@
      "items": [
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -74000
+       "delta": -73000
       },
       {
        "label": "16GB DDR4 (2×8)",
@@ -28212,7 +28212,7 @@
      "items": [
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -74000
+       "delta": -73000
       },
       {
        "label": "16GB DDR4 (2×8)",
@@ -29885,7 +29885,7 @@
      "items": [
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -74000
+       "delta": -73000
       },
       {
        "label": "16GB DDR4 (2×8)",
@@ -31903,16 +31903,6 @@
   },
   {
    "cat": "Клавиатуры",
-   "name": "Attack Shark K86",
-   "spec": "Беспроводная",
-   "price": 28000,
-   "installment": 33000,
-   "monthly": 1400,
-   "order": true,
-   "img": "img/dev/0784aef8858281.jpg"
-  },
-  {
-   "cat": "Клавиатуры",
    "name": "Attack Shark X87",
    "spec": "Беспроводная",
    "price": 29000,
@@ -33259,19 +33249,6 @@
    "img": "img/dev/77e6e755307a53.jpg"
   },
   {
-   "title": "MSI Cyborg 15 A13VEK-2466XKZ MS-15K1",
-   "cpu": "Core i5-13420H",
-   "gpu": "RTX 4050",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "15.6″ 144 Гц",
-   "no_os": true,
-   "gaming": true,
-   "cash": 580000,
-   "installment": 684000,
-   "monthly": 28500
-  },
-  {
    "title": "ASUS VivoBook 16 X1607CA-MB155W",
    "cpu": "Core U5-225H",
    "gpu": "Встроенная графика",
@@ -33326,6 +33303,19 @@
    "installment": 714000,
    "monthly": 29800,
    "img": "img/dev/ab1cfa88efadf4.jpg"
+  },
+  {
+   "title": "MSI Cyborg 15 Black Edition MS-15K1",
+   "cpu": "Core i5-13420H",
+   "gpu": "RTX 4050",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "15.6″ 144 Гц",
+   "no_os": false,
+   "gaming": true,
+   "cash": 620000,
+   "installment": 732000,
+   "monthly": 30500
   },
   {
    "title": "ASUS Vivobook 18 M1807HA-S8171W",
