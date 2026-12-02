@@ -544,13 +544,17 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   ${cardPulse(p,wst,wq,rb,rb?"":now)}
   <div class="bar"><i style="width:${Math.max(2,Math.min(100,p.pct||0))}%"></i></div>
   <div class="cb"><div class="ct">${passPc(p)}${benchPc(p)}</div>
-  <div class="cl">${dxBox(p.pc,"it",itemsTitle(p,nx),itemsHTML(p,now,rb)||(st?`<ul class="st">${st}</ul>`:""))}
+  <div class="cl">${revBox(p)}${dxBox(p.pc,"it",itemsTitle(p,nx),itemsHTML(p,now,rb)||(st?`<ul class="st">${st}</ul>`:""))}
   ${(p.items||[]).length?"":pr(bad,"")+pr(w,"w")}</div>
   <div class="cbt">${prepAgent(p,wst)}
   ${wst==="wipestart"?wipeFlow(p,2,W.t||wq):wst==="wsent"?wipeFlow(p,1,wq):""}
   ${dxBox(p.pc,"ac","Кнопки: заказ, игры, программа, перезагрузить…"+((p.cmds||[]).length?" · история команд":""),cmdsHTML(p)+(p.off||wst==="wipestart"||wst==="wiped"||wst==="wsent"?"":actsHTML(p)))}
   ${p.text?`<details><summary>Подробно</summary><pre>${esc(txt(p.text))}</pre></details>`:""}</div></div></div>`}
 // заголовок свёрнутого списка этапов: сколько готово, сколько замечаний, сколько впереди
+// 02.12: рецензия Claude по пунктам (accept_check → acc_chk.items): тесты, температуры, программы, игры клиента, CS2, ролик, железо
+function revBox(p){const A=p.acc_chk||{},it=A.items||[];if(!it.length)return"";const M={ok:"✅",warn:"⚠️",fail:"❌",wait:"⏳"};
+  const ok=it.filter(x=>x.s==="ok").length,h=(A.st==="ok"?"✅ Рецензия Claude — можно отдавать":A.st==="fail"?"🛑 Рецензия Claude — не прошла":"🔎 Рецензия Claude — проверяю")+` · ${ok}/${it.length}`;
+  return dxBox(p.pc,"rv",h,`<ul class="st">${it.map(x=>`<li>${M[x.s]||"•"} <b>${esc(x.t)}</b>${x.n?" — "+esc(x.n):""}</li>`).join("")}</ul>`)}
 function itemsTitle(p,nx){const it=(p.items||[]).filter(x=>(x.s||"").toUpperCase()!=="SKIP"),S=x=>(x.s||"").toUpperCase();
   const ok=it.filter(x=>S(x)==="OK").length,bad=it.filter(x=>S(x)==="FAIL").length,w=it.filter(x=>S(x)==="WARN").length,pl=(p.plan||[]).length;
   return "Этапы подготовки"+[ok?`✅ ${ok}`:"",bad?`❌ ${bad}`:"",w?`⚠️ ${w}`:"",!p.fin&&pl?`⏳ впереди ${pl}`:"",!p.fin&&nx?`дальше: ${esc(nx[0])}`:""].filter(Boolean).map(x=>" · "+x).join("")}
