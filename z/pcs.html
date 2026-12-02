@@ -471,6 +471,8 @@ function agDone(p){const t=p.agent&&p.agent.task;return t&&t.st==="ok"&&nowS()-(
 // 🟢 на связи (окно доступа отвечает серверу), 🟡 подключается (окно открыто, собирает данные), ⚪ нет связи (ПК откроет сам)
 function accBadge(p){const a=p.agent;if(!a||p.off)return "";const c=a.acc;
   if(c&&c.alive)return `<span class="badge g" title="Claude может работать на этом ПК прямо сейчас${c.until?" · до "+hm(c.until):""}">🟢 Claude на связи</span>`;
+  // 02.12 (645H): окно есть, а серверу не отвечает — не «подключается» и не «откроет сам», а честно «нет связи» (тревога — бот заказов)
+  if(c&&c.lost)return `<span class="badge r" title="Окно доступа на ПК не отвечает серверу${c.ago?" "+dur(c.ago):""} — задачи Claude не выполнятся. ПК перезапускает окно сам; не помогло — глянь экран ПК">🔴 Нет связи с ПК${c.ago?" · "+dur(c.ago):""}</span>`;
   if(c&&c.new)return `<span class="badge y" title="Окно доступа открыто на ПК и собирает данные — 1–2 мин">🟡 Claude подключается</span>`;
   return `<span class="badge" title="Окна доступа сейчас нет — ПК откроет его сам за несколько минут; задачу можно дать, она подождёт">⚪ Claude: связи нет</span>`}
 function cardPulse(p,wst,wq,rb,now){
@@ -568,7 +570,7 @@ function prepAgent(p,wst){const a=p.agent;if(!a||wst==="wiped"||wst==="wipestart
   const t=a.task,live=agBusy(a)||(t&&t.report&&t.st!=="ok"&&nowS()-(t.t1||0)<1200),acc=a.acc&&a.acc.alive;   // 01.12: отчёт крупно 20 мин (✅ — сразу свёрнут, итог в строке статуса)
   const body=agentHTML(a,p.pc,p.off?0:1,(p.test||{}).run,1);
   if(live)return body;
-  return `<details class="agpw" data-agpw="${esc(p.pc)}"${AGPOPEN.has(p.pc)?" open":""}><summary>🤖 Задача для Claude${acc?" · доступ открыт":p.off?"":" · доступ откроется сам"}${t&&t.t1?" · прошлая "+hm(t.t1)+(t.st==="ok"?" ✅":t.st==="fail"?" ❌":" ⚠️"):""}</summary>${body}</details>`}
+  return `<details class="agpw" data-agpw="${esc(p.pc)}"${AGPOPEN.has(p.pc)?" open":""}><summary>🤖 Задача для Claude${acc?" · доступ открыт":p.off?"":a.acc&&a.acc.lost?" · 🔴 нет связи с ПК":" · доступ откроется сам"}${t&&t.t1?" · прошлая "+hm(t.t1)+(t.st==="ok"?" ✅":t.st==="fail"?" ❌":" ⚠️"):""}</summary>${body}</details>`}
 document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("agpw")){d.open?AGPOPEN.add(d.dataset.agpw):AGPOPEN.delete(d.dataset.agpw)}},true);
 
 // 28.11 (Алмаз): ход чистки после нажатия — 1 ПК забирает команду → 2 чистится → 3 можно отдавать; бегущая полоска и сколько прошло.
