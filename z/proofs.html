@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TSHOP · Пруфы</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#0f1115;--card:#181b21;--line:#272b33;--tx:#e9e7e2;--mut:#8f8d87;--ok:#3fb950;--warn:#e3a52f;--bad:#f0524f;--acc:#e03c3c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:18px}header .sum{color:var(--mut);font-size:14px}
+main{max-width:820px;margin:0 auto;padding:14px 16px 80px}
+h2{font-size:16px;margin:22px 0 10px}h2 small{color:var(--mut);font-weight:400;font-size:13px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:12px;border-left:5px solid #3a3f4a}
+.c.ok{border-left-color:var(--ok)}.c.old{border-left-color:var(--warn)}.c.none{border-left-color:#3a3f4a}.c.miss{border-left-color:var(--bad)}
+.tt{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}.tt .s{margin-left:auto;font-weight:400;font-size:13px;color:var(--mut);text-align:right}
+.st{font-size:13.5px;margin-top:4px}.st.ok{color:#8fe0a4}.st.old{color:#f3c35c}.st.none{color:var(--mut)}
+.hint{font-size:13.5px;color:var(--mut);margin-top:6px}.hint b{color:var(--tx);font-weight:600}
+.ask{background:#2a1517;border:1px solid #5a2a2c;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13.5px;color:#ffb4a8}
+.ask i{display:block;color:#d9c3c0;font-style:normal;margin-top:3px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#232833;color:var(--tx);padding:9px 13px;font-size:14px}
+button.p{background:var(--acc);border:0;color:#fff;font-weight:700}button:disabled{opacity:.55}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fl{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.f{flex:none;width:118px;font-size:12px;color:var(--mut)}.f img,.f video{width:118px;height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;background:#000}
+.f.dead img,.f.dead video{opacity:.35}.f button{margin-top:4px;padding:4px 8px;font-size:12px;width:100%}
+.busy{font-size:13.5px;color:#9cc8ff;margin-top:8px}
+.empty{color:var(--mut);padding:14px 4px}.mut{color:var(--mut);font-size:13.5px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a3942;color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:9;max-width:90vw;white-space:pre-wrap}
+#big{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:20;display:none;align-items:center;justify-content:center}#big img,#big video{max-width:96vw;max-height:92vh}
+</style></head><body data-tab="proofs">
+<script>
+// 26.11 (Алмаз: «сверху панель, чтобы не нажимать назад, а сразу переходить»): общая панель переходов во всех окнах приложения
+(function(){if(/[?&]bar=1/.test(location.search))return;   // панель уже есть у приложения сверху
+const IN_=window.top!==window,cur=document.body.dataset.tab||"";
+const T=[["orders","📦 Заказы"],["chats","💬 Чаты"],["pcs","🖥 ПК"],["bot","🧠 Бот"],["content","🎨 Контент"],["buy","🛒 Закуп"],["proofs","📸 Пруфы"]];
+const n=document.createElement("nav");n.id="tnav";
+n.innerHTML=T.map(([k,l])=>'<button data-t="'+k+'"'+(k===cur?' class="on"':'')+'>'+l+'</button>').join("");
+document.body.prepend(n);
+n.onclick=e=>{const b=e.target.closest("[data-t]");if(!b||b.dataset.t===cur)return;
+  if(IN_)window.parent.postMessage({nav:b.dataset.t},location.origin);else location.href="/z/app.html#"+b.dataset.t};
+const s=document.createElement("style");
+s.textContent="#tnav{position:sticky;top:0;z-index:6;display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#0b0d11;border-bottom:1px solid #272b33;scrollbar-width:none}#tnav::-webkit-scrollbar{display:none}#tnav button{flex:none;font:600 13.5px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#c9c7c2;background:#1a1d24;border:1px solid #272b33;border-radius:10px;padding:6px 10px;cursor:pointer}@media(min-width:700px){#tnav{justify-content:center}}#tnav button.on{background:#e03c3c;border-color:#e03c3c;color:#fff}";
+document.head.appendChild(s);
+const fix=()=>{const h=n.offsetHeight;document.querySelectorAll("header").forEach(x=>{if(getComputedStyle(x).position==="sticky")x.style.top=h+"px"})};
+fix();addEventListener("resize",fix)})();
+</script>
+
+<header><b>📸 Пруфы</b><span class="sum" id="sum">загружаю…</span></header>
+<main id="m"></main><div id="toast"></div><div id="big"></div>
+<script>
+// Вкладка «📸 Пруфы» (03.12, Алмаз: «чтобы у бота всё было под рукой — фото, видео; клиенты сомневаются»):
+// по каждой теме — есть ли пруф, сколько раз бот показал, кто просил, а показать было нечего («не хватает»);
+// «📷 Снять» / «🖼 Из галереи» → POST /api/prooffile (X-Topic) → ИИ проверяет (pc_gallery.add_proof) → бот показывает
+// сомневающимся сам (инструмент send_proof). Данные — GET /api/proofs, убрать — POST /api/proofs {act:"off"}.
+const IN=window.top!==window;
+const LS={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}}};
+const DEV=LS.get("tshop_dev");let API="",D=null;const BUSY={};const LAST={};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function apiBase(){if(API)return API;const j=await (await fetch("/z/api.json?"+Date.now(),{cache:"no-store"})).json();
+  if(j.direct){try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),2500);const r=await fetch(j.direct+"/ping",{cache:"no-store",signal:c.signal});clearTimeout(tm);if(r.ok){API=j.direct;return API}}catch(e){}}
+  API=j.base||"";return API}
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",5000)}
+const url=f=>API+"/api/proofimg/"+encodeURIComponent(f)+"?d="+encodeURIComponent(DEV);
+const days=n=>n===0?"сегодня":n===1?"вчера":n+" дн. назад";
+const times=n=>n+" "+(n%10===1&&n%100!==11?"раз":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"раза":"раз");
+function stLine(t){if(t.status==="ok")return `<div class="st ok">✅ Есть · снято ${days(t.age)} · бот показал ${times(t.shown)}</div>`;
+  if(t.status==="old")return `<div class="st old">🟡 Пора переснять · снято ${days(t.age)}${t.left>0?`, покажу ещё ${t.left} дн.`:""}</div>`;
+  return `<div class="st none">⚪ Нет — бот не может показать</div>`}
+function fileHTML(f){const d=new Date(f.t*1000).toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"});
+  return `<div class="f ${f.alive?"":"dead"}">${f.media==="video"?`<video src="${url(f.file)}" preload="metadata" muted playsinline data-big="${esc(f.file)}"></video>`:`<img src="${url(f.file)}" loading="lazy" data-big="${esc(f.file)}">`}
+  <div>${d}${f.alive?` · 👁 ${f.shown}`:" · срок вышел"}</div><button data-off="${esc(f.id)}">🗑 Убрать</button></div>`}
+function topicHTML(t){const miss=t.miss&&t.status==="none";const cls=miss?"miss":t.status;
+  const cam=t.key==="знакомство"?"user":"environment";
+  return `<div class="c ${cls}" id="t_${esc(t.key)}"><div class="tt">${esc(t.title)}</div>${stLine(t)}
+  ${t.miss?`<div class="ask">🔴 ${t.miss_chats>1?"Просили "+t.miss_chats+" "+(t.miss_chats%10>=2&&t.miss_chats%10<=4&&(t.miss_chats%100<10||t.miss_chats%100>=20)?"клиента":"клиентов"):"Просил клиент"}, а показать было нечего${t.asks.map(a=>`<i>«${esc(a)}»</i>`).join("")}</div>`:""}
+  ${t.key!=="другое"?`<div class="hint"><b>Что снять:</b> ${esc(t.hint)}</div>`:`<div class="hint">${esc(t.hint)} Если это важно — скажи Claude, добавлю тему.</div>`}
+  ${BUSY[t.key]?`<div class="busy">⏳ ${esc(BUSY[t.key])}</div>`:LAST[t.key]?`<div class="busy">${esc(LAST[t.key])}</div>`:""}
+  ${t.key!=="другое"?`<div class="btns"><button class="p" data-shoot="${esc(t.key)}" data-cam="${cam}" ${BUSY[t.key]?"disabled":""}>📷 Снять</button><button data-pick="${esc(t.key)}" ${BUSY[t.key]?"disabled":""}>🖼 Из галереи</button></div>`:""}
+  ${(t.files||[]).length?`<div class="fl">${t.files.map(fileHTML).join("")}</div>`:""}</div>`}
+function render(){const T=D.topics||[];
+  const need=T.filter(t=>(t.status==="none"&&t.miss)||t.status==="old");
+  document.getElementById("sum").textContent=`есть ${D.have} из ${D.total}`+(need.length?` · не хватает: ${need.length}`:"");
+  let h="";
+  if(need.length)h+=`<h2>🔴 Не хватает <small>— клиенты просили или пора переснять</small></h2>`+need.map(topicHTML).join("");
+  const rest=T.filter(t=>!need.includes(t));
+  h+=`<h2>Все темы <small>— бот сам показывает пруф тому, кто сомневается</small></h2>`+rest.map(topicHTML).join("");
+  h+=`<div class="mut" style="margin-top:14px">Фото и видео проверяет ИИ: лица покупателей, телефоны, личные данные — не пропустит. Видео — без звука, кроме «Знакомства». Пруфы со временем устаревают, тогда тема станет жёлтой.</div>`;
+  const y=scrollY;document.getElementById("m").innerHTML=h;scrollTo(0,y)}
+async function load(){try{const b=await apiBase();const r=await fetch(b+"/api/proofs",{cache:"no-store",headers:{"X-Dev":DEV}});
+  if(r.status===403){document.getElementById("m").innerHTML='<div class="empty">Нет доступа — открой из приложения «TSHOP Заказы» на подтверждённом устройстве.</div>';return}
+  D=await r.json();if(D.error){document.getElementById("sum").textContent=D.error;return}render();if(IN)window.parent.postMessage({tab:"n"},location.origin)}
+  catch(e){document.getElementById("sum").textContent="нет связи"}}
+function chooser(key,cam){const inp=document.createElement("input");inp.type="file";inp.accept="image/*,video/*";
+  if(cam)inp.setAttribute("capture",cam);else inp.multiple=true;inp.onchange=()=>upload(key,[...inp.files]);inp.click()}
+async function upload(key,fs){if(!fs.length)return;let ok=0;const msgs=[];
+  for(const [i,f] of fs.entries()){BUSY[key]=`Загружаю ${fs.length>1?(i+1)+" из "+fs.length+" ":""}и проверяю — до минуты…`;render();
+    try{const b=await apiBase();const r=await fetch(b+"/api/prooffile",{method:"POST",headers:{"X-Dev":DEV,"Content-Type":f.type||"application/octet-stream","X-Name":encodeURIComponent(f.name),"X-Topic":encodeURIComponent(key)},body:f});
+      const j=await r.json().catch(()=>({}));if(j.ok)ok++;msgs.push(j.msg||(r.ok?"Готово":"Не ушло"))}catch(e){msgs.push("Нет связи — попробуй ещё раз")}}
+  delete BUSY[key];LAST[key]=msgs.join("\n");toast(msgs.join("\n"));await load();
+  if(ok)setTimeout(()=>{delete LAST[key];render()},20000)}
+async function off(id,btn){if(!confirm("Убрать этот пруф? Клиентам он больше не покажется."))return;btn.disabled=true;
+  try{const b=await apiBase();const r=await fetch(b+"/api/proofs",{method:"POST",headers:{"X-Dev":DEV,"Content-Type":"text/plain"},body:JSON.stringify({act:"off",id})});
+    const j=await r.json();toast(j.msg||"Готово");load()}catch(e){toast("Нет связи");btn.disabled=false}}
+document.addEventListener("click",e=>{const big=document.getElementById("big");
+  if(e.target.closest("#big")){big.style.display="none";big.innerHTML="";return}
+  const m=e.target.closest("[data-big]");if(m){const f=m.dataset.big;big.innerHTML=f.endsWith(".mp4")?`<video src="${url(f)}" controls autoplay playsinline></video>`:`<img src="${url(f)}">`;big.style.display="flex";return}
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.shoot)return chooser(t.dataset.shoot,t.dataset.cam);
+  if(t.dataset.pick)return chooser(t.dataset.pick,"");
+  if(t.dataset.off)return off(t.dataset.off,t)});
+load();setInterval(()=>{if(!Object.keys(BUSY).length)load()},60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!Object.keys(BUSY).length)load()});
+</script></body></html>
