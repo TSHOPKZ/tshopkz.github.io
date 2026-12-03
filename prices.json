@@ -1,5 +1,5 @@
 {
- "updated": "03.12.2026 12:01",
+ "updated": "03.12.2026 12:31",
  "builds": [
   {
    "number": 1045,
@@ -32422,6 +32422,16 @@
   },
   {
    "cat": "Мыши",
+   "name": "Defender Immortal GM-421",
+   "spec": "Проводная",
+   "price": 11000,
+   "installment": 13000,
+   "monthly": 600,
+   "order": true,
+   "img": "img/dev/8fcb6f665c09c3.jpg"
+  },
+  {
+   "cat": "Мыши",
    "name": "Meetion Air GW24",
    "spec": "Беспроводная · 8000 DPI",
    "price": 12000,
@@ -32449,16 +32459,6 @@
    "monthly": 600,
    "order": true,
    "img": "img/dev/4b436c6da5bf04.jpg"
-  },
-  {
-   "cat": "Мыши",
-   "name": "Defender Immortal GM-421",
-   "spec": "Проводная",
-   "price": 12000,
-   "installment": 14000,
-   "monthly": 600,
-   "order": true,
-   "img": "img/dev/8fcb6f665c09c3.jpg"
   },
   {
    "cat": "Мыши",
@@ -33159,6 +33159,20 @@
    "installment": 572000,
    "monthly": 23900,
    "img": "img/dev/7af6a9d4a33908.jpg"
+  },
+  {
+   "title": "ASUS TUF Gaming A15 FA506NCG-HN433W",
+   "cpu": "Ryzen 7 155",
+   "gpu": "RTX 3050",
+   "ram": "8GB",
+   "ssd": "512GB",
+   "screen": "15.6″ 144 Гц",
+   "no_os": false,
+   "gaming": true,
+   "cash": 505000,
+   "installment": 596000,
+   "monthly": 24900,
+   "img": "img/dev/05a92d64dff153.jpg"
   },
   {
    "title": "ASUS P3606CCAP-MB0101",
