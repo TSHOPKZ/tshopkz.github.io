@@ -110,7 +110,10 @@ function render(){const d=D,m=document.getElementById("m");
   let h=repsHTML(d)+`<h2>Ждут тебя <small>${d.n?"— реши, и бот сразу начнёт так делать":""}</small></h2>`;
   const wait=[...(d.prices||[]).map(priceHTML),...d.conflicts.map(confHTML),...d.gaps.map(gapHTML),...d.lessons.map(lessonHTML)];
   h+=wait.length?wait.join(""):`<div class="empty">Нечего решать по боту — всё разобрано ✅</div>`;
-  if((d.pdone||[]).length)h+=`<h2>Твои цены <small>— деталей без рынка; поменять — впиши новую, «0» — снять</small></h2>`+d.pdone.map(x=>`<div class="c d"><div class="tx"><b>${esc(x.name)}</b> — ${fm(x.price)} <small>(закуп ${fm(x.cost)})</small></div>${own(x.id,"Новая цена","price").replace(/<button data-close="[^"]*">Отмена<\/button>/,"")}</div>`).join("");
+  if((d.pdone||[]).length){const P=d.pdone,op=P.some(x=>x.id in OPEN);   // 03.12: отвеченное — свёрнуто, не похоже на вопрос
+    h+=`<div class="c d"><details${op?" open":""}><summary>✅ Твои цены (${P.length}) <span class="mut">· уже вписаны, бот их называет</span></summary><div style="margin-top:6px">`+
+    P.map(x=>`<div style="padding:8px 0;border-top:1px solid var(--line)"><div class="tx"><b>${esc(x.name)}</b> — ${fm(x.price)} <small>(закуп ${fm(x.cost)})</small>${x.cost&&x.price<=x.cost?` <small style="color:#e5a00d">⚠️ без наценки</small>`:""}</div>`+
+      (x.id in OPEN?own(x.id,"Новая цена; «0» — снять","price"):`<button data-open="${esc(x.id)}">✏️ Изменить</button>`)+`</div>`).join("")+`</div></details></div>`}
   if(d.days.length)h+=`<h2>Разбор переписок <small>— надзор каждый вечер после 22:00</small></h2>`+d.days.map((r,i)=>dayHTML(r,i===0)).join("");
   if(d.tidy.length)h+=`<h2>Чистка правил</h2>`+d.tidy.map(tidyHTML).join("");
   h+=`<h2>Бот уже знает <small>— последние ${d.learned.length}${d.book&&d.book.n?`, ещё ${d.book.n} в своде правил`:""}</small></h2>`;
@@ -129,7 +132,7 @@ document.addEventListener("click",e=>{const ra=e.target.closest("[data-rall]");i
   if(b.dataset.undo){if(confirm("Вернуть правила как были до этой чистки?"))send("undo",b.dataset.undo,"",b);return}
   if(b.dataset.forget){if(confirm("Бот больше не будет так делать. Убрать?"))send("no",b.dataset.forget,"",b);return}
   const a=b.dataset.a,id=b.dataset.id;if(!a)return;
-  if(["own","gap","cown","price"].includes(a)){const t=b.closest(".c")&&b.closest(".c").querySelector("textarea");   // 02.12: «price» слал пустой текст → «Не понял цену»
+  if(["own","gap","cown","price"].includes(a)){const t=document.querySelector(`textarea[data-ta="${CSS.escape(id)}"]`)||(b.closest(".c")&&b.closest(".c").querySelector("textarea"));   // 02.12: «price» слал пустой текст → «Не понял цену»
     const v=((t&&t.value)||OPEN[id]||"").trim();if(!v){toast(a==="price"?"Впиши цену":"Напиши ответ");return}send(a,id,v,b);return}
   send(a,id,"",b)});
 async function load(){
