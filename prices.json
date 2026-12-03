@@ -1,5 +1,5 @@
 {
- "updated": "03.12.2026 18:06",
+ "updated": "03.12.2026 18:10",
  "builds": [
   {
    "number": 1045,
@@ -32921,16 +32921,6 @@
   },
   {
    "cat": "Наушники",
-   "name": "MSI MAESTRO 300",
-   "spec": "Проводная",
-   "price": 20000,
-   "installment": 23000,
-   "monthly": 1000,
-   "order": true,
-   "img": "img/dev/f9cbd7147a1be5.jpg"
-  },
-  {
-   "cat": "Наушники",
    "name": "MSI MAESTRO 500 W NAVY",
    "spec": "Беспроводная",
    "price": 31000,
@@ -32953,20 +32943,6 @@
    "cash": 260000,
    "installment": 307000,
    "monthly": 12800,
-   "img": "img/dev/149b9f122614a6.jpg"
-  },
-  {
-   "title": "Acer Aspire Lite AL15-410P",
-   "cpu": "Ryzen 5 3500U",
-   "gpu": "Встроенная графика",
-   "ram": "8GB",
-   "ssd": "512GB",
-   "screen": "15.6″",
-   "no_os": false,
-   "gaming": false,
-   "cash": 290000,
-   "installment": 342000,
-   "monthly": 14300,
    "img": "img/dev/149b9f122614a6.jpg"
   },
   {
@@ -32996,6 +32972,20 @@
    "installment": 354000,
    "monthly": 14800,
    "img": "img/dev/f20127c669f7df.jpg"
+  },
+  {
+   "title": "Acer Aspire Lite AL15-410P",
+   "cpu": "Ryzen 5 3500U",
+   "gpu": "Встроенная графика",
+   "ram": "8GB",
+   "ssd": "512GB",
+   "screen": "15.6″",
+   "no_os": true,
+   "gaming": false,
+   "cash": 300000,
+   "installment": 354000,
+   "monthly": 14800,
+   "img": "img/dev/588272ed789a53.jpg"
   },
   {
    "title": "Lenovo V15 G5 IRL",
@@ -33902,7 +33892,7 @@
    "img": "img/dev/82cc029e4c590a.jpg"
   },
   {
-   "title": "ASUS TUF Gaming A18 FA808UH-S80",
+   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
    "cpu": "Ryzen 7 260",
    "gpu": "RTX 5050",
    "ram": "16GB",
@@ -33928,20 +33918,6 @@
    "installment": 1050000,
    "monthly": 43800,
    "img": "img/dev/12cce0c0551b94.jpg"
-  },
-  {
-   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
-   "cpu": "Ryzen 7 260",
-   "gpu": "RTX 5050",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "18″",
-   "no_os": false,
-   "gaming": true,
-   "cash": 895000,
-   "installment": 1056000,
-   "monthly": 44000,
-   "img": "img/dev/60da85fbb11876.jpg"
   },
   {
    "title": "MSI Cyborg 17 B2RWGKG-288XKZ",
@@ -34068,6 +34044,20 @@
    "installment": 1174000,
    "monthly": 49000,
    "img": "img/dev/636bdd22953fb5.jpg"
+  },
+  {
+   "title": "ASUS TUF Gaming A18 FA808UH-S80",
+   "cpu": "Ryzen 7 260",
+   "gpu": "RTX 5050",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "18″",
+   "no_os": false,
+   "gaming": true,
+   "cash": 1045000,
+   "installment": 1233000,
+   "monthly": 51400,
+   "img": "img/dev/f2fa0ec2a3ac05.jpg"
   },
   {
    "title": "ASUS ROG Strix G16 G614PM-TS276W",
