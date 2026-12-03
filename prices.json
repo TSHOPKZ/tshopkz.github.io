@@ -1,5 +1,5 @@
 {
- "updated": "03.12.2026 18:01",
+ "updated": "03.12.2026 18:06",
  "builds": [
   {
    "number": 1045,
@@ -13,7 +13,7 @@
    "ram": "16GB DDR4 (2×8)",
    "ssd": "512GB NVMe",
    "mb": "H610M",
-   "kit": "Монитор Sanc 27″ 200 Гц, клавиатура Ajazz AK820 White, мышь AULA SC580 White, розовые наушники AULA G7, коврик",
+   "kit": "Монитор Sanc 27″ 200 Гц, клавиатура Ajazz AK820 White, мышь AULA SC580 White, белые наушники AULA G7, коврик с картой мира",
    "extra": [
     "Кулер PCCooler Paladin 400",
     "Корпус MSI Forge M100R White"
@@ -632,37 +632,37 @@
     {
      "id": "k_hp",
      "title": "Наушники",
-     "current": "AULA G7 Pink",
-     "price": 11000,
+     "current": "AULA G7 White",
+     "price": 12000,
      "items": [
       {
        "label": "Не нужен",
-       "delta": -11000,
+       "delta": -12000,
        "remove": true
       },
       {
        "label": "AULA G7",
        "sub": "Беспроводная гарнитура · RGB · чёрная",
        "delta": 0,
-       "price": 11000
+       "price": 12000
       },
       {
-       "label": "AULA G7 White",
-       "sub": "Беспроводная гарнитура · RGB · белая",
+       "label": "AULA G7 Pink",
+       "sub": "Беспроводная гарнитура · RGB · розовая",
        "delta": 0,
-       "price": 11000
+       "price": 12000
       },
       {
        "label": "AULA G7 PRO",
        "sub": "Беспроводная гарнитура · RGB",
        "delta": 5000,
-       "price": 16000
+       "price": 17000
       },
       {
        "label": "AULA Wind A500",
        "sub": "Беспроводные · шумоподавление ANC · микрофон · бежевые",
        "delta": 12000,
-       "price": 23000
+       "price": 24000
       }
      ]
     },
@@ -33902,7 +33902,7 @@
    "img": "img/dev/82cc029e4c590a.jpg"
   },
   {
-   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
+   "title": "ASUS TUF Gaming A18 FA808UH-S80",
    "cpu": "Ryzen 7 260",
    "gpu": "RTX 5050",
    "ram": "16GB",
@@ -33928,6 +33928,20 @@
    "installment": 1050000,
    "monthly": 43800,
    "img": "img/dev/12cce0c0551b94.jpg"
+  },
+  {
+   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
+   "cpu": "Ryzen 7 260",
+   "gpu": "RTX 5050",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "18″",
+   "no_os": false,
+   "gaming": true,
+   "cash": 895000,
+   "installment": 1056000,
+   "monthly": 44000,
+   "img": "img/dev/60da85fbb11876.jpg"
   },
   {
    "title": "MSI Cyborg 17 B2RWGKG-288XKZ",
@@ -34054,20 +34068,6 @@
    "installment": 1174000,
    "monthly": 49000,
    "img": "img/dev/636bdd22953fb5.jpg"
-  },
-  {
-   "title": "ASUS TUF Gaming A18 FA808UH-S80",
-   "cpu": "Ryzen 7 260",
-   "gpu": "RTX 5050",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "18″",
-   "no_os": false,
-   "gaming": true,
-   "cash": 1045000,
-   "installment": 1233000,
-   "monthly": 51400,
-   "img": "img/dev/f2fa0ec2a3ac05.jpg"
   },
   {
    "title": "ASUS ROG Strix G16 G614PM-TS276W",
