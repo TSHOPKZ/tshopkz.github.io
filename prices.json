@@ -1,5 +1,5 @@
 {
- "updated": "03.12.2026 14:01",
+ "updated": "03.12.2026 14:31",
  "builds": [
   {
    "number": 1045,
@@ -33805,20 +33805,6 @@
    "img": "img/dev/ab1cfa88efadf4.jpg"
   },
   {
-   "title": "ASUS Zenbook 14 UX3480AA-U1586W",
-   "cpu": "Core Ultra 7 355",
-   "gpu": "Встроенная графика",
-   "ram": "16GB",
-   "ssd": "1TB",
-   "screen": "14″ 60 Гц",
-   "no_os": false,
-   "gaming": false,
-   "cash": 820000,
-   "installment": 967000,
-   "monthly": 40300,
-   "img": "img/dev/ab1cfa88efadf4.jpg"
-  },
-  {
    "title": "MSI Cyborg 15 Max C13WEO-868XKZY",
    "cpu": "i7-13620H",
    "gpu": "RTX 5050",
@@ -33942,6 +33928,20 @@
    "installment": 1050000,
    "monthly": 43800,
    "img": "img/dev/12cce0c0551b94.jpg"
+  },
+  {
+   "title": "MSI Cyborg 17 B2RWGKG-288XKZ",
+   "cpu": "Core 7 240H",
+   "gpu": "RTX 5070",
+   "ram": "16GB",
+   "ssd": "1TB",
+   "screen": "17.3″ 144 Гц",
+   "no_os": true,
+   "gaming": true,
+   "cash": 925000,
+   "installment": 1091000,
+   "monthly": 45500,
+   "img": "img/dev/981c9abe26f64f.jpg"
   },
   {
    "title": "ASUS B1503CVA-S78195X",
