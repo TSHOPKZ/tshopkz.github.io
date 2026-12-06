@@ -356,6 +356,7 @@ select.f{background:var(--card2);border:1px solid var(--line);border-radius:8px;
 .ch-sec{display:flex;justify-content:space-between;gap:8px;padding:12px 16px 6px;font-size:12.5px;font-weight:700;color:#8696a0;background:#0c1317;position:sticky;top:0;z-index:1}
 .ch-sec .sec-nd{color:#f15c6d}
 .ch-sec.sec-unr{color:#25d366}
+.ch-sec.sec-rc{color:#8ab4f8}
 .ch-info{background:#111b21;border-bottom:1px solid #222d34;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
 .ch-ord{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;background:#202c33;border:0;border-left:3px solid #53bdeb;border-radius:10px;padding:7px 10px;color:#e9edef;font-size:14px}
 .ch-ord.st-pay{border-left-color:#f2b33d}.ch-ord.st-parts{border-left-color:#c4b5fd}.ch-ord.st-ready{border-left-color:#25d366}.ch-ord.st-done{border-left-color:#8696a0}
@@ -1332,10 +1333,16 @@ function chatRow(c){
 // Телефон, «Активные» — разделами по стадиям; «Просто пишут» последним (их десятки), «нужен ты» — наверху своего раздела.
 // Непрочитанные — самым первым разделом «🟢 Новые сообщения» (29.11, Алмаз: «пришло 4 сообщения, не вижу от кого — надо искать»):
 // стадию видно по полоске и плашке строки; прочитал — чат возвращается в свой раздел
+const RECENT_H=12;
 const CSEC=[["buy","🛒 Ждут оплаты"],["paid","💰 Оплатил — ждёт сборки"],["work","🔧 На сборке"],["client","✅ После продажи"],["lead","💬 Просто пишут"]];
 function chatSections(list){
-  const nw=list.filter(c=>c.unread),rest=list.filter(c=>!c.unread);
-  const top=nw.length?`<div class="ch-sec sec-unr"><span>🟢 Новые сообщения</span><span>${nw.length}</span></div>${nw.map(chatRow).join("")}`:"";
+  // 06.12 (Алмаз: «открываю чаты — там старые переписки, а думал, будут те, кто недавно писал»): вторым разделом —
+  // кто писал за последние 12 ч (уже прочитанные), свежие сверху; стадия видна по полоске и плашке строки
+  const nw=list.filter(c=>c.unread),now=Date.now()/1000;
+  const rc=list.filter(c=>!c.unread&&c.lin&&now-c.lin<RECENT_H*3600).sort((a,b)=>b.lin-a.lin);
+  const rest=list.filter(c=>!c.unread&&!rc.includes(c));
+  const top=(nw.length?`<div class="ch-sec sec-unr"><span>🟢 Новые сообщения</span><span>${nw.length}</span></div>${nw.map(chatRow).join("")}`:"")
+    +(rc.length?`<div class="ch-sec sec-rc"><span>🕐 Недавно писали</span><span>${rc.length}</span></div>${rc.map(chatRow).join("")}`:"");
   return top+CSEC.map(([k,t])=>{const g=rest.filter(c=>chatSt(c)===k);const nd=g.filter(c=>c.grp==="need").length;
     return g.length?`<div class="ch-sec"><span>${t}</span><span>${nd?`<b class="sec-nd">🙋 ${nd}</b> · `:""}${g.length}</span></div>${g.map(chatRow).join("")}`:""}).join("")}
 // Компьютер, ни один чат не открыт — доска: стадии колонками слева направо, каждая колонка листается сама
@@ -1922,7 +1929,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="321b880c4c";
+const APPV="bbaaa6b0a1";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
