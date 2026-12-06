@@ -157,6 +157,34 @@ ul.sp ul.sp{margin:4px 0 2px 32px;padding-left:8px;border-left:2px solid #2a2f39
 .dx{margin-top:6px}.dx>summary{cursor:pointer;color:#b9b6ae;font-size:13.5px;padding:6px 2px;list-style:none}.dx>summary::-webkit-details-marker{display:none}
 .dx>summary:before{content:"▸ ";color:var(--mut)}.dx[open]>summary:before{content:"▾ "}.dx>summary:hover{color:var(--tx)}
 .sfix{color:#7fe39a;font-weight:600}
+/* 07.12 (Алмаз: «провалюсь в витринный вариант, сам допишу характеристики, цену, фото, видео — он возьмёт на сайт»):
+   строка «♻️ Б/у на витрину» над ПК и карточка поверх окна (#usv) */
+.ust{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:#15201a;border:1px solid #2b5238}
+.ust>b{color:#8fe0a5;font-size:14.5px;margin-right:2px}.ust button{border-radius:10px;padding:7px 12px;font:600 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer;border:1px solid #2f6f45;background:#1b2f22;color:#d8f3df}
+.ust button.w{border-color:#a07a1f;background:#33290f;color:#f6cf6a}.ust button.add{background:transparent;color:#8fd6a0;border-style:dashed}
+#usv{position:fixed;inset:0;z-index:40;background:#0b0d11f2;overflow:auto;-webkit-overflow-scrolling:touch}
+#usv .uw{max-width:720px;margin:0 auto;padding:14px 14px 130px}
+#usv .uh{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:#0b0d11;padding:8px 0 10px;z-index:2}
+#usv .uh b{font-size:19px;white-space:nowrap}#usv .uh .x{margin-left:auto;background:#2a2d36;color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:17px;cursor:pointer}
+#usv .ub{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+#usv .ub h4{margin:0 0 8px;font-size:15px}#usv .mut{color:var(--mut);font-size:13px}
+#usv .st{padding:9px 11px;border-radius:10px;font-size:14px;margin:8px 0}#usv .st.ok{background:#173222;color:#9fe6b2}#usv .st.w{background:#33290f;color:#f6cf6a}#usv .st.b{background:#3a1717;color:#ffb0ad}#usv .st.i{background:#1d2540;color:#b9c6ff}
+#usv .ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+#usv .ph .t{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#222}#usv .ph img{width:100%;height:100%;object-fit:cover;display:block}
+#usv .ph .t button{position:absolute;top:5px;border:0;border-radius:8px;background:#000b;color:#fff;font-size:13px;padding:3px 7px;cursor:pointer}
+#usv .ph .t .d{right:5px}#usv .ph .t .m{left:5px}#usv .ph .t .mn{position:absolute;left:5px;bottom:5px;background:#2f9e4a;color:#fff;font-size:11px;border-radius:6px;padding:1px 6px}
+#usv .ph .addb{aspect-ratio:1;border-radius:10px;border:2px dashed #3a4150;background:transparent;color:#9cc8ff;font:600 14px system-ui;cursor:pointer}
+#usv video{width:100%;max-height:60vh;border-radius:10px;background:#000;margin-top:6px}
+#usv label.f{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+#usv input,#usv select,#usv textarea{width:100%;box-sizing:border-box;background:#11141a;color:var(--tx);border:1px solid #333a45;border-radius:9px;padding:9px 10px;font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#usv textarea{min-height:64px;resize:vertical}
+#usv .sp{display:grid;grid-template-columns:minmax(118px,38%) 1fr 34px;gap:6px;margin-bottom:6px}#usv .sp button{border:1px solid #5a2a2a;background:#2a1616;color:#ff8c8a;border-radius:9px;cursor:pointer}
+#usv .sp input.hw{border-color:#2f6f45}#usv .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#usv .ulk{background:transparent;border:1px dashed #3a4150;color:#9cc8ff;border-radius:9px;padding:7px 12px;cursor:pointer;font-size:14px}
+#usv .fb{position:fixed;left:0;right:0;bottom:0;background:#0b0d11f5;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:3}
+#usv .fb .in{max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px}
+#usv .fb button{flex:1 1 auto;border-radius:11px;padding:11px 12px;font:600 15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer;border:1px solid #3a4150;background:#232833;color:var(--tx)}
+#usv .fb .go{background:#2f9e4a;border-color:#3fb950;color:#fff}#usv .fb .so{background:#7a4b00;border-color:#e3a52f;color:#fff}#usv .fb button:disabled{opacity:.55}
 </style></head><body data-tab="pcs">
 <script>
 // 26.11 (Алмаз: «сверху панель, чтобы не нажимать назад, а сразу переходить»): общая панель переходов во всех окнах приложения
@@ -718,7 +746,7 @@ function nextList(p,wst){
   const run=(p.cmds||[]).find(c=>(c.st==="run"||c.st==="new")&&Date.now()/1000-c.t<3600);
   if(run)L.push(["⏳",`Идёт «${CMDN[run.act]||run.act}» — ничего не нажимать, итог появится здесь`]);
   // 07.12: ♻️ Б/у на витрину — номер уже есть, фото и цену Алмаз шлёт в личный бот
-  if(p.used&&p.used.st==="wait")L.push(["♻️",`Витрина ${esc(p.used.l)}: сфоткай и скинь в личный бот с подписью «бу ${p.used.n} блок питания … состояние … цена» — железо и паспорт теста подтянутся сами`]);
+  if(p.used&&p.used.st==="wait")L.push(["♻️",`Витрина ${esc(p.used.l)}: открой «✏️ Карточка ${esc(p.used.l)}» — допиши блок питания, состояние, цену, добавь фото и видео. Железо и паспорт теста подтянутся сами`]);
   if(p.used&&p.used.st==="site")L.push(["♻️",`${esc(p.used.l)} уже на сайте: tshopkz.kz/#u${p.used.n}. Продадут через сайт — снимется сам`]);
   else if(hasHold(p))L.push(["⏸",`Тест на паузе (${esc(holdWhy(p.hold))}). Почини причину — потом «🔁 Допроверить», тест продолжится`,resumeBtn(p)]);
   else if(!p.fin){
@@ -740,7 +768,7 @@ function nextList(p,wst){
 function nextHTML(p,wst){const L=nextList(p,wst);if(!L.length)return "";
   return `<div class="nx"><b>👉 Что дальше</b>${L.map(x=>`<div>${x[0]} <span>${x[1]}</span>${x[2]||""}</div>`).join("")}</div>`}
 function actsHTML(p){const b=(a,t,c)=>`<button data-act="${a}" data-pc="${esc(p.pc)}"${c?` class="${c}"`:""}>${t}</button>`;
-  return `<div class="acts">${stopBtn(p,hotRows(p).length)}${resumeBtn(p)}${p.order?`<button onclick="goOrder('${esc(p.order)}')" style="border-color:#2f6f45;color:#8fd6a0">📦 Открыть заказ ${esc(p.order)}</button>`:""}${p.order?b("bind","🔁 Сменить заказ")+b("unbind","✂️ Отвязать","dn"):p.svc?"":b("bind","🔗 Привязать к заказу")}${!p.order&&!p.used&&(!p.svc||p.svc==="trade")?b("tovit","♻️ На витрину б/у"):""}${(p.games||[]).length?b("games","🎮 Игры"):""}${b("app","📦 Программа")}${p.office?"":b("gametest","🎯 Игровой тест")}${p.order&&p.fin?b("wipe","🧹 Почистить к выдаче","dn"):b("rush",p.fin?"🧹 Почистить к выдаче":"⚡ Срочно отдать","dn")}${b("reboot","🔄 Перезагрузить","dn")}${b("off","⏻ Выключить","dn")}</div>`}
+  return `<div class="acts">${stopBtn(p,hotRows(p).length)}${resumeBtn(p)}${p.order?`<button onclick="goOrder('${esc(p.order)}')" style="border-color:#2f6f45;color:#8fd6a0">📦 Открыть заказ ${esc(p.order)}</button>`:""}${p.order?b("bind","🔁 Сменить заказ")+b("unbind","✂️ Отвязать","dn"):p.svc?"":b("bind","🔗 Привязать к заказу")}${!p.order&&!p.used&&(!p.svc||p.svc==="trade")?b("tovit","♻️ На витрину б/у"):""}${p.used?`<button onclick="usvOpen(${+p.used.n})" style="border-color:#2f6f45;color:#8fd6a0">✏️ Карточка ${esc(p.used.l)}: фото, цена</button>`:""}${(p.games||[]).length?b("games","🎮 Игры"):""}${b("app","📦 Программа")}${p.office?"":b("gametest","🎯 Игровой тест")}${p.order&&p.fin?b("wipe","🧹 Почистить к выдаче","dn"):b("rush",p.fin?"🧹 Почистить к выдаче":"⚡ Срочно отдать","dn")}${b("reboot","🔄 Перезагрузить","dn")}${b("off","⏻ Выключить","dn")}</div>`}
 // 30.11 (Алмаз: «видео теста в Телеге смотреть неудобно — открыл, посмотрел, нажал «Отправить клиенту»): ролик в карточке ПК.
 // Плеер — поверх окна (не в карточке: она перерисовывается и сбивала бы видео). Отправка — тот же act benchsend, что в заказе
 function benchPc(p){const L=p.bench||[];if(!L.length||!p.order)return "";const b=L.find(x=>x.pend)||L[L.length-1];
@@ -1007,6 +1035,92 @@ function diagCard(x){
   ${x.outs?`<div class="eta">команд выполнено: ${x.outs}</div>`:""}
   ${x.shop&&!PCS.some(p=>(p.srv||(p.kind!=="check"&&p.agent))&&!p.off&&String(p.pc).replace(/-SRV$/i,"").toUpperCase()===String(x.pc||"").toUpperCase())?(SIDE()&&agShown(x.pc)?agStub(x.pc):agentHTML(x.agent,x.pc,1)):""}
   <div class="acts"><button data-dg="${esc(x.id)}" style="border-color:#5a2a2a;color:#ff8c8a">📋 Для Claude${x.alive?" — чинить":" — разобрать"}</button></div></div>`}
+
+// ---------------------------------------------------------------- 07.12: карточка «♻️ Б/у на витрину» (used_showcase)
+// Алмаз: «провалюсь в витринный вариант, допишу характеристики, цену, фото, видео — он возьмёт на сайт; паспорт, чтобы
+// клиенты видели состояние». Поверх окна, load() её не перерисовывает. Правки держим в USV.d — опрос сервера их не стирает.
+let USED=[],USV=null;
+function usedStrip(){const L=USED||[];
+  return `<div class="ust"><b>♻️ Б/у на витрину</b>${L.map(x=>`<button class="${x.st==="wait"?"w":""}" onclick="usvOpen(${+x.n})">${esc(x.l)} · ${x.busy?"⏳ выкладываю":x.st==="wait"?"ждёт фото и цену":"на сайте"+(x.cash?" · "+fmt(x.cash):"")}</button>`).join("")}<button class="add" onclick="usvNew()">➕ Добавить вручную</button></div>`}
+async function usvApi(path,body){const b=await apiBase();const r=await fetch(b+path,body?{method:"POST",headers:{"X-Dev":DEV,"Content-Type":"application/json"},body:JSON.stringify(body)}:{headers:{"X-Dev":DEV},cache:"no-store"});
+  let j={};try{j=await r.json()}catch(e){}if(!r.ok&&!j.msg)j.msg="Не вышло ("+r.status+")";j._ok=r.ok;return j}
+async function usvNew(){const j=await usvApi("/api/used",{act:"new"});if(j.n){toast(j.msg||"Готово");usvOpen(j.n)}else toast(j.msg||"Не вышло")}
+async function usvLoad(){const j=await usvApi("/api/used");const it=(j.items||[]).find(x=>+x.n===USV.n);
+  if(!it){toast("Карточки нет");usvClose();return}
+  USV.it=it;USV.conds=j.conds||[];if(!USV.dirty)USV.d=JSON.parse(JSON.stringify(it.draft||{}))}
+async function usvOpen(n){USV={n,dirty:false,up:0};let w=document.getElementById("usv");if(!w){w=document.createElement("div");w.id="usv";document.body.appendChild(w)}
+  w.innerHTML=`<div class="uw"><div class="mut" style="padding:40px 0;text-align:center">загружаю…</div></div>`;
+  try{await usvLoad()}catch(e){toast("Нет связи");usvClose();return}usvRender();usvPoll()}
+async function usvClose(){if(USV&&USV.dirty){try{await usvApi("/api/used",{act:"save",n:USV.n,draft:USV.d})}catch(e){}}
+  clearTimeout(USV&&USV.t);USV=null;const w=document.getElementById("usv");if(w)w.remove();load()}
+function usvPoll(){if(!USV)return;clearTimeout(USV.t);const it=USV.it||{},proc=(it.video||[]).some(v=>v.st==="proc");
+  if(!(it.busy||proc||USV.up))return;USV.t=setTimeout(async()=>{if(!USV)return;const was=it.busy;try{await usvLoad()}catch(e){}
+    if(USV){if(was&&!USV.it.busy&&USV.it.res&&USV.it.res.msg)toast(USV.it.res.msg);if(!document.activeElement||!document.activeElement.closest||!document.activeElement.closest("#usv input,#usv textarea,#usv select"))usvRender();usvPoll()}},3000)}
+function usvImg(f){return `${API}/api/usedimg/${USV.n}/${encodeURIComponent(f)}?d=${encodeURIComponent(DEV)}`}
+function usvRender(){const w=document.getElementById("usv");if(!w||!USV||!USV.it)return;const it=USV.it,d=USV.d||{},T=it.test;
+  const st=it.busy?`<div class="st i">⏳ ${it.req==="sold"?"Снимаю с сайта…":"Выкладываю на сайт… 1–2 минуты"}</div>`
+    :it.res&&it.res.msg?`<div class="st ${it.res.ok?"ok":"b"}">${it.res.ok?"✅":"⚠️"} ${esc(it.res.msg)}</div>`:"";
+  const pass=T&&T.total?`<div class="st ok">🧪 Паспорт теста: ${T.passed}/${T.total} проверок пройдено${T.minutes?` · ${T.minutes} мин под нагрузкой`:""}${T.date?` · ${esc(T.date)}`:""} — клиенты увидят его на сайте</div>`
+    :it.pc?`<div class="st w">⏳ ${it.src==="pass"?"Паспорт пришёл, но тест не пройден целиком — на сайте паспорта не будет":"Тест ещё идёт — железо и паспорт подтянутся сами (видеокарта до драйвера — просто «NVIDIA»)"}</div>`
+    :`<div class="st w">✍️ Без теста по сети — впиши железо сам${it.adopted?" (выложен через Telegram)":""}</div>`;
+  const lab=it.st==="wait"?"ждёт фото и цену":it.st==="site"?"на сайте":it.st==="sold"?"продан":it.st;
+  const ph=it.photos||[],sp=it.site_photos||[];
+  const phs=ph.map((x,i)=>`<div class="t"><img src="${usvImg(x.f)}" alt="" loading="lazy">${i?`<button class="m" data-um="${esc(x.f)}">⭐ главная</button>`:`<span class="mn">главная</span>`}<button class="d" data-ud="${esc(x.f)}">✕</button></div>`).join("")
+    +(!ph.length&&sp.length?sp.map(f=>`<div class="t"><img src="https://tshopkz.kz/${esc(f)}" alt="" loading="lazy"></div>`).join(""):"")
+    +(ph.length<8?`<button class="addb" data-uadd="p">📷 Добавить<br>фото</button>`:"");
+  const v=(it.video||[])[0];
+  const vid=v?(v.st==="ok"?`<video src="${usvImg(v.f)}" controls playsinline preload="metadata"></video><div style="margin-top:6px"><button class="ulk" data-ud="${esc(v.f)}">✕ Убрать видео</button> <button class="ulk" data-uadd="v">🎬 Заменить</button></div>`
+      :v.st==="proc"?`<div class="st i">⏳ Видео сжимается для сайта — 1–3 минуты</div>`:`<div class="st b">⚠️ Видео не сжалось: ${esc(v.msg||"")} <button class="ulk" data-ud="${esc(v.f)}">✕</button></div>`)
+    :`<button class="ulk" data-uadd="v">🎬 Добавить видео</button> <span class="mut">до 60 с: включение, подсветка, игра — клиентам нравится</span>`;
+  const rows=(d.specs||[]).map((r,i)=>`<div class="sp"><input data-uk="${i}" value="${esc(r[0])}" placeholder="Что"><input data-uv="${i}" value="${esc(r[1])}" placeholder="${/блок питания/i.test(r[0])?"например 600W":/кулер/i.test(r[0])?"например башня, 4 трубки":/корпус/i.test(r[0])?"например белый, стекло":""}"${["Процессор","Видеокарта","Память","Диск","Плата"].includes(r[0])?' class="hw"':""}><button data-urow="${i}" title="Убрать строку">✕</button></div>`).join("");
+  const cs=[...new Set([...(USV.conds||[]),d.cond||"хорошее"])].map(c=>`<option${c===(d.cond||"хорошее")?" selected":""}>${esc(c)}</option>`).join("");
+  const onSite=it.st==="site",can=!it.busy&&it.st!=="sold";
+  w.innerHTML=`<div class="uw"><div class="uh"><b>♻️ ${esc(it.l)}</b><span class="mut">${esc(lab)}${it.pc?" · ПК "+esc(it.pc):""}</span><button class="x" onclick="usvClose()">✕</button></div>
+    ${st}${pass}
+    <div class="ub"><h4>Фото <span class="mut">— первая главная, до 8</span></h4><div class="ph">${phs}</div>${!ph.length&&sp.length?`<div class="mut" style="margin-top:6px">Это фото на сайте сейчас. Добавишь новые — заменят их.</div>`:""}</div>
+    <div class="ub"><h4>Видео</h4>${vid}</div>
+    <div class="ub"><h4>Характеристики <span class="mut">— зелёные из паспорта, остальное допиши</span></h4>
+      <div class="row2"><div><label class="f">Что это</label><select data-uf="kind"><option value="pc"${d.kind!=="nb"?" selected":""}>Компьютер</option><option value="nb"${d.kind==="nb"?" selected":""}>Ноутбук</option></select></div>
+      <div><label class="f">Название <span class="mut">(пусто — процессор + видеокарта)</span></label><input data-uf="title" value="${esc(d.title||"")}"></div></div>
+      <label class="f">Железо</label>${rows}<button class="ulk" data-urow="+">➕ Строка</button></div>
+    <div class="ub"><h4>Состояние и цена</h4>
+      <div class="row2"><div><label class="f">Состояние</label><select data-uf="cond">${cs}</select></div>
+      <div><label class="f">Цена наличными, ₸</label><input data-uf="cash" inputmode="numeric" value="${d.cash?fmt(d.cash):""}" placeholder="например 165 000"></div></div>
+      <label class="f">Что важно знать <span class="mut">(царапины, что меняли — честно, клиент увидит)</span></label><textarea data-uf="note">${esc(d.note||"")}</textarea>
+      <label class="f">Новый такой стоит, ₸ <span class="mut">(необязательно — покажем «новый ≈ …»)</span></label><input data-uf="new_price" inputmode="numeric" value="${d.new_price?fmt(d.new_price):""}">
+      <div class="mut" style="margin-top:8px">Рассрочка и гарантия 30 дней посчитаются сами.${onSite?` · <a href="${esc(it.url)}" target="_blank" style="color:#9cc8ff">Открыть на сайте</a>`:""}</div></div>
+    ${it.st==="wait"&&!it.busy?`<div style="text-align:center;margin-top:14px"><button class="ulk" data-ua="drop" style="color:#ff8c8a;border-color:#5a2a2a">✖️ Не выставлять этот ПК</button></div>`:""}
+    </div>
+    <div class="fb"><div class="in">${can?`<button data-ua="save">💾 Сохранить</button><button class="go" data-ua="pub">${onSite?"🔄 Обновить на сайте":"🚀 Выложить на сайт"}</button>`:""}
+      ${onSite&&!it.busy?`<button class="so" data-ua="sold">💰 Продано</button>`:""}</div></div>
+    <input type="file" id="usvp" accept="image/*" multiple hidden><input type="file" id="usvv" accept="video/*" hidden>`;
+  if(onSite&&it.dirty&&!it.busy){const g=w.querySelector('[data-ua="pub"]');if(g)g.textContent="🔄 Обновить на сайте · есть изменения"}}
+function usvNum(x){return +String(x||"").replace(/\D/g,"")||0}
+document.addEventListener("input",e=>{if(!USV||!e.target.closest("#usv"))return;const t=e.target,d=USV.d;USV.dirty=true;
+  if(t.dataset.uf){const k=t.dataset.uf;d[k]=["cash","new_price"].includes(k)?usvNum(t.value):t.value;
+    if(["cash","new_price"].includes(k)&&d[k]){const p=t.selectionStart,l=t.value.length;t.value=fmt(d[k]);try{const q=Math.max(0,p+t.value.length-l);t.setSelectionRange(q,q)}catch(_){}}}
+  else if(t.dataset.uk!=null)d.specs[+t.dataset.uk][0]=t.value;else if(t.dataset.uv!=null)d.specs[+t.dataset.uv][1]=t.value});
+document.addEventListener("change",async e=>{if(!USV)return;const t=e.target;if(t.dataset&&t.dataset.uf==="kind"||t.dataset&&t.dataset.uf==="cond"){USV.d[t.dataset.uf]=t.value;USV.dirty=true;return}
+  if(t.id!=="usvp"&&t.id!=="usvv")return;const fs=[...t.files];t.value="";if(!fs.length)return;
+  if(USV.dirty){try{await usvApi("/api/used",{act:"save",n:USV.n,draft:USV.d});USV.dirty=false}catch(_){}}
+  USV.up++;toast(fs.length>1?`Загружаю ${fs.length} файла…`:"Загружаю…");const b=await apiBase();let bad=0;
+  for(const f of fs){try{const r=await fetch(b+"/api/usedfile",{method:"POST",headers:{"X-Dev":DEV,"X-N":String(USV.n),"X-Name":encodeURIComponent(f.name||""),"Content-Type":f.type||"application/octet-stream"},body:f});
+    const j=await r.json().catch(()=>({}));if(!r.ok){bad++;toast(j.msg||"Не загрузилось")}else if(j.msg)toast(j.msg)}catch(err){bad++}}
+  USV.up--;if(!bad&&fs.length>1)toast("Загружено");if(USV){await usvLoad();usvRender();usvPoll()}});
+document.addEventListener("click",async e=>{if(!USV||!e.target.closest("#usv"))return;const d=USV.d;
+  const ad=e.target.closest("[data-uadd]");if(ad){document.getElementById(ad.dataset.uadd==="v"?"usvv":"usvp").click();return}
+  const rw=e.target.closest("[data-urow]");if(rw){if(rw.dataset.urow==="+")d.specs.push(["",""]);else d.specs.splice(+rw.dataset.urow,1);USV.dirty=true;usvRender();return}
+  const md=e.target.closest("[data-ud],[data-um]");if(md){const del=md.dataset.ud!=null,f=del?md.dataset.ud:md.dataset.um;
+    if(del&&!confirm(f.startsWith("v_")?"Убрать видео?":"Убрать это фото?"))return;
+    if(USV.dirty){await usvApi("/api/used",{act:"save",n:USV.n,draft:d});USV.dirty=false}
+    const j=await usvApi("/api/used",{act:del?"media_del":"media_main",n:USV.n,f});if(!j._ok)toast(j.msg||"Не вышло");await usvLoad();usvRender();return}
+  const a=e.target.closest("[data-ua]");if(!a)return;const act=a.dataset.ua;
+  if(act==="sold"&&!confirm(`${USV.it.l} продан? Снимаю с сайта.`))return;
+  if(act==="drop"&&!confirm(`Не выставлять ${USV.it.l} на сайт? Карточка уберётся.`))return;
+  a.disabled=true;const j=await usvApi("/api/used",{act:act==="pub"?"publish":act,n:USV.n,draft:d});a.disabled=false;
+  toast(j.msg||(j._ok?"Готово":"Не вышло"));if(!j._ok)return;USV.dirty=false;
+  if(act==="drop"){usvClose();return}if(j.item){USV.it=j.item;USV.d=JSON.parse(JSON.stringify(j.item.draft||{}))}usvRender();usvPoll()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&USV&&!document.getElementById("sheet").classList.contains("on"))usvClose()});
 async function load(){
   if(!DEV){document.getElementById("sum").textContent="";document.getElementById("list").innerHTML=`<div class="empty">Открой сначала приложение «TSHOP Заказы» на этом устройстве и подтверди вход — потом это окно заработает.</div>`;return}
   try{const b=await apiBase();const r=await fetch(b+"/api/pcs",{headers:{"X-Dev":DEV},cache:"no-store"});
@@ -1030,7 +1144,8 @@ async function load(){
     const gone=p=>p.off&&(p.ago>7200||(p.ago>300&&(p.fin||p.wipe||(p.cmds||[]).some(c=>c.act==="rush"&&c.st==="ok"))));
     const live=ps.filter(p=>!gone(p)),old=ps.filter(gone);
     const wasOld=!!document.querySelector("#pcarch[open]");
-    document.getElementById("list").innerHTML=(live.length?live.map(card).join(""):`<div class="empty">Сейчас ни один ПК не ставится</div>`)
+    USED=j.used||[];
+    document.getElementById("list").innerHTML=usedStrip()+(live.length?live.map(card).join(""):`<div class="empty">Сейчас ни один ПК не ставится</div>`)
       +(old.length?`<details id="pcarch" style="grid-column:1/-1"${wasOld?" open":""}><summary style="font-size:14px;padding:6px 2px">🗄 Отключённые и отданные ПК за 3 дня (${old.length})</summary><div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));margin-top:10px">${old.map(card).join("")}</div></details>`:"")
       +diagBlock();
     document.querySelectorAll(".c").forEach(c=>{const k=c.querySelector(".pc").textContent;if(open.has(k)){const d=c.querySelector("details:not(.tsd):not(.agd):not(.okd):not(.dx):not(.agpw)");if(d)d.open=true}if(okOpen.has(k))c.querySelectorAll("details.okd").forEach(d=>{if(okOpen.get(k).has(d.dataset.ok))d.open=true});if(tsOpen.has(k)){const d=c.querySelector("details.tsd");if(d)d.open=tsOpen.get(k)}});
