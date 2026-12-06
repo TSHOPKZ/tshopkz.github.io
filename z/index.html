@@ -297,13 +297,15 @@ function payHTML(d){
   if(!d.cash)return "";
   const inst=/рассроч/i.test(d.pay||"")&&d.inst;
   const dep=d.rest>0&&d.stage!=="pay";          // внесён аванс, остаток — при получении / перед отправкой
-  const st=d.stage==="pay"?`<span style="color:#f2b33d">ждём оплату</span>`:dep?`<span style="color:#f2b33d">внесён аванс</span>`:`<span class="ok">✅ оплачено${d.paidAt?" "+esc(d.paidAt):""}</span>`;
+  const st=d.stage==="pay"?`<span style="color:#f2b33d">ждём оплату</span>`:dep?`<span style="color:#f2b33d">${d.prepaid?"внесён аванс":"ждём доплату"}</span>`:`<span class="ok">✅ оплачено${d.paidAt?" "+esc(d.paidAt):""}</span>`;
   return `<div class="card"><h3>Оплата</h3>
     <div class="row" style="align-items:baseline"><span class="sum">${money(inst?d.inst:d.cash)}</span><span>${st}</span></div>
     ${inst?`<div class="row"><span class="k">Рассрочка Kaspi</span><span>наличными было бы ${money(d.cash)}</span></div>`
       :d.inst&&d.stage==="pay"?`<div class="row"><span class="k">В рассрочку Kaspi</span><span>${money(d.inst)}</span></div>`:""}
     ${d.pay&&!inst&&!/уточн/i.test(d.pay)?`<div class="row"><span class="k">Способ</span><span>${esc(d.pay)}</span></div>`:""}
-    ${dep?`<div class="row"><span class="k">Аванс${d.paidAt?" "+esc(d.paidAt):""}</span><span class="ok">✅ ${money(d.prepaid)}</span></div>
+    ${d.ti?`<div class="row"><span class="k">В зачёт: ${esc(d.ti.what)}</span><span class="ok">− ${money(d.ti.sum)}</span></div>`:""}
+    ${d.tiDue?`<div class="row"><span class="k">Осталось оплатить</span><span style="color:#f2b33d;font-weight:700">${money(d.tiDue)}</span></div>`:""}
+    ${dep?`${d.prepaid?`<div class="row"><span class="k">Аванс${d.paidAt?" "+esc(d.paidAt):""}</span><span class="ok">✅ ${money(d.prepaid)}</span></div>`:""}
       <div class="row"><span class="k">Остаток</span><span style="color:#f2b33d;font-weight:700">${money(d.rest)}</span></div>
       <p class="hint" style="margin:2px 0 4px">Остаток — при получении (в Астане — в магазине или курьеру), в другой город — перед отправкой.</p>`:""}
     ${d.due?`<div class="row"><span class="k">Доплата за добавленное</span><span style="color:#f2b33d">${money(d.due)}</span></div>`:""}
