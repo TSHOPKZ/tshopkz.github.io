@@ -1081,7 +1081,7 @@ function usvRender(){const w=document.getElementById("usv");if(!w||!USV||!USV.it
   const vid=v?(v.st==="ok"?`<video src="${usvImg(v.f)}" controls playsinline preload="metadata"></video><div style="margin-top:6px"><button class="ulk" data-ud="${esc(v.f)}">✕ Убрать видео</button> <button class="ulk" data-uadd="v">🎬 Заменить</button></div>`
       :v.st==="proc"?`<div class="st i">⏳ Видео сжимается для сайта — 1–3 минуты</div>`:`<div class="st b">⚠️ Видео не сжалось: ${esc(v.msg||"")} <button class="ulk" data-ud="${esc(v.f)}">✕</button></div>`)
     :`<button class="ulk" data-uadd="v">🎬 Добавить видео</button> <span class="mut">до 60 с: включение, подсветка, игра — клиентам нравится</span>`;
-  const rows=(d.specs||[]).map((r,i)=>`<div class="sp"><input data-uk="${i}" value="${esc(r[0])}" placeholder="Что"><input data-uv="${i}" value="${esc(r[1])}" placeholder="${/блок питания/i.test(r[0])?"например 600W":/кулер/i.test(r[0])?"например башня, 4 трубки":/корпус/i.test(r[0])?"например белый, стекло":/зарядк/i.test(r[0])?"например родная 135W":""}"${["Процессор","Видеокарта","Память","Диск","Плата","Экран","Батарея"].includes(r[0])?' class="hw"':""}><button data-urow="${i}" title="Убрать строку">✕</button></div>`).join("");
+  const rows=(d.specs||[]).map((r,i)=>`<div class="sp"><input data-uk="${i}" value="${esc(r[0])}" placeholder="Что"><input data-uv="${i}" value="${esc(r[1])}" placeholder="${/блок питания/i.test(r[0])?"например MSI 500W, новый":/кулер/i.test(r[0])?"например башня, 4 трубки":/корпус/i.test(r[0])?"например белый, стекло":/зарядк/i.test(r[0])?"например родная 135W":""}"${["Процессор","Видеокарта","Память","Диск","Плата","Экран","Батарея"].includes(r[0])?' class="hw"':""}><button data-urow="${i}" title="Убрать строку">✕</button></div>`).join("");
   const cs=[...new Set([...(USV.conds||[]),d.cond||"хорошее"])].map(c=>`<option${c===(d.cond||"хорошее")?" selected":""}>${esc(c)}</option>`).join("");
   const onSite=it.st==="site",can=!it.busy&&it.st!=="sold";
   w.innerHTML=`<div class="uw"><div class="uh"><b>♻️ ${esc(it.l)}</b><span class="mut">${esc(lab)}${it.pc?" · ПК "+esc(it.pc):""}</span><button class="x" onclick="usvClose()">✕</button></div>
@@ -1091,7 +1091,7 @@ function usvRender(){const w=document.getElementById("usv");if(!w||!USV||!USV.it
     <div class="ub"><h4>Характеристики <span class="mut">— зелёные из паспорта, остальное допиши</span></h4>
       <div class="row2"><div><label class="f">Что это</label><select data-uf="kind"><option value="pc"${d.kind!=="nb"?" selected":""}>Компьютер</option><option value="nb"${d.kind==="nb"?" selected":""}>Ноутбук</option></select></div>
       <div><label class="f">Название <span class="mut">(пусто — процессор + видеокарта)</span></label><input data-uf="title" value="${esc(d.title||"")}"></div></div>
-      <label class="f">Железо</label>${rows}<button class="ulk" data-urow="+">➕ Строка</button></div>
+      <label class="f">Железо <span class="mut">(поставил новую деталь — допиши «новый», на сайте будет отметка)</span></label>${rows}<button class="ulk" data-urow="+">➕ Строка</button></div>
     <div class="ub"><h4>Состояние и цена</h4>
       <div class="row2"><div><label class="f">Состояние</label><select data-uf="cond">${cs}</select></div>
       <div><label class="f">Цена наличными, ₸</label><input data-uf="cash" inputmode="numeric" value="${d.cash?fmt(d.cash):""}" placeholder="например 165 000"></div></div>
