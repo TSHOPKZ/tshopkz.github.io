@@ -243,7 +243,7 @@ function checkCard(p){
   ${p.fin?`<div class="eta">Компьютер можно отдавать или выключать — на нём ничего не осталось. Отчёт ушёл и в Telegram.</div>`:""}</div>`}
 // 28.11 (Алмаз: «заказ тут не вышел — винда установилась, написано „без заказа“, привязать можно только на компе»): новый ПК,
 // пока ждёт выбора заказа (~3 мин после Windows), сам в окно не пишет — сервер показывает его по вопросу «какой заказ?» (pc_bind)
-const BSN={svc:"🛠 сервис",trade:"💰 трейд-ин"};
+const BSN={svc:"🛠 сервис",trade:"💰 трейд-ин",used:"♻️ б/у на витрину"};
 function bindCard(p){const ch=p.chosen,hw=[p.cpu,p.gpu,p.ram,p.mb].filter(Boolean).map(esc).join(" · ");
   const badge=ch?`<span class="badge g">выбран ${BSN[ch]||"заказ "+esc(ch)}</span>`:`<span class="badge y">ждёт заказ · ${ago(Math.max(0,SNOW-(p.since||p.t)))}</span>`;
   const body=ch?`<div class="now">✅ ${BSN[ch]?"Выбран "+BSN[ch]:"Привязан к заказу "+esc(ch)} — ПК подхватит в течение минуты, дальше здесь появится ход установки</div>`
@@ -517,7 +517,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   const rb=p.off&&!p.fin&&!wst&&p.ago<3600;   // 26.11 02:45 (Алмаз): ПК сам ушёл в перезагрузку (проверка памяти, обновления) — не «нет связи»
   const acst=(p.acc_chk||{}).st;
   const cls=acst==="fail"&&!wst?"bad":acst==="run"&&!wst&&!p.off?"":wst==="wiped"?"ok":wst==="wipefail"?"bad":wst==="wsent"?(nowS()-wq>WSLATE?"warn":""):rb?(p.ago>45*60?"bad":p.ago>25*60?"warn":"rb"):p.off&&!wst?"off":hasHold(p)?"warn":fail?"bad":p.fin?"ok":warn?"warn":"";
-  const who=p.order?`<a href="#" onclick="goOrder('${esc(p.order)}');return false" style="color:inherit">Заказ ${esc(p.order)}</a>`:p.svc?(p.svc==="trade"?"💰 Трейд-ин / выкуп":`Сервис ${esc(p.svc)}`):"Без заказа";
+  const who=p.order?`<a href="#" onclick="goOrder('${esc(p.order)}');return false" style="color:inherit">Заказ ${esc(p.order)}</a>`:p.used?`♻️ Б/у ${esc(p.used.l)} на витрину`:p.svc?(p.svc==="trade"?"💰 Трейд-ин / выкуп":`Сервис ${esc(p.svc)}`):"Без заказа";
   let b=[];
   if(wst==="wiped")b.push(`<span class="badge g">${p.off?"почищен · отключён":"почищен · можно отдавать"}</span>`);
   else if(wst==="wipestart")b.push(`<span class="badge y">чистится…</span>`);
@@ -717,6 +717,9 @@ function nextList(p,wst){
   const L=[];
   const run=(p.cmds||[]).find(c=>(c.st==="run"||c.st==="new")&&Date.now()/1000-c.t<3600);
   if(run)L.push(["⏳",`Идёт «${CMDN[run.act]||run.act}» — ничего не нажимать, итог появится здесь`]);
+  // 07.12: ♻️ Б/у на витрину — номер уже есть, фото и цену Алмаз шлёт в личный бот
+  if(p.used&&p.used.st==="wait")L.push(["♻️",`Витрина ${esc(p.used.l)}: сфоткай и скинь в личный бот с подписью «бу ${p.used.n} блок питания … состояние … цена» — железо и паспорт теста подтянутся сами`]);
+  if(p.used&&p.used.st==="site")L.push(["♻️",`${esc(p.used.l)} уже на сайте: tshopkz.kz/#u${p.used.n}. Продадут через сайт — снимется сам`]);
   else if(hasHold(p))L.push(["⏸",`Тест на паузе (${esc(holdWhy(p.hold))}). Почини причину — потом «🔁 Допроверить», тест продолжится`,resumeBtn(p)]);
   else if(!p.fin){
     L.push(["⏳","Ничего не делать — ПК всё делает сам"+(p.eta?`, готов примерно к ${esc(p.eta)}`:"")]);
@@ -737,7 +740,7 @@ function nextList(p,wst){
 function nextHTML(p,wst){const L=nextList(p,wst);if(!L.length)return "";
   return `<div class="nx"><b>👉 Что дальше</b>${L.map(x=>`<div>${x[0]} <span>${x[1]}</span>${x[2]||""}</div>`).join("")}</div>`}
 function actsHTML(p){const b=(a,t,c)=>`<button data-act="${a}" data-pc="${esc(p.pc)}"${c?` class="${c}"`:""}>${t}</button>`;
-  return `<div class="acts">${stopBtn(p,hotRows(p).length)}${resumeBtn(p)}${p.order?`<button onclick="goOrder('${esc(p.order)}')" style="border-color:#2f6f45;color:#8fd6a0">📦 Открыть заказ ${esc(p.order)}</button>`:""}${p.order?b("bind","🔁 Сменить заказ")+b("unbind","✂️ Отвязать","dn"):p.svc?"":b("bind","🔗 Привязать к заказу")}${(p.games||[]).length?b("games","🎮 Игры"):""}${b("app","📦 Программа")}${p.office?"":b("gametest","🎯 Игровой тест")}${p.order&&p.fin?b("wipe","🧹 Почистить к выдаче","dn"):b("rush",p.fin?"🧹 Почистить к выдаче":"⚡ Срочно отдать","dn")}${b("reboot","🔄 Перезагрузить","dn")}${b("off","⏻ Выключить","dn")}</div>`}
+  return `<div class="acts">${stopBtn(p,hotRows(p).length)}${resumeBtn(p)}${p.order?`<button onclick="goOrder('${esc(p.order)}')" style="border-color:#2f6f45;color:#8fd6a0">📦 Открыть заказ ${esc(p.order)}</button>`:""}${p.order?b("bind","🔁 Сменить заказ")+b("unbind","✂️ Отвязать","dn"):p.svc?"":b("bind","🔗 Привязать к заказу")}${!p.order&&!p.used&&(!p.svc||p.svc==="trade")?b("tovit","♻️ На витрину б/у"):""}${(p.games||[]).length?b("games","🎮 Игры"):""}${b("app","📦 Программа")}${p.office?"":b("gametest","🎯 Игровой тест")}${p.order&&p.fin?b("wipe","🧹 Почистить к выдаче","dn"):b("rush",p.fin?"🧹 Почистить к выдаче":"⚡ Срочно отдать","dn")}${b("reboot","🔄 Перезагрузить","dn")}${b("off","⏻ Выключить","dn")}</div>`}
 // 30.11 (Алмаз: «видео теста в Телеге смотреть неудобно — открыл, посмотрел, нажал «Отправить клиенту»): ролик в карточке ПК.
 // Плеер — поверх окна (не в карточке: она перерисовывается и сбивала бы видео). Отправка — тот же act benchsend, что в заказе
 function benchPc(p){const L=p.bench||[];if(!L.length||!p.order)return "";const b=L.find(x=>x.pend)||L[L.length-1];
@@ -857,6 +860,7 @@ document.addEventListener("click",e=>{
     if(act==="app"||act==="bind"){const i=document.querySelector("#sbox input:checked");arg=i?i.value:""}
     if(act==="bind"&&arg==="__svc"){send(pc,"svc","");return}
     if(act==="bind"&&arg==="__trade"){send(pc,"svc","trade");return}
+    if(act==="bind"&&arg==="__used"){send(pc,"svc","used");return}
     if((act==="games"||act==="app"||act==="bind")&&!arg){toast("Выбери из списка");return}
     send(pc,act,arg);return}
   const a=e.target.closest("[data-act]");if(!a)return;
@@ -866,6 +870,7 @@ document.addEventListener("click",e=>{
   const foot=t=>`<div class="row"><button class="no" data-x>Отмена</button><button class="go${HOLD?" hold":""}" data-go="${act}" data-pc="${esc(pc)}"><i></i><span style="position:relative">${HOLD?"Зажми и держи: ":""}${t}</span></button></div>`;
   // 02.12: «⏹ Остановить тест» / «🔁 Допроверить» на паузе — с «✅ Да»
   const yes=(t,arg)=>`<div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="${act}" data-pc="${esc(pc)}"${arg?` data-arg="${arg}"`:""}><i></i><span style="position:relative">✅ Да, ${t}</span></button></div>`;
+  if(act==="tovit"){sheet(`<h3>♻️ ${esc(pc)} — на витрину б/у?</h3><div>Для ПК ничего не меняется — тест идёт как трейд-ин. Получишь номер на сайте (Б-…). Потом фото в личный бот с подписью «бу номер блок питания … состояние … цена» — железо и паспорт теста подтянутся сами.</div><div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="svc" data-pc="${esc(pc)}" data-arg="used"><i></i><span style="position:relative">✅ Да, на витрину</span></button></div>`);return}
   if(act==="stoptest"){const hot=a.dataset.arg==="hot";sheet(`<h3>⏹ Остановить тест на ${who}?</h3><div>${hot?"🔥 Перегрев — дальше гонять нельзя. ":""}Стресс-тест прервётся и встанет на паузу, ПК останется включённым и на связи. Почини причину (${hot?"кулер: плёнка, прижим, CPU_FAN, паста":"что нужно"}) — потом «🔁 Допроверить» здесь же, тест продолжится.</div>${yes("остановить",hot?"hot":"")}`);return}
   if(act==="resumetest"&&isXmpHold(p.hold)){sheet(`<h3>▶ Продолжить на этой частоте — ${who}?</h3><div>Память останется ниже паспорта, в паспорте будет замечание. Лучше в BIOS включить EXPO или поднять частоту вручную и перезагрузить — тогда всё пойдёт само. Продолжать так — если у планок нет профиля или плата не тянет.</div>${yes("продолжить так")}`);return}
   if(act==="resumetest"){const h=p.hold||{};sheet(`<h3>🔁 Допроверить ${who}?</h3><div>Тест на паузе: ${esc(holdWhy(h))}${h.at?", этап «"+esc(h.at)+"»":""}. ПК снимет паузу и допроверит. ПК не трогать и не выключать.</div>${yes("допроверить")}`);return}
@@ -873,7 +878,7 @@ document.addEventListener("click",e=>{
   if(act==="bind"){const SN={pay:"ждёт оплаты",parts:"ждёт железо",build:"собрать",win:"Windows",test:"тест",ready:"выдать",shelf:"витрина"};
     const os_=(p.orders||[]).filter(o=>o.id!==p.order);
     // 28.11: заказы сверху (похожий по железу — первым), «Сервис» и «Трейд-ин» — внизу и всегда, даже если заказов в работе нет
-    const svcRows=p.order?"":`<label><input type="radio" name="bo" value="__svc"><span><b>🛠 Сервис / старый ПК</b> · гарантия, ремонт, ПК не из заказа — без игр из заказа</span></label><label><input type="radio" name="bo" value="__trade"><span><b>💰 Трейд-ин / выкуп</b> · без заказа и наряда, тест без игр</span></label>`;
+    const svcRows=p.order?"":`<label><input type="radio" name="bo" value="__svc"><span><b>🛠 Сервис / старый ПК</b> · гарантия, ремонт, ПК не из заказа — без игр из заказа</span></label><label><input type="radio" name="bo" value="__trade"><span><b>💰 Трейд-ин / выкуп</b> · без заказа и наряда, тест без игр</span></label><label><input type="radio" name="bo" value="__used"><span><b>♻️ Б/у на витрину</b> · как трейд-ин + номер на сайте (Б-…): потом фото и цену — в личный бот «бу номер …»</span></label>`;
     sheet(`<h3>${p.order?"🔁 Сменить заказ "+esc(p.order)+" на":"🔗 Привязать "+esc(pc)+" к заказу"}</h3>${os_.length?os_.map((o,i)=>`<label><input type="radio" name="bo" value="${esc(o.id)}"><span><b>${esc(o.id)}</b> · ${esc(o.c||"—")} · ${esc(o.t)} · ${SN[o.st]||o.st}${o.sim>=5?` <span style="color:#6fd68a">✅ похож: ${esc(o.why)}</span>`:""}${o.pc?` <span style="color:#f3c35c">· уже есть другой ПК</span>`:""}</span></label>`).join(""):"<div>Заказов в работе нет</div>"}${svcRows}<div style="color:var(--mut);font-size:13px;margin-top:8px">Игры, этапы и паспорт пойдут в выбранный заказ. Если тест уже закончен — паспорт пересоберётся.</div>${foot(p.order?"Сменить":"Привязать")}`);return}
   if(act==="app"){
     // 25.11 18:08 (Алмаз): только то, что этому ПК нужно — без уже установленного, без того, что поставится само, NVIDIA App — только с картой NVIDIA
@@ -925,7 +930,7 @@ function agList(){const out=[],seen=new Set();
     out.push({k:p.pc,t:"🛠 Сервис",a:p.agent,cw:p.off?0:(p.srv.claude?2:1),q:!!p.srv.busy,hw:[p.cpu,p.gpu].filter(Boolean).join(" · ")})}
   for(const p of PCS){const a=p.agent,t=a&&a.task;if(p.kind==="check"||p.kind==="bind"||!a||seen.has(agKey(p.pc)))continue;
     if(!(agBusy(a)||(t&&t.report&&t.st!=="ok"&&nowS()-(t.t1||0)<1200)))continue;seen.add(agKey(p.pc));
-    out.push({k:p.pc,t:p.order?"Заказ "+p.order:p.svc?(p.svc==="trade"?"💰 Трейд-ин":"Сервис "+p.svc):"Без заказа",a,cw:p.off?0:1,q:!!(p.test||{}).run,hw:[p.cpu,p.gpu].filter(Boolean).join(" · "),prep:1})}
+    out.push({k:p.pc,t:p.order?"Заказ "+p.order:p.used?"♻️ Б/у "+p.used.l:p.svc?(p.svc==="trade"?"💰 Трейд-ин":"Сервис "+p.svc):"Без заказа",a,cw:p.off?0:1,q:!!(p.test||{}).run,hw:[p.cpu,p.gpu].filter(Boolean).join(" · "),prep:1})}
   for(const x of DG){if(!(x.shop&&x.agent)||seen.has(agKey(x.pc))||PCS.some(p=>p.srv&&!p.off&&agKey(p.pc)===agKey(x.pc)))continue;
     seen.add(agKey(x.pc));out.push({k:x.pc,t:"🛠 Окно мастерской",a:x.agent,cw:1,hw:x.hw||""})}
   return out}
