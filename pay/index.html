@@ -13,7 +13,9 @@
 <style>
 /* 07.12.2026: страница оплаты брони б/у (ссылка-пропуск). Бот шлёт за б/у не картинку QR, а ссылку tshopkz.kz/pay/?КОД.
    Пока бронь заказа действует — сумма, таймер, QR и кнопка Kaspi (их отдаёт сервер, на странице их нет); бронь снята —
-   «Бронь снята», оплатить нечем. ?demo / ?demo=queue / ?demo=off / ?demo=sold — посмотреть вид без заказа. */
+   «Бронь снята», оплатить нечем. Наличные и рассрочка — отдельными кнопками; перед Kaspi лист «введите ровно N ₸».
+   Сервер: GET /pay/<код> (web_panel._pay → used_showcase.pay_view), /pay/<код>/qr, /pay/<код>/go.
+   ?demo / ?demo=queue / ?demo=off / ?demo=sold / ?demo=late — посмотреть вид без заказа. */
 :root{--bg:#f3f3f1;--surface:#fff;--ink:#18191c;--muted:#686b72;--line:#e2e2de;--red:#d6202b;--ok:#1d7a46;--ok-bg:#e3f3e9;--wait:#8a5a00;--wait-bg:#fbefd5;--kaspi:#f14635}
 @media (prefers-color-scheme: dark){:root{--bg:#121316;--surface:#1b1d21;--ink:#eeeeec;--muted:#9a9da4;--line:#2b2e33;--ok:#5fd18f;--ok-bg:#16301f;--wait:#f0c060;--wait-bg:#33280f;color-scheme:dark}}
 *{box-sizing:border-box}
@@ -44,6 +46,19 @@ main{max-width:520px;margin:0 auto;padding:18px 16px 40px}
 .qr .wm{background:var(--red);color:#fff;font-size:12.5px;font-weight:700;text-align:center;padding:5px 4px}
 .qrph{aspect-ratio:1;display:grid;place-items:center;color:#18191c;font-size:13px;background:repeating-conic-gradient(#18191c 0 25%,#fff 0 50%) 0 0/22px 22px}
 .qrph span{background:#fff;padding:6px 10px;border-radius:8px;font-weight:700}
+.opt{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.opt .ol{font-weight:800;font-size:15px}.opt .os{color:var(--muted);font-size:13px}
+.opt .oa{font-size:28px;font-weight:800;letter-spacing:-.5px;margin:4px 0 0}
+.opt .btn{margin:10px 0 0;font-size:16px;padding:13px}
+.opt.inst{border-color:#c9c9c4}.opt.inst .btn{background:var(--ink);color:var(--bg)}
+.qrs{text-align:center;font-size:13.5px;margin-top:4px}
+.sh{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sh .in{background:var(--surface);border-radius:18px 18px 0 0;padding:20px 18px 26px;width:100%;max-width:520px}
+.sh .k{font-size:15px;font-weight:700;text-align:center}
+.sh .amt{font-size:40px;font-weight:800;text-align:center;margin:6px 0 2px;letter-spacing:-.5px}
+.sh .how2{text-align:center;font-size:15px}
+.sh .cp{text-align:center;color:var(--ok);font-size:13.5px;min-height:20px;margin-top:4px}
+.sh .x{display:block;margin:6px auto 0;background:none;border:0;color:var(--muted);font-size:15px;padding:8px;cursor:pointer}
 .btn{display:block;text-align:center;background:var(--kaspi);color:#fff;font-weight:800;text-decoration:none;padding:16px;border-radius:14px;font-size:18px;margin:12px 0 4px;border:0;width:100%;cursor:pointer}
 .btn.dark{background:var(--ink);color:var(--bg)}
 .btn.wa{background:#25d366;color:#06240f}
@@ -85,19 +100,23 @@ function render(){const d=D,a=$("app");if(!d){return}
   const wa=`https://wa.me/${WA}?text=${encodeURIComponent(`Здравствуйте! Заказ ${CODE}, б/у ${d.lab||""}`)}`;
   if(d.st==="hold"){const until=d.until*1000,from=(d.from||d.until-7200)*1000,pct=Math.max(0,Math.min(100,(until-Date.now())/(until-from)*100)),late=until-Date.now()<20*60e3;
     a.innerHTML=`<div class="card"><span class="pill w">🔒 Забронирован за вами</span>${head(d)}
-      <div class="sum">${fmt(d.cash)}</div>${d.inst?`<div class="inst">или ${fmt(d.inst)} в рассрочку Kaspi</div>`:""}
       <div class="clock${late?" late":""}" id="ck"><div class="cl">Бронь до ${esc(dayhm(until))}</div>
         <div class="cd" id="lf">${hms(until)}</div><div class="cu"><span>часы</span><span>минуты</span><span>секунды</span></div></div>
-      <div class="bar${late?" late":""}" id="pbb"><i id="pb" style="width:${pct}%"></i></div>
-      <div class="qr">${d.qr?`<img src="${esc(d.qr)}" alt="Kaspi QR">`:`<div class="qrph"><span>QR Kaspi</span></div>`}<div class="wm">${esc(d.lab)} · действует до ${esc(dayhm(until))}</div></div>
-      <div class="how">С компьютера — наведите камеру телефона на QR.<br>С телефона — нажмите кнопку:</div>
-      <a class="btn" href="${esc(d.go||"#")}" ${DEMO?'onclick="alert(\'Это пример — в настоящей ссылке откроется оплата Kaspi\');return false"':""}>Оплатить в Kaspi · ${fmt(d.cash)}</a>
-      <div class="note">Сумму в Kaspi введите сами: ${fmt(d.cash)}${d.inst?` (в рассрочку — ${fmt(d.inst)})`:""}.</div>
+      <div class="bar${late?" late":""}" id="pbb"><i id="pb" style="width:${pct}%"></i></div></div>
+      <div class="card"><div class="ttl" style="margin-top:0">Как будете платить?</div>
+        <div class="opt"><div class="ol">Наличными / Kaspi Gold</div><div class="os">сразу всей суммой</div>
+          <div class="oa">${fmt(d.cash)}</div><button class="btn" data-pay="cash">Оплатить ${fmt(d.cash)}</button></div>
+        ${d.inst?`<div class="opt inst"><div class="ol">В рассрочку Kaspi</div><div class="os">Kaspi Red или Kredit — сумма в рассрочку больше</div>
+          <div class="oa">${fmt(d.inst)}</div><button class="btn" data-pay="inst">Оплатить ${fmt(d.inst)} в рассрочку</button></div>`:""}
+        <div class="note">В Kaspi сумму вводите сами — введите ровно ту, что для вашего способа.</div></div>
+      <div class="card"><div class="how">Оплачиваете с компьютера? Наведите камеру телефона на QR:</div>
+        <div class="qr">${d.qr?`<img src="${esc(d.qr)}" alt="Kaspi QR">`:`<div class="qrph"><span>QR Kaspi</span></div>`}<div class="wm">${esc(d.lab)} · действует до ${esc(dayhm(until))}</div></div>
+        <div class="qrs">Введите в Kaspi: <b>${fmt(d.cash)}</b> — Kaspi Gold${d.inst?`<br>или <b>${fmt(d.inst)}</b> — в рассрочку`:""}</div></div>
       <a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(`Оплатил заказ ${CODE} (б/у ${d.lab}), отправляю чек`)}">Оплатил — отправить чек в WhatsApp</a>
       <div class="note">После оплаты Kaspi покажет чек — перешлите его нам в WhatsApp (или скриншот). Проверим и подтвердим за минуту. Время оплаты считаем по чеку: оплатили до конца брони — успели, даже если чек пришлёте чуть позже.</div>
-      <div class="note">Компьютер в одном экземпляре. Не оплатите до ${esc(dayhm(until))} — бронь снимется, заказ ${esc(CODE)} станет недействительным, и он вернётся в продажу.</div></div>
-      <a class="btn" href="${wa}" style="background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:16px">Вопрос — написать в WhatsApp</a>`;
-    clearInterval(TICK);TICK=setInterval(()=>{if(Date.now()>=until){clearInterval(TICK);if(DEMO){D={...D,st:"expired"};render()}else load();return}
+      <div class="note">Компьютер в одном экземпляре. Не оплатите до ${esc(dayhm(until))} — бронь снимется, заказ ${esc(CODE)} станет недействительным, и он вернётся в продажу.</div>
+      <a class="btn" href="${wa}" style="background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:16px;margin-top:14px">Вопрос — написать в WhatsApp</a>`;
+    clearInterval(TICK);TICK=setInterval(()=>{if(Date.now()>=until){clearInterval(TICK);closeSheet();if(DEMO){D={...D,st:"expired"};render()}else load();return}
       const e=$("lf");if(e)e.innerHTML=hms(until);const b=$("pb");if(b)b.style.width=Math.max(0,(until-Date.now())/(until-from)*100)+"%";
       const lt=until-Date.now()<20*60e3;["ck","pbb"].forEach(i=>{const x=$(i);if(x)x.classList.toggle("late",lt)})},1000);return}
   if(d.st==="queue"){a.innerHTML=`<div class="card"><span class="pill w">⏳ Вы в очереди</span>${head(d)}
@@ -110,6 +129,23 @@ function render(){const d=D,a=$("app");if(!d){return}
     <div class="sub" style="margin-top:6px">${sold?`Б/у ${esc(d.lab)} купил другой покупатель — заказ ${esc(CODE)} недействителен.`:`Оплата не пришла до ${esc(dayhm((d.until||0)*1000))} — заказ ${esc(CODE)} недействителен. Оплатить по этой ссылке уже нельзя.`}</div></div>
     ${sold?"":`<a class="btn dark" href="https://tshopkz.kz/#u${+d.uid||""}">Посмотреть, свободен ли он</a>`}
     <a class="btn dark" href="https://tshopkz.kz/bu" style="background:var(--surface);color:var(--ink);border:1px solid var(--line)">Другие б/у с проверкой</a>`}
+
+// 07.12 (Алмаз: «чтобы не подумал, что это цена в рассрочку — в Kaspi они просто сумму пишут»): перед переходом в Kaspi —
+// лист «введите ровно N ₸», сумма уже скопирована.
+function closeSheet(){const x=$("sh");if(x)x.remove()}
+function paySheet(m){const d=D;if(!d||d.st!=="hold")return;const inst=m==="inst",n=inst?d.inst:d.cash;
+  closeSheet();const w=document.createElement("div");w.className="sh";w.id="sh";
+  w.innerHTML=`<div class="in"><div class="k">В Kaspi введите ровно</div><div class="amt">${fmt(n)}</div>
+    <div class="how2">${inst?"и выберите <b>рассрочку</b> — Kaspi Red или Kredit":"и оплатите <b>Kaspi Gold</b>"}</div>
+    <div class="cp" id="cp"></div>
+    <div class="note center">${inst?`Наличными было бы ${fmt(d.cash)} — эту сумму в рассрочку не вводите.`:d.inst?`${fmt(d.inst)} — это цена в рассрочку, для Gold её не вводите.`:""}</div>
+    <a class="btn" id="go" href="${esc((d.go||"#")+(d.go?"?m="+m:""))}">Перейти в Kaspi</a>
+    <button class="x" id="shx">Назад</button></div>`;
+  document.body.appendChild(w);
+  try{navigator.clipboard.writeText(String(n)).then(()=>{const c=$("cp");if(c)c.textContent="Сумма скопирована — вставьте её в поле суммы"},()=>{})}catch(e){}
+  w.addEventListener("click",e=>{if(e.target===w||e.target.id==="shx")closeSheet()});
+  if(DEMO)$("go").onclick=()=>{alert("Это пример — в настоящей ссылке откроется оплата Kaspi");return false}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pay]");if(b)paySheet(b.dataset.pay)});
 
 async function load(){
   if(DEMO){const now=Math.floor(Date.now()/1000),base={uid:1,lab:"Б-01",kind:"pc",title:"i5-10500FE + GTX 1650 SUPER · 16 ГБ · SSD 1 ТБ",cash:120000,inst:142000,photo:"../img/used/1_1.jpg"};
