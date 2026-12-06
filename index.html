@@ -2928,7 +2928,7 @@ function uGallery(u){const g=u.photos||[];if(g.length<2)return uPhoto(u,true);
 function uDet(u){const t=String(u.title||"").toLowerCase();
   return esc((u.specs||[]).filter(s=>!/^(Процессор|Видеокарта)$/.test(s[0])||!t.includes(String(s[1]).toLowerCase().split(" ")[0])).map(s=>s[1]).slice(0,3).join(" · "))}
 function uTile(u){const det=uDet(u);
-  return `<a class="v-tile" href="#u${u.id}"><div class="v-timg"><span class="v-tnum">${uLab(u)}</span>${uPhoto(u)}</div><div class="v-tt"><span class="u-badge">Б/у · проверено</span>${u.test?`<span class="u-pbadge">Паспорт теста</span>`:""}<div class="v-tn">${esc(u.title)}</div>${det?`<div class="v-td">${det}</div>`:""}<div class="u-cond">Состояние: ${esc(u.cond||"хорошее")}</div><div class="v-tp">${fmt(u.cash)}</div><div class="v-tm">Гарантия ${uW(u.warranty)}</div></div></a>`}
+  return `<a class="v-tile" href="#u${u.id}"><div class="v-timg"><span class="v-tnum">${uLab(u)}</span>${uPhoto(u)}</div><div class="v-tt"><span class="u-badge">Б/у · проверено</span>${u.test?`<span class="u-pbadge">Паспорт теста</span>`:""}${u.video?`<span class="u-pbadge">Видео</span>`:""}<div class="v-tn">${esc(u.title)}</div>${det?`<div class="v-td">${det}</div>`:""}<div class="u-cond">Состояние: ${esc(u.cond||"хорошее")}</div><div class="v-tp">${fmt(u.cash)}</div><div class="v-tm">Гарантия ${uW(u.warranty)}</div></div></a>`}
 const UPR=[["all","Любая цена",()=>true],["lo","до 50 тыс.",v=>v<50000],["mid","50–150 тыс.",v=>v>=50000&&v<=150000],["hi","от 150 тыс.",v=>v>150000]];
 function renderUsed(){
   const box=document.getElementById("utiles");if(!box)return;
@@ -2961,6 +2961,7 @@ function uCardHTML(u){const w=u.warranty||30,nb=u.kind==="nb",fr=new Set(u.fresh
       ${u.inst?`<div class="v-pr k"><span>Рассрочка Kaspi ${KTERM}</span><b>${fmt(u.inst)}</b></div><div class="v-mo"><b>${fmt(moOf(u.inst))}</b> в месяц · ${KMO} мес</div>`:""}
       ${u.new_price>u.cash?`<div class="v-upd">Новый такой ≈ ${fmt(u.new_price)}</div>`:""}
       <div class="v-upd">В одном экземпляре — после продажи пропадёт с сайта</div></div>
+    ${u.video?`<div class="v-box"><h3>Видео этого компьютера</h3><video src="${esc(uImg(u.video))}" controls playsinline preload="metadata"${(u.photos||[])[0]?` poster="${esc(uImg(u.photos[0]))}"`:""} style="width:100%;max-height:70vh;border-radius:12px;background:#000;display:block" data-uvid></video></div>`:""}
     ${rows?`<div class="v-box"><h3>Характеристики</h3>${rows}</div>`:""}
     <div class="v-box"><h3>Состояние: ${esc(u.cond||"хорошее")}</h3>${u.note?`<p class="u-note">${esc(u.note)}</p>`:""}${u.test?"":`<h3 style="margin-top:12px">Что проверено</h3>${chk}`}</div>
     ${uPass(u.test)}
@@ -2980,6 +2981,7 @@ function openUsed(u){if(TIP_NOW)TIP_NOW.hide();CUR=null;CURU=u;HOME.hidden=true;
   document.getElementById("vb_sum").textContent=fmt(u.cash);document.getElementById("vb_sub").textContent=`Б/у · гарантия ${uW(u.warranty)}`;
   VBAR.hidden=false;document.body.classList.add("hasvbar");window.scrollTo(0,0);
   const pd=VIEW.querySelector("[data-upass]");if(pd)pd.addEventListener("toggle",()=>{if(pd.open)ev("bu-pasport","Б/у: открыли все проверки")});
+  const uv=VIEW.querySelector("[data-uvid]");if(uv)uv.addEventListener("play",()=>ev("bu-video","Б/у: смотрели видео"),{once:true});
   document.title=`TSHOP — Б/у ${uKind(u)} ${uLab(u)}`;ev("bu-otkryli-"+u.id,"Б/у: открыли "+uLab(u))}
 function orderUsed(u){const fr=new Set(u.fresh||[]);
   orderSheet(null,{title:`Б/у ${uKind(u)} ${uLab(u)} · ${u.title}`,used:true,warranty:u.warranty||30,changes:[],cash:u.cash,inst:u.inst||u.cash,
