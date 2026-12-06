@@ -548,6 +548,30 @@ button,a,[data-chat],.mg{touch-action:manipulation}
 .cdown .cdn[hidden]{display:none}
 /* цифра новых у чата в списке */
 .chats .dot{min-width:21px;width:auto;height:21px;padding:0 6px;border-radius:11px;color:#111b21;font-size:12px;font-weight:700;line-height:21px;text-align:center}
+
+/* 06.12: всплывающее меню сообщения как в WhatsApp — реакции сверху, сообщение на месте, меню снизу */
+.mm-bg.wap{display:block;background:rgba(11,20,26,.55)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .15s}
+.mm-bg.wap.show{opacity:1}
+.wap-re{position:fixed;display:flex;gap:2px;background:#233138;border-radius:30px;padding:6px 8px;box-shadow:0 6px 24px rgba(0,0,0,.45);transform:scale(.85);transition:transform .18s}
+.wap.show .wap-re{transform:none}
+.wap-re button{border:0;background:none;font-size:28px;line-height:1;width:42px;height:42px;border-radius:50%;padding:0}
+.wap-re button.on{background:#3b4a54}
+.wap-re button:active{transform:scale(1.25)}
+.wap-msg{position:fixed;overflow:hidden;border-radius:8px;pointer-events:none}
+.wap-msg.cut:after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(transparent,rgba(11,20,26,.9))}
+.wap-msg .mg{box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.wap-msg .mg:before{display:none}
+.wap-mn{position:fixed;min-width:230px;background:#233138;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.5);transform:translateY(-6px);transition:transform .18s}
+.wap.show .wap-mn{transform:none}
+.wap-mn button{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;color:#e9edef;font-size:16px;padding:12px 16px;text-align:left}
+.wap-mn button+button{border-top:1px solid rgba(255,255,255,.06)}
+.wap-mn button:active{background:#2a3942}
+.wap-mn svg{width:22px;height:22px;flex:none;color:#aebac1}
+/* реакция под пузырём */
+.chats .mg.hre{margin-bottom:17px}
+.chats .mg .re{position:absolute;bottom:-18px;left:10px;background:#202c33;border:2px solid #0b141a;border-radius:12px;padding:0 5px;font-size:14px;line-height:20px;white-space:nowrap}
+.chats .mg:not(.in) .re{left:auto;right:10px}
+.chats .mg .re i{font-style:normal;font-size:11px;color:#aebac1;margin-left:2px}
 </style>
 </head>
 <body>
@@ -1524,7 +1548,8 @@ function drawChat(id,keep,j){
         return sep+`<div class="mg note"><details class="nlong"><summary>🔒 ${noteHTML(cut)}${cut.length<x.length?"…":""}</summary>${noteHTML(x)}</details><div class="tm">${new Date(m.t*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</div></div>`}
       if(m.w==="note")return sep+`<div class="mg note">🔒 ${noteHTML(m.x||"")}<div class="tm">${new Date(m.t*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</div></div>`;
       const img=m.img?(m.img.startsWith("http")?m.img:API+"/api/chatmedia/"+m.img+"?d="+encodeURIComponent(DEV)):"";
-      return sep+`<div class="mg ${m.w}" data-t="${m.t}"${m.w==="in"&&m.mid?` data-mid="${esc(m.mid)}"`:""} data-x="${esc((m.x||(m.img?"📷 фото":m.aud?"🎤 голосовое":m.doc?"📎 "+(m.dn||"файл"):"")).slice(0,140))}">${m.rqt?rqtHTML(m.rqt,j.msgs):m.rq?rqHTML(m.rq,j.msgs):""}${m.w==="bot"?'<div class="w">🤖 Бот</div>':m.w==="me"?'<div class="w">Вы</div>':""}${img?`<img src="${esc(img)}" loading="lazy" alt="">`:""}${aud?vpHTML(aud):""}${m.doc?(/\.(mp4|m4v|webm)$/i.test(m.doc)?`<video controls playsinline preload="metadata" src="${esc(API+"/api/chatmedia/"+m.doc+"?d="+encodeURIComponent(DEV))}"></video>`:`<a class="cdoc" href="${esc(API+"/api/chatmedia/"+m.doc+"?d="+encodeURIComponent(DEV))}" target="_blank" rel="noopener">📎 Открыть ${esc(m.dn||"файл")}</a>`):""}${aud&&m.x?`<div class="vtx">${esc(String(m.x).replace(/^\s*🎤\s*голосовое:?\s*/i,""))}</div>`:esc(m.cap!=null?m.cap:m.rqt?String(m.x||"").replace(/^↩ «[^\n]*»\n?/,""):(m.x||""))}<div class="tm${m.st?" st-"+m.st:""}">${new Date(m.t*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</div></div>`}).join("")+pend.map(pendHTML).join("");
+      const re=m.re||{},reH=re.in||re.me?`<span class="re${re.me?" mine":""}">${esc(re.in||"")}${esc(re.me&&re.me!==re.in?re.me:"")}${re.in&&re.me&&re.in===re.me?"²":""}</span>`:"";
+      return sep+`<div class="mg ${m.w}${reH?" hre":""}" data-t="${m.t}"${re.me?` data-re="${esc(re.me)}"`:""}${re.in?` data-rin="${esc(re.in)}"`:""}${m.w==="in"&&m.mid?` data-mid="${esc(m.mid)}"`:""} data-x="${esc((m.x||(m.img?"📷 фото":m.aud?"🎤 голосовое":m.doc?"📎 "+(m.dn||"файл"):"")).slice(0,140))}">${m.rqt?rqtHTML(m.rqt,j.msgs):m.rq?rqHTML(m.rq,j.msgs):""}${m.w==="bot"?'<div class="w">🤖 Бот</div>':m.w==="me"?'<div class="w">Вы</div>':""}${img?`<img src="${esc(img)}" loading="lazy" alt="">`:""}${aud?vpHTML(aud):""}${m.doc?(/\.(mp4|m4v|webm)$/i.test(m.doc)?`<video controls playsinline preload="metadata" src="${esc(API+"/api/chatmedia/"+m.doc+"?d="+encodeURIComponent(DEV))}"></video>`:`<a class="cdoc" href="${esc(API+"/api/chatmedia/"+m.doc+"?d="+encodeURIComponent(DEV))}" target="_blank" rel="noopener">📎 Открыть ${esc(m.dn||"файл")}</a>`):""}${aud&&m.x?`<div class="vtx">${esc(String(m.x).replace(/^\s*🎤\s*голосовое:?\s*/i,""))}</div>`:esc(m.cap!=null?m.cap:m.rqt?String(m.x||"").replace(/^↩ «[^\n]*»\n?/,""):(m.x||""))}<div class="tm${m.st?" st-"+m.st:""}">${new Date(m.t*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</div>${reH}</div>`}).join("")+pend.map(pendHTML).join("");
     const shell=JSON.stringify([id,c.human,!!c.typing,(c.orders||[]).map(o=>o.id+o.stageName),c.dossier,c.card,c.note,AISUM[id]||"",SUG&&SUG.chat===id?1:0]);
     if(keep&&CHAT===id&&SHELL_SIG===shell&&$("#cmsgs")){     // обновляем только ленту — поле ввода и клавиатура не трогаются
       patchMsgs(msgs);return}
@@ -1647,8 +1672,41 @@ function closeMenus(){document.querySelectorAll(".mm-bg").forEach(x=>x.remove())
 function sheet(html){closeMenus();const w=document.createElement("div");w.className="mm-bg";w.innerHTML=`<div class="mm">${html}</div>`;document.body.appendChild(w)}
 function startReply(mg){if(!mg||!mg.dataset.t)return;REPLY={chat:CHAT,mid:mg.dataset.mid||"",t:mg.dataset.t,x:(mg.dataset.x||"").replace(/\*\*|__|^[•\-\s]+/g,"")};$("#crpt").textContent=REPLY.x;$("#crp").hidden=false;const t=$("#ctext");t&&t.focus()}
 let MM=null;
-function msgMenu(mg){MM=mg;const txt=(mg.querySelector(".tx")||mg).innerText||"";
-  sheet(`${mg.dataset.t?'<button data-mm="reply">↩️ Ответить</button>':""}<button data-mm="copy">📋 Копировать</button>${mg.dataset.t&&(mg.dataset.x||"").trim()&&!/^(📷|🎤|📎)/.test(mg.dataset.x)?'<button data-mm="fwd">↪️ Переслать другому клиенту</button>':""}${mg.querySelector("img")?'<button data-mm="img">🖼 Открыть фото</button>':""}<button data-mm="x" class="mm-x">Отмена</button>`)}
+// 06.12 (Алмаз, скрин WhatsApp: «когда на сообщение нажимаешь — такое окошко, это очень удобно»): долгое нажатие —
+// всё вокруг затемняется, сообщение остаётся на месте, сверху реакции, под ним меню. Реакция уходит клиенту в WhatsApp.
+const REACTS=["👍","❤️","😂","😮","😢","🙏","🔥"];
+const MI={reply:'<path d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z"/>',fwd:'<path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/>',
+  copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/>',
+  sug:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+  instr:'<rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 15h6"/>'};
+const mi=(k,label,cls)=>`<button data-mm="${k}"${cls?` class="${cls}"`:""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${MI[k]}</svg>${label}</button>`;
+function msgMenu(mg){closeMenus();MM=mg;
+  const isWA=String(CHAT||"").length>=19&&String(CHAT).startsWith("9"),own=!mg.classList.contains("in"),txt=(mg.dataset.x||"").trim();
+  const items=(mg.dataset.t?mi("reply","Ответить"):"")+(mg.dataset.t&&txt&&!/^(📷|🎤|📎)/.test(txt)?mi("fwd","Переслать"):"")+mi("copy","Копировать")
+    +(mg.querySelector("img")?mi("img","Открыть фото"):"")+(!own&&mg.dataset.t?mi("sug","Как ответить — суфлёр"):"")+(mg.dataset.t?mi("instr","Указание боту по этому"):"");
+  const cur=mg.dataset.re||"",canRe=isWA&&!!mg.dataset.t;
+  const w=document.createElement("div");w.className="mm-bg wap chats";
+  w.innerHTML=(canRe?`<div class="wap-re">${REACTS.map(e=>`<button data-react="${e}"${e===cur?' class="on"':""}>${e}</button>`).join("")}</div>`:"")
+    +`<div class="wap-msg"></div><div class="wap-mn">${items}</div>`;
+  document.body.appendChild(w);
+  const r=mg.getBoundingClientRect(),vh=window.innerHeight,vw=window.innerWidth,re=w.querySelector(".wap-re"),box=w.querySelector(".wap-msg"),mn=w.querySelector(".wap-mn");
+  const cl=mg.cloneNode(true);cl.classList.remove("flash");cl.style.transform="";cl.style.margin="0";cl.style.maxWidth="none";cl.style.width=r.width+"px";box.appendChild(cl);
+  const top0=30;
+  const reH=re?58:0,mnH=mn.offsetHeight,mh=Math.min(r.height,vh*0.42);box.style.maxHeight=mh+"px";
+  let y=r.top-reH;const need=reH+mh+8+mnH;if(y+need>vh-14)y=vh-14-need;if(y<top0+30)y=top0+30;
+  const side=own?"right":"left",x=own?Math.max(8,vw-r.right):Math.max(8,r.left);
+  if(re){re.style.top=y+"px";re.style[side]=Math.max(8,x-4)+"px"}
+  box.style.top=(y+reH)+"px";box.style[side]=x+"px";box.style.width=r.width+"px";if(mh<r.height)box.classList.add("cut");
+  mn.style.top=(y+reH+mh+8)+"px";mn.style[side]=x+"px";
+  requestAnimationFrame(()=>w.classList.add("show"))}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-react]");if(!b||!MM||!CHAT)return;e.stopPropagation();
+  const mg=MM,em=b.dataset.react,next=mg.dataset.re===em?"":em;closeMenus();
+  const old=mg.dataset.re||"";mg.dataset.re=next;reMark(mg,next);navigator.vibrate&&navigator.vibrate(10);
+  if(!await chatPost({chat:CHAT,act:"react",t:+mg.dataset.t,mid:mg.dataset.mid||"",emoji:next})){mg.dataset.re=old;reMark(mg,old)}},true);
+function reMark(mg,em){const rin=mg.dataset.rin||"",txt=rin+(em&&em!==rin?em:"")+(em&&em===rin?"²":"");let r=mg.querySelector(".re");   // реакция сразу на пузыре, не дожидаясь сервера
+  if(!txt){if(r)r.remove();mg.classList.remove("hre");return}if(!r){r=document.createElement("span");r.className="re";mg.appendChild(r)}
+  r.textContent=txt;r.classList.toggle("mine",!!em);mg.classList.add("hre")}
 function preSendNow(text){const t=$("#ctext");if(!t)return;t.value=text;t.oninput&&t.oninput();
   const b=document.querySelector('[data-ch="send"]');if(!b)return;const ev=new MouseEvent("click",{bubbles:true});ev.__nogate=true;b.dispatchEvent(ev)}
 function msgMenuDo(a){
@@ -1664,6 +1722,8 @@ function msgMenuDo(a){
   else if(a==="copy"){const c=mg.cloneNode(true);c.querySelectorAll(".w,.tm,.rq").forEach(x=>x.remove());navigator.clipboard.writeText(c.innerText.trim()).then(()=>toast("📋 Скопировано"),()=>{})}
   else if(a==="img"){const i=mg.querySelector("img");i&&viewImg(i.src)}
   else if(a==="fwd"){FWD=(mg.dataset.x||"").trim();fwdSheet("")}
+  else if(a==="sug"){startReply(mg);const b=document.querySelector('[data-ch="sug"]');b&&b.click()}
+  else if(a==="instr"){startReply(mg);const t=$("#ctext");if(t){t.value="! ";t.oninput&&t.oninput();t.focus()}toast("Напиши после «!», что ответить — бот оформит сам")}
   else if(a&&a.startsWith("fwd:")){}}
 // переслать текст сообщения другому клиенту (23.11, как в WhatsApp): выбрать чат — сообщение уходит от тебя
 let FWD="";
@@ -1737,7 +1797,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-cam]
     CAM.tm=setInterval(()=>{const sec=Math.floor((Date.now()-t0)/1000);tl.textContent=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");if(sec>=120&&CAM.rec)CAM.rec.stop()},250)}});
 // свайп вправо по сообщению клиента — ответить; долгое нажатие — меню (как в WhatsApp)
 (()=>{let s=null,lp=null;
-  document.addEventListener("touchstart",e=>{const mg=e.target.closest(".chats .mg");if(!mg||mg.classList.contains("note"))return;
+  document.addEventListener("touchstart",e=>{if(e.target.closest(".wap"))return;const mg=e.target.closest(".chats .mg");if(!mg||mg.classList.contains("note"))return;
     const p=e.touches[0];s={mg,x:p.clientX,y:p.clientY,dx:0};clearTimeout(lp);lp=setTimeout(()=>{if(s&&Math.abs(s.dx)<8){navigator.vibrate&&navigator.vibrate(15);msgMenu(mg);s=null}},480)},{passive:true});
   document.addEventListener("touchmove",e=>{if(!s)return;const p=e.touches[0],dx=p.clientX-s.x,dy=p.clientY-s.y;
     if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(dx)){clearTimeout(lp);s.mg.style.transform="";s=null;return}
@@ -1755,7 +1815,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-cam]
     setTimeout(()=>mg.style.transition="",160);if(dx>50)startReply(mg)});
   // компьютер: двойной клик — ответить, правая кнопка — меню
   document.addEventListener("dblclick",e=>{const mg=e.target.closest(".chats .mg[data-t]");if(mg){window.getSelection&&window.getSelection().removeAllRanges();startReply(mg)}});
-  document.addEventListener("contextmenu",e=>{const mg=e.target.closest(".chats .mg");if(mg&&!mg.classList.contains("note")){e.preventDefault();msgMenu(mg)}});
+  document.addEventListener("contextmenu",e=>{if(e.target.closest(".wap"))return;const mg=e.target.closest(".chats .mg");if(mg&&!mg.classList.contains("note")){e.preventDefault();msgMenu(mg)}});
 })();
 // кнопка «вниз», если пролистал вверх
 document.addEventListener("scroll",e=>{const b=e.target;if(!b||b.id!=="cmsgs")return;cdownSet(b);
@@ -2057,7 +2117,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="32c968dd59";
+const APPV="86892ebe93";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
