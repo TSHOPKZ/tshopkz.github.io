@@ -572,6 +572,10 @@ button,a,[data-chat],.mg{touch-action:manipulation}
 .chats .mg .re{position:absolute;bottom:-18px;left:10px;background:#202c33;border:2px solid #0b141a;border-radius:12px;padding:0 5px;font-size:14px;line-height:20px;white-space:nowrap}
 .chats .mg:not(.in) .re{left:auto;right:10px}
 .chats .mg .re i{font-style:normal;font-size:11px;color:#aebac1;margin-left:2px}
+
+/* «↩ Отменить» под только что отправленным сообщением (06.12) */
+.pundo{display:inline-flex;align-items:center;gap:6px;margin-top:6px;border:0;border-radius:14px;background:rgba(0,0,0,.28);color:#fff;font-size:13.5px;font-weight:600;padding:5px 12px}
+.pundo b{display:inline-block;min-width:14px;text-align:center;color:#ffd279}
 </style>
 </head>
 <body>
@@ -1464,10 +1468,11 @@ function renderChats(){
 }
 // отправленное, но ещё не записанное сервером — показываем сразу, как WhatsApp (🕓 → ✓)
 function pendMatch(p,msgs){return msgs.some(m=>m.w==="me"&&m.t>=p.t-20&&(p.kind==="text"?(m.x||"").trim()===p.x:(p.kind==="voice"?!!m.aud:(!!m.img||/^📎/.test(m.x||"")))))}
-function pendHTML(p){return `<div class="mg me pend" data-pend="${p.id}">${p.kind==="text"?esc(p.x):`<i>${esc(p.x)}</i>`}${p.st==="chk"?'<div class="pchk">🧠 проверяю…</div>':""}<div class="tm st-${p.st==="failed"?"failed":p.st==="sent"?"x":"wait"}">${new Date(p.t*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</div></div>`}
+function pendHTML(p){return `<div class="mg me pend" data-pend="${p.id}">${p.kind==="text"?esc(p.x):`<i>${esc(p.x)}</i>`}${p.st==="chk"?'<div class="pchk">🧠 проверяю…</div>':""}${p.undo&&p.undo>Date.now()?`<button class="pundo" data-undo="${p.id}">↩ Отменить <b>${Math.ceil((p.undo-Date.now())/1000)}</b></button>`:""}<div class="tm st-${p.st==="failed"?"failed":p.st==="sent"?"x":"wait"}">${new Date(p.t*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</div></div>`}
 function pendAdd(kind,x){const p={id:Date.now()+""+Math.random().toString(36).slice(2,6),chat:CHAT,t:Date.now()/1000,kind,x,st:"wait"};PEND.push(p);
   const b=$("#cmsgs");if(b){const e=b.querySelector(".empty");if(e)e.remove();b.insertAdjacentHTML("beforeend",pendHTML(p));b.scrollTop=b.scrollHeight}return p}
-function pendSet(p,st){p.st=st;const el=document.querySelector(`[data-pend="${p.id}"]`);if(el)el.outerHTML=pendHTML(p)}
+function pendSet(p,st){p.st=st;const el=document.querySelector(`[data-pend="${p.id}"]`),b=$("#cmsgs"),near=b&&b.scrollHeight-b.scrollTop-b.clientHeight<160;
+  if(el)el.outerHTML=pendHTML(p);if(near)b.scrollTop=b.scrollHeight}   // пузырь вырос (кнопка «Отменить») — лента остаётся внизу
 async function openChat(id,keep){
   if(!keep&&!(history.state&&history.state.v==="chat")){if(!(history.state&&history.state.v==="chats"))navPush("chats");navPush("chat")}
   CHAT_OPEN=true;$("#chats").classList.add("open");document.body.classList.add("chatson");
@@ -1820,7 +1825,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-cam]
 // кнопка «вниз», если пролистал вверх
 document.addEventListener("scroll",e=>{const b=e.target;if(!b||b.id!=="cmsgs")return;cdownSet(b);
   const a=anchorGet(b),cd=$("#cdate");if(!cd||!a)return;const t=a.t||(a.el.nextElementSibling&&a.el.nextElementSibling.dataset.t);
-  if(!t||b.scrollTop<40||Date.now()-USR_T>1500){cd.hidden=true;return}   // только когда листает сам, не при открытииcd.textContent=dayLbl(+t);cd.style.top=(b.offsetTop+8)+"px";cd.hidden=false;
+  if(!t||b.scrollTop<40||Date.now()-USR_T>1500){cd.hidden=true;return}   /* только когда листает сам, не при открытии */cd.textContent=dayLbl(+t);cd.style.top=(b.offsetTop+8)+"px";cd.hidden=false;
   clearTimeout(CDATE_T);CDATE_T=setTimeout(()=>{cd.hidden=true},1300)},true);   // дата сверху при прокрутке, как в WhatsApp
 // после отправки — новое пустое поле на месте старого: подсказки клавиатуры iPhone не возвращают текст,
 // клавиатура не прячется и курсор не мигает (раньше: снять фокус → очистить → вернуть фокус)
@@ -2032,15 +2037,20 @@ document.addEventListener("click",async e=>{
     // всё хорошо — уходит само, есть замечание — НЕ уходит: лист «чем плохо / лучше так», текст возвращается в поле (решение Алмаза 23.11)
     const rp=REPLY&&REPLY.chat===CHAT?{reply_mid:REPLY.mid,reply_t:REPLY.t,reply_text:REPLY.x}:{};
     freshInput();REPLY=null;$("#crp").hidden=true;
-    const gate=!e.__nogate&&preNeed(text),p=pendAdd("text",text);
-    if(gate){pendSet(p,"chk");const k=CHAT+"|"+text,ch=CHAT;
-      const g=PRE_RES[k]||await Promise.race([preRun(CHAT,text),new Promise(r=>setTimeout(()=>r({bad:false,slow:1}),12000))]);
-      if(g&&g.bad&&g.text){PEND=PEND.filter(x=>x!==p);const el=document.querySelector(`[data-pend="${p.id}"]`);if(el)el.remove();
-        if(CHAT===ch){const n=$("#ctext");if(n&&!n.value){n.value=text;n.oninput&&n.oninput()}preSheet(g,text)}return}
-      pendSet(p,"wait")}
-    LAST_SENT={chat:CHAT,text,t:Date.now()};
-    const ok=await chatPost({chat:CHAT,act:"send",text,...rp});
-    if(ok){pendSet(p,"sent");setTimeout(()=>openChat(CHAT,true),1000)}
+    // 06.12 (Алмаз: «вдруг не то написал — удалить»; WhatsApp не даёт боту удалять отправленное): 5 секунд на «↩ Отменить»,
+    // идут одновременно с проверкой суфлёра; отменил — сообщение не ушло, текст и цитата вернулись в поле
+    const gate=!e.__nogate&&preNeed(text),p=pendAdd("text",text),ch0=CHAT;p.undo=Date.now()+UNDO_MS;p.rp=rp;pendSet(p,gate?"chk":"wait");
+    LAST_SENT={chat:CHAT,text,t:Date.now()};SENDING=false;
+    const undoWait=new Promise(r=>{p.wake=r;setTimeout(r,UNDO_MS)});
+    if(gate){const k=ch0+"|"+text;
+      const g=PRE_RES[k]||await Promise.race([preRun(ch0,text),new Promise(r=>setTimeout(()=>r({bad:false,slow:1}),12000))]);
+      if(p.cancel)return;
+      if(g&&g.bad&&g.text){p.undo=0;LAST_SENT={chat:null,text:"",t:0};PEND=PEND.filter(x=>x!==p);const el=document.querySelector(`[data-pend="${p.id}"]`);if(el)el.remove();
+        if(CHAT===ch0){const n=$("#ctext");if(n&&!n.value){n.value=text;n.oninput&&n.oninput()}preSheet(g,text)}return}}
+    await undoWait;if(p.cancel)return;
+    p.undo=0;pendSet(p,"wait");
+    const ok=await chatPost({chat:ch0,act:"send",text,...rp});
+    if(ok){pendSet(p,"sent");setTimeout(()=>{if(CHAT===ch0)openChat(CHAT,true)},1000)}
     else{LAST_SENT={chat:null,text:"",t:0};pendSet(p,"failed");const n=$("#ctext");if(n&&!n.value){n.value=text;n.oninput&&n.oninput()}}return
     }finally{SENDING=false}}
   if(a==="rpx"){REPLY=null;$("#crp").hidden=true;return}
@@ -2099,7 +2109,16 @@ document.addEventListener("click",e=>{
   const x=e.target.closest('[data-x="need"],[data-x="done"]');if(x&&!x.closest(".mg")){e.stopPropagation();(x.dataset.x==="need"?$("#needBtn"):$("#doneBtn")).click()}
 },true);
 // «➤» — по касанию, без задержки и без того, чтобы клавиатура пряталась
-let SEND_TAP=0,SENDING=false,LAST_SENT={chat:null,text:"",t:0};
+let SEND_TAP=0,SENDING=false,LAST_SENT={chat:null,text:"",t:0};const UNDO_MS=5000;
+// «↩ Отменить» — сообщение не уходит, текст и цитата возвращаются в поле
+document.addEventListener("click",e=>{const b=e.target.closest("[data-undo]");if(!b)return;e.stopPropagation();e.preventDefault();
+  const p=PEND.find(x=>x.id===b.dataset.undo);if(!p||!p.undo||p.cancel)return;p.cancel=true;p.undo=0;p.wake&&p.wake();
+  PEND=PEND.filter(x=>x!==p);const el=document.querySelector(`[data-pend="${p.id}"]`);if(el)el.remove();LAST_SENT={chat:null,text:"",t:0};
+  if(CHAT===p.chat){const n=$("#ctext");if(n){n.value=p.x+(n.value?" "+n.value:"");n.oninput&&n.oninput();n.focus()}
+    if(p.rp&&p.rp.reply_t){REPLY={chat:p.chat,mid:p.rp.reply_mid||"",t:p.rp.reply_t,x:p.rp.reply_text||""};const c=$("#crp");if(c){$("#crpt").textContent=REPLY.x;c.hidden=false}}}
+  toast("↩ Не отправлено — текст вернулся в поле")},true);
+setInterval(()=>{const now=Date.now();PEND.forEach(p=>{if(!p.undo)return;const b=document.querySelector(`[data-undo="${p.id}"] b`);
+  if(p.undo<=now){const x=document.querySelector(`[data-undo="${p.id}"]`);if(x)x.remove()}else if(b)b.textContent=Math.ceil((p.undo-now)/1000)})},250);
 document.addEventListener("pointerdown",e=>{const b=e.target.closest('[data-ch="send"]');if(!b)return;e.preventDefault();SEND_TAP=Date.now();b.click()},{passive:false});
 // «‹ назад» в чате — по первому касанию, даже когда открыта клавиатура (iPhone иначе первым тапом только прячет её)
 document.addEventListener("pointerdown",e=>{const b=e.target.closest('[data-ch="list"]');if(!b)return;e.preventDefault();
@@ -2117,7 +2136,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="86892ebe93";
+const APPV="50df67d2f1";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
