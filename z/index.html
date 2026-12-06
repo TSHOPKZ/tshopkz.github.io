@@ -549,7 +549,7 @@ function render(d){
   const ask_=`<div class="card"><h3>Вопросы?</h3><div class="row"><span class="k">Телефон</span><a href="tel:${(d.shop.phone||"").replace(/\s/g,"")}" style="color:inherit">${esc(d.shop.phone)}</a></div>${contacts(d.shop)}</div>`;
   $("#app").innerHTML=`<div class="top"><div class="logo"><b>T</b>SHOP</div><div class="code">Заказ <b>${esc(d.id)}</b></div></div>
     <h1>${d.name?esc(d.name)+", в":"В"}аш компьютер</h1><p class="sub">${esc(d.title)} · заказ <b>${esc(d.id)}</b> от ${esc(d.created)}</p>
-    ${d.shop&&d.shop.closed?`<div class="card" style="border-color:#6b4a12;background:#241c0e">🏖 ${esc(d.shop.closed)}</div>`:""}
+    ${d.shop&&d.shop.closed?`<div class="card" style="border-color:#6b4a12;background:#241c0e">📅 ${esc(d.shop.closed)}</div>`:""}
     <div class="cols"><div>
     ${repriceCard(d)}
     <div class="card hero">${hero}</div>
