@@ -1244,7 +1244,7 @@ const phoneOf=n=>(String(n||"").match(/WhatsApp (\+\d+)/)||[])[1]||"";
 async function loadChats(){
   try{const r=await fetch(await apiBase()+"/api/chats",{cache:"no-store",headers:H()});if(!r.ok)return;
     const jj=await r.json();CHATS=jj.chats||[];BOTMODE=jj.botmode||BOTMODE;const n=CHATS.filter(c=>c.unread).length;$("#chatsN").innerHTML=n?`<span class="cn">${n}</span>`:"";const tn=$("#tabN");if(tn)tn.innerHTML=n?`<span class="cn">${n}</span>`:"";document.querySelectorAll(".ttN").forEach(x=>x.textContent=n?" "+n:"");
-    if(CHAT_OPEN&&(WIDE()||!CHAT)&&!(document.activeElement&&document.activeElement.id==="cq"&&CQ))renderChats()}catch(e){}
+    if(CHAT_OPEN&&(WIDE()||!CHAT)&&!(document.activeElement&&document.activeElement.id==="cq"&&CQ))renderChats();prefetchTop()}catch(e){}
 }
 const CGRP=[["all","Активные"],["unread","🟢 Новые"],["need","🙋 Нужен ты"],["lead","💬 Просто пишут"],["buy","🛒 Ждут оплаты"],["paid","💰 Оплатил"],["work","🔧 На сборке"],["client","✅ После продажи"],["arch","🗄 Архив"]];
 let CFILT="all",CQ="",BOTMODE={mode:"on",from:22,to:10};
@@ -1392,9 +1392,27 @@ async function openChat(id,keep){
   CHAT_OPEN=true;$("#chats").classList.add("open");document.body.classList.add("chatson");
   if(!keep&&WIDE()){chShell();if(!$("#chl").children.length){if(CHATS.length)renderChats();else loadChats()}}   // открыли из заказа/ссылки — список слева тоже
   if(keep){if(OC_BUSY)return;OC_BUSY=true}
-  try{const r=await fetch(await apiBase()+"/api/chat/"+id,{cache:"no-store",headers:H()});if(!r.ok){if(!keep)toast("⚠️ не открылось");return}
-    if(keep&&CHAT!==id)return;            // пока грузилось, вышел из чата — не открываем обратно
-    const j=await r.json();PEND=PEND.filter(p=>p.chat!==id||!pendMatch(p,j.msgs));const pend=PEND.filter(p=>p.chat===id);
+  const seq=keep?0:++OPEN_SEQ;let fromCache=false;
+  try{
+    // 06.12 (Алмаз: «как в WhatsApp — сразу»): чат, который уже грузили, рисуется сразу из памяти, свежее догружается следом
+    if(!keep&&CCACHE[id]){try{drawChat(id,false,CCACHE[id].j);fromCache=true}catch(_){}}
+    const r=await fetch(await apiBase()+"/api/chat/"+id,{cache:"no-store",headers:H()});if(!r.ok){if(!keep&&!fromCache)toast("⚠️ не открылось");return}
+    const j=await r.json();CCACHE[id]={j,lt:(CHATS.find(x=>x.id===id)||{}).lt||0};
+    if(!keep&&seq!==OPEN_SEQ)return;      // пока грузилось, открыл другой чат
+    if((keep||fromCache)&&CHAT!==id)return;            // пока грузилось, вышел из чата — не открываем обратно
+    drawChat(id,keep||fromCache,j);
+  }catch(e){if(!keep&&!fromCache)toast("⚠️ нет связи")}finally{if(keep)OC_BUSY=false}
+}
+// кеш переписок: открытие без ожидания сети; заранее подгружаем новые/верхние чаты (без отметки «прочитано» — peek=1)
+const CCACHE={},PF={};let OPEN_SEQ=0;
+async function prefetchChat(id){if(PF[id]||!DEV)return;const lt=(CHATS.find(x=>x.id===id)||{}).lt||0;if(CCACHE[id]&&CCACHE[id].lt===lt)return;
+  PF[id]=1;try{const r=await fetch(await apiBase()+"/api/chat/"+id+"?peek=1",{cache:"no-store",headers:H()});if(r.ok)CCACHE[id]={j:await r.json(),lt}}catch(_){}finally{delete PF[id]}}
+let PF_T=0;function prefetchTop(){clearTimeout(PF_T);PF_T=setTimeout(async()=>{
+  const ids=CHATS.filter(c=>c.unread||c.grp==="need").concat(CHATS.slice(0,8)).map(c=>c.id).filter((v,i,a)=>a.indexOf(v)===i&&v!==String(CHAT)).slice(0,12);
+  for(const id of ids)await prefetchChat(id)},400)}
+document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("[data-chat]");if(el&&el.dataset.chat)prefetchChat(el.dataset.chat)},true);
+function drawChat(id,keep,j){
+    {PEND=PEND.filter(p=>p.chat!==id||!pendMatch(p,j.msgs));const pend=PEND.filter(p=>p.chat===id);
     const sig=JSON.stringify([(j.chat.orders||[]).map(o=>{const f=(D.orders||[]).find(x=>x.id===o.id)||{};return [o.id,o.stage,o.pay,o.rest,o.cash,f.bench,f.act]}),j.msgs.length,j.chat.human,(j.msgs[j.msgs.length-1]||{}).t,j.chat.dossier,j.chat.card,j.msgs.map(m=>m.st||"").join(""),pend.map(p=>p.id+p.st)]);
     if(keep&&document.activeElement&&document.activeElement.id==="cnote")return;   // пишет заметку — не перерисовываем
     if(keep&&REC)return;                                                            // идёт запись голосового
@@ -1466,7 +1484,7 @@ async function openChat(id,keep){
     const t=$("#ctext");t.value=draft;bindInput(t);
     const b=$("#cmsgs");if(stick||!keep)b.scrollTop=b.scrollHeight;
     if(!keep&&!draft&&window.innerWidth>760)t.focus();
-  }catch(e){if(!keep)toast("⚠️ нет связи")}finally{if(keep)OC_BUSY=false}
+  }
 }
 // ===== кнопка «назад» телефона (Android) и жест назад: шаг назад внутри приложения, а не выход =====
 function navPush(v){try{history.pushState({v},"")}catch(_){}}
@@ -1655,18 +1673,35 @@ document.addEventListener("scroll",e=>{const b=e.target;if(!b||b.id!=="cmsgs")re
 // после отправки — новое пустое поле на месте старого: подсказки клавиатуры iPhone не возвращают текст,
 // клавиатура не прячется и курсор не мигает (раньше: снять фокус → очистить → вернуть фокус)
 function patchMsgs(msgs){     // меняем в ленте только то, что изменилось — без мигания фото и прыжков
-  const b=$("#cmsgs"),near=b.scrollHeight-b.scrollTop-b.clientHeight<120,top=b.scrollTop;
+  const b=$("#cmsgs"),near=b.scrollHeight-b.scrollTop-b.clientHeight<120,a=near?null:anchorGet(b);
   const tmp=document.createElement("div");tmp.innerHTML=msgs||'<div class="empty">Сообщений нет</div>';
   const oldC=[...b.children],newC=[...tmp.children];let added=false;
-  newC.forEach((n,i)=>{const o=oldC[i];if(!o){b.appendChild(n);added=true}else if(o.outerHTML!==n.outerHTML)b.replaceChild(n,o)});
+  newC.forEach((n,i)=>{const o=oldC[i];if(!o){b.appendChild(n);added=true}else if(o.outerHTML!==n.outerHTML)morph(o,n)});
   oldC.slice(newC.length).forEach(o=>o.remove());
-  if(near&&added)b.scrollTop=b.scrollHeight;else b.scrollTop=top}
+  if(near){if(added)b.scrollTop=b.scrollHeight}else anchorSet(b,a)}
+// 06.12: поменялись только галочки/подпись — правим их на месте, фото и видео не пересоздаются (раньше фото грузилось заново и лента прыгала)
+function morph(o,n){
+  if(o.nodeType!==n.nodeType||o.nodeName!==n.nodeName||(o.nodeType===1&&/^(IMG|VIDEO|AUDIO|IFRAME)$/.test(o.nodeName)&&o.getAttribute("src")!==n.getAttribute("src"))){o.replaceWith(n);return}
+  if(o.nodeType!==1){if(o.nodeValue!==n.nodeValue)o.nodeValue=n.nodeValue;return}
+  if(o.outerHTML===n.outerHTML)return;
+  if(/^(IMG|VIDEO|AUDIO)$/.test(o.nodeName))return;            // тот же файл — не трогаем
+  [...o.attributes].forEach(x=>{if(!n.hasAttribute(x.name))o.removeAttribute(x.name)});
+  [...n.attributes].forEach(x=>{if(o.getAttribute(x.name)!==x.value)o.setAttribute(x.name,x.value)});
+  const oc=[...o.childNodes],nc=[...n.childNodes];
+  if(oc.length!==nc.length&&!o.querySelector("img,video,audio")){o.innerHTML=n.innerHTML;return}
+  nc.forEach((c,i)=>{if(oc[i])morph(oc[i],c);else o.appendChild(c)});oc.slice(nc.length).forEach(c=>c.remove())}
+// якорь: сообщение, которое сейчас вверху экрана, остаётся на месте, что бы ни менялось выше (догрузилось фото, пришли галочки)
+function anchorGet(b){const top=b.getBoundingClientRect().top;for(const el of b.querySelectorAll(".mg[data-t],.mg,.dsep")){const r=el.getBoundingClientRect();if(r.bottom>top+2)return {el,off:r.top-top,t:el.dataset.t}}return null}
+function anchorSet(b,a){if(!a)return;let el=a.el;if(!el.isConnected&&a.t)el=b.querySelector(`.mg[data-t="${a.t}"]`);if(!el||!el.isConnected)return;
+  const d=el.getBoundingClientRect().top-b.getBoundingClientRect().top-a.off;if(Math.abs(d)>1)b.scrollTop+=d}
 function bindInput(t){const cin=t.closest(".ch-in");t.oninput=()=>{t.style.height="auto";t.style.height=Math.min(t.scrollHeight,140)+"px";cin.classList.toggle("typing",!!t.value.trim());quickPanel(t.value);preSched(t.value)};t.oninput()}
 // фото/видео догрузились — лента остаётся внизу, если была внизу (23.11: чат с фото открывался не на последнем сообщении)
-let CM_NEAR=true;
-document.addEventListener("scroll",e=>{const b=e.target;if(b&&b.id==="cmsgs")CM_NEAR=b.scrollHeight-b.scrollTop-b.clientHeight<140},true);
-document.addEventListener("load",e=>{const t=e.target;if(!t||!t.closest||!CM_NEAR)return;const b=t.closest("#cmsgs");if(b)b.scrollTop=b.scrollHeight},true);
-document.addEventListener("loadedmetadata",e=>{const t=e.target;if(!t||!t.closest||!CM_NEAR)return;const b=t.closest("#cmsgs");if(b)b.scrollTop=b.scrollHeight},true);
+let CM_NEAR=true,CM_ANCH=null,CM_FIX=0;
+document.addEventListener("scroll",e=>{const b=e.target;if(b&&b.id==="cmsgs"){CM_NEAR=b.scrollHeight-b.scrollTop-b.clientHeight<140;if(!CM_FIX)CM_ANCH=CM_NEAR?null:anchorGet(b)}},true);
+function cmMedia(e){const t=e.target;if(!t||!t.closest)return;const b=t.closest("#cmsgs");if(!b)return;
+  if(CM_NEAR){b.scrollTop=b.scrollHeight;return}
+  if(CM_ANCH){CM_FIX=1;anchorSet(b,CM_ANCH);requestAnimationFrame(()=>{CM_FIX=0})}}   // листаешь выше — фото догрузилось, а текст не уезжает
+document.addEventListener("load",cmMedia,true);document.addEventListener("loadedmetadata",cmMedia,true);
 // ---- проверка сообщения перед отправкой: пока печатаешь — ИИ смотрит тон и цифры; плохо — подсказка вместо отправки
 const PRE={},PRE_RES={};let PRE_T=0;
 // 26.11: проверяем и короткие (опечатки в «спасибл», «щас буду» тоже ловим); не проверяем только односложные «ок/да/нет/+»
@@ -1929,7 +1964,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="bbaaa6b0a1";
+const APPV="ff9ccfd8d0";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
