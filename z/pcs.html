@@ -180,7 +180,7 @@ body.agbon #usv.inl .fb{bottom:70px}
 #usv .ph .t button{position:absolute;top:5px;border:0;border-radius:8px;background:#000b;color:#fff;font-size:13px;padding:3px 7px;cursor:pointer}
 #usv .ph .t .d{right:5px}#usv .ph .t .m{left:5px}#usv .ph .t .mn{position:absolute;left:5px;bottom:5px;background:#2f9e4a;color:#fff;font-size:11px;border-radius:6px;padding:1px 6px}
 #usv .ph .addb{aspect-ratio:1;border-radius:10px;border:2px dashed #3a4150;background:transparent;color:#9cc8ff;font:600 14px system-ui;cursor:pointer}
-#usv video{width:100%;max-height:60vh;border-radius:10px;background:#000;margin-top:6px}
+#usv video{width:100%;height:min(56vh,420px);object-fit:contain;border-radius:10px;background:#000;margin-top:6px}
 #usv label.f{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 #usv input,#usv select,#usv textarea{width:100%;box-sizing:border-box;background:#11141a;color:var(--tx);border:1px solid #333a45;border-radius:9px;padding:9px 10px;font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 #usv textarea{min-height:64px;resize:vertical}
@@ -1057,7 +1057,8 @@ let USED=[],USV=null;
 // перерисовки (usvPlace). Карточки без ПК на связи (вручную, ПК выключен) — своими карточками (uCard), выложенные — свёрнутым списком.
 let LIVEU=new Set(),USVW=null;
 function uInfo(n){return (USED||[]).find(x=>+x.n===+n)||null}
-function uStat(x){return x.busy?"⏳ выкладываю…":x.st==="site"?"на сайте"+(x.cash?" · "+fmt(x.cash):"")+(x.dirty?" · есть изменения":""):x.st==="sold"?"продан":"ждёт фото и цену"}
+function uStat(x){const h=x.hold&&x.hold.until*1000>Date.now()?` · 🔒 бронь: ${x.hold.who||x.hold.code} до ${new Date(x.hold.until*1000).toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Almaty"})}${x.hold.q?` · ещё ${x.hold.q} в очереди`:""}`:"";   // 07.12: бронь б/у 2 часа
+  return x.busy?"⏳ выкладываю…":x.st==="site"?"на сайте"+(x.cash?" · "+fmt(x.cash):"")+(x.dirty?" · есть изменения":"")+h:x.st==="sold"?"продан":"ждёт фото и цену"}
 function uSlot(n,l,st){const x=uInfo(n)||{st},op=USV&&+USV.n===+n;
   return `<div class="uvb ${x.st==="site"?"s":"w"}" data-uslot="${+n}"><div class="uvh"><b>♻️ Витрина ${esc(l)}</b><span>${esc(uStat(x))}</span>${x.n?`<span class="um">📷 ${+x.ph||0}${x.vid?" · 🎬 видео":""}</span>`:""}<button data-utog="${+n}">${op?"Свернуть ▴":"✏️ Фото, видео, цена ▾"}</button></div></div>`}
 function uBlock(p){return p.used&&LIVEU.has(+p.used.n)?uSlot(p.used.n,p.used.l,p.used.st):""}
@@ -1080,7 +1081,7 @@ async function usvLoad(){const j=await usvApi("/api/used");const it=(j.items||[]
 async function usvOpen(n){if(USV){if(USV.dirty){try{await usvApi("/api/used",{act:"save",n:USV.n,draft:USV.d})}catch(e){}}clearTimeout(USV.t)}
   USV={n,dirty:false,up:0};if(!USVW){USVW=document.createElement("div");USVW.id="usv"}const w=USVW;
   w.innerHTML=`<div class="uw"><div class="mut" style="padding:24px 0;text-align:center">загружаю…</div></div>`;
-  if(!document.querySelector(`[data-uslot="${+n}"]`))await load();usvPlace();
+  if(!document.querySelector(`[data-uslot="${+n}"]`)){w.remove();await load()}usvPlace();
   try{await usvLoad()}catch(e){toast("Нет связи");usvClose();return}usvRender();usvPoll();
   if(w.classList.contains("inl")){const sl=w.parentNode;if(sl&&sl.scrollIntoView)sl.scrollIntoView({behavior:"smooth",block:"start"})}}
 async function usvClose(){if(USV&&USV.dirty){try{await usvApi("/api/used",{act:"save",n:USV.n,draft:USV.d})}catch(e){}}
@@ -1163,7 +1164,10 @@ async function load(){
     for(const p of ps)if(WSENT[p.pc]&&(p.wreq||SNOW-WSENT[p.pc]>90))delete WSENT[p.pc];
     if(document.getElementById("sheet").classList.contains("on"))return;   // открыт выбор — не перерисовываем под рукой
     AGRUN=[...ps,...(j.diag||[])].some(p=>p.agent&&((p.agent.task&&["run","ask"].includes(p.agent.task.st))||p.agent.pend));
-    if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".ag textarea,[data-vans],#usv input,#usv textarea,#usv select")){DG=j.diag||[];return}   // 29.11: пишет задачу — не стираем
+    if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".ag textarea,[data-vans],#usv input,#usv textarea,#usv select")){DG=j.diag||[];return}
+    // 07.12 04:18 (Алмаз: «фотки выгружаю — прыгает постоянно, наверх дёргается»): пока открыт редактор витрины в карточке,
+    // список не перерисовываем вообще (иначе раз в 3–10 с карточки пересоздаются и страница прыгает) — обновится, когда свернёшь
+    if(USV&&USVW&&USVW.classList.contains("inl")&&USVW.isConnected){DG=j.diag||[];USED=j.used||USED;return}   // 29.11: пишет задачу — не стираем
     const isRb=p=>p.off&&!p.fin&&!p.wipe&&p.ago<3600&&p.kind!=="check";
     const on=ps.filter(p=>!p.off||isRb(p)),bad=on.filter(p=>(p.problems||[]).some(x=>x.s==="FAIL")||(p.items||[]).some(x=>(x.s||"").toUpperCase()==="FAIL")||(p.st||[]).some(s=>s[1]==="failed"||s[1]==="crashed")||(isRb(p)&&p.ago>45*60));
     const nrb=on.filter(isRb).length;
@@ -1182,6 +1186,7 @@ async function load(){
     document.getElementById("list").innerHTML=(live.length?live.map(card).join(""):orph?"":`<div class="empty">Сейчас ни один ПК не ставится</div>`)+orph
       +(old.length?`<details id="pcarch" style="grid-column:1/-1"${wasOld?" open":""}><summary style="font-size:14px;padding:6px 2px">🗄 Отключённые и отданные ПК за 3 дня (${old.length})</summary><div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));margin-top:10px">${old.map(card).join("")}</div></details>`:"")
       +diagBlock();
+    usvPlace();   // сразу, до замеров высоты ниже (agSide) — иначе страница на миг короче и прыгает наверх
     document.querySelectorAll(".c").forEach(c=>{const k=c.querySelector(".pc").textContent;if(open.has(k)){const d=c.querySelector("details:not(.tsd):not(.agd):not(.okd):not(.dx):not(.agpw)");if(d)d.open=true}if(okOpen.has(k))c.querySelectorAll("details.okd").forEach(d=>{if(okOpen.get(k).has(d.dataset.ok))d.open=true});if(tsOpen.has(k)){const d=c.querySelector("details.tsd");if(d)d.open=tsOpen.get(k)}});
     agSide();agBar();usvPlace();
   }catch(e){document.getElementById("sum").textContent="нет связи с сервером, пробую ещё…";API=""}}
