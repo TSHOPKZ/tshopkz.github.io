@@ -268,7 +268,12 @@ function checkCard(p){
   ${p.est?`<details open><summary>💰 Оценка трейд-ина</summary><pre>${esc(p.est)}</pre></details>`:""}
   ${p.fin&&(p.ext||{}).progs&&p.ext.progs.length?`<details><summary>📦 Что ставили после установки Windows (${p.ext.progs.length})</summary><pre>${esc(p.ext.progs.join("\n"))}${(p.ext.drivers||[]).length?"\n\nДрайверы:\n"+esc(p.ext.drivers.join("\n")):""}</pre></details>`:""}
   ${p.text&&p.fin?`<details><summary>Подробно</summary><pre>${esc(p.text)}</pre></details>`:""}
+  ${usedCheckBtn(p)}
   ${p.fin?`<div class="eta">Компьютер можно отдавать или выключать — на нём ничего не осталось. Отчёт ушёл и в Telegram.</div>`:""}</div>`}
+// 07.12 (Алмаз: «ноутбук — винда уже стоит: файл запустил, тесты прогнал, данные взял — и на витрину»)
+function usedCheckBtn(p){if(p.off&&!p.used)return "";
+  return `<div class="acts">${p.used?`<button onclick="usvOpen(${+p.used.n})" style="border-color:#2f6f45;color:#8fd6a0">✏️ Карточка ${esc(p.used.l)}: фото, цена</button>`
+    :`<button data-act="tovit" data-pc="${esc(p.pc)}" style="border-color:#2f6f45;color:#8fd6a0">♻️ На витрину б/у</button>`}</div>`}
 // 28.11 (Алмаз: «заказ тут не вышел — винда установилась, написано „без заказа“, привязать можно только на компе»): новый ПК,
 // пока ждёт выбора заказа (~3 мин после Windows), сам в окно не пишет — сервер показывает его по вопросу «какой заказ?» (pc_bind)
 const BSN={svc:"🛠 сервис",trade:"💰 трейд-ин",used:"♻️ б/у на витрину"};
@@ -417,6 +422,7 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,lost=s.busy&&p.off,
   ${p.est&&p.fin?`<details open><summary>💰 Оценка трейд-ина</summary><pre>${esc(p.est)}</pre></details>`:""}
   ${p.text&&p.fin?`<details><summary>Подробно</summary><pre>${esc(p.text)}</pre></details>`:""}
   ${s.report&&p.fin?`<div class="eta">Отчёт и ролики: ${esc(s.report)}</div>`:""}
+  ${usedCheckBtn(p)}
   ${agBox}${dxBox(p.pc,"sa","Кнопки: остановить, позвать Claude, закрыть сеанс"+((p.cmds||[]).length?" · история команд":""),cmdsHTML(p)+acts)}</div>`}
 // 29.11 19:08 (Алмаз, EZHUB-SRV: «много написал, но не дал решения — думал, будет кнопка: стресс или переустановку предложит
 // и сам сделает, или скажет заменить деталь, или что спросить клиента»): вывод Claude = диагноз одной строкой + шаги-кнопки.
@@ -902,7 +908,7 @@ document.addEventListener("click",e=>{
   const foot=t=>`<div class="row"><button class="no" data-x>Отмена</button><button class="go${HOLD?" hold":""}" data-go="${act}" data-pc="${esc(pc)}"><i></i><span style="position:relative">${HOLD?"Зажми и держи: ":""}${t}</span></button></div>`;
   // 02.12: «⏹ Остановить тест» / «🔁 Допроверить» на паузе — с «✅ Да»
   const yes=(t,arg)=>`<div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="${act}" data-pc="${esc(pc)}"${arg?` data-arg="${arg}"`:""}><i></i><span style="position:relative">✅ Да, ${t}</span></button></div>`;
-  if(act==="tovit"){sheet(`<h3>♻️ ${esc(pc)} — на витрину б/у?</h3><div>Для ПК ничего не меняется — тест идёт как трейд-ин. Получишь номер на сайте (Б-…). Потом фото в личный бот с подписью «бу номер блок питания … состояние … цена» — железо и паспорт теста подтянутся сами.</div><div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="svc" data-pc="${esc(pc)}" data-arg="used"><i></i><span style="position:relative">✅ Да, на витрину</span></button></div>`);return}
+  if(act==="tovit"){sheet(`<h3>♻️ ${esc(pc)} — на витрину б/у?</h3><div>${p.kind==="check"?"Получишь номер на сайте (Б-…). Железо, модель, экран и батарею (у ноутбука) сервер считает с ПК сам, итог проверки станет паспортом на сайте. Для продажи лучше гнать «🏷 Продажа: всё».":"Для ПК ничего не меняется — тест идёт как трейд-ин. Получишь номер на сайте (Б-…)."} Фото, видео, цену и состояние — в карточке «✏️ Карточка Б-…».</div><div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="svc" data-pc="${esc(pc)}" data-arg="used"><i></i><span style="position:relative">✅ Да, на витрину</span></button></div>`);return}
   if(act==="stoptest"){const hot=a.dataset.arg==="hot";sheet(`<h3>⏹ Остановить тест на ${who}?</h3><div>${hot?"🔥 Перегрев — дальше гонять нельзя. ":""}Стресс-тест прервётся и встанет на паузу, ПК останется включённым и на связи. Почини причину (${hot?"кулер: плёнка, прижим, CPU_FAN, паста":"что нужно"}) — потом «🔁 Допроверить» здесь же, тест продолжится.</div>${yes("остановить",hot?"hot":"")}`);return}
   if(act==="resumetest"&&isXmpHold(p.hold)){sheet(`<h3>▶ Продолжить на этой частоте — ${who}?</h3><div>Память останется ниже паспорта, в паспорте будет замечание. Лучше в BIOS включить EXPO или поднять частоту вручную и перезагрузить — тогда всё пойдёт само. Продолжать так — если у планок нет профиля или плата не тянет.</div>${yes("продолжить так")}`);return}
   if(act==="resumetest"){const h=p.hold||{};sheet(`<h3>🔁 Допроверить ${who}?</h3><div>Тест на паузе: ${esc(holdWhy(h))}${h.at?", этап «"+esc(h.at)+"»":""}. ПК снимет паузу и допроверит. ПК не трогать и не выключать.</div>${yes("допроверить")}`);return}
@@ -1061,6 +1067,7 @@ function usvRender(){const w=document.getElementById("usv");if(!w||!USV||!USV.it
   const st=it.busy?`<div class="st i">⏳ ${it.req==="sold"?"Снимаю с сайта…":"Выкладываю на сайт… 1–2 минуты"}</div>`
     :it.res&&it.res.msg?`<div class="st ${it.res.ok?"ok":"b"}">${it.res.ok?"✅":"⚠️"} ${esc(it.res.msg)}</div>`:"";
   const pass=T&&T.total?`<div class="st ok">🧪 Паспорт теста: ${T.passed}/${T.total} проверок пройдено${T.minutes?` · ${T.minutes} мин под нагрузкой`:""}${T.date?` · ${esc(T.date)}`:""} — клиенты увидят его на сайте</div>`
+    :it.chk?`<div class="st w">${it.src==="chk"?"🔎 Проверка без переустановки закончена, но не всё прошло — на сайте паспорта не будет, смотри «ПК в работе»":"⏳ Проверка без переустановки идёт — железо, модель, экран и батарея (у ноутбука) подтянутся сами"}${it.info==="noacc"?" · доступ к ПК был закрыт: модель и батарею не считал":""} <button class="ulk" data-ua="reinfo">🔄 Считать с ПК</button></div>`
     :it.pc?`<div class="st w">⏳ ${it.src==="pass"?"Паспорт пришёл, но тест не пройден целиком — на сайте паспорта не будет":"Тест ещё идёт — железо и паспорт подтянутся сами (видеокарта до драйвера — просто «NVIDIA»)"}</div>`
     :`<div class="st w">✍️ Без теста по сети — впиши железо сам${it.adopted?" (выложен через Telegram)":""}</div>`;
   const lab=it.st==="wait"?"ждёт фото и цену":it.st==="site"?"на сайте":it.st==="sold"?"продан":it.st;
@@ -1072,7 +1079,7 @@ function usvRender(){const w=document.getElementById("usv");if(!w||!USV||!USV.it
   const vid=v?(v.st==="ok"?`<video src="${usvImg(v.f)}" controls playsinline preload="metadata"></video><div style="margin-top:6px"><button class="ulk" data-ud="${esc(v.f)}">✕ Убрать видео</button> <button class="ulk" data-uadd="v">🎬 Заменить</button></div>`
       :v.st==="proc"?`<div class="st i">⏳ Видео сжимается для сайта — 1–3 минуты</div>`:`<div class="st b">⚠️ Видео не сжалось: ${esc(v.msg||"")} <button class="ulk" data-ud="${esc(v.f)}">✕</button></div>`)
     :`<button class="ulk" data-uadd="v">🎬 Добавить видео</button> <span class="mut">до 60 с: включение, подсветка, игра — клиентам нравится</span>`;
-  const rows=(d.specs||[]).map((r,i)=>`<div class="sp"><input data-uk="${i}" value="${esc(r[0])}" placeholder="Что"><input data-uv="${i}" value="${esc(r[1])}" placeholder="${/блок питания/i.test(r[0])?"например 600W":/кулер/i.test(r[0])?"например башня, 4 трубки":/корпус/i.test(r[0])?"например белый, стекло":""}"${["Процессор","Видеокарта","Память","Диск","Плата"].includes(r[0])?' class="hw"':""}><button data-urow="${i}" title="Убрать строку">✕</button></div>`).join("");
+  const rows=(d.specs||[]).map((r,i)=>`<div class="sp"><input data-uk="${i}" value="${esc(r[0])}" placeholder="Что"><input data-uv="${i}" value="${esc(r[1])}" placeholder="${/блок питания/i.test(r[0])?"например 600W":/кулер/i.test(r[0])?"например башня, 4 трубки":/корпус/i.test(r[0])?"например белый, стекло":/зарядк/i.test(r[0])?"например родная 135W":""}"${["Процессор","Видеокарта","Память","Диск","Плата","Экран","Батарея"].includes(r[0])?' class="hw"':""}><button data-urow="${i}" title="Убрать строку">✕</button></div>`).join("");
   const cs=[...new Set([...(USV.conds||[]),d.cond||"хорошее"])].map(c=>`<option${c===(d.cond||"хорошее")?" selected":""}>${esc(c)}</option>`).join("");
   const onSite=it.st==="site",can=!it.busy&&it.st!=="sold";
   w.innerHTML=`<div class="uw"><div class="uh"><b>♻️ ${esc(it.l)}</b><span class="mut">${esc(lab)}${it.pc?" · ПК "+esc(it.pc):""}</span><button class="x" onclick="usvClose()">✕</button></div>
@@ -1116,6 +1123,7 @@ document.addEventListener("click",async e=>{if(!USV||!e.target.closest("#usv"))r
     const j=await usvApi("/api/used",{act:del?"media_del":"media_main",n:USV.n,f});if(!j._ok)toast(j.msg||"Не вышло");await usvLoad();usvRender();return}
   const a=e.target.closest("[data-ua]");if(!a)return;const act=a.dataset.ua;
   if(act==="sold"&&!confirm(`${USV.it.l} продан? Снимаю с сайта.`))return;
+  if(act==="reinfo"){const j=await usvApi("/api/used",{act:"reinfo",n:USV.n});toast(j.msg||"…");if(j._ok){await usvLoad();usvRender();USV.up++;setTimeout(()=>{if(USV)USV.up--},90000);usvPoll()}return}
   if(act==="drop"&&!confirm(`Не выставлять ${USV.it.l} на сайт? Карточка уберётся.`))return;
   a.disabled=true;const j=await usvApi("/api/used",{act:act==="pub"?"publish":act,n:USV.n,draft:d});a.disabled=false;
   toast(j.msg||(j._ok?"Готово":"Не вышло"));if(!j._ok)return;USV.dirty=false;
