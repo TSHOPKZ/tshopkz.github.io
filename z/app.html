@@ -989,11 +989,27 @@ function chatStatus(c){            // третья строка в списке 
   else p=`💬 ${c.brief?esc(c.brief):"просто пишет"}`;
   const nd=c.human?`<div class="cneed">✋ ведёшь ты${c.attn&&c.why?" · "+esc(c.why):""}</div>`:c.attn?`<div class="cneed">🙋 нужен ты${c.why?": "+esc(c.why):""}</div>`:"";
   return `<div><span class="sp s-${s}">${p}</span></div>${nd}`}
+// 06.12 (Алмаз: «сумму зачёта буду писать сам, когда принесёт; бот видит, что клиент хочет сдать, — пусть учитывает»):
+// блок трейд-ина в заказе — что хотел сдать, принятый зачёт, сколько осталось деньгами; «♻️ Принять в зачёт» → act tradein
+function tiHTML(o){
+  if(!o.ti&&!o.tradein&&!o.tiAi&&!o.tiLap)return "";
+  const t=o.ti,can=o.stage!=="cancel"&&o.stage!=="done";
+  return `<div class="blk"><h4>♻️ Трейд-ин</h4>
+    ${o.tradein?`<div class="row"><span class="k">Хочет сдать</span><span>${esc(o.tradein)}</span></div>`:""}
+    ${tiAiHTML(o.tiAi)}${tiLapHTML(o.tiLap)}
+    ${t?`<div class="row"><span class="k">Принято в зачёт</span><span>${esc(t.what)}${t.sn?` · S/N ${esc(t.sn)}`:""} — <b style="color:#5ad17a">${money(t.sum)}</b></span></div>
+      <div class="row"><span class="k">Осталось оплатить</span><span><b>${o.moneyDue?money(o.moneyDue):"ничего — оплачено"}</b>${o.moneyDue?" (зачёт уже вычтен)":""}</span></div>`
+      :o.tradein?`<div class="hint">Посмотришь старый ПК — впиши сумму зачёта: она сама вычтется из оплаты, бот и чек это учтут, старое уйдёт на склад б/у.</div>`:""}
+    ${t&&t.over?`<div class="hint" style="color:#ffc107">↩️ Зачёт больше, чем оставалось оплатить, — верни клиенту ${money(t.over)}</div>`:""}
+    ${can?`<div id="tif"></div><button class="btn${o.tiWait&&["pay","ready"].includes(o.stage)?" prt":""}" style="margin-top:8px;width:100%" data-act="tiform">${t?"✏️ Изменить зачёт":"♻️ Принять в зачёт — вписать сумму"}</button>`:""}</div>`;
+}
 function cardHTML(o){
   const b=[];
   if(o.payCheck)b.push(`<span class="b yel">⚠️ проверить оплату</span>`);
   if(o.rest)b.push(`<span class="b yel">💰 остаток ${money(o.rest)}</span>`);
   if(o.gift&&o.stage!=="done"&&o.stage!=="cancel")b.push(`<span class="b yel">🎁 ${esc(o.gift)}</span>`);
+  if(o.tiWait&&o.stage!=="cancel")b.push(`<span class="b yel">♻️ трейд-ин — впиши зачёт</span>`);   // 06.12
+  else if(o.ti&&o.ti.over)b.push(`<span class="b red">↩️ вернуть ${money(o.ti.over)}</span>`);
   if(o.miss)b.push(`<span class="b red">нет: ${o.miss}</span>`);
   if((o.bench||[]).some(x=>x.pend))b.push(`<span class="b yel">🎬 видео ждёт тебя</span>`);   // 30.11: посмотреть и отправить клиенту
   if(o.hwBad&&o.hwBad.length&&ACTIVE.includes(o.stage))b.push(`<span class="b red">🚨 железо ≠ заказ</span>`);
@@ -1052,8 +1068,7 @@ function side(o){
   const sn=o.serials.length?`<div class="blk"><h4>🔖 Серийники деталей</h4>${o.serials.map(s=>`<div class="row"><span>${esc(s.name)}</span><code>${esc(s.sn)}</code></div>`).join("")}</div>`:"";
   const extra=[o.games.length?`<div class="row"><span class="k">🎮 Игры</span><span>${esc(o.games.join(", "))}</span></div>`:"",
     o.note?`<div class="row"><span class="k">💬</span><span>${esc(o.note)}</span></div>`:"",
-    o.tradein?`<div class="row"><span class="k">♻️ Трейд-ин</span><span>${esc(o.tradein)}</span></div>`:"",
-    tiAiHTML(o.tiAi),tiLapHTML(o.tiLap)].join("");
+].join("");     // 06.12: трейд-ин — своим блоком tiHTML
   const benchTop=(o.bench||[]).some(b=>b.pend);      // 30.11: видео ждёт решения — блок сразу под клиентом, не внизу
   const acts=[];
   if(o.payCheck){acts.push(`<div class="hint">⚠️ Оплачено по квитанции ${esc(o.payCheck.bank||"")} ${money(o.payCheck.sum)} · ${esc(o.payCheck.when||"")} — сверь поступление в Kaspi Pay</div>`);
@@ -1066,6 +1081,7 @@ function side(o){
   if(o.next&&canPrt(o))acts.push(`<div class="prow"><button class="btn main" data-act="next">${esc(o.next)}</button><button class="btn${o.prep.done?"":" prt"}" data-act="prep">🖨 ${o.prep.done?"Ещё раз":"Распечатать"}</button></div>`);
   else if(o.next)acts.push(`<button class="btn main" data-act="next">${esc(o.next)}</button>`);
   if(o.stage==="shelf")acts.push(`<button class="btn main" data-act="sellform">🛒 Продан клиенту</button>`);
+  if(!o.ti&&!o.tradein&&o.client&&o.stage!=="cancel"&&o.stage!=="done")acts.push(`<button class="btn" data-act="tiform">♻️ Трейд-ин в зачёт</button>`);
   if(o.chat)acts.push(`<button class="btn" data-openchat="${o.chat}">💬 Открыть чат с клиентом</button>`);
   if(o.wa)acts.push(`<a class="btn wa" href="${o.wa}" target="_blank" rel="noopener">💬 WhatsApp</a>`);
   if(o.payRemind)acts.push(`<a class="btn" href="${o.payRemind}" target="_blank" rel="noopener">🔔 Напомнить</a>`);
@@ -1091,6 +1107,7 @@ function side(o){
     </div>
     ${benchTop?benchHTML(o):""}
     ${rcptHTML(o)}
+    ${tiHTML(o)}
     ${dlvHTML(o)}
     <div class="blk"><h4>${esc(o.title)}${o.qty>1?` · <span style="color:#ffc107">× ${o.qty} шт</span>`:""}</h4>${o.qty>1?`<div class="hint" style="color:#ffc107;margin-bottom:6px">📦 ${o.qty} одинаковых компьютера(ов) — состав ниже на 1 шт, деталей закупать ×${o.qty}</div>`:""}${siteHTML(o)}${PE[o.id]?"":(parts||'<div class="empty">Состав не указан — нажми «📝 Изменить состав».</div>')}
       ${!PE[o.id]&&o.parts.length?`<div class="hint">Нажми на деталь, чтобы отметить «нет на складе» — заказ сам уйдёт в «Ждут железо».</div>`:""}
@@ -1301,6 +1318,21 @@ document.addEventListener("click",e=>{
     const act=a.dataset.act;
     if(act==="sellform"){$("#sell").innerHTML=`<div class="blk"><h4>Покупатель</h4><input class="f" id="sc" placeholder="Имя"><input class="f" id="sp" placeholder="Телефон 8 7xx xxx xx xx" inputmode="tel"><button class="btn main" style="margin-top:10px;width:100%" data-act="sell">Сохранить — ждёт оплату</button></div>`;$("#sc").focus();return}
     if(act==="sell"){doAct({id:SEL,act,client:$("#sc").value,phone:$("#sp").value});return}
+    if(act==="tiform"){      // 06.12: зачёт старого ПК — сумма, что сдал, серийник
+      const o=D.orders.find(x=>x.id===SEL)||{},t=o.ti||{};
+      let box=$("#tif");if(!box){box=$("#sell")}
+      box.innerHTML=`<div style="margin-top:8px"><input class="f" id="tis" placeholder="Сумма зачёта, ₸" inputmode="numeric" value="${t.sum||""}">
+        <input class="f" id="tiw" placeholder="Что сдал (коротко)" value="${esc(t.what||String(o.tradein||"").replace(/^Trade-in \(в зачёт\):\s*/i,"").slice(0,200))}">
+        <input class="f" id="tisn" placeholder="Серийник (если есть)" value="${esc(t.sn||"")}">
+        <button class="btn main" style="margin-top:8px;width:100%" data-act="tisave">✅ Сохранить зачёт</button>
+        ${t.sum?`<button class="btn ghost" style="margin-top:6px;width:100%" data-act="tidel">✖️ Убрать зачёт</button>`:""}</div>`;
+      $("#tis").focus();return}
+    if(act==="tisave"){const n=parseInt(String($("#tis").value||"").replace(/\D/g,""),10)||0;if(!(n>0)){toast("Впиши сумму зачёта");return}
+      const o=D.orders.find(x=>x.id===SEL)||{};
+      if(!confirm(`Зачёт ${money(n)} — вычесть из оплаты заказа ${SEL}?`+(o.stage==="pay"&&n>=Math.ceil((o.cash||0)*0.1/1000)*1000?"\nЗачёт от 10% цены — заказ сразу уйдёт в работу, как с авансом.":"")))return;
+      doAct({id:SEL,act:"tradein",sum:n,what:$("#tiw").value,sn:$("#tisn").value});return}
+    if(act==="tidel"){if(!confirm("Убрать зачёт? Сумма снова встанет в оплату, строка на складе б/у удалится (если её ещё не продали)."))return;
+      doAct({id:SEL,act:"tradein",sum:0});return}
     if(act==="benchsend"||act==="benchskip"){doAct({id:SEL,act,bid:a.dataset.bid});return}
     if(act==="depform"){const v=prompt("Сколько пришло (аванс), ₸? Остаток запишу в заказ — напомню при выдаче.");
       const n=parseInt(String(v||"").replace(/\D/g,""),10);if(!(n>0))return;
@@ -2136,7 +2168,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="50df67d2f1";
+const APPV="d927202bbf";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
