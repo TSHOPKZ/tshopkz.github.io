@@ -159,9 +159,15 @@ ul.sp ul.sp{margin:4px 0 2px 32px;padding-left:8px;border-left:2px solid #2a2f39
 .sfix{color:#7fe39a;font-weight:600}
 /* 07.12 (Алмаз: «провалюсь в витринный вариант, сам допишу характеристики, цену, фото, видео — он возьмёт на сайт»):
    строка «♻️ Б/у на витрину» над ПК и карточка поверх окна (#usv) */
-.ust{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:#15201a;border:1px solid #2b5238}
-.ust>b{color:#8fe0a5;font-size:14.5px;margin-right:2px}.ust button{border-radius:10px;padding:7px 12px;font:600 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer;border:1px solid #2f6f45;background:#1b2f22;color:#d8f3df}
-.ust button small{display:block;font-weight:500;font-size:11.5px;opacity:.8;margin-top:1px}.ust button.w{border-color:#a07a1f;background:#33290f;color:#f6cf6a}.ust button.add{background:transparent;color:#8fd6a0;border-style:dashed}
+.uvb{scroll-margin-top:140px;margin:10px 0;border:1px solid #2b5238;background:#15201a;border-radius:12px;padding:9px 11px}.uvb.w{border-color:#a07a1f;background:#2a230f}
+.uvh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.uvh b{color:#8fe0a5;font-size:15px}.uvb.w .uvh b{color:#f6cf6a}.uvh>span{font-size:13.5px}.uvh .um{color:var(--mut)}
+.uvh button{margin-left:auto;border-radius:10px;padding:7px 12px;font:600 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer;border:1px solid #2f6f45;background:#1b2f22;color:#d8f3df}
+.uvb.w .uvh button{border-color:#a07a1f;background:#33290f;color:#f6cf6a}
+.sadd{margin-left:8px;border-radius:9px;padding:4px 10px;font:600 13px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer;border:1px dashed #2f6f45;background:transparent;color:#8fd6a0}
+#usv.inl{position:static;inset:auto;z-index:auto;background:transparent;overflow:visible;margin-top:6px}
+#usv.inl .uw{max-width:none;padding:0}#usv.inl .uh{display:none}#usv.inl .ub{background:#0f1319;margin:8px 0}
+#usv.inl .fb{position:sticky;bottom:0;left:auto;right:auto;margin:8px -11px -9px;padding:10px 11px;border-radius:0 0 12px 12px;background:#15201af2;border-top:1px solid #2b5238}#usv.inl .fb .in{max-width:none}
+body.agbon #usv.inl .fb{bottom:70px}
 #usv{position:fixed;inset:0;z-index:40;background:#0b0d11f2;overflow:auto;-webkit-overflow-scrolling:touch}
 #usv .uw{max-width:720px;margin:0 auto;padding:14px 14px 130px}
 #usv .uh{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:#0b0d11;padding:8px 0 10px;z-index:2}
@@ -271,9 +277,8 @@ function checkCard(p){
   ${usedCheckBtn(p)}
   ${p.fin?`<div class="eta">Компьютер можно отдавать или выключать — на нём ничего не осталось. Отчёт ушёл и в Telegram.</div>`:""}</div>`}
 // 07.12 (Алмаз: «ноутбук — винда уже стоит: файл запустил, тесты прогнал, данные взял — и на витрину»)
-function usedCheckBtn(p){if(p.off&&!p.used)return "";
-  return `<div class="acts">${p.used?`<button onclick="usvOpen(${+p.used.n})" style="border-color:#2f6f45;color:#8fd6a0">✏️ Карточка ${esc(p.used.l)}: фото, цена</button>`
-    :`<button data-act="tovit" data-pc="${esc(p.pc)}" style="border-color:#2f6f45;color:#8fd6a0">♻️ На витрину б/у</button>`}</div>`}
+function usedCheckBtn(p){if(p.used)return uBlock(p);if(p.off)return "";
+  return `<div class="acts"><button data-act="tovit" data-pc="${esc(p.pc)}" style="border-color:#2f6f45;color:#8fd6a0">♻️ На витрину б/у</button></div>`}
 // 28.11 (Алмаз: «заказ тут не вышел — винда установилась, написано „без заказа“, привязать можно только на компе»): новый ПК,
 // пока ждёт выбора заказа (~3 мин после Windows), сам в окно не пишет — сервер показывает его по вопросу «какой заказ?» (pc_bind)
 const BSN={svc:"🛠 сервис",trade:"💰 трейд-ин",used:"♻️ б/у на витрину"};
@@ -578,6 +583,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   return `<div class="c ${cls}"><div class="top"><span class="ord">${who}</span><span class="pc">${esc(p.pc)}</span>${b.join("")}</div>
   ${custHTML(p)}
   ${hw?`<div class="hw">${hw}</div>`:""}
+  ${uBlock(p)}
   ${cardPulse(p,wst,wq,rb,rb?"":now)}
   <div class="bar"><i style="width:${Math.max(2,Math.min(100,p.pct||0))}%"></i></div>
   <div class="cb"><div class="ct">${passPc(p)}${benchPc(p)}</div>
@@ -752,7 +758,7 @@ function nextList(p,wst){
   const run=(p.cmds||[]).find(c=>(c.st==="run"||c.st==="new")&&Date.now()/1000-c.t<3600);
   if(run)L.push(["⏳",`Идёт «${CMDN[run.act]||run.act}» — ничего не нажимать, итог появится здесь`]);
   // 07.12: ♻️ Б/у на витрину — номер уже есть, фото и цену Алмаз шлёт в личный бот
-  if(p.used&&p.used.st==="wait")L.push(["♻️",`Витрина ${esc(p.used.l)}: открой «✏️ Карточка ${esc(p.used.l)}» — допиши блок питания, состояние, цену, добавь фото и видео. Железо и паспорт теста подтянутся сами`]);
+  if(p.used&&p.used.st==="wait")L.push(["♻️",`Витрина ${esc(p.used.l)}: нажми «✏️ Фото, видео, цена» в этой карточке — допиши блок питания, состояние, цену, добавь фото и видео. Железо и паспорт теста подтянутся сами`]);
   if(p.used&&p.used.st==="site")L.push(["♻️",`${esc(p.used.l)} уже на сайте: tshopkz.kz/#u${p.used.n}. Продадут через сайт — снимется сам`]);
   else if(hasHold(p))L.push(["⏸",`Тест на паузе (${esc(holdWhy(p.hold))}). Почини причину — потом «🔁 Допроверить», тест продолжится`,resumeBtn(p)]);
   else if(!p.fin){
@@ -774,7 +780,7 @@ function nextList(p,wst){
 function nextHTML(p,wst){const L=nextList(p,wst);if(!L.length)return "";
   return `<div class="nx"><b>👉 Что дальше</b>${L.map(x=>`<div>${x[0]} <span>${x[1]}</span>${x[2]||""}</div>`).join("")}</div>`}
 function actsHTML(p){const b=(a,t,c)=>`<button data-act="${a}" data-pc="${esc(p.pc)}"${c?` class="${c}"`:""}>${t}</button>`;
-  return `<div class="acts">${stopBtn(p,hotRows(p).length)}${resumeBtn(p)}${p.order?`<button onclick="goOrder('${esc(p.order)}')" style="border-color:#2f6f45;color:#8fd6a0">📦 Открыть заказ ${esc(p.order)}</button>`:""}${p.order?b("bind","🔁 Сменить заказ")+b("unbind","✂️ Отвязать","dn"):p.svc?"":b("bind","🔗 Привязать к заказу")}${!p.order&&!p.used&&(!p.svc||p.svc==="trade")?b("tovit","♻️ На витрину б/у"):""}${p.used?`<button onclick="usvOpen(${+p.used.n})" style="border-color:#2f6f45;color:#8fd6a0">✏️ Карточка ${esc(p.used.l)}: фото, цена</button>`:""}${(p.games||[]).length?b("games","🎮 Игры"):""}${b("app","📦 Программа")}${p.office?"":b("gametest","🎯 Игровой тест")}${p.order&&p.fin?b("wipe","🧹 Почистить к выдаче","dn"):b("rush",p.fin?"🧹 Почистить к выдаче":"⚡ Срочно отдать","dn")}${b("reboot","🔄 Перезагрузить","dn")}${b("off","⏻ Выключить","dn")}</div>`}
+  return `<div class="acts">${stopBtn(p,hotRows(p).length)}${resumeBtn(p)}${p.order?`<button onclick="goOrder('${esc(p.order)}')" style="border-color:#2f6f45;color:#8fd6a0">📦 Открыть заказ ${esc(p.order)}</button>`:""}${p.order?b("bind","🔁 Сменить заказ")+b("unbind","✂️ Отвязать","dn"):p.svc?"":b("bind","🔗 Привязать к заказу")}${!p.order&&!p.used&&(!p.svc||p.svc==="trade")?b("tovit","♻️ На витрину б/у"):""}${(p.games||[]).length?b("games","🎮 Игры"):""}${b("app","📦 Программа")}${p.office?"":b("gametest","🎯 Игровой тест")}${p.order&&p.fin?b("wipe","🧹 Почистить к выдаче","dn"):b("rush",p.fin?"🧹 Почистить к выдаче":"⚡ Срочно отдать","dn")}${b("reboot","🔄 Перезагрузить","dn")}${b("off","⏻ Выключить","dn")}</div>`}
 // 30.11 (Алмаз: «видео теста в Телеге смотреть неудобно — открыл, посмотрел, нажал «Отправить клиенту»): ролик в карточке ПК.
 // Плеер — поверх окна (не в карточке: она перерисовывается и сбивала бы видео). Отправка — тот же act benchsend, что в заказе
 function benchPc(p){const L=p.bench||[];if(!L.length||!p.order)return "";const b=L.find(x=>x.pend)||L[L.length-1];
@@ -908,7 +914,7 @@ document.addEventListener("click",e=>{
   const foot=t=>`<div class="row"><button class="no" data-x>Отмена</button><button class="go${HOLD?" hold":""}" data-go="${act}" data-pc="${esc(pc)}"><i></i><span style="position:relative">${HOLD?"Зажми и держи: ":""}${t}</span></button></div>`;
   // 02.12: «⏹ Остановить тест» / «🔁 Допроверить» на паузе — с «✅ Да»
   const yes=(t,arg)=>`<div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="${act}" data-pc="${esc(pc)}"${arg?` data-arg="${arg}"`:""}><i></i><span style="position:relative">✅ Да, ${t}</span></button></div>`;
-  if(act==="tovit"){sheet(`<h3>♻️ ${esc(pc)} — на витрину б/у?</h3><div>${p.kind==="check"?"Получишь номер на сайте (Б-…). Железо, модель, экран и батарею (у ноутбука) сервер считает с ПК сам, итог проверки станет паспортом на сайте. Для продажи лучше гнать «🏷 Продажа: всё».":"Для ПК ничего не меняется — тест идёт как трейд-ин. Получишь номер на сайте (Б-…)."} Фото, видео, цену и состояние — в карточке «✏️ Карточка Б-…».</div><div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="svc" data-pc="${esc(pc)}" data-arg="used"><i></i><span style="position:relative">✅ Да, на витрину</span></button></div>`);return}
+  if(act==="tovit"){sheet(`<h3>♻️ ${esc(pc)} — на витрину б/у?</h3><div>${p.kind==="check"?"Получишь номер на сайте (Б-…). Железо, модель, экран и батарею (у ноутбука) сервер считает с ПК сам, итог проверки станет паспортом на сайте. Для продажи лучше гнать «🏷 Продажа: всё».":"Для ПК ничего не меняется — тест идёт как трейд-ин. Получишь номер на сайте (Б-…)."} Фото, видео, цену и состояние — тут же, в блоке «♻️ Витрина» этой карточки.</div><div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="svc" data-pc="${esc(pc)}" data-arg="used"><i></i><span style="position:relative">✅ Да, на витрину</span></button></div>`);return}
   if(act==="stoptest"){const hot=a.dataset.arg==="hot";sheet(`<h3>⏹ Остановить тест на ${who}?</h3><div>${hot?"🔥 Перегрев — дальше гонять нельзя. ":""}Стресс-тест прервётся и встанет на паузу, ПК останется включённым и на связи. Почини причину (${hot?"кулер: плёнка, прижим, CPU_FAN, паста":"что нужно"}) — потом «🔁 Допроверить» здесь же, тест продолжится.</div>${yes("остановить",hot?"hot":"")}`);return}
   if(act==="resumetest"&&isXmpHold(p.hold)){sheet(`<h3>▶ Продолжить на этой частоте — ${who}?</h3><div>Память останется ниже паспорта, в паспорте будет замечание. Лучше в BIOS включить EXPO или поднять частоту вручную и перезагрузить — тогда всё пойдёт само. Продолжать так — если у планок нет профиля или плата не тянет.</div>${yes("продолжить так")}`);return}
   if(act==="resumetest"){const h=p.hold||{};sheet(`<h3>🔁 Допроверить ${who}?</h3><div>Тест на паузе: ${esc(holdWhy(h))}${h.at?", этап «"+esc(h.at)+"»":""}. ПК снимет паузу и допроверит. ПК не трогать и не выключать.</div>${yes("допроверить")}`);return}
@@ -1046,8 +1052,23 @@ function diagCard(x){
 // Алмаз: «провалюсь в витринный вариант, допишу характеристики, цену, фото, видео — он возьмёт на сайт; паспорт, чтобы
 // клиенты видели состояние». Поверх окна, load() её не перерисовывает. Правки держим в USV.d — опрос сервера их не стирает.
 let USED=[],USV=null;
-function usedStrip(){const L=USED||[];
-  return `<div class="ust"><b>♻️ Б/у на витрину</b>${L.map(x=>`<button class="${x.st==="wait"?"w":""}" onclick="usvOpen(${+x.n})">${esc(x.l)}${x.st==="wait"?`<small>${x.pc?"🖥 "+esc(x.pc):"✍️ вручную"}</small>`:""} · ${x.busy?"⏳ выкладываю":x.st==="wait"?"ждёт фото и цену":"на сайте"+(x.cash?" · "+fmt(x.cash):"")}</button>`).join("")}<button class="add" onclick="usvAsk()">➕ Добавить вручную</button></div>`}
+// 07.12 04:06 (Алмаз: «зачем сверху строка, если дублируется — сразу в этой же карточке фото, видео, характеристики»): витрина б/у —
+// блоком в карточке самого ПК (uBlock), редактор раскрывается прямо в ней: #usv (USVW) переносится в слот data-uslot после каждой
+// перерисовки (usvPlace). Карточки без ПК на связи (вручную, ПК выключен) — своими карточками (uCard), выложенные — свёрнутым списком.
+let LIVEU=new Set(),USVW=null;
+function uInfo(n){return (USED||[]).find(x=>+x.n===+n)||null}
+function uStat(x){return x.busy?"⏳ выкладываю…":x.st==="site"?"на сайте"+(x.cash?" · "+fmt(x.cash):"")+(x.dirty?" · есть изменения":""):x.st==="sold"?"продан":"ждёт фото и цену"}
+function uSlot(n,l,st){const x=uInfo(n)||{st},op=USV&&+USV.n===+n;
+  return `<div class="uvb ${x.st==="site"?"s":"w"}" data-uslot="${+n}"><div class="uvh"><b>♻️ Витрина ${esc(l)}</b><span>${esc(uStat(x))}</span>${x.n?`<span class="um">📷 ${+x.ph||0}${x.vid?" · 🎬 видео":""}</span>`:""}<button data-utog="${+n}">${op?"Свернуть ▴":"✏️ Фото, видео, цена ▾"}</button></div></div>`}
+function uBlock(p){return p.used&&LIVEU.has(+p.used.n)?uSlot(p.used.n,p.used.l,p.used.st):""}
+function uCard(x){return `<div class="c uc"><div class="top"><span class="ord">♻️ Б/у ${esc(x.l)} на витрину</span><span class="pc">${esc(x.pc||x.l)}</span><span class="badge">${x.pc?"ПК не на связи":"✍️ вручную"}</span></div>${uSlot(x.n,x.l,x.st)}</div>`}
+function usedOrphans(){const L=(USED||[]).filter(x=>!LIVEU.has(+x.n)),w=L.filter(x=>x.st!=="site"),st=L.filter(x=>x.st==="site");
+  const op=document.querySelector("#usite[open]")||(USV&&st.some(x=>+x.n===+USV.n));
+  return w.map(uCard).join("")+(st.length?`<details id="usite" style="grid-column:1/-1"${op?" open":""}><summary style="font-size:14px;padding:6px 2px">♻️ Б/у на сайте (${st.length})</summary><div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));margin-top:10px">${st.map(uCard).join("")}</div></details>`:"")}
+function usvPlace(){const w=USVW;if(!w||!USV)return;const sl=document.querySelector(`[data-uslot="${+USV.n}"]`);
+  if(sl){w.classList.add("inl");if(w.parentNode!==sl)sl.appendChild(w)}else{w.classList.remove("inl");if(w.parentNode!==document.body)document.body.appendChild(w)}
+  document.querySelectorAll("[data-utog]").forEach(b=>{b.textContent=USV&&+USV.n===+b.dataset.utog?"Свернуть ▴":"✏️ Фото, видео, цена ▾"})}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-utog]");if(!t)return;const n=+t.dataset.utog;if(USV&&+USV.n===n)usvClose();else usvOpen(n)});
 async function usvApi(path,body){const b=await apiBase();const r=await fetch(b+path,body?{method:"POST",headers:{"X-Dev":DEV,"Content-Type":"application/json"},body:JSON.stringify(body)}:{headers:{"X-Dev":DEV},cache:"no-store"});
   let j={};try{j=await r.json()}catch(e){}if(!r.ok&&!j.msg)j.msg="Не вышло ("+r.status+")";j._ok=r.ok;return j}
 function usvAsk(){const W=(USED||[]).filter(x=>x.st==="wait"&&x.pc);
@@ -1056,16 +1077,19 @@ async function usvNew(){const j=await usvApi("/api/used",{act:"new"});if(j.n){to
 async function usvLoad(){const j=await usvApi("/api/used");const it=(j.items||[]).find(x=>+x.n===USV.n);
   if(!it){toast("Карточки нет");usvClose();return}
   USV.it=it;USV.conds=j.conds||[];if(!USV.dirty)USV.d=JSON.parse(JSON.stringify(it.draft||{}))}
-async function usvOpen(n){USV={n,dirty:false,up:0};let w=document.getElementById("usv");if(!w){w=document.createElement("div");w.id="usv";document.body.appendChild(w)}
-  w.innerHTML=`<div class="uw"><div class="mut" style="padding:40px 0;text-align:center">загружаю…</div></div>`;
-  try{await usvLoad()}catch(e){toast("Нет связи");usvClose();return}usvRender();usvPoll()}
+async function usvOpen(n){if(USV){if(USV.dirty){try{await usvApi("/api/used",{act:"save",n:USV.n,draft:USV.d})}catch(e){}}clearTimeout(USV.t)}
+  USV={n,dirty:false,up:0};if(!USVW){USVW=document.createElement("div");USVW.id="usv"}const w=USVW;
+  w.innerHTML=`<div class="uw"><div class="mut" style="padding:24px 0;text-align:center">загружаю…</div></div>`;
+  if(!document.querySelector(`[data-uslot="${+n}"]`))await load();usvPlace();
+  try{await usvLoad()}catch(e){toast("Нет связи");usvClose();return}usvRender();usvPoll();
+  if(w.classList.contains("inl")){const sl=w.parentNode;if(sl&&sl.scrollIntoView)sl.scrollIntoView({behavior:"smooth",block:"start"})}}
 async function usvClose(){if(USV&&USV.dirty){try{await usvApi("/api/used",{act:"save",n:USV.n,draft:USV.d})}catch(e){}}
-  clearTimeout(USV&&USV.t);USV=null;const w=document.getElementById("usv");if(w)w.remove();load()}
+  clearTimeout(USV&&USV.t);USV=null;if(USVW)USVW.remove();USVW=null;load()}
 function usvPoll(){if(!USV)return;clearTimeout(USV.t);const it=USV.it||{},proc=(it.video||[]).some(v=>v.st==="proc");
   if(!(it.busy||proc||USV.up))return;USV.t=setTimeout(async()=>{if(!USV)return;const was=it.busy;try{await usvLoad()}catch(e){}
     if(USV){if(was&&!USV.it.busy&&USV.it.res&&USV.it.res.msg)toast(USV.it.res.msg);if(!document.activeElement||!document.activeElement.closest||!document.activeElement.closest("#usv input,#usv textarea,#usv select"))usvRender();usvPoll()}},3000)}
 function usvImg(f){return `${API}/api/usedimg/${USV.n}/${encodeURIComponent(f)}?d=${encodeURIComponent(DEV)}`}
-function usvRender(){const w=document.getElementById("usv");if(!w||!USV||!USV.it)return;const it=USV.it,d=USV.d||{},T=it.test;
+function usvRender(){const w=USVW;if(!w||!USV||!USV.it)return;const it=USV.it,d=USV.d||{},T=it.test;
   const st=it.busy?`<div class="st i">⏳ ${it.req==="sold"?"Снимаю с сайта…":"Выкладываю на сайт… 1–2 минуты"}</div>`
     :it.res&&it.res.msg?`<div class="st ${it.res.ok?"ok":"b"}">${it.res.ok?"✅":"⚠️"} ${esc(it.res.msg)}</div>`:"";
   const pass=T&&T.total?`<div class="st ok">🧪 Паспорт теста: ${T.passed}/${T.total} проверок пройдено${T.minutes?` · ${T.minutes} мин под нагрузкой`:""}${T.date?` · ${esc(T.date)}`:""} — клиенты увидят его на сайте</div>`
@@ -1139,13 +1163,13 @@ async function load(){
     for(const p of ps)if(WSENT[p.pc]&&(p.wreq||SNOW-WSENT[p.pc]>90))delete WSENT[p.pc];
     if(document.getElementById("sheet").classList.contains("on"))return;   // открыт выбор — не перерисовываем под рукой
     AGRUN=[...ps,...(j.diag||[])].some(p=>p.agent&&((p.agent.task&&["run","ask"].includes(p.agent.task.st))||p.agent.pend));
-    if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".ag textarea,[data-vans]")){DG=j.diag||[];return}   // 29.11: пишет задачу — не стираем
+    if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".ag textarea,[data-vans],#usv input,#usv textarea,#usv select")){DG=j.diag||[];return}   // 29.11: пишет задачу — не стираем
     const isRb=p=>p.off&&!p.fin&&!p.wipe&&p.ago<3600&&p.kind!=="check";
     const on=ps.filter(p=>!p.off||isRb(p)),bad=on.filter(p=>(p.problems||[]).some(x=>x.s==="FAIL")||(p.items||[]).some(x=>(x.s||"").toUpperCase()==="FAIL")||(p.st||[]).some(s=>s[1]==="failed"||s[1]==="crashed")||(isRb(p)&&p.ago>45*60));
     const nrb=on.filter(isRb).length;
-    document.getElementById("sum").innerHTML=`в работе <i>${on.length}</i>${nrb?` (перезагружается ${nrb})`:""} · готовы <i>${on.filter(p=>p.fin).length}</i> · с ошибкой <i${bad.length?' class="r"':""}>${bad.length}</i> · обновлено ${new Date().toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}`;
+    document.getElementById("sum").innerHTML=`в работе <i>${on.length}</i>${nrb?` (перезагружается ${nrb})`:""} · готовы <i>${on.filter(p=>p.fin).length}</i> · с ошибкой <i${bad.length?' class="r"':""}>${bad.length}</i> · обновлено ${new Date().toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit",second:"2-digit"})} <button class="sadd" onclick="usvAsk()">➕ Б/у вручную</button>`;
     try{if(IN)window.parent.postMessage({pcs:"n",n:on.length,bad:bad.length},location.origin)}catch(_){}
-    const open=new Set([...document.querySelectorAll(".c details[open]:not(.tsd):not(.agd):not(.okd):not(.dx):not(.agpw)")].map(d=>d.closest(".c").querySelector(".pc").textContent));
+    const open=new Set([...document.querySelectorAll(".c details[open]:not(.tsd):not(.agd):not(.okd):not(.dx):not(.agpw)")].filter(d=>!d.closest("#usv")).map(d=>d.closest(".c").querySelector(".pc").textContent));
     const tsOpen=new Map([...document.querySelectorAll(".c details.tsd")].map(d=>[d.closest(".c").querySelector(".pc").textContent,d.open]));   // свернул/развернул стресс-тест — так и остаётся
     const okOpen=new Map();document.querySelectorAll(".c details.okd[open]").forEach(d=>{const k=d.closest(".c").querySelector(".pc").textContent;if(!okOpen.has(k))okOpen.set(k,new Set());okOpen.get(k).add(d.dataset.ok)});   // 30.11: развернул «✅ готово» — так и остаётся
     DG=j.diag||[];AGL=agList();
@@ -1154,12 +1178,12 @@ async function load(){
     const gone=p=>p.off&&(p.ago>7200||(p.ago>300&&(p.fin||p.wipe||(p.cmds||[]).some(c=>c.act==="rush"&&c.st==="ok"))));
     const live=ps.filter(p=>!gone(p)),old=ps.filter(gone);
     const wasOld=!!document.querySelector("#pcarch[open]");
-    USED=j.used||[];
-    document.getElementById("list").innerHTML=usedStrip()+(live.length?live.map(card).join(""):`<div class="empty">Сейчас ни один ПК не ставится</div>`)
+    USED=j.used||[];LIVEU=new Set(live.filter(p=>p.used).map(p=>+p.used.n));const orph=usedOrphans();
+    document.getElementById("list").innerHTML=(live.length?live.map(card).join(""):orph?"":`<div class="empty">Сейчас ни один ПК не ставится</div>`)+orph
       +(old.length?`<details id="pcarch" style="grid-column:1/-1"${wasOld?" open":""}><summary style="font-size:14px;padding:6px 2px">🗄 Отключённые и отданные ПК за 3 дня (${old.length})</summary><div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));margin-top:10px">${old.map(card).join("")}</div></details>`:"")
       +diagBlock();
     document.querySelectorAll(".c").forEach(c=>{const k=c.querySelector(".pc").textContent;if(open.has(k)){const d=c.querySelector("details:not(.tsd):not(.agd):not(.okd):not(.dx):not(.agpw)");if(d)d.open=true}if(okOpen.has(k))c.querySelectorAll("details.okd").forEach(d=>{if(okOpen.get(k).has(d.dataset.ok))d.open=true});if(tsOpen.has(k)){const d=c.querySelector("details.tsd");if(d)d.open=tsOpen.get(k)}});
-    agSide();agBar();
+    agSide();agBar();usvPlace();
   }catch(e){document.getElementById("sum").textContent="нет связи с сервером, пробую ещё…";API=""}}
 load();setInterval(load,10000);setInterval(()=>{if(AGRUN&&!document.hidden)load()},3000);   // 29.11: идёт задача Claude — ход обновляется раз в 3 с
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});   // 26.11: вернулся в приложение — сразу свежее
