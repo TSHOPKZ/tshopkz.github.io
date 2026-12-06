@@ -2324,7 +2324,7 @@ function cardHTML(b){
 function drawBar(b){
   if(!b||VIEW.hidden){VBAR.hidden=true;document.body.classList.remove("hasvbar");return}
   const c=b.cur||{cash:b.cash,inst:b.inst,changes:[]},month=moOf(c.inst);
-  document.getElementById("vb_sum").textContent=fmt(c.cash);
+  document.getElementById("vb_sum").textContent=fmt(c.cash);document.getElementById("vb_go").textContent="Заказать";
   document.getElementById("vb_sub").textContent=`от ${fmt(month)}/мес · Kaspi`;
   VBAR.hidden=false;document.body.classList.add("hasvbar");
 }
@@ -2984,7 +2984,8 @@ function uPass(t){if(!t||!Array.isArray(t.checks)||!t.checks.length)return "";
     ${(t.notes||[]).map(n=>`<div class="u-warn">Учтите: ${esc(n)}</div>`).join("")}
     <details class="u-tests" data-upass><summary>Все проверки (${t.checks.length})</summary>${rows}</details></div>`}
 function openUsed(u){if(TIP_NOW)TIP_NOW.hide();CUR=null;CURU=u;HOME.hidden=true;VIEW.hidden=false;VIEW.innerHTML=uCardHTML(u);
-  document.getElementById("vb_sum").textContent=fmt(u.cash);document.getElementById("vb_sub").textContent=`Б/у · гарантия ${uW(u.warranty)}`;
+  document.getElementById("vb_sum").textContent=fmt(u.cash);document.getElementById("vb_sub").textContent=uHold(u)?`Забронирован до ${uHm(uHold(u))}`:`Б/у · гарантия ${uW(u.warranty)}`;
+  document.getElementById("vb_go").textContent=uHold(u)?"В очередь":"Заказать";
   VBAR.hidden=false;document.body.classList.add("hasvbar");window.scrollTo(0,0);
   const pd=VIEW.querySelector("[data-upass]");if(pd)pd.addEventListener("toggle",()=>{if(pd.open)ev("bu-pasport","Б/у: открыли все проверки")});
   const uv=VIEW.querySelector("[data-uvid]");if(uv)uv.addEventListener("play",()=>ev("bu-video","Б/у: смотрели видео"),{once:true});
