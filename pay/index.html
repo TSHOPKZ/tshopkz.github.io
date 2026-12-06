@@ -92,9 +92,11 @@ function render(){const d=D,a=$("app");if(!d){return}
       <div class="qr">${d.qr?`<img src="${esc(d.qr)}" alt="Kaspi QR">`:`<div class="qrph"><span>QR Kaspi</span></div>`}<div class="wm">${esc(d.lab)} · действует до ${esc(dayhm(until))}</div></div>
       <div class="how">С компьютера — наведите камеру телефона на QR.<br>С телефона — нажмите кнопку:</div>
       <a class="btn" href="${esc(d.go||"#")}" ${DEMO?'onclick="alert(\'Это пример — в настоящей ссылке откроется оплата Kaspi\');return false"':""}>Оплатить в Kaspi · ${fmt(d.cash)}</a>
-      <div class="note">Сумму в Kaspi введите сами: ${fmt(d.cash)}${d.inst?` (в рассрочку — ${fmt(d.inst)})`:""}. Чек пришлите в WhatsApp — подтвердим оплату.</div>
+      <div class="note">Сумму в Kaspi введите сами: ${fmt(d.cash)}${d.inst?` (в рассрочку — ${fmt(d.inst)})`:""}.</div>
+      <a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(`Оплатил заказ ${CODE} (б/у ${d.lab}), отправляю чек`)}">Оплатил — отправить чек в WhatsApp</a>
+      <div class="note">После оплаты Kaspi покажет чек — перешлите его нам в WhatsApp (или скриншот). Проверим и подтвердим за минуту. Время оплаты считаем по чеку: оплатили до конца брони — успели, даже если чек пришлёте чуть позже.</div>
       <div class="note">Компьютер в одном экземпляре. Не оплатите до ${esc(dayhm(until))} — бронь снимется, заказ ${esc(CODE)} станет недействительным, и он вернётся в продажу.</div></div>
-      <a class="btn wa" href="${wa}">Вопрос — написать в WhatsApp</a>`;
+      <a class="btn" href="${wa}" style="background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:16px">Вопрос — написать в WhatsApp</a>`;
     clearInterval(TICK);TICK=setInterval(()=>{if(Date.now()>=until){clearInterval(TICK);if(DEMO){D={...D,st:"expired"};render()}else load();return}
       const e=$("lf");if(e)e.innerHTML=hms(until);const b=$("pb");if(b)b.style.width=Math.max(0,(until-Date.now())/(until-from)*100)+"%";
       const lt=until-Date.now()<20*60e3;["ck","pbb"].forEach(i=>{const x=$(i);if(x)x.classList.toggle("late",lt)})},1000);return}
