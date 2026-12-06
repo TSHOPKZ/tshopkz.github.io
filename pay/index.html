@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSHOP — оплата брони</title>
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TSHOP.KZ">
+<meta property="og:title" content="TSHOP — оплата забронированного компьютера">
+<meta property="og:description" content="Компьютер держим за вами до конца брони. Оплата Kaspi — по кнопке на странице.">
+<meta property="og:image" content="https://tshopkz.kz/img/og.jpg">
+<style>
+/* 07.12.2026: страница оплаты брони б/у (ссылка-пропуск). Бот шлёт за б/у не картинку QR, а ссылку tshopkz.kz/pay/?КОД.
+   Пока бронь заказа действует — сумма, таймер, QR и кнопка Kaspi (их отдаёт сервер, на странице их нет); бронь снята —
+   «Бронь снята», оплатить нечем. ?demo / ?demo=queue / ?demo=off / ?demo=sold — посмотреть вид без заказа. */
+:root{--bg:#f3f3f1;--surface:#fff;--ink:#18191c;--muted:#686b72;--line:#e2e2de;--red:#d6202b;--ok:#1d7a46;--ok-bg:#e3f3e9;--wait:#8a5a00;--wait-bg:#fbefd5;--kaspi:#f14635}
+@media (prefers-color-scheme: dark){:root{--bg:#121316;--surface:#1b1d21;--ink:#eeeeec;--muted:#9a9da4;--line:#2b2e33;--ok:#5fd18f;--ok-bg:#16301f;--wait:#f0c060;--wait-bg:#33280f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:18px 16px 40px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px;margin-bottom:14px}
+.logo b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--red);color:#fff;font-size:19px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:#0b0b0c}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-radius:999px;padding:4px 11px}
+.pill.w{background:var(--wait-bg);color:var(--wait)}.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.ttl{font-weight:800;font-size:19px;margin:10px 0 2px}
+.sub{color:var(--muted);font-size:14px}
+.sum{font-size:30px;font-weight:800;margin:10px 0 0;letter-spacing:-.5px}
+.inst{color:var(--muted);font-size:14px}
+.tm{margin-top:12px;font-size:15px}.tm b{font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);transition:width 1s linear}
+.bar.late i{background:var(--red)}
+.qr{position:relative;width:220px;margin:16px auto 6px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.qr img{display:block;width:100%}
+.qr .wm{background:var(--red);color:#fff;font-size:12.5px;font-weight:700;text-align:center;padding:5px 4px}
+.qrph{aspect-ratio:1;display:grid;place-items:center;color:#18191c;font-size:13px;background:repeating-conic-gradient(#18191c 0 25%,#fff 0 50%) 0 0/22px 22px}
+.qrph span{background:#fff;padding:6px 10px;border-radius:8px;font-weight:700}
+.btn{display:block;text-align:center;background:var(--kaspi);color:#fff;font-weight:800;text-decoration:none;padding:16px;border-radius:14px;font-size:18px;margin:12px 0 4px;border:0;width:100%;cursor:pointer}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.wa{background:#25d366;color:#06240f}
+.note{color:var(--muted);font-size:13.5px;margin-top:8px}
+.how{font-size:14px;color:var(--muted);text-align:center}
+.big{font-size:44px;line-height:1;text-align:center;margin:6px 0}
+.center{text-align:center}
+.demo{background:var(--wait-bg);color:var(--wait);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:10px}
+.demo a{color:inherit;font-weight:700;margin-right:10px}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo"><b>T</b>TSHOP.KZ</div>
+  <div id="demo"></div>
+  <div id="app"><div class="card center sub">Загружаю…</div></div>
+</main>
+<script>
+const WA="77008998343";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>(Math.round(+n||0)).toLocaleString("ru-RU").replace(/,/g," ")+" ₸";
+const hm=ms=>{const o={timeZone:"Asia/Almaty"},d=new Date(ms),n=new Date(),dd=d.toLocaleDateString("ru",o);
+  return (dd===n.toLocaleDateString("ru",o)?"":dd===new Date(n.getTime()+864e5).toLocaleDateString("ru",o)?"завтра ":dd.slice(0,5)+" ")+d.toLocaleTimeString("ru",{...o,hour:"2-digit",minute:"2-digit"})};
+const left=ms=>{const s=Math.max(0,Math.round((ms-Date.now())/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;
+  return h?`${h} ч ${m} мин`:m?`${m} мин ${String(c).padStart(2,"0")} с`:`${c} с`};
+const q=location.search.slice(1),qs=new URLSearchParams(q);
+const DEMO=qs.has("demo")?(qs.get("demo")||"hold"):"";
+const CODE=(DEMO?"K7Q2":(q.split("&")[0]||"").replace(/[^A-Za-z0-9]/g,"").toUpperCase());
+let D=null,TICK=0;
+
+function photo(d){return d.photo?`<img class="ph" src="${esc(d.photo)}" alt="">`:""}
+function head(d){return `${photo(d)}<div class="ttl">Б/у ${esc(d.kind==="nb"?"ноутбук":"ПК")} ${esc(d.lab)}</div><div class="sub">${esc(d.title)}</div>`}
+function render(){const d=D,a=$("app");if(!d){return}
+  const wa=`https://wa.me/${WA}?text=${encodeURIComponent(`Здравствуйте! Заказ ${CODE}, б/у ${d.lab||""}`)}`;
+  if(d.st==="hold"){const until=d.until*1000,from=(d.from||d.until-7200)*1000,pct=Math.max(0,Math.min(100,(until-Date.now())/(until-from)*100)),late=until-Date.now()<20*60e3;
+    a.innerHTML=`<div class="card"><span class="pill w">🔒 Забронирован за вами</span>${head(d)}
+      <div class="sum">${fmt(d.cash)}</div>${d.inst?`<div class="inst">или ${fmt(d.inst)} в рассрочку Kaspi</div>`:""}
+      <div class="tm">Держим до <b>${hm(until)}</b> · осталось <b id="lf">${left(until)}</b></div>
+      <div class="bar${late?" late":""}"><i id="pb" style="width:${pct}%"></i></div>
+      <div class="qr">${d.qr?`<img src="${esc(d.qr)}" alt="Kaspi QR">`:`<div class="qrph"><span>QR Kaspi</span></div>`}<div class="wm">${esc(d.lab)} · действует до ${hm(until)}</div></div>
+      <div class="how">С компьютера — наведите камеру телефона на QR.<br>С телефона — нажмите кнопку:</div>
+      <a class="btn" href="${esc(d.go||"#")}" ${DEMO?'onclick="alert(\'Это пример — в настоящей ссылке откроется оплата Kaspi\');return false"':""}>Оплатить в Kaspi · ${fmt(d.cash)}</a>
+      <div class="note">Сумму в Kaspi введите сами: ${fmt(d.cash)}${d.inst?` (в рассрочку — ${fmt(d.inst)})`:""}. Чек пришлите в WhatsApp — подтвердим оплату.</div>
+      <div class="note">Компьютер в одном экземпляре. Не оплатите до ${hm(until)} — бронь снимется, заказ ${esc(CODE)} станет недействительным, и он вернётся в продажу.</div></div>
+      <a class="btn wa" href="${wa}">Вопрос — написать в WhatsApp</a>`;
+    clearInterval(TICK);TICK=setInterval(()=>{if(Date.now()>=until){clearInterval(TICK);load();return}
+      const e=$("lf");if(e)e.textContent=left(until);const b=$("pb");if(b)b.style.width=Math.max(0,(until-Date.now())/(until-from)*100)+"%"},1000);return}
+  if(d.st==="queue"){a.innerHTML=`<div class="card"><span class="pill w">⏳ Вы в очереди</span>${head(d)}
+      <div class="tm">Сейчас его держат за другим покупателем до <b>${hm(d.until*1000)}</b>.</div>
+      <div class="note">Не оплатит — бронь перейдёт к вам: напишем в WhatsApp, и на этой странице появится оплата. Пока платить не нужно.</div></div>
+      <a class="btn dark" href="https://tshopkz.kz/bu">Другие б/у с проверкой</a>`;return}
+  if(d.st==="paid"){a.innerHTML=`<div class="card center"><div class="big">✅</div><div class="ttl">Оплата получена</div><div class="sub">Б/у ${esc(d.lab)} ваш. Напишем в WhatsApp, когда забирать.</div></div>`;return}
+  const sold=d.st==="sold";
+  a.innerHTML=`<div class="card center"><div class="big">${sold?"🤝":"🔓"}</div><div class="ttl">${sold?"Уже купили":"Бронь снята"}</div>
+    <div class="sub" style="margin-top:6px">${sold?`Б/у ${esc(d.lab)} купил другой покупатель — заказ ${esc(CODE)} недействителен.`:`Оплата не пришла до ${hm((d.until||0)*1000)} — заказ ${esc(CODE)} недействителен. Оплатить по этой ссылке уже нельзя.`}</div></div>
+    ${sold?"":`<a class="btn dark" href="https://tshopkz.kz/#u${+d.uid||""}">Посмотреть, свободен ли он</a>`}
+    <a class="btn dark" href="https://tshopkz.kz/bu" style="background:var(--surface);color:var(--ink);border:1px solid var(--line)">Другие б/у с проверкой</a>`}
+
+async function load(){
+  if(DEMO){const now=Math.floor(Date.now()/1000),base={uid:1,lab:"Б-01",kind:"pc",title:"i5-10500FE + GTX 1650 SUPER · 16 ГБ · SSD 1 ТБ",cash:120000,inst:142000,photo:"../img/used/1_1.jpg"};
+    D=DEMO==="queue"?{...base,st:"queue",until:now+5400}:DEMO==="off"?{...base,st:"expired",until:now-600}:DEMO==="sold"?{...base,st:"sold"}:DEMO==="paid"?{...base,st:"paid"}
+      :{...base,st:"hold",from:now-120,until:now+7080};
+    $("demo").innerHTML=`<div class="demo">Пример, без настоящего заказа. Посмотреть: <a href="?demo">бронь</a><a href="?demo=queue">очередь</a><a href="?demo=off">снята</a><a href="?demo=sold">купили</a></div>`;
+    render();return}
+  if(!CODE){$("app").innerHTML=`<div class="card center sub">Ссылка неполная — откройте её из сообщения TSHOP в WhatsApp.</div>`;return}
+  try{const c=await (await fetch("/z/api.json?t="+Date.now(),{cache:"no-store"})).json();
+    let base=c.base||"";if(c.direct){try{const r=await fetch(c.direct+"/ping",{signal:AbortSignal.timeout(2500)});if(r.ok)base=c.direct}catch(e){}}
+    const r=await fetch(base+"/pay/"+CODE,{cache:"no-store"});if(!r.ok)throw 0;D=await r.json();
+    if(D.qr&&!/^https?:/.test(D.qr))D.qr=base+D.qr;if(D.go&&!/^https?:/.test(D.go))D.go=base+D.go;render()}
+  catch(e){$("app").innerHTML=`<div class="card center"><div class="sub">Не получилось загрузить бронь. Напишите нам — пришлём оплату.</div></div><a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent("Здравствуйте! Заказ "+CODE)}">Написать в WhatsApp</a>`}}
+load();
+</script>
+</body>
+</html>
