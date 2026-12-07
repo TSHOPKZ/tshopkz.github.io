@@ -1108,6 +1108,7 @@ function side(o){
   if(o.wa)acts.push(`<a class="btn wa" href="${o.wa}" target="_blank" rel="noopener">💬 WhatsApp</a>`);
   if(o.payRemind)acts.push(`<a class="btn" href="${o.payRemind}" target="_blank" rel="noopener">🔔 Напомнить</a>`);
   // 30.11: «📄 Акт» — своим блоком в карточке (открыть / печать / клиенту), см. actHTML
+  if(["parts","build","win","test"].includes(o.stage))acts.push(`<button class="btn" data-act="sheet">🖨 Лист сборщику</button>`);
   if(o.stage!=="pay")acts.push(`<button class="btn" data-act="label">🖨 Напечатать наклейку</button>`);
   if(o.parts.length&&o.stage!=="cancel"&&o.stage!=="pay"&&!o.slink)acts.push(`<button class="btn" data-act="story">📸 Для сторис</button>`);   // после создания — блок «Для сторис» выше, кнопка не нужна
   if(o.client&&o.stage!=="cancel")acts.push(o.cwa?`<a class="btn" href="${o.cwa}" target="_blank" rel="noopener">📤 Ссылка клиенту</a>`:`<button class="btn" data-act="clink">📤 Ссылка клиенту</button>`);
@@ -1318,7 +1319,7 @@ async function doAct(body,confirmText){
     if(CHAT_OPEN)NEED_RENDER=true;else render();if(SEL===j.order.id)side(j.order);   // сразу перекладываем карточку в новую колонку
     if(CHAT_OPEN){try{loadChats()}catch(_){}}
     if(CHAT_OPEN&&CHAT)refreshChat();             // открыт чат — плашка заказа и правая колонка меняются сразу (23.11)
-    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?"📤 Видео уходит клиенту":body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🖨 Наклейка отправлена на принтер":body.act==="shiplabel"?"🏷 Наклейки на коробки уходят на принтер этикеток":body.act==="prep"?"🖨 Акт и наклейки уходят на принтер — через 20–30 секунд здесь появится ✅":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
+    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?"📤 Видео уходит клиенту":body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🖨 Наклейка отправлена на принтер":body.act==="sheet"?"🖨 Лист сборщику уйдёт на принтер через ~10 секунд":body.act==="shiplabel"?"🏷 Наклейки на коробки уходят на принтер этикеток":body.act==="prep"?"🖨 Акт и наклейки уходят на принтер — через 20–30 секунд здесь появится ✅":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
     return true
   }catch(e){toast("⚠️ нет связи")}
   finally{BUSY=false;if(btn)btn.classList.remove("busy");await load()}
@@ -2192,7 +2193,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="412104ad28";
+const APPV="d81e0492eb";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
