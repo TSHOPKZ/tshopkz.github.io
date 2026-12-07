@@ -1195,6 +1195,20 @@ document.addEventListener("click",async e=>{if(!USV||!e.target.closest("#usv"))r
   toast(j.msg||(j._ok?"Готово":"Не вышло"));if(!j._ok)return;USV.dirty=false;
   if(act==="drop"){usvClose();return}if(j.item){USV.it=j.item;USV.d=JSON.parse(JSON.stringify(j.item.draft||{}))}usvRender();usvPoll()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&USV&&!document.getElementById("sheet").classList.contains("on"))usvClose()});
+// 08.12: прокрутка не сбрасывается при обновлении списка (раз в 3–10 с)
+let TOUCH_T=0,TOUCHING=false,LOAD_LATER=0,OWN_SCROLL=0;
+addEventListener("touchstart",()=>{TOUCHING=true;TOUCH_T=Date.now()},{passive:true});
+addEventListener("touchend",()=>{TOUCHING=false;TOUCH_T=Date.now()},{passive:true});
+addEventListener("touchcancel",()=>{TOUCHING=false;TOUCH_T=Date.now()},{passive:true});
+addEventListener("wheel",()=>{TOUCH_T=Date.now()},{passive:true});
+addEventListener("scroll",()=>{if(Date.now()-OWN_SCROLL>200)TOUCH_T=Date.now()},{passive:true});
+function scrollKeep(){const y=window.scrollY||document.documentElement.scrollTop||0;let k="",top=0;
+  for(const c of document.querySelectorAll("#list .c")){const r=c.getBoundingClientRect();if(r.bottom>60){const pc=c.querySelector(".pc");k=pc?pc.textContent:"";top=r.top;break}}
+  return {y,k,top}}
+function scrollBack(m){if(!m||m.y<5)return;const go=()=>{OWN_SCROLL=Date.now();let done=false;
+  if(m.k)for(const c of document.querySelectorAll("#list .c")){const pc=c.querySelector(".pc");if(pc&&pc.textContent===m.k){const d=c.getBoundingClientRect().top-m.top;if(Math.abs(d)>1)window.scrollBy(0,d);done=true;break}}
+  if(!done&&Math.abs((window.scrollY||0)-m.y)>1)window.scrollTo(0,m.y)};
+  go();requestAnimationFrame(go)}
 async function load(){
   if(!DEV){document.getElementById("sum").textContent="";document.getElementById("list").innerHTML=`<div class="empty">Открой сначала приложение «TSHOP Заказы» на этом устройстве и подтверди вход — потом это окно заработает.</div>`;return}
   try{const b=await apiBase();const r=await fetch(b+"/api/pcs",{headers:{"X-Dev":DEV},cache:"no-store"});
@@ -1207,6 +1221,10 @@ async function load(){
     // 07.12 04:18 (Алмаз: «фотки выгружаю — прыгает постоянно, наверх дёргается»): пока открыт редактор витрины в карточке,
     // список не перерисовываем вообще (иначе раз в 3–10 с карточки пересоздаются и страница прыгает) — обновится, когда свернёшь
     if(USV&&USVW&&USVW.classList.contains("inl")&&USVW.isConnected){DG=j.diag||[];USED=j.used||USED;return}   // 29.11: пишет задачу — не стираем
+    // 08.12 00:01 (Алмаз, видео: «тяну вниз добавить фото — постоянно сбрасывает наверх»): пока палец на экране или страница ещё
+    // едет по инерции — не перерисовываем, догоним через секунду; после перерисовки возвращаем ту же карточку на то же место экрана
+    if(Date.now()-TOUCH_T<1500||TOUCHING){clearTimeout(LOAD_LATER);LOAD_LATER=setTimeout(load,1200);DG=j.diag||[];return}
+    const keep=scrollKeep();
     const isRb=p=>p.off&&!p.fin&&!p.wipe&&p.ago<3600&&p.kind!=="check";
     const on=ps.filter(p=>!p.off||isRb(p)),bad=on.filter(p=>(p.problems||[]).some(x=>x.s==="FAIL")||(p.items||[]).some(x=>(x.s||"").toUpperCase()==="FAIL")||(p.st||[]).some(s=>s[1]==="failed"||s[1]==="crashed")||(isRb(p)&&p.ago>45*60));
     const nrb=on.filter(isRb).length;
@@ -1227,7 +1245,7 @@ async function load(){
       +diagBlock();
     usvPlace();   // сразу, до замеров высоты ниже (agSide) — иначе страница на миг короче и прыгает наверх
     document.querySelectorAll(".c").forEach(c=>{const k=c.querySelector(".pc").textContent;if(open.has(k)){const d=c.querySelector("details:not(.tsd):not(.agd):not(.okd):not(.dx):not(.agpw)");if(d)d.open=true}if(okOpen.has(k))c.querySelectorAll("details.okd").forEach(d=>{if(okOpen.get(k).has(d.dataset.ok))d.open=true});if(tsOpen.has(k)){const d=c.querySelector("details.tsd");if(d)d.open=tsOpen.get(k)}});
-    agSide();agBar();usvPlace();
+    agSide();agBar();usvPlace();scrollBack(keep);
   }catch(e){document.getElementById("sum").textContent="нет связи с сервером, пробую ещё…";API=""}}
 // 07.12 15:06: из приложения нажали карточку б/у в колонке «На витрине» — сразу открываем её редактор
 (()=>{let n=0;try{n=+localStorage.getItem("tshop_usv")||0;localStorage.removeItem("tshop_usv")}catch(_){}if(n&&DEV)setTimeout(()=>usvOpen(n),300)})();
