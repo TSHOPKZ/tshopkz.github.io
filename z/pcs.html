@@ -162,7 +162,7 @@ ul.sp ul.sp{margin:4px 0 2px 32px;padding-left:8px;border-left:2px solid #2a2f39
 .uvb{scroll-margin-top:140px;margin:10px 0;border:1px solid #2b5238;background:#15201a;border-radius:12px;padding:9px 11px}.uvb.w{border-color:#a07a1f;background:#2a230f}
 .uvh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.uvh b{color:#8fe0a5;font-size:15px}.uvb.w .uvh b{color:#f6cf6a}.uvh>span{font-size:13.5px}.uvh .um{color:var(--mut)}
 .uvh button{margin-left:auto;border-radius:10px;padding:7px 12px;font:600 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer;border:1px solid #2f6f45;background:#1b2f22;color:#d8f3df}
-.uvb.w .uvh button{border-color:#a07a1f;background:#33290f;color:#f6cf6a}
+.uvb.w .uvh button{border-color:#a07a1f;background:#33290f;color:#f6cf6a}.uvh button[data-ulbl]{margin-left:0}
 .sadd{margin-left:8px;border-radius:9px;padding:4px 10px;font:600 13px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer;border:1px dashed #2f6f45;background:transparent;color:#8fd6a0}
 #usv.inl{position:static;inset:auto;z-index:auto;background:transparent;overflow:visible;margin-top:6px}
 #usv.inl .uw{max-width:none;padding:0}#usv.inl .uh{display:none}#usv.inl .ub{background:#0f1319;margin:8px 0}
@@ -1064,7 +1064,10 @@ function uInfo(n){return (USED||[]).find(x=>+x.n===+n)||null}
 function uStat(x){const h=x.hold&&x.hold.until*1000>Date.now()?` · 🔒 бронь: ${x.hold.who||x.hold.code} до ${new Date(x.hold.until*1000).toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Almaty"})}${x.hold.q?` · ещё ${x.hold.q} в очереди`:""}`:"";   // 07.12: бронь б/у 2 часа
   return x.busy?"⏳ выкладываю…":x.st==="site"?"на сайте"+(x.cash?" · "+fmt(x.cash):"")+(x.dirty?" · есть изменения":"")+h:x.st==="sold"?"продан":"ждёт фото и цену"}
 function uSlot(n,l,st){const x=uInfo(n)||{st},op=USV&&+USV.n===+n;
-  return `<div class="uvb ${x.st==="site"?"s":"w"}" data-uslot="${+n}"><div class="uvh"><b>♻️ Витрина ${esc(l)}</b><span>${esc(uStat(x))}</span>${x.n?`<span class="um">📷 ${+x.ph||0}${x.vid?" · 🎬 видео":""}</span>`:""}<button data-utog="${+n}">${op?"Свернуть ▴":"✏️ Фото, видео, цена ▾"}</button></div></div>`}
+  return `<div class="uvb ${x.st==="site"?"s":"w"}" data-uslot="${+n}"><div class="uvh"><b>♻️ Витрина ${esc(l)}</b><span>${esc(uStat(x))}</span>${x.n?`<span class="um">📷 ${+x.ph||0}${x.vid?" · 🎬 видео":""}</span>`:""}<button data-utog="${+n}">${op?"Свернуть ▴":"✏️ Фото, видео, цена ▾"}</button>${x.st!=="sold"?`<button data-ulbl="${+n}" title="Номер, железо, тест, гарантия и QR на сайт — на Xprinter">🏷 Наклейка</button>`:""}</div></div>`}
+// 07.12 15:14: наклейку можно распечатать прямо отсюда, не раскрывая карточку (ПК, прошедшие тест раньше, — сама не выйдет)
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-ulbl]");if(!t)return;t.disabled=true;
+  try{const j=await usvApi("/api/used",{act:"label",n:+t.dataset.ulbl});toast(j.msg||(j._ok?"🏷 Наклейка — на принтер":"Не вышло"))}catch(_){toast("Нет связи")}t.disabled=false});
 function uBlock(p){return p.used&&LIVEU.has(+p.used.n)?uSlot(p.used.n,p.used.l,p.used.st):""}
 function uCard(x){return `<div class="c uc"><div class="top"><span class="ord">♻️ Б/у ${esc(x.l)} на витрину</span><span class="pc">${esc(x.pc||x.l)}</span><span class="badge">${x.pc?"ПК не на связи":"✍️ вручную"}</span></div>${uSlot(x.n,x.l,x.st)}</div>`}
 function usedOrphans(){const L=(USED||[]).filter(x=>!LIVEU.has(+x.n)),w=L.filter(x=>x.st!=="site"),st=L.filter(x=>x.st==="site");
