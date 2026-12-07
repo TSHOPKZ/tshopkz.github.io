@@ -402,7 +402,7 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,lost=s.busy&&p.off,
   const cls=lost?"bad":p.off?"off":busy?"":p.fin?(bad.length?"bad":w.length?"warn":"ok"):"";
   const st=lost?`<span class="badge r">связь пропала во время проверки</span>`:p.off?`<span class="badge">нет связи · ${ago(p.ago)}</span>`:busy?`<span class="badge">идёт проверка</span>`:p.fin?`<span class="badge ${bad.length?"r":w.length?"y":"g"}">${esc(p.verdict||"готово")}</span>`:`<span class="badge">ждёт выбора</span>`;
   const li=(a,ic,c)=>a.map(x=>`<li class="${c}"><span class="ic">${ic}</span><span>${esc(x.t)}</span>${c==="fa"?`<button class="cp" data-cpc="${esc(p.pc)}">📋 Для Claude</button>`:""}</li>`).join("");
-  const pick=!busy&&!p.off?`<div class="need">${p.fin?"Ещё проверить? ":"Что проверяем? "}(или галочками на самом ПК)</div><div class="acts">
+  const pick=!busy&&!p.off?`${p.used?"":`<div class="acts"><button data-sell="${esc(p.pc)}" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">♻️ На продажу / витрину б/у — всё само</button></div>`}<div class="need">${p.fin?"Ещё проверить? ":"Что проверяем? "}(или галочками на самом ПК)</div><div class="acts">
     <button data-srv="${esc(p.pc)}|warranty">🛡 Гарантия</button><button data-srv="${esc(p.pc)}|tradein">🔄 Трейд-ин</button>
     <button data-srv="${esc(p.pc)}|upgrade">⬆ Апгрейд: было / стало</button><button data-srv="${esc(p.pc)}|sale">🏷 Продажа: всё</button><button data-srv="${esc(p.pc)}|office">💻 Офисный ноутбук</button><button data-srv="${esc(p.pc)}|custom">☑ Выбрать проверки</button></div>`:"";
   const runing=s.busy?srvLiveHTML(p):p.now&&!p.fin?`<div class="now">${esc(p.now)}</div>`:"";
@@ -469,6 +469,20 @@ document.addEventListener("click",e=>{
     const p=PCS.find(x=>x.pc===pc)||{},x=((p.aiv||{}).acts||[])[+i]||{};
     if(x.do==="client"&&!ans){toast("Впиши, что ответил клиент");return}
     d.disabled=true;send(pc,"aistep",i+(ans?"|"+ans:""));delete AIVA[k];return}});
+// 07.12 17:33 (Алмаз: «нельзя, чтобы он сам проверял, офисный или игровой? просто кнопку „на продажу, витрину б/у“»):
+// одна кнопка — сам решает по видеокарте ПК (p.gpu с SERVIS): отдельная NVIDIA GeForce RTX/GTX, Radeon RX/Pro, Arc — игровой →
+// «Продажа: всё»; встроенная графика или слабая MX — офисный → без CS2, ролика и БП. Сразу и номер Б-NN (svc used), и проверка (sale).
+function sellKind(p){const g=String(p.gpu||"");return /(GeForce\s*(RTX|GTX)|\bRTX\b|\bGTX\b|Radeon\s*(RX|Pro)|\bArc\b)/i.test(g)&&!/\bMX\s?\d/i.test(g)?"sale":"office"}
+function sellSheet(pc){const p=PCS.find(x=>x.pc===pc)||{},its=(p.srv||{}).items||[],k=sellKind(p);
+  const ks=SRVP[k].filter(x=>(its.find(i=>i.k===x)||{}).on),min=ks.reduce((t,x)=>{const i=its.find(y=>y.k===x)||{};return t+srvMin({m:+i.m||0,x:!!i.x},"n")+1},0);
+  const g=p.gpu?esc(p.gpu):"видеокарта не определилась";
+  sheet(`<h3>♻️ ${esc(pc)} — на продажу</h3><div>${k==="sale"?`🎮 <b>Игровой</b> (${g}) — полная проверка: железо и журнал, SSD, память, процессор, видеокарта, блок питания, CS2 с ботами и FPS с роликом.`:`💻 <b>Офисный</b> (${g}) — без игрового теста и блока питания: железо и журнал, SSD, память, процессор, встроенная графика.`}
+  <br><br>Сразу дам номер на сайте (Б-…). Модель, экран и батарею (у ноутбука) сервер считает сам, итог станет паспортом на сайте. Ноутбук — на зарядку и на стол.</div>
+  <div class="eta">~${min} мин · ${ks.length} проверок. ПК в это время не трогать.</div>
+  <div class="row"><button class="no" data-x>Отмена</button><button class="go" data-sellgo="${esc(pc)}|${k}|${ks.join(",")}"><i></i><span style="position:relative">▶ Старт</span></button></div>`)}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-sell]");if(b){sellSheet(b.dataset.sell);return}
+  const g=e.target.closest&&e.target.closest("[data-sellgo]");if(!g)return;const [pc,k,ks]=g.dataset.sellgo.split("|");if(!ks){toast("Нет доступных проверок");return}
+  g.disabled=true;const p=PCS.find(x=>x.pc===pc)||{};await send(pc,"servis","sale:n:"+ks);if(!p.used)send(pc,"svc","used")});
 function srvSheet(pc,mode){const p=PCS.find(x=>x.pc===pc)||{},s=p.srv||{},its=s.items||[];
   const pre=new Set(mode==="custom"?(s.sel&&s.sel.length?s.sel:[]):SRVP[mode]||[]),mu=s.mult||"n";
   sheet(`<h3>${SRVM[mode]||"Проверки"} · ${esc(pc)}</h3>${its.map(i=>`<label class="${i.on?"":"hv"}"><input type="checkbox" name="sk" value="${esc(i.k)}" data-m="${i.m}" data-long="${i.x?1:0}"${i.on?(pre.has(i.k)?" checked":""):" disabled"}><span><b>${esc(i.t)}</b><br><span style="color:var(--mut);font-size:12px">${esc(i.on?i.d:(i.why||"недоступно"))}</span></span></label>`).join("")}
