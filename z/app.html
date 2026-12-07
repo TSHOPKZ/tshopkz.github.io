@@ -1042,7 +1042,14 @@ function usedCardHTML(u){const b=[],h=u.hold&&u.hold.until*1000>Date.now();
   if(u.lbl)b.push(`<span class="b">🏷 наклейка</span>`);
   if(u.cash)b.push(`<span class="b">${money(u.cash)}</span>`);
   return `<div class="card ucard" data-used="${+u.n}"><div class="top"><span class="id">♻️ ${esc(u.l)}</span><span class="who">б/у${u.pc?" · "+esc(u.pc):""}</span></div>
-    <div class="what">${esc(u.title)}</div><div class="badges">${b.join("")}</div></div>`}
+    <div class="what">${esc(u.title)}</div><div class="badges">${b.join("")}</div>
+    <div class="qrow"><button class="qbtn" data-ulbl="${+u.n}">🏷 ${u.lbl?"Наклейка ещё раз":"Распечатать наклейку"}</button></div></div>`}
+// 07.12 15:14 (Алмаз: «2 компа уже сделал — тест прошёл, сама не выйдет; чтобы вручную мог распечатать»)
+async function usedLabel(n,btn){if(btn)btn.disabled=true;
+  try{const r=await fetch(await apiBase()+"/api/used",{method:"POST",headers:H({"Content-Type":"application/json"}),body:JSON.stringify({act:"label",n})});
+    const j=await r.json().catch(()=>({}));toast(j.msg||(r.ok?"🏷 Наклейка — на принтер":"Не вышло"));
+    if(j.ok){const u=(D.used||[]).find(x=>+x.n===+n);if(u)u.lbl=true;render()}}
+  catch(e){toast("Нет связи")}finally{if(btn)btn.disabled=false}}
 function openUsed(n){LS.set("tshop_usv",String(n));const w=$("#pcsw");if(w)w.remove();openPcs()}
 function render(){
   const q=$("#q").value.trim();
@@ -1320,6 +1327,7 @@ let LASTBTN=null;
 document.addEventListener("pointerdown",e=>{LASTBTN=e.target.closest&&e.target.closest("button")},true);
 function refreshChat(){if(!CHAT)return;CHAT_SIG="";if(OC_BUSY){setTimeout(refreshChat,250);return}openChat(CHAT,true)}
 document.addEventListener("click",e=>{
+  const ul=e.target.closest("[data-ulbl]");if(ul){usedLabel(+ul.dataset.ulbl,ul);return}
   const uc=e.target.closest(".ucard");if(uc){openUsed(+uc.dataset.used);return}
   const c=e.target.closest(".card");
   if(c&&!e.target.closest("[data-openchat]")){const o=D.orders.find(x=>x.id===c.dataset.id);if(o)side(o);return}
@@ -2184,7 +2192,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="7e7069a5f0";
+const APPV="412104ad28";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
