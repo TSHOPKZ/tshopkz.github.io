@@ -228,11 +228,19 @@ function drawExtra(){
   else if(REPORT&&S.mode==="count"){h=reportHTML(REPORT)}
   else if(ESFLIST&&S.mode==="in"){h=esfListHTML(ESFLIST)}
   else if(CUR&&(S.mode==="in"||S.mode==="count")){h=`<div class="cur show"><div class="n">${esc(CUR.name)}</div><small>${CUR.pn?"P/N "+esc(CUR.pn)+" · ":""}на складе ${CUR.stock} шт.</small>${esfHTML(CUR)}
-    <div class="row"><input id="cost" inputmode="numeric" placeholder="Закуп за 1 шт." value="${CUR.cost?Math.round(CUR.cost):""}">${PEND.length&&S.mode==="in"?`<button class="btn green" data-a="cost">✅ Записать ${PEND.length} шт.</button>`:`<button class="btn" data-a="cost">💰 Закуп</button>`}<button class="btn" data-a="nosn">➕ Без S/N</button></div>
+    ${bareName(CUR)||RENAME?`<div class="esf"><div class="n">✏️ Как называется товар?</div><div class="row" style="margin:6px 0 0"><input id="rname" placeholder="Например: ASUS Dual RTX 5060 8GB" value="${bareName(CUR)?"":esc(CUR.name)}" style="flex:1"><button class="btn green" data-a="rename">Сохранить</button></div></div>`:`<button class="link" data-a="renameon">✏️ изменить название</button>`}
+    <div class="row"><input id="cost" inputmode="numeric" placeholder="Закуп за 1 шт., ₸ (510 = 510 000)" value="${CUR.cost?Math.round(CUR.cost):""}" style="flex:1;font-size:20px"></div>
+    <div id="costv" class="muted" style="margin:2px 0 4px">${CUR.cost?"= "+money(CUR.cost):""}</div>
+    <div class="row">${PEND.length&&S.mode==="in"?`<button class="btn green" data-a="cost" style="flex:1">✅ Записать ${PEND.length} шт.</button>`:`<button class="btn" data-a="cost" style="flex:1">💰 Закуп</button>`}<button class="btn" data-a="nosn">➕ Без S/N</button></div>
     <div class="row"><button class="btn" data-a="sns" style="flex:1">📋 Что на складе (${CUR.stock})</button><button class="btn" data-a="photo" style="flex:1">📷 Фото наклеек</button></div>${SNS&&SNS.pk===CUR.pkey?snsHTML(SNS):""}</div>`}
   else if(S.mode==="in"||S.mode==="count"){h=`<div class="row"><button class="btn" data-a="photo" style="flex:1">📷 Фото наклеек — коробка и серийники сразу</button></div>`+(PEND.length?`<div class="muted" style="margin-top:6px">🔖 Ждут коробку: ${PEND.map(esc).join(", ")} <button class="link" data-a="nopend">сбросить</button></div>`:"")}
   else if(S.mode!=="in"&&S.mode!=="sale"&&SLOT&&!ORDER){h=`<div class="cur show"><small>Сейчас пикаешь:</small> <span class="n">${esc(SLOTNAME||SLOT)}</span> <button class="link" data-a="noslot">сбросить</button></div>`}
   el.innerHTML=h}
+// 08.12 (Алмаз: «как переименовать, сколько там нолей — поле маленькое»): название-артикул — сразу поле названия; сумма крупно и прописью
+let RENAME=false;
+const bareName=x=>!!x&&(!x.name||!/[\s]/.test(x.name.trim())||(x.pn&&x.name.trim().toUpperCase()===String(x.pn).trim().toUpperCase()));
+document.addEventListener("input",e=>{if(e.target.id!=="cost")return;const d=document.getElementById("costv");if(!d)return;
+  let n=parseInt(String(e.target.value).replace(/\D/g,""))||0;if(n&&n<1000)n*=1000;d.textContent=n?"= "+money(n):""});
 // 01.12 (Алмаз: «как с терминала посмотреть, какие серийники записал») — список по товару (sklad_web._sns)
 let SNS=null;
 function snsHTML(x){if(!x.items.length)return `<div class="muted" style="margin-top:6px">На складе пусто</div>`;
@@ -313,7 +321,7 @@ function drawLog(){const el=document.getElementById("log");if(!el)return;
   el.innerHTML=LOG.length?LOG.slice(0,15).map((l,i)=>`<div class="li${l.undone?" undone":""}"><span>${l.ic}</span><span>${esc(l.text)}</span>${l.undo&&!l.undone?`<button class="x" data-undo="${i}">↩️</button>`:""}</div>`).join("")
     :`<div class="muted">Пока пусто</div>`}
 function show(kind,title,text){const r=document.getElementById("res");if(!r)return;r.className="res show "+kind;r.innerHTML=(title?`<div class="t">${esc(title)}</div>`:"")+esc(text||"").replace(/\n/g,"<br>")}
-function focusScan(){const s=document.getElementById("scan");if(s&&!document.activeElement?.matches("#price,#phone,#cost,#model,#sell,#esfq,#rmaq,.sin"))s.focus()}
+function focusScan(){const s=document.getElementById("scan");if(s&&!document.activeElement?.matches("#price,#phone,#cost,#model,#rname,#sell,#esfq,#rmaq,.sin"))s.focus()}
 function logAdd(ic,text,undo){LOG.unshift({ic,text,undo});drawLog()}
 let BUSY_SCAN=false,LASTRAW="";
 // 29.11: несколько кодов за раз — Multicode терминала (разделитель | ; , таб или перенос) и фото наклеек
@@ -460,6 +468,7 @@ document.addEventListener("keydown",e=>{
   else if(e.target.id==="price"&&e.key==="Enter"){e.preventDefault();document.getElementById("phone").focus()}
   else if(e.target.id==="phone"&&e.key==="Enter"){e.preventDefault();doAct("sell")}
   else if(e.target.id==="cost"&&e.key==="Enter"){e.preventDefault();doAct("cost")}
+  else if(e.target.id==="rname"&&e.key==="Enter"){e.preventDefault();doAct("rename")}
   else if(e.target.id==="model"&&e.key==="Enter"){e.preventDefault();doAct("find")}
   else if(e.target.id==="rmaq"&&e.key==="Enter"){e.preventDefault();doAct("rmafind")}});
 // клавиши сканера мимо поля (фокус ушёл) — собираем сами, Enter = пик
@@ -527,6 +536,9 @@ async function doAct(a,el){
   if(a==="noslot"){SLOT="";SLOTNAME="";drawExtra();focusScan();return}
   if(a==="nosale"){SALEITEM=null;drawExtra();show("info","","Продажа отменена");focusScan();return}
   if(a==="sns"){if(SNS&&SNS.pk===CUR.pkey){SNS=null;render();focusScan();return}const j=await call({act:"sns",cur:CUR.pkey});if(j.t==="err"){show("bad","",j.msg);return}SNS={pk:CUR.pkey,items:j.items};CUR.stock=j.items.length;render();focusScan();return}
+  if(a==="renameon"){RENAME=true;render();setTimeout(()=>document.getElementById("rname")?.focus(),50);return}
+  if(a==="rename"){const v=document.getElementById("rname").value;const j=await call({act:"rename",cur:CUR.pkey,name:v});beep(j.t!=="err");
+    if(j.name){CUR.name=j.name;RENAME=false;render()}show(j.t==="err"?"bad":"info","",j.msg);if(j.t!=="err")focusScan();return}
   if(a==="cost"){const v=document.getElementById("cost").value;const j=await call({act:"cost",cur:CUR.pkey,cost:v});if(j.cost)CUR.cost=j.cost;beep(j.t!=="err");show(j.t==="err"?"bad":"info","",j.msg);
     if(j.t!=="err"&&CUR.cost&&PEND.length){const p=PEND;PEND=[];await onMulti(p,"Серийники ждали")}   // 01.12: закуп вписан — ждущие серийники пишутся сами
     focusScan();return}
@@ -619,11 +631,11 @@ async function refresh(){const j=await call({act:"init"});if(j.t==="init"){INIT=
 // (минута без пиков, ничего не вводишь, нет недописанного), одна попытка на версию — без вечной перезагрузки
 function verChk(v){const a=document.activeElement;
   if(!v||APPV.startsWith("__")||v===APPV||LS.get("tshop_vtry")===v||Date.now()-LASTT<60000||SALEITEM||PEND.length
-    ||(a&&a.matches&&a.matches("#price,#phone,#cost,#model,#sell,#esfq,#rmaq,.sin")))return;
+    ||(a&&a.matches&&a.matches("#price,#phone,#cost,#model,#rname,#sell,#esfq,#rmaq,.sin")))return;
   LS.set("tshop_vtry",v);location.replace(location.pathname+"?v="+v+location.hash)}
 (async()=>{lock("⏳ Подключаюсь к серверу…");if(!(await login()))return;await refresh();
   if(S.order&&(S.mode==="out"||S.mode==="up")){const j=await call({act:"order",order:S.order});if(j.order)ORDER=j.order;else S.order=""}render();setInterval(async()=>{await refresh();const picking=S.pickSup||S.pickOrd||(S.mode==="in"&&!S.supplier)||((S.mode==="out"||S.mode==="up")&&!S.order);
-  if(picking&&!SALEITEM&&!FOUND&&!UNKNOWN&&!document.activeElement?.matches("#price,#phone,#cost,#model,#sell,#esfq,#rmaq,.sin"))render()},60000)})();
+  if(picking&&!SALEITEM&&!FOUND&&!UNKNOWN&&!document.activeElement?.matches("#price,#phone,#cost,#model,#rname,#sell,#esfq,#rmaq,.sin"))render()},60000)})();
 
 // 29.11 20:28: EDA57 пишет только в поле, которое получило фокус от касания пальцем (фокус кодом после загрузки Android не считает).
 // Любое касание страницы (кроме других полей) сразу ставит фокус в поле сканера — клавиатура при этом не нужна.
@@ -635,11 +647,11 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="64ef4066a5";
+const APPV="abaa25ab5b";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
-    if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SALEITEM&&!(a&&a.matches&&a.matches("#price,#phone,#cost,#model,#sell,#esfq,#rmaq,.sin")))
+    if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SALEITEM&&!(a&&a.matches&&a.matches("#price,#phone,#cost,#model,#rname,#sell,#esfq,#rmaq,.sin")))
       location.replace(location.pathname+"?v="+m[1]+location.hash)}catch(e){}};
   chk();setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})}
 </script></body></html>
