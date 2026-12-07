@@ -1131,6 +1131,7 @@ function usvRender(){const w=USVW;if(!w||!USV||!USV.it)return;const it=USV.it,d=
     ${it.st==="wait"&&!it.busy?`<div style="text-align:center;margin-top:14px"><button class="ulk" data-ua="drop" style="color:#ff8c8a;border-color:#5a2a2a">✖️ Не выставлять этот ПК</button></div>`:""}
     </div>
     <div class="fb"><div class="in">${can?`<button data-ua="save">💾 Сохранить</button><button class="go" data-ua="pub">${onSite?"🔄 Обновить на сайте":"🚀 Выложить на сайт"}</button>`:""}
+      ${it.st!=="sold"?`<button data-ua="label" title="${it.lbl?"Напечатана "+esc(new Date(it.lbl*1000).toLocaleString("ru",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Almaty"}))+" — ещё раз":"Номер, железо, тест и QR на сайт — на Xprinter"}">🏷 Наклейка${it.lbl?" ещё раз":""}</button>`:""}
       ${onSite&&!it.busy?`<button class="so" data-ua="sold">💰 Продано</button>`:""}</div></div>
     <input type="file" id="usvp" accept="image/*" multiple hidden><input type="file" id="usvv" accept="video/*" hidden>`;
   if(onSite&&it.dirty&&!it.busy){const g=w.querySelector('[data-ua="pub"]');if(g)g.textContent="🔄 Обновить на сайте · есть изменения"}}
@@ -1195,6 +1196,8 @@ async function load(){
     document.querySelectorAll(".c").forEach(c=>{const k=c.querySelector(".pc").textContent;if(open.has(k)){const d=c.querySelector("details:not(.tsd):not(.agd):not(.okd):not(.dx):not(.agpw)");if(d)d.open=true}if(okOpen.has(k))c.querySelectorAll("details.okd").forEach(d=>{if(okOpen.get(k).has(d.dataset.ok))d.open=true});if(tsOpen.has(k)){const d=c.querySelector("details.tsd");if(d)d.open=tsOpen.get(k)}});
     agSide();agBar();usvPlace();
   }catch(e){document.getElementById("sum").textContent="нет связи с сервером, пробую ещё…";API=""}}
+// 07.12 15:06: из приложения нажали карточку б/у в колонке «На витрине» — сразу открываем её редактор
+(()=>{let n=0;try{n=+localStorage.getItem("tshop_usv")||0;localStorage.removeItem("tshop_usv")}catch(_){}if(n&&DEV)setTimeout(()=>usvOpen(n),300)})();
 load();setInterval(load,10000);setInterval(()=>{if(AGRUN&&!document.hidden)load()},3000);   // 29.11: идёт задача Claude — ход обновляется раз в 3 с
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});   // 26.11: вернулся в приложение — сразу свежее
 </script></body></html>
