@@ -21,7 +21,7 @@ button.p{background:var(--acc);border:0;color:#fff;font-weight:700}button:disabl
 .fl{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
 .f{flex:none;width:118px;font-size:12px;color:var(--mut)}.f img,.f video{width:118px;height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;background:#000}
 .f.dead img,.f.dead video{opacity:.35}.f button{margin-top:4px;padding:4px 8px;font-size:12px;width:100%}
-.busy{font-size:13.5px;color:#9cc8ff;margin-top:8px}
+.busy{font-size:13.5px;color:#9cc8ff;margin-top:8px;white-space:pre-wrap}
 .empty{color:var(--mut);padding:14px 4px}.mut{color:var(--mut);font-size:13.5px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a3942;color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:9;max-width:90vw;white-space:pre-wrap}
 #big{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:20;display:none;align-items:center;justify-content:center}#big img,#big video{max-width:96vw;max-height:92vh}
@@ -82,7 +82,7 @@ function render(){const T=D.topics||[];
   if(need.length)h+=`<h2>🔴 Не хватает <small>— клиенты просили или пора переснять</small></h2>`+need.map(topicHTML).join("");
   const rest=T.filter(t=>!need.includes(t));
   h+=`<h2>Все темы <small>— бот сам показывает пруф тому, кто сомневается</small></h2>`+rest.map(topicHTML).join("");
-  h+=`<div class="mut" style="margin-top:14px">Фото и видео проверяет ИИ: лица покупателей, телефоны, личные данные — не пропустит. Видео — без звука, кроме «Знакомства». Пруфы со временем устаревают, тогда тема станет жёлтой.</div>`;
+  h+=`<div class="mut" style="margin-top:14px">Фото и видео проверяет ИИ: сверяет с «Что снять», лица покупателей, телефоны, личные данные — не пропустит; не годится — скажет, как переснять. Видео — без звука, кроме «Знакомства»: там ИИ ещё слушает, что ты говоришь. Пруфы со временем устаревают, тогда тема станет жёлтой.</div>`;
   const y=scrollY;document.getElementById("m").innerHTML=h;scrollTo(0,y)}
 async function load(){try{const b=await apiBase();const r=await fetch(b+"/api/proofs",{cache:"no-store",headers:{"X-Dev":DEV}});
   if(r.status===403){document.getElementById("m").innerHTML='<div class="empty">Нет доступа — открой из приложения «TSHOP Заказы» на подтверждённом устройстве.</div>';return}
