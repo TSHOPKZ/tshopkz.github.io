@@ -235,7 +235,7 @@ function drawExtra(){
     <div class="row"><button class="btn" data-a="sns" style="flex:1">📋 Что на складе (${CUR.stock})</button><button class="btn" data-a="photo" style="flex:1">📷 Фото наклеек</button></div>${SNS&&SNS.pk===CUR.pkey?snsHTML(SNS):""}</div>`}
   else if(S.mode==="in"||S.mode==="count"){h=`<div class="row"><button class="btn" data-a="photo" style="flex:1">📷 Фото наклеек — коробка и серийники сразу</button></div>`+(PEND.length?`<div class="muted" style="margin-top:6px">🔖 Ждут коробку: ${PEND.map(esc).join(", ")} <button class="link" data-a="nopend">сбросить</button></div>`:"")}
   else if(S.mode!=="in"&&S.mode!=="sale"&&SLOT&&!ORDER){h=`<div class="cur show"><small>Сейчас пикаешь:</small> <span class="n">${esc(SLOTNAME||SLOT)}</span> <button class="link" data-a="noslot">сбросить</button></div>`}
-  el.innerHTML=h}
+  el.innerHTML=batchHTML()+h}
 // 08.12 (Алмаз: «как переименовать, сколько там нолей — поле маленькое»): название-артикул — сразу поле названия; сумма крупно и прописью
 let RENAME=false;
 const bareName=x=>!!x&&(!x.name||!/[\s]/.test(x.name.trim())||(x.pn&&x.name.trim().toUpperCase()===String(x.pn).trim().toUpperCase()));
@@ -300,7 +300,13 @@ function esfListHTML(L){
   return `<div class="esfl"><div class="sel"><b>📄 Ждём по ЭСФ</b><button class="link" data-a="noesflist">закрыть</button></div>`+L.map(d=>`<div class="d"><div class="sel"><span><b>${esc(d.seller)}</b> №${esc(d.num)} от ${esc(d.date)}<br><small class="muted">пришло ${d.got} из ${d.need}</small></span><button class="link" data-esfclose="${esc(d.reg)}">✔ Закрыть</button></div>`
     +d.lines.map(l=>`<div class="ln"><b class="${l.got>=l.qty?"ok":""}">${l.got}/${l.qty}</b> · ${esc(l.name)}</div>`).join("")+`</div>`).join("")
     +`<div class="muted" style="margin-top:6px">«Закрыть» — всё пришло или ЭСФ не наша: больше не жду и не напоминаю.</div></div>`}
-function curMerge(p){SNS=null;const same=CUR&&p&&CUR.pkey===p.pkey,keep=same?{esf:CUR.esf,src:CUR.src,cost:CUR.cost,esf_ask:CUR.esf_ask,esf_old:CUR.esf_old,esf_none:CUR.esf_none,sell:CUR.sell,wsup:CUR.wsup,who:CUR.who}:{};
+// 08.12 (Алмаз: «кнопку, которая завершает партию, чтобы он понимал, что я продолжаю»): после первой записи товар —
+// «партия»: сверху плашка «пикай следующие», «✅ Завершить партию» — карточка закрывается, следующий пик — новая коробка
+let BATCH=null;
+function batchHTML(){if(!BATCH||S.mode!=="in"||!CUR||CUR.pkey!==BATCH.pkey)return "";
+  return `<div class="cur show" style="border-color:#3ecf8e"><div class="n">📦 Партия: ${esc(BATCH.name)}</div><small>записано ${BATCH.n} шт.${BATCH.who?" · "+esc(BATCH.who):""}${BATCH.cost?" · "+money(BATCH.cost):""} — пикай следующие, встанут сюда же</small>
+    <div class="row" style="margin-top:6px"><button class="btn green" data-a="batchend" style="flex:1">✅ Завершить партию</button></div></div>`}
+function curMerge(p){SNS=null;if(BATCH&&p&&p.pkey!==BATCH.pkey){show("info","📦 Партия закрыта",BATCH.name+": "+BATCH.n+" шт.");BATCH=null}const same=CUR&&p&&CUR.pkey===p.pkey,keep=same?{esf:CUR.esf,src:CUR.src,cost:CUR.cost,esf_ask:CUR.esf_ask,esf_old:CUR.esf_old,esf_none:CUR.esf_none,sell:CUR.sell,wsup:CUR.wsup,who:CUR.who}:{};
   CUR=Object.assign({},p);if(same&&!p.esf&&!p.esf_ask&&!p.esf_none)Object.assign(CUR,keep);
   if(same&&CUR.src==="used"&&keep.sell&&!CUR.sell)CUR.sell=keep.sell;
   if(same&&CUR.src==="wait"&&keep.wsup&&!CUR.wsup)CUR.wsup=keep.wsup}   // 01.12: «♻️ Б/у (весь приход)» — цена продажи не теряется между пиками
@@ -406,6 +412,8 @@ async function onMulti(codes,src){
       logAdd(S.mode==="count"?"📋":"📥",it.code+" · "+(it.name||j.name||""),S.mode==="count"?{count:1,iid:it.iid,nw:it.new?1:0}:{iid:it.iid})}
     else if(it.t==="warn"){logAdd("⚠️",it.code+" — проверь",{count:1,iid:it.iid,fl:1});bad.push(it.code+": "+it.msg)}
     else if(it.t!=="info"||!/уже пикал/.test(it.msg))bad.push(it.code+": "+it.msg)}
+  if(S.mode==="in"&&n&&CUR){if(!BATCH||BATCH.pkey!==CUR.pkey)BATCH={pkey:CUR.pkey,n:0};
+    Object.assign(BATCH,{name:CUR.name,n:BATCH.n+n,cost:CUR.cost||0,who:CUR.src==="nodoc"?(CUR.who||"без документов"):CUR.esf?"ЭСФ "+CUR.esf.seller:""})}
   if(S.mode==="count"&&(n||bad.length))cntBump(n,nw,j.items.filter(x=>x.t==="warn").length);
   if(CUR&&j.product)CUR.stock=j.product.stock;
   if(!n&&!bad.length&&/Серийников среди кодов нет/.test(j.msg||"")){   // 01.12: сканер не захватил SN — громко, не «тихо ок»
@@ -537,6 +545,7 @@ async function doAct(a,el){
   if(a==="noslot"){SLOT="";SLOTNAME="";drawExtra();focusScan();return}
   if(a==="nosale"){SALEITEM=null;drawExtra();show("info","","Продажа отменена");focusScan();return}
   if(a==="sns"){if(SNS&&SNS.pk===CUR.pkey){SNS=null;render();focusScan();return}const j=await call({act:"sns",cur:CUR.pkey});if(j.t==="err"){show("bad","",j.msg);return}SNS={pk:CUR.pkey,items:j.items};CUR.stock=j.items.length;render();focusScan();return}
+  if(a==="batchend"){const b=BATCH;BATCH=null;CUR=null;SNS=null;PEND=[];beep(true);render();show("ok","✅ Партия завершена",b?b.name+": "+b.n+" шт.":"");focusScan();return}
   if(a==="renameon"){RENAME=true;render();setTimeout(()=>document.getElementById("rname")?.focus(),50);return}
   if(a==="rename"){const v=document.getElementById("rname").value;const j=await call({act:"rename",cur:CUR.pkey,name:v});beep(j.t!=="err");
     if(j.name){CUR.name=j.name;RENAME=false;render()}show(j.t==="err"?"bad":"info","",j.msg);if(j.t!=="err")focusScan();return}
@@ -648,7 +657,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="94a9e23d96";
+const APPV="bdc0c03385";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
