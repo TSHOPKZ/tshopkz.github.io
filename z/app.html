@@ -855,6 +855,15 @@ function costSrc(r){if(!r.src&&!r.kind)return "";const k=r.kind||"",warn=/нет
   let t=r.src||"";if(k==="own"||k==="stock")t=t.replace(/^(своя партия|своя закупка|склад)\s*·?\s*/,"");if(k==="esf")t=t.replace(/^склад\s*·?\s*/,"").replace(/\s*·?\s*по ЭСФ/,"");
   const lab=(COST_KIND[k]||"")+(t&&COST_KIND[k]?(/^[🚚🛒✍️📘❓🚆]/u.test(COST_KIND[k])?" ":" · "):"")+t;
   return `<br><small style="color:${warn?"#e5a03a":"var(--dim)"}">${esc(lab)}</small>`+(r.buy?`<br><small style="color:var(--dim)">🛒 ${esc(r.buy)}</small>`:"")}
+function shelfHTML(o){const p=o.shelf;if(!p)return "";const m=v=>Number(v||0).toLocaleString("ru-RU").replace(/,/g," ")+" ₸";
+  const how={own:"твоя цена",site:"как сборка на сайте сегодня",cost:"закуп + наценка, как у сборок сайта",floor:"поднята до закупа — проверь"}[p.how]||"";
+  return `<div class="blk"><h4>🏪 Цена на витрине</h4><div class="row"><span>Наличными</span><b>${m(p.cash)}</b></div><div class="row"><span>Рассрочка</span><span>${m(p.inst)}</span></div>
+    <div class="hint">${esc(how)}${p.cost?` · закуп ${m(p.cost)} · сверху ${m(p.cash-p.cost)}`:""}. По этой цене бот предлагает ПК клиентам.</div>
+    <div class="qrow"><button class="qbtn" data-shelfp="${o.id}">✏️ Своя цена</button>${p.own?`<button class="qbtn" data-shelfauto="${o.id}">↩️ Считать само</button>`:""}</div></div>`}
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-shelfp],[data-shelfauto]");if(!t)return;e.preventDefault();
+  if(t.dataset.shelfauto)return doAct({id:t.dataset.shelfauto,act:"shelfprice",price:0});
+  const v=prompt("Цена наличными, ₸ (можно «550» = 550 000)","");if(v===null)return;
+  doAct({id:t.dataset.shelfp,act:"shelfprice",price:v})});
 function costHTML(o){const c=o.cost;if(!c)return "";
   const m=v=>v==null?"?":Number(v).toLocaleString("ru-RU").replace(/,/g," ")+" ₸",bad=c.low||c.unknown||c.guessed;
   const R=(a,b,st)=>`<div class="row"${st?` style="${st}"`:""}><span>${a}</span><span style="white-space:nowrap">${b}</span></div>`;
@@ -1135,7 +1144,7 @@ function side(o){
     <div class="blk"><h4>${esc(o.title)}${o.qty>1?` · <span style="color:#ffc107">× ${o.qty} шт</span>`:""}</h4>${o.qty>1?`<div class="hint" style="color:#ffc107;margin-bottom:6px">📦 ${o.qty} одинаковых компьютера(ов) — состав ниже на 1 шт, деталей закупать ×${o.qty}</div>`:""}${siteHTML(o)}${PE[o.id]?"":(parts||'<div class="empty">Состав не указан — нажми «📝 Изменить состав».</div>')}
       ${!PE[o.id]&&o.parts.length?`<div class="hint">Нажми на деталь, чтобы отметить «нет на складе» — заказ сам уйдёт в «Ждут железо».</div>`:""}
       ${peHTML(o)}</div>
-    ${costHTML(o)}
+    ${shelfHTML(o)}${costHTML(o)}
     ${repriceHTML(o)}
     ${extra?`<div class="blk"><h4>Пожелания</h4>${extra}</div>`:""}
     ${o.addons&&o.addons.length?`<div class="blk"><h4>Клиент добавил к заказу</h4>${o.addons.map(x=>`<div class="row"><span>${esc(x.name)}</span><span>${money(x.price)} · ${x.paid?"✅ оплачено":"⏳ ждёт доплаты"}</span></div>`).join("")}
@@ -1319,7 +1328,7 @@ async function doAct(body,confirmText){
     if(CHAT_OPEN)NEED_RENDER=true;else render();if(SEL===j.order.id)side(j.order);   // сразу перекладываем карточку в новую колонку
     if(CHAT_OPEN){try{loadChats()}catch(_){}}
     if(CHAT_OPEN&&CHAT)refreshChat();             // открыт чат — плашка заказа и правая колонка меняются сразу (23.11)
-    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?"📤 Видео уходит клиенту":body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🖨 Наклейка отправлена на принтер":body.act==="sheet"?"🖨 Лист сборщику уйдёт на принтер через ~10 секунд":body.act==="shiplabel"?"🏷 Наклейки на коробки уходят на принтер этикеток":body.act==="prep"?"🖨 Акт и наклейки уходят на принтер — через 20–30 секунд здесь появится ✅":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
+    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?"📤 Видео уходит клиенту":body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🖨 Наклейка отправлена на принтер":body.act==="shelfprice"?"💰 Цена витрины сохранена":body.act==="sheet"?"🖨 Лист сборщику уйдёт на принтер через ~10 секунд":body.act==="shiplabel"?"🏷 Наклейки на коробки уходят на принтер этикеток":body.act==="prep"?"🖨 Акт и наклейки уходят на принтер — через 20–30 секунд здесь появится ✅":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
     return true
   }catch(e){toast("⚠️ нет связи")}
   finally{BUSY=false;if(btn)btn.classList.remove("busy");await load()}
@@ -2193,7 +2202,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="d81e0492eb";
+const APPV="3bbb98ac8b";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
