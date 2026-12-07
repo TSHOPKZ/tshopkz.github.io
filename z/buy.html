@@ -137,6 +137,7 @@ function rowHTML(r){const b=r.best;let h=`<div class="dr${b?"":" off"}${HL===r.r
   if(r.own_q)f.push(`🏠 склад <b>${r.own_q} шт</b>${r.own_p?` по ${k(r.own_p)}`:""}`);else if(r.tab!=="periph"||r.cat)f.push(r.tab==="periph"?"🏠 в таблице склада нет":"🏠 на складе нет");
   if(r.uses)f.push(`в ${r.uses} сборк${r.uses===1?"е":"ах"} сайта`);
   if(r.sold30)f.push(`заказов за месяц: <b>${r.sold30}</b>`);
+  if(r.sold90&&r.sold90>(r.sold30||0))f.push(`за 3 мес: <b>${r.sold90}</b>`);
   if(r.sale){f.push(`продаёшь за ${k(r.sale)}`);if(b){const m=r.sale-b.price;f.push(`наценка от закупа ${m>=0?"":"−"}${k(Math.abs(m))} (${Math.round(m/b.price*100)}%)`)}}
   if(r.fixed)f.push(`в сборках ${r.fixed_exact?"ровно":"не ниже"} ${k(r.fixed)} — твоя цена`);
   if(r.own_first)f.push(`своя партия — сборки по ней, пока есть`);
@@ -148,7 +149,10 @@ function rowHTML(r){const b=r.best;let h=`<div class="dr${b?"":" off"}${HL===r.r
 function tabHTML(t){if(!t)return '<div class="empty">Нет данных</div>';
   let h=`<div class="lg">Цена — закуп у дистрибьюторов сейчас, лучшая крупно, ниже — у остальных. ▲▼ — как изменились цены тех же товаров за 2 недели. Обновляю после каждой синхронизации${D.adv_at?` (последняя: ${esc(D.adv_at)})`:""}.</div>`;
   if(t.id==="periph"){let cat="";for(const r of t.rows){if(r.cat!==cat){cat=r.cat;h+=`<div class="gh">${esc(cat)}</div>`}h+=rowHTML(r)}return h}
-  return h+(t.rows.map(rowHTML).join("")||'<div class="empty">Нет деталей</div>')}
+  // 07.12: разделы — что продаёшь, что в сборках сайта, остальное (порядок строк — buy_advisor.view)
+  let sec="";const secOf=r=>r.no_buy?"Не закупаешь":(r.sold90||r.sold30)?"🔥 Продаёшь чаще всего":r.uses?"🧩 Есть в сборках сайта, заказов не было":"Остальное";
+  for(const r of t.rows){const s2=secOf(r);if(s2!==sec){sec=s2;h+=`<div class="gh">${esc(sec)}</div>`}h+=rowHTML(r)}
+  return h+(t.rows.length?"":'<div class="empty">Нет деталей</div>')}
 
 // ---- 🧩 ассортимент: полки (buy_assort.SEGMENTS) — что есть у тебя, что у дистрибьюторов, что спрашивают клиенты
 const ST={gap:"провал — у тебя нет",thin:"мало выбора",ok:"есть",empty:"нет и у дистрибьюторов"};
