@@ -228,7 +228,7 @@ function drawExtra(){
   else if(REPORT&&S.mode==="count"){h=reportHTML(REPORT)}
   else if(ESFLIST&&S.mode==="in"){h=esfListHTML(ESFLIST)}
   else if(CUR&&(S.mode==="in"||S.mode==="count")){h=`<div class="cur show"><div class="n">${esc(CUR.name)}</div><small>${CUR.pn?"P/N "+esc(CUR.pn)+" · ":""}на складе ${CUR.stock} шт.</small>${esfHTML(CUR)}
-    <div class="row"><input id="cost" inputmode="numeric" placeholder="Закуп за 1 шт." value="${CUR.cost?Math.round(CUR.cost):""}"><button class="btn" data-a="cost">💰</button><button class="btn" data-a="nosn">➕ Без S/N</button></div>
+    <div class="row"><input id="cost" inputmode="numeric" placeholder="Закуп за 1 шт." value="${CUR.cost?Math.round(CUR.cost):""}">${PEND.length&&S.mode==="in"?`<button class="btn green" data-a="cost">✅ Записать ${PEND.length} шт.</button>`:`<button class="btn" data-a="cost">💰 Закуп</button>`}<button class="btn" data-a="nosn">➕ Без S/N</button></div>
     <div class="row"><button class="btn" data-a="sns" style="flex:1">📋 Что на складе (${CUR.stock})</button><button class="btn" data-a="photo" style="flex:1">📷 Фото наклеек</button></div>${SNS&&SNS.pk===CUR.pkey?snsHTML(SNS):""}</div>`}
   else if(S.mode==="in"||S.mode==="count"){h=`<div class="row"><button class="btn" data-a="photo" style="flex:1">📷 Фото наклеек — коробка и серийники сразу</button></div>`+(PEND.length?`<div class="muted" style="margin-top:6px">🔖 Ждут коробку: ${PEND.map(esc).join(", ")} <button class="link" data-a="nopend">сбросить</button></div>`:"")}
   else if(S.mode!=="in"&&S.mode!=="sale"&&SLOT&&!ORDER){h=`<div class="cur show"><small>Сейчас пикаешь:</small> <span class="n">${esc(SLOTNAME||SLOT)}</span> <button class="link" data-a="noslot">сбросить</button></div>`}
@@ -581,7 +581,7 @@ document.addEventListener("click",async e=>{
     if(CUR.src==="used"&&!CUR.sell){const e=document.getElementById("sell");if(e)setTimeout(()=>e.focus(),50);return}   // серийники подождут цену («✔»)
     if(CUR.src==="wait"&&!wsupOf(CUR)){show("warn","⏳ ЭСФ придёт позже","Выбери, от кого пришло (кнопки ниже), потом пикай серийники");return}
     if(PEND.length){const p=PEND;PEND=[];await onMulti(p,"Серийники ждали")}focusScan();return}
-  if(b.dataset.wsup&&CUR){CUR.wsup=b.dataset.wsup;beep(true);drawExtra();show("info","","⏳ ЭСФ позже · "+CUR.wsup+" — впиши закуп в 💰 и пикай серийники");
+  if(b.dataset.wsup&&CUR){CUR.wsup=b.dataset.wsup;beep(true);drawExtra();show("info","","⏳ ЭСФ позже · "+CUR.wsup+" — впиши закуп и нажми «💰 Закуп», потом пикай серийники");
     if(PEND.length){const p=PEND;PEND=[];await onMulti(p,"Серийники ждали")}focusScan();return}
   if(b.dataset.esfclose){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="точно закрыть?";setTimeout(()=>{b.classList.remove("sure");b.textContent="✔ Закрыть"},4000);return}
     const j=await call({act:"esf_close",reg:b.dataset.esfclose});if(j.t==="esf_list"){ESFLIST=j.docs;INIT.esf={docs:j.docs.length,left:j.docs.reduce((a,d)=>a+d.need-d.got,0)};render();show("info","","ЭСФ закрыта — больше не жду")}else{beep(false);show("bad",j.msg||"Ошибка","")}return}
@@ -626,7 +626,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="4899d67c36";
+const APPV="dc236c4888";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
