@@ -290,8 +290,11 @@ function bindCard(p){const ch=p.chosen,hw=[p.cpu,p.gpu,p.ram,p.mb].filter(Boolea
   ${hw?`<div class="hw">${hw}</div>`:""}${body}</div>`}
 // 28.11 (Алмаз: «файл запускаю на компе — гарантия, трейд-ин, апгрейд; выбираю у себя на мониторе, что гонять; можно подключить Claude»):
 // сервисное меню TEST\SERVIS.ps1 (проект «Виндовс») — kind=check с полем srv; выбор — в листе (карточка перерисовывается раз в 10 с)
-const SRVM={warranty:"🛡 Гарантия",tradein:"🔄 Трейд-ин",upgrade:"⬆ Апгрейд: было / стало",sale:"🏷 Продажа: всё",custom:"☑ Свой выбор"};
-const SRVP={warranty:["hw","disk","ram","cpu","gpu","psu","bots"],tradein:["hw","disk","ram","cpu","gpu","psu"],upgrade:["hw","bott","fps"],sale:["hw","disk","ram","cpu","gpu","psu","bott","fps","bots"]};
+const SRVM={warranty:"🛡 Гарантия",tradein:"🔄 Трейд-ин",upgrade:"⬆ Апгрейд: было / стало",sale:"🏷 Продажа: всё",custom:"☑ Свой выбор",office:"💻 Продажа: офисный ноутбук"};
+const SRVP={warranty:["hw","disk","ram","cpu","gpu","psu","bots"],tradein:["hw","disk","ram","cpu","gpu","psu"],upgrade:["hw","bott","fps"],sale:["hw","disk","ram","cpu","gpu","psu","bott","fps","bots"],
+  // 07.12 17:18 (Алмаз: «не все ноуты игровые, некоторые офисные»): без CS2, ролика и блока питания — на встроенной графике
+  // игровой тест бессмысленен (качать 35 ГБ ради 30 FPS), БП у ноутбука не проверить. На ПК уходит как sale (журнал целиком, вывод «можно продавать»).
+  office:["hw","disk","ram","cpu","gpu"]};
 const SRVK={q:0.5,n:1,l:3};
 function srvMin(it,mu){return it.x?Math.max(3,Math.round(it.m*(SRVK[mu]||1))):it.m}
 // 29.11 (Алмаз: «файл запустил — сажусь за свой компьютер, даю задачу или выбираю готовую, ты делаешь и присылаешь отчёт;
@@ -401,7 +404,7 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,lost=s.busy&&p.off,
   const li=(a,ic,c)=>a.map(x=>`<li class="${c}"><span class="ic">${ic}</span><span>${esc(x.t)}</span>${c==="fa"?`<button class="cp" data-cpc="${esc(p.pc)}">📋 Для Claude</button>`:""}</li>`).join("");
   const pick=!busy&&!p.off?`<div class="need">${p.fin?"Ещё проверить? ":"Что проверяем? "}(или галочками на самом ПК)</div><div class="acts">
     <button data-srv="${esc(p.pc)}|warranty">🛡 Гарантия</button><button data-srv="${esc(p.pc)}|tradein">🔄 Трейд-ин</button>
-    <button data-srv="${esc(p.pc)}|upgrade">⬆ Апгрейд: было / стало</button><button data-srv="${esc(p.pc)}|sale">🏷 Продажа: всё</button><button data-srv="${esc(p.pc)}|custom">☑ Выбрать проверки</button></div>`:"";
+    <button data-srv="${esc(p.pc)}|upgrade">⬆ Апгрейд: было / стало</button><button data-srv="${esc(p.pc)}|sale">🏷 Продажа: всё</button><button data-srv="${esc(p.pc)}|office">💻 Офисный ноутбук</button><button data-srv="${esc(p.pc)}|custom">☑ Выбрать проверки</button></div>`:"";
   const runing=s.busy?srvLiveHTML(p):p.now&&!p.fin?`<div class="now">${esc(p.now)}</div>`:"";
   const cl=s.claude?`<div class="eta">🔑 ${esc(s.claude)}</div>`:"";   // 01.12: служебное «доступ открыт до …» — мелко, не крупным блоком
   const pu=lost?puHTML("bad","Связь пропала во время проверки","ПК завис, выключился или пропал интернет — глянь на экран ПК")
@@ -900,7 +903,7 @@ document.addEventListener("click",e=>{
   if(go){const pc=go.dataset.pc,act=go.dataset.go;let arg=go.dataset.arg||"";
     if(act==="games")arg=[...document.querySelectorAll("#sbox input:checked")].map(i=>i.value).join(",");
     if(act==="servis"&&!arg){const ks=[...document.querySelectorAll("#sbox input[name=sk]:checked")].map(i=>i.value);if(!ks.length){toast("Отметь хотя бы одну проверку");return}
-      arg=(go.dataset.smode||"custom")+":"+((document.querySelector("#sbox input[name=sm]:checked")||{}).value||"n")+":"+ks.join(",")}
+      arg=(go.dataset.smode==="office"?"sale":(go.dataset.smode||"custom"))+":"+((document.querySelector("#sbox input[name=sm]:checked")||{}).value||"n")+":"+ks.join(",")}
     if(act==="app"||act==="bind"){const i=document.querySelector("#sbox input:checked");arg=i?i.value:""}
     if(act==="bind"&&arg==="__svc"){send(pc,"svc","");return}
     if(act==="bind"&&arg==="__trade"){send(pc,"svc","trade");return}
