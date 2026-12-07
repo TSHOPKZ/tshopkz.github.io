@@ -1,6 +1,367 @@
 {
- "updated": "08.12.2026 01:37",
+ "updated": "08.12.2026 01:41",
  "builds": [
+  {
+   "number": 1046,
+   "post": null,
+   "type": "block",
+   "in_stock": true,
+   "post_price": null,
+   "post_date": null,
+   "cpu": "Ryzen 7 7800X3D",
+   "gpu": "Radeon RX 9070 XT 16GB",
+   "ram": "32GB DDR5 (2×16)",
+   "ssd": "1TB NVMe",
+   "mb": "B650M",
+   "kit": "",
+   "extra": [
+    "Корпус Ocypus C50"
+   ],
+   "cash": 1310000,
+   "installment": 1545000,
+   "monthly": 64400,
+   "ready": 1,
+   "left": null,
+   "options": [
+    {
+     "id": "cpu",
+     "title": "Процессор",
+     "current": "Ryzen 7 7800X3D",
+     "items": [
+      {
+       "label": "Ryzen 5 8400F",
+       "delta": -90000
+      },
+      {
+       "label": "Ryzen 5 7500F",
+       "delta": -76000
+      },
+      {
+       "label": "Ryzen 7 8700F",
+       "delta": -68000
+      },
+      {
+       "label": "Ryzen 7 7700",
+       "delta": -49000
+      },
+      {
+       "label": "Ryzen 7 9800X3D",
+       "delta": 70000
+      }
+     ]
+    },
+    {
+     "id": "case",
+     "title": "Корпус",
+     "current": "Ocypus Iota C50",
+     "items": [
+      {
+       "label": "darkFlash DS900M",
+       "delta": -5000,
+       "sub": "панорамное стекло",
+       "img": "img/case/ds900m.jpg"
+      },
+      {
+       "label": "SAMA Neview 4503",
+       "delta": 7000,
+       "sub": "панорамное стекло, 4 ARGB-вентилятора",
+       "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "Cougar Blazer",
+       "delta": 24000,
+       "sub": "открытая рама: алюминий и стекло, вентиляторы отдельно · 1 шт.",
+       "img": "img/case/30dfd66ec6.jpg"
+      },
+      {
+       "label": "Thermaltake Level 20 GT",
+       "delta": 24000,
+       "sub": "большой Full Tower, 4 стекла, 3 RGB-вентилятора (2 по 200 мм) · 1 шт.",
+       "img": "img/case/2f78365028.jpg"
+      },
+      {
+       "label": "ASUS ROG Strix Helios",
+       "delta": 36000,
+       "sub": "большой Full Tower, алюминий и стекло, 4 вентилятора, ручки · 1 шт.",
+       "img": "img/case/97ccb24c43.jpg"
+      }
+     ]
+    },
+    {
+     "id": "cool",
+     "title": "Охлаждение процессора",
+     "current": "Lian Li Hydroshift II 360 OLED, белая",
+     "items": [
+      {
+       "label": "Водяное охлаждение 360 мм",
+       "delta": -122000,
+       "sub": "для горячих процессоров, PCCooler DA360"
+      },
+      {
+       "label": "Lian Li Hydroshift II 360 OLED, чёрная",
+       "delta": -17000,
+       "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
+      }
+     ]
+    },
+    {
+     "id": "gpu",
+     "title": "Видеокарта",
+     "current": "Radeon RX 9070 XT 16GB",
+     "items": [
+      {
+       "label": "RTX 2060 6GB",
+       "delta": -426000
+      },
+      {
+       "label": "RTX 3050 8GB",
+       "delta": -359000
+      },
+      {
+       "label": "RTX 3060 Ti 8GB",
+       "delta": -343000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 600
+      },
+      {
+       "label": "RTX 5050 8GB",
+       "delta": -252000
+      },
+      {
+       "label": "RTX 5060 8GB",
+       "delta": -213000
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -195000,
+       "psu": 650
+      },
+      {
+       "label": "RTX 5060 8GB White",
+       "delta": -187000,
+       "sub": "1 шт · в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "Radeon RX 9060 XT 16GB",
+       "delta": -185000,
+       "psu": 650
+      },
+      {
+       "label": "RTX 5060 Ti 16GB",
+       "delta": -56000,
+       "psu": 650
+      },
+      {
+       "label": "RTX 5070 12GB",
+       "delta": 21000,
+       "psu": 700
+      },
+      {
+       "label": "RTX 5070 Ti 16GB",
+       "delta": 246000,
+       "psu": 850
+      },
+      {
+       "label": "RTX 5080 16GB",
+       "delta": 545000,
+       "psu": 850
+      }
+     ]
+    },
+    {
+     "id": "ram",
+     "title": "Оперативная память",
+     "current": "32GB DDR5 (2×16)",
+     "items": [
+      {
+       "label": "16GB DDR5 (1×16)",
+       "delta": -98000
+      },
+      {
+       "label": "16GB DDR5 (2×8)",
+       "delta": -90000
+      },
+      {
+       "label": "32GB DDR5 (1×32)",
+       "delta": 9000
+      },
+      {
+       "label": "64GB DDR5 (2×32)",
+       "delta": 245000
+      }
+     ]
+    },
+    {
+     "id": "ssd",
+     "title": "SSD (замена)",
+     "current": "1TB NVMe",
+     "items": [
+      {
+       "label": "512GB NVMe",
+       "delta": -24000
+      },
+      {
+       "label": "2TB NVMe",
+       "delta": 52000
+      }
+     ]
+    },
+    {
+     "id": "ssd2",
+     "title": "Второй накопитель: SSD или HDD",
+     "current": "Нет",
+     "items": [
+      {
+       "label": "+ 512GB NVMe",
+       "delta": 49000
+      },
+      {
+       "label": "+ 1TB NVMe",
+       "delta": 76000
+      },
+      {
+       "label": "+ 2TB NVMe",
+       "delta": 128000
+      },
+      {
+       "label": "+ HDD 500GB",
+       "sub": "жёсткий диск под фото, фильмы, архив",
+       "delta": 25000
+      },
+      {
+       "label": "+ HDD 1TB",
+       "sub": "жёсткий диск под фото, фильмы, архив",
+       "delta": 50000
+      },
+      {
+       "label": "+ HDD 2TB",
+       "sub": "жёсткий диск под фото, фильмы, архив",
+       "delta": 80000
+      }
+     ]
+    },
+    {
+     "id": "wifi",
+     "title": "Wi-Fi",
+     "current": "Нет",
+     "items": [
+      {
+       "label": "Wi-Fi адаптер",
+       "sub": "интернет без кабеля",
+       "delta": 3000
+      },
+      {
+       "label": "Wi-Fi + Bluetooth адаптер",
+       "sub": "интернет без кабеля + беспроводные наушники, геймпад",
+       "delta": 5000
+      }
+     ]
+    },
+    {
+     "id": "lan",
+     "title": "Интернет-кабель (LAN)",
+     "current": "Нет",
+     "items": [
+      {
+       "label": "LAN-кабель 1м",
+       "sub": "интернет-кабель от роутера к компьютеру",
+       "delta": 2000
+      },
+      {
+       "label": "LAN-кабель 3м",
+       "sub": "интернет-кабель от роутера к компьютеру",
+       "delta": 2000
+      },
+      {
+       "label": "LAN-кабель 5м",
+       "sub": "интернет-кабель от роутера к компьютеру",
+       "delta": 2500
+      },
+      {
+       "label": "LAN-кабель 7м",
+       "sub": "интернет-кабель от роутера к компьютеру",
+       "delta": 3000
+      },
+      {
+       "label": "LAN-кабель 15м",
+       "sub": "интернет-кабель от роутера к компьютеру",
+       "delta": 3500
+      },
+      {
+       "label": "LAN-кабель 30м",
+       "sub": "интернет-кабель от роутера к компьютеру",
+       "delta": 5500
+      }
+     ]
+    },
+    {
+     "id": "mb",
+     "title": "Материнская плата",
+     "current": "B650M",
+     "items": [
+      {
+       "label": "A620M",
+       "delta": -23000
+      },
+      {
+       "label": "B840 WiFi",
+       "delta": 16000,
+       "sub": "Wi-Fi и Bluetooth встроены"
+      },
+      {
+       "label": "B850M",
+       "delta": 21000
+      }
+     ]
+    },
+    {
+     "id": "psu",
+     "title": "Блок питания",
+     "current": "БП 750W Lian Li EDGE Gold",
+     "watt": 750,
+     "min": 750,
+     "items": [
+      {
+       "label": "БП 500W",
+       "delta": -32000,
+       "watt": 500
+      },
+      {
+       "label": "БП 600W",
+       "delta": -27000,
+       "watt": 600,
+       "sub": "MSI MAG A600DN"
+      },
+      {
+       "label": "БП 650W Bronze",
+       "delta": -24000,
+       "watt": 650,
+       "sub": "80+ Bronze, тихий, надёжнее обычных"
+      },
+      {
+       "label": "БП 850W",
+       "delta": -19000,
+       "watt": 850,
+       "sub": "PCCooler YK850, 80+ Bronze"
+      },
+      {
+       "label": "БП 750W Bronze",
+       "delta": -16000,
+       "watt": 750,
+       "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
+      },
+      {
+       "label": "БП 1000W Lian Li EDGE Gold",
+       "delta": 98000,
+       "watt": 1000,
+       "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
+      }
+     ]
+    }
+   ]
+  },
   {
    "number": 1045,
    "post": null,
@@ -21,6 +382,7 @@
    "cash": 640000,
    "installment": 755000,
    "monthly": 31500,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -708,6 +1070,7 @@
    "cash": 254000,
    "installment": 300000,
    "monthly": 12500,
+   "ready": 0,
    "left": 6,
    "options": [
     {
@@ -1080,6 +1443,7 @@
    "cash": 1070000,
    "installment": 1262000,
    "monthly": 52600,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -1504,6 +1868,7 @@
    "cash": 800000,
    "installment": 944000,
    "monthly": 39400,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -1897,6 +2262,7 @@
    "cash": 610000,
    "installment": 720000,
    "monthly": 30000,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -2370,6 +2736,7 @@
    "cash": 520000,
    "installment": 614000,
    "monthly": 25600,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -2766,6 +3133,7 @@
    "cash": 360000,
    "installment": 425000,
    "monthly": 17800,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -3257,6 +3625,7 @@
    "cash": 590000,
    "installment": 696000,
    "monthly": 29000,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -3719,6 +4088,7 @@
    "cash": 810000,
    "installment": 956000,
    "monthly": 39900,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -4127,6 +4497,7 @@
    "cash": 1000000,
    "installment": 1180000,
    "monthly": 49200,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -4745,6 +5116,7 @@
    "cash": 430000,
    "installment": 508000,
    "monthly": 21200,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -5451,6 +5823,7 @@
    "cash": 350000,
    "installment": 413000,
    "monthly": 17300,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -6012,6 +6385,7 @@
    "cash": 760000,
    "installment": 897000,
    "monthly": 37400,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -6614,6 +6988,7 @@
    "cash": 740000,
    "installment": 873000,
    "monthly": 36400,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -7238,6 +7613,7 @@
    "cash": 335000,
    "installment": 396000,
    "monthly": 16500,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -7741,6 +8117,7 @@
    "cash": 770000,
    "installment": 908000,
    "monthly": 37900,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -8165,6 +8542,7 @@
    "cash": 630000,
    "installment": 743000,
    "monthly": 31000,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -8662,6 +9040,7 @@
    "cash": 1150000,
    "installment": 1357000,
    "monthly": 56600,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -9080,6 +9459,7 @@
    "cash": 930000,
    "installment": 1097000,
    "monthly": 45800,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -9448,6 +9828,7 @@
    "cash": 730000,
    "installment": 861000,
    "monthly": 35900,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -9856,6 +10237,7 @@
    "cash": 550000,
    "installment": 649000,
    "monthly": 27100,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -10355,6 +10737,7 @@
    "cash": 810000,
    "installment": 956000,
    "monthly": 39900,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -10853,6 +11236,7 @@
    "cash": 360000,
    "installment": 425000,
    "monthly": 17800,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -11346,6 +11730,7 @@
    "cash": 850000,
    "installment": 1003000,
    "monthly": 41800,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -11769,6 +12154,7 @@
    "cash": 1020000,
    "installment": 1203000,
    "monthly": 50200,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -12175,6 +12561,7 @@
    "cash": 1450000,
    "installment": 1710000,
    "monthly": 71300,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -12565,6 +12952,7 @@
    "cash": 730000,
    "installment": 861000,
    "monthly": 35900,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -12995,6 +13383,7 @@
    "cash": 760000,
    "installment": 897000,
    "monthly": 37400,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -13447,6 +13836,7 @@
    "cash": 900000,
    "installment": 1062000,
    "monthly": 44300,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -14064,6 +14454,7 @@
    "cash": 820000,
    "installment": 967000,
    "monthly": 40300,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -14693,6 +15084,7 @@
    "cash": 760000,
    "installment": 897000,
    "monthly": 37400,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -15164,6 +15556,7 @@
    "cash": 780000,
    "installment": 920000,
    "monthly": 38400,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -15621,6 +16014,7 @@
    "cash": 710000,
    "installment": 838000,
    "monthly": 35000,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -16056,6 +16450,7 @@
    "cash": 550000,
    "installment": 649000,
    "monthly": 27100,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -16488,6 +16883,7 @@
    "cash": 420000,
    "installment": 496000,
    "monthly": 20700,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -17067,6 +17463,7 @@
    "cash": 1090000,
    "installment": 1286000,
    "monthly": 53600,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -17517,6 +17914,7 @@
    "cash": 950000,
    "installment": 1121000,
    "monthly": 46800,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -18015,6 +18413,7 @@
    "cash": 800000,
    "installment": 944000,
    "monthly": 39400,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -18425,6 +18824,7 @@
    "cash": 1150000,
    "installment": 1357000,
    "monthly": 56600,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -18793,6 +19193,7 @@
    "cash": 1770000,
    "installment": 2088000,
    "monthly": 87000,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -19161,6 +19562,7 @@
    "cash": 1780000,
    "installment": 2099000,
    "monthly": 87500,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -19567,6 +19969,7 @@
    "cash": 730000,
    "installment": 861000,
    "monthly": 35900,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -19991,6 +20394,7 @@
    "cash": 710000,
    "installment": 838000,
    "monthly": 35000,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -20489,6 +20893,7 @@
    "cash": 700000,
    "installment": 826000,
    "monthly": 34500,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -20979,6 +21384,7 @@
    "cash": 650000,
    "installment": 767000,
    "monthly": 32000,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -21408,6 +21814,7 @@
    "cash": 550000,
    "installment": 649000,
    "monthly": 27100,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -21905,6 +22312,7 @@
    "cash": 1470000,
    "installment": 1734000,
    "monthly": 72300,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -22317,6 +22725,7 @@
    "cash": 420000,
    "installment": 496000,
    "monthly": 20700,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -22817,6 +23226,7 @@
    "cash": 830000,
    "installment": 979000,
    "monthly": 40800,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -23239,6 +23649,7 @@
    "cash": 350000,
    "installment": 413000,
    "monthly": 17300,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -23704,6 +24115,7 @@
    "cash": 790000,
    "installment": 932000,
    "monthly": 38900,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -24127,6 +24539,7 @@
    "cash": 380000,
    "installment": 449000,
    "monthly": 18800,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -24496,6 +24909,7 @@
    "cash": 830000,
    "installment": 979000,
    "monthly": 40800,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -24923,6 +25337,7 @@
    "cash": 670000,
    "installment": 791000,
    "monthly": 33000,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -25412,6 +25827,7 @@
    "cash": 910000,
    "installment": 1074000,
    "monthly": 44800,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -25786,6 +26202,7 @@
    "cash": 670000,
    "installment": 791000,
    "monthly": 33000,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -26146,6 +26563,7 @@
    "cash": 1470000,
    "installment": 1734000,
    "monthly": 72300,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -26520,6 +26938,7 @@
    "cash": 810000,
    "installment": 956000,
    "monthly": 39900,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -26942,6 +27361,7 @@
    "cash": 1160000,
    "installment": 1368000,
    "monthly": 57000,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -27310,6 +27730,7 @@
    "cash": 1020000,
    "installment": 1203000,
    "monthly": 50200,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -27708,6 +28129,7 @@
    "cash": 640000,
    "installment": 755000,
    "monthly": 31500,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -28074,6 +28496,7 @@
    "cash": 1170000,
    "installment": 1380000,
    "monthly": 57500,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -28442,6 +28865,7 @@
    "cash": 760000,
    "installment": 897000,
    "monthly": 37400,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -28899,6 +29323,7 @@
    "cash": 740000,
    "installment": 873000,
    "monthly": 36400,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -29332,6 +29757,7 @@
    "cash": 810000,
    "installment": 956000,
    "monthly": 39900,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -29772,6 +30198,7 @@
    "cash": 1160000,
    "installment": 1368000,
    "monthly": 57000,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -30146,6 +30573,7 @@
    "cash": 790000,
    "installment": 932000,
    "monthly": 38900,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -30600,6 +31028,7 @@
    "cash": 520000,
    "installment": 614000,
    "monthly": 25600,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -31101,6 +31530,7 @@
    "cash": 820000,
    "installment": 967000,
    "monthly": 40300,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -31509,6 +31939,7 @@
    "cash": 970000,
    "installment": 1144000,
    "monthly": 47700,
+   "ready": 0,
    "left": null,
    "options": [
     {
@@ -34356,7 +34787,7 @@
    "img": "img/dev/7dbfdac0435078.jpg"
   },
   {
-   "title": "ASUS TUF Gaming A18 FA808UH-S80",
+   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
    "cpu": "Ryzen 7 260",
    "gpu": "RTX 5050",
    "ram": "16GB",
@@ -34438,20 +34869,6 @@
    "installment": 1115000,
    "monthly": 46500,
    "img": "img/dev/153851e58e535b.jpg"
-  },
-  {
-   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
-   "cpu": "Ryzen 7 260",
-   "gpu": "RTX 5050",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "18″",
-   "no_os": false,
-   "gaming": true,
-   "cash": 965000,
-   "installment": 1138000,
-   "monthly": 47500,
-   "img": "img/dev/60da85fbb11876.jpg"
   },
   {
    "title": "ROG Strix/Black/G834JZR-N6019",
@@ -34564,6 +34981,20 @@
    "installment": 1215000,
    "monthly": 50700,
    "img": "img/dev/765b3c668cd21b.jpg"
+  },
+  {
+   "title": "ASUS TUF Gaming A18 FA808UH-S80",
+   "cpu": "Ryzen 7 260",
+   "gpu": "RTX 5050",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "18″",
+   "no_os": false,
+   "gaming": true,
+   "cash": 1045000,
+   "installment": 1233000,
+   "monthly": 51400,
+   "img": "img/dev/f2fa0ec2a3ac05.jpg"
   },
   {
    "title": "ASUS ROG Strix G16 G614PM-TS276W",
