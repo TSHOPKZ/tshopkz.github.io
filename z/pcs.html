@@ -1127,7 +1127,13 @@ function olxHTML(o,d){if(d.kind!=="nb"||!o)return"";
     <button class="ulk" data-uolx="${+(o.sell||o.median)}">📋 Поставить ${fmt(o.sell||o.median)} ₸</button></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-uolx]");if(!b||!USV)return;
   USV.d=USV.d||{};USV.d.cash=+b.dataset.uolx;USV.dirty=true;const i=document.querySelector('[data-uf="cash"]');if(i)i.value=fmt(USV.d.cash);toast("Цена подставлена — сохранится сама")});
+// 08.12 (Алмаз: «блок питания, кулер, корпус — зачем это ноутбуку?»): ноутбук ↔ компьютер — пустые строки чужого вида
+// убираем, своих добавляем; заполненное не трогаем. Та же логика — used_showcase.set_kind на сервере
+function usvKind(d,k){const own=["Блок питания","Кулер","Корпус"],nb=["Экран","Батарея","Зарядка"],drop=k==="nb"?own:nb,add=k==="nb"?nb:own;
+  let r=(d.specs||[]).filter(x=>!(drop.includes(x[0])&&!String(x[1]||"").trim()));const h=new Set(r.map(x=>x[0]));
+  add.forEach(n=>{if(!h.has(n))r.push([n,""])});d.kind=k;d.specs=r}
 function usvRender(){const w=USVW;if(!w||!USV||!USV.it)return;const it=USV.it,d=USV.d||{},T=it.test;
+  if(d.kind==="nb"&&(d.specs||[]).some(x=>["Блок питания","Кулер","Корпус"].includes(x[0])&&!String(x[1]||"").trim())){usvKind(d,"nb");USV.dirty=true}
   const st=it.busy?`<div class="st i">⏳ ${it.req==="sold"?"Снимаю с сайта…":"Выкладываю на сайт… 1–2 минуты"}</div>`
     :it.res&&it.res.msg?`<div class="st ${it.res.ok?"ok":"b"}">${it.res.ok?"✅":"⚠️"} ${esc(it.res.msg)}</div>`:"";
   const pass=T&&T.total?`<div class="st ok">🧪 Паспорт теста: ${T.passed}/${T.total} проверок пройдено${T.minutes?` · ${T.minutes} мин под нагрузкой`:""}${T.date?` · ${esc(T.date)}`:""} — клиенты увидят его на сайте</div>`
@@ -1173,7 +1179,7 @@ document.addEventListener("input",e=>{if(!USV||!e.target.closest("#usv"))return;
   if(t.dataset.uf){const k=t.dataset.uf;d[k]=["cash","new_price"].includes(k)?usvNum(t.value):t.value;
     if(["cash","new_price"].includes(k)&&d[k]){const p=t.selectionStart,l=t.value.length;t.value=fmt(d[k]);try{const q=Math.max(0,p+t.value.length-l);t.setSelectionRange(q,q)}catch(_){}}}
   else if(t.dataset.uk!=null)d.specs[+t.dataset.uk][0]=t.value;else if(t.dataset.uv!=null)d.specs[+t.dataset.uv][1]=t.value});
-document.addEventListener("change",async e=>{if(!USV)return;const t=e.target;if(t.dataset&&t.dataset.uf==="kind"||t.dataset&&t.dataset.uf==="cond"){USV.d[t.dataset.uf]=t.value;USV.dirty=true;return}
+document.addEventListener("change",async e=>{if(!USV)return;const t=e.target;if(t.dataset&&t.dataset.uf==="kind"){usvKind(USV.d,t.value);USV.d.kind_set=1;USV.dirty=true;usvRender();return}if(t.dataset&&t.dataset.uf==="cond"){USV.d.cond=t.value;USV.dirty=true;return}
   if(t.id!=="usvp"&&t.id!=="usvv")return;const fs=[...t.files];t.value="";if(!fs.length)return;
   if(USV.dirty){try{await usvApi("/api/used",{act:"save",n:USV.n,draft:USV.d});USV.dirty=false}catch(_){}}
   USV.up++;toast(fs.length>1?`Загружаю ${fs.length} файла…`:"Загружаю…");const b=await apiBase();let bad=0;
