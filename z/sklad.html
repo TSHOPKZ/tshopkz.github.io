@@ -85,7 +85,7 @@ let CARD=null,REPLAY=null;
 // 01.12 продажа в магазине: корзина, трейд-ин, способ оплаты, итог (можно поправить), чек Kaspi по QR (shop_sale.py)
 let CART=[],TIN=[],PAY="cash",STOTAL=null,SALEDONE=null,TINF=false;
 let INIT={suppliers:[],orders:[],recent:[],count:null},ORDER=null,CUR=null,SLOT="",SLOTNAME="",SALEITEM=null,FOUND=null,LOG=[],UNKNOWN="",REPORT=null;
-const save=()=>LS.set("tshop_sklad",JSON.stringify({mode:S.mode,supplier:S.supplier||"",order:S.order||"",nokb:S.kb?0:1,esfv:1}));
+const save=()=>LS.set("tshop_sklad",JSON.stringify({mode:S.mode,supplier:S.supplier||"",order:S.order||"",nokb:S.kb?0:1,esfv:1,who:S.who||""}));
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const money=v=>v?Math.round(v).toLocaleString("ru-RU").replace(/,/g," ")+" ₸":"";
 // 29.11: любой запрос не дольше 10 с — раньше при перезапуске сервера страница висела пустой
@@ -291,7 +291,7 @@ function esfHTML(c){if(S.mode!=="in")return "";
   if(c.esf_ask&&c.esf_ask.length)return `<div class="esf"><div class="n">📄 Какая это строка ЭСФ? <small>(запомню)</small></div>${c.esf_ask.map(e=>`<button class="ord" data-esf="${esc(e.id)}">${esc(e.name)}<br><small>${esc(e.seller)} №${esc(e.num)} от ${esc(e.date)}${e.old?" · старая ЭСФ":""} · пришло ${e.got} из ${e.qty}${e.price?" · "+money(e.price):""}</small></button>`).join("")}<div class="n" style="margin-top:6px">${c.esf_old?"Брал сейчас, не по этой ЭСФ? Откуда товар:":"Нет в ЭСФ? Откуда товар:"}</div><div class="chips">${Object.entries(SRCN).map(([k,n])=>`<button class="chip" data-src="${k}">${n}</button>`).join("")}</div></div>`;
   if(c.esf_none||c.src)return `<div class="esf"><div class="n">${c.src?"Откуда товар:":"ЭСФ на этот товар нет — откуда он?"}</div><div class="chips">${Object.entries(SRCN).map(([k,n])=>`<button class="chip${c.src===k?" on":""}" data-src="${k}">${n}</button>`).join("")}</div>`
     +(c.src==="wait"?(()=>{const ws=wsupOf(c);return `<div class="n" style="margin-top:6px">${ws?"От кого: <b>"+esc(ws)+"</b>":"⏳ От кого пришло? <small>(чтобы ЭСФ привязалась сама)</small>"}</div><div class="chips">${INIT.suppliers.map(x=>`<button class="chip${ws===x?" on":""}" data-wsup="${esc(x)}">${esc(x)}</button>`).join("")}<button class="chip" data-a="wsupother">✍️ Другой</button></div>`})():"")
-    +(c.src==="nodoc"?`<div class="row" style="margin-top:6px"><input id="who" placeholder="От кого (необязательно): Султан, перекупщик…" value="${esc(c.who||"")}" oninput="CUR&&(CUR.who=this.value)" style="flex:1"></div>`:"")
+    +(c.src==="nodoc"?`<div class="row" style="margin-top:6px"><input id="who" placeholder="От кого (необязательно): Султан, перекупщик…" value="${esc(c.who||S.who||"")}" oninput="CUR&&(CUR.who=this.value);S.who=this.value;save()" style="flex:1"></div>`:"")
     +(c.src==="used"?`<div class="row" style="margin-top:6px"><input id="sell" inputmode="numeric" placeholder="Цена продажи б/у, ₸ (120 = 120 000)" value="${esc(c.sell||"")}" oninput="CUR&&(CUR.sell=this.value)"><button class="btn" data-a="usell">✔</button></div><small class="muted">${c.sell?"Бот предложит в сборке, если с новой клиент не уложится в бюджет · гарантия 1 год":"⚠️ Без цены бот это б/у не предложит"}</small>`:"")
     +`<button class="link" data-a="esfre" style="margin-top:4px">🔎 поискать в ЭСФ ещё раз</button></div>`;
   return ""}
@@ -312,7 +312,7 @@ function curMerge(p){SNS=null;if(BATCH&&p&&p.pkey!==BATCH.pkey){show("info","�
   if(same&&CUR.src==="wait"&&keep.wsup&&!CUR.wsup)CUR.wsup=keep.wsup}   // 01.12: «♻️ Б/у (весь приход)» — цена продажи не теряется между пиками
 // 01.12 20:15 (Алмаз: «нажал ЭСФ позже у коробки — поставщика выбрать нет»): у «⏳» с карточки — от кого пришло
 const wsupOf=c=>c&&(c.wsup||((S.supplier||"").startsWith(WAITS)?(S.supplier.split("|")[1]||""):""));
-const curEsf=()=>CUR?{esf:CUR.esf?CUR.esf.id:"",src:CUR.src||"",sell:CUR.src==="used"?(CUR.sell||""):"",wsup:CUR.src==="wait"?wsupOf(CUR):"",who:CUR.src==="nodoc"?(CUR.who||""):""}:{};
+const curEsf=()=>CUR?{esf:CUR.esf?CUR.esf.id:"",src:CUR.src||"",sell:CUR.src==="used"?(CUR.sell||""):"",wsup:CUR.src==="wait"?wsupOf(CUR):"",who:CUR.src==="nodoc"?(CUR.who||S.who||""):""}:{};
 function reportHTML(r){if(!r.count)return `<div class="rp">${esc(r.msg||"Пересчёт ещё не начат")}</div>`;
   const ln=(a,b)=>`<div class="ln">${a}${b?`<div class="sns2">${b}</div>`:""}</div>`;
   let h=`<div class="rp"><div class="sel"><b>📊 Итоги пересчёта с ${esc(r.count.started)}</b><button class="link" data-a="noreport">закрыть</button></div>
@@ -657,7 +657,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="bdc0c03385";
+const APPV="533db5235a";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
