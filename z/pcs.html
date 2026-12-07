@@ -600,7 +600,7 @@ function revBox(p){const A=p.acc_chk||{},it=A.items||[];if(!it.length)return"";c
   return dxBox(p.pc,"rv",h,`<ul class="st">${it.map(x=>`<li>${M[x.s]||"•"} <b>${esc(x.t)}</b>${x.n?" — "+esc(x.n):""}</li>`).join("")}</ul>`)}
 function itemsTitle(p,nx){const it=(p.items||[]).filter(x=>(x.s||"").toUpperCase()!=="SKIP"),S=x=>(x.s||"").toUpperCase();
   const ok=it.filter(x=>S(x)==="OK").length,bad=it.filter(x=>S(x)==="FAIL").length,w=it.filter(x=>S(x)==="WARN").length,pl=(p.plan||[]).length;
-  return "Этапы подготовки"+[ok?`✅ ${ok}`:"",bad?`❌ ${bad}`:"",w?`⚠️ ${w}`:"",!p.fin&&pl?`⏳ впереди ${pl}`:"",!p.fin&&nx?`дальше: ${esc(nx[0])}`:""].filter(Boolean).map(x=>" · "+x).join("")}
+  return "Этапы подготовки"+[ok?`✅ ${ok}`:"",bad?`❌ ${bad}`:"",w?`⚠️ ${w}`:"",!p.fin&&pl?`⏳ впереди ${pl}`:"",!p.fin&&nx?`дальше: ${esc(gLbl(p,nx[0]))}`:""].filter(Boolean).map(x=>" · "+x).join("")}
 
 // 30.11 (Алмаз 00:48: «как только установили винду — всё через окно мастерской, любой вопрос решать»): мини-чат Claude и у ПК
 // в подготовке. Свёрнут, пока задачи нет; задача идёт / Claude спрашивает / свежий отчёт — открыт сам. Замечания ⚠️/❌ сервер
@@ -717,6 +717,9 @@ function rebootInfo(p){const t=(p.now||"")+" "+(p.plan||[]).join(" ")+" "+String
 // «✅ Готово: N», нажал — развернулось. Ошибки, замечания, то, что идёт и впереди, — как были, сразу на виду
 function okFold(rows,mins,key,label){if(rows.length<3)return rows.join("");
   return `<li class="grp"><details class="okd" data-ok="${key}"><summary><div class="sr s-ok"><span class="ic">✅</span><span class="nm">${label} ${rows.length}</span><span class="pb"><i style="width:100%"></i></span><span class="rt">${mins>=1?fm(mins)+" мин · ":""}<b>показать</b></span></div></summary><ul class="sp">${rows.join("")}</ul></details></li>`}
+// 07.12 (Алмаз: «на Б-03 копирует игры, на Б-01 нет — договорились же без игр»): у ПК без заказа (б/у, трейд-ин, сервис)
+// «Игры с SSD» — это только CS2 для игрового теста; TSHOP.ps1 (Add-TestCs2) сам удаляет её после теста. Подписываем честно.
+function gLbl(p,t){return !p.order&&/^Игры с SSD/i.test(t||"")?"CS2 для игрового теста — после теста удалится":t}
 function itemsHTML(p,now,rb){
   const it=(p.items||[]).filter(x=>(x.s||"").toUpperCase()!=="SKIP");   // 25.11 18:31 (Алмаз): пропущенное не показываем
   let pl=(p.plan||[]).slice();
@@ -730,18 +733,19 @@ function itemsHTML(p,now,rb){
     const k=nk(x.t),tk=(p.tk||{})[k];
     const right=s==="FAIL"?"ошибка":s==="WARN"?"замечание":tk>=1?`готово · ${fm(tk)} мин`:"готово";
     const extra=(x.n&&s!=="OK"?`<small class="sn">${esc(x.n)}</small>`:"")+(s==="FAIL"||s==="WARN"?`<small class="sn">${p.agent&&!p.off&&!agBusy(p.agent)?`<button class="cp" data-agfix="${esc(p.pc)}|${esc(x.t)}">🤖 Починить</button> `:""}<button class="cp" data-cp="${esc(p.pc)}|${esc(x.t)}">📋 Для Claude</button></small>`:"");
-    if(s==="OK"&&FX[x.t]&&nowS()-FX[x.t]<6*3600){L.push(bar(cls,ic,x.t,100,`<span class="sfix">исправил Claude · ${hm(FX[x.t])}</span>`,""));return}   // 01.12: починенное — зелёным на виду, не в свёртке
-    if(s==="OK"){okM+=tk||0;OK.push(bar(cls,ic,x.t,100,right,extra));return}
-    L.push(bar(cls,ic,x.t,100,right,extra))});
+    const xt=gLbl(p,x.t);
+    if(s==="OK"&&FX[x.t]&&nowS()-FX[x.t]<6*3600){L.push(bar(cls,ic,xt,100,`<span class="sfix">исправил Claude · ${hm(FX[x.t])}</span>`,""));return}   // 01.12: починенное — зелёным на виду, не в свёртке
+    if(s==="OK"){okM+=tk||0;OK.push(bar(cls,ic,xt,100,right,extra));return}
+    L.push(bar(cls,ic,xt,100,right,extra))});
   if(OK.length)L.unshift(okFold(OK,okM,"it","Готово без замечаний:"));
   if(!p.fin){
     if(rb){const ri=rebootInfo(p),el=p.ago/60,pct=Math.round(Math.min(95,el/ri.m*100));
       L.push(bar("s-run"+(el>ri.m*1.5?" s-slow":""),"🔁",ri.t,pct,el>ri.m*1.5?`нет связи ${fm(el)} мин`:`~${pct}% · вернётся ~через ${fm(Math.max(1,ri.m-el))} мин`))}
     else if(now){const i=pl.findIndex(t=>sameGrp(t,now));const title=i>=0?pl[i]:now;if(i>=0)pl.splice(i,1);
       if(/стресс/i.test(title)||(testRows(p).some(x=>x.s==="RUN")&&!testShown)){L.push(testGroup(p,"run",{t:title}));testShown=true}
-      else{const ri=runInfo(title,p.cur0,0,now);L.push(bar("s-run"+(ri.slow?" s-slow":""),"▶",title,ri.pct,ri.txt,i>=0?`<small class="sn">${esc(now)}</small>`:""))}}
+      else{const ri=runInfo(title,p.cur0,0,now);L.push(bar("s-run"+(ri.slow?" s-slow":""),"▶",gLbl(p,title),ri.pct,ri.txt,i>=0?`<small class="sn">${esc(now)}</small>`:""))}}
   }
-  pl.forEach(t=>{if(/стресс/i.test(t)&&!testShown){L.push(testGroup(p,"wait",{t}));testShown=true}else L.push(bar("s-wait","⏳",t,0,`~${fm(normMin(t))} мин`))});
+  pl.forEach(t=>{if(/стресс/i.test(t)&&!testShown){L.push(testGroup(p,"wait",{t}));testShown=true}else L.push(bar("s-wait","⏳",gLbl(p,t),0,`~${fm(normMin(t))} мин`))});
   if(!testShown&&testRows(p).length)L.push(testGroup(p,p.fin?"done":"run",{t:"Стресс-тест",s:"OK"}));
   return `<ul class="sp">${L.join("")}</ul>`}
 const CMDN={stoptest:"Остановить тест",resumetest:"Допроверить после паузы",servis:"Сервис",retest:"Допроверка этапа",steam:"Скачать из Steam",mode:"Режим",svc:"Сервис",rush:"Срочно отдать",games:"Игры",app:"Программа",gametest:"Игровой тест",off:"Выключить",reboot:"Перезагрузить",bind:"Привязать к",unbind:"Отвязать"};
@@ -1072,8 +1076,9 @@ function usvPlace(){const w=USVW;if(!w||!USV)return;const sl=document.querySelec
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-utog]");if(!t)return;const n=+t.dataset.utog;if(USV&&+USV.n===n)usvClose();else usvOpen(n)});
 async function usvApi(path,body){const b=await apiBase();const r=await fetch(b+path,body?{method:"POST",headers:{"X-Dev":DEV,"Content-Type":"application/json"},body:JSON.stringify(body)}:{headers:{"X-Dev":DEV},cache:"no-store"});
   let j={};try{j=await r.json()}catch(e){}if(!r.ok&&!j.msg)j.msg="Не вышло ("+r.status+")";j._ok=r.ok;return j}
-function usvAsk(){const W=(USED||[]).filter(x=>x.st==="wait"&&x.pc);
-  sheet(`<h3>➕ Карточка вручную?</h3><div>Только для ПК, который <b>не ставили по сети</b> и <b>не запускали SERVIS</b>. Железо в ней само не подтянется — процессор, видеокарту, ОЗУ, SSD впишешь руками.</div>${W.length?`<div style="margin-top:10px">Если это один из этих ПК — открой его карточку, там железо уже есть:</div><div class="row" style="justify-content:flex-start;flex-wrap:wrap">${W.map(x=>`<button class="go" onclick="close_();usvOpen(${+x.n})">✏️ ${esc(x.l)} · ${esc(x.pc)}</button>`).join("")}</div>`:""}<div class="row"><button class="no" data-x>Отмена</button><button class="no" onclick="close_();usvNew()">✍️ Всё равно вручную</button></div>`)}
+// 07.12: и выложенные на сайт — Б-02 завели вручную для ПК, который уже был Б-01 «на сайте», а в списке были только ждущие
+function usvAsk(){const W=(USED||[]).filter(x=>(x.st==="wait"||x.st==="site")&&x.pc);
+  sheet(`<h3>➕ Карточка вручную?</h3><div>Только для ПК, который <b>не ставили по сети</b> и <b>не запускали SERVIS</b>. Железо в ней само не подтянется — процессор, видеокарту, ОЗУ, SSD впишешь руками.</div>${W.length?`<div style="margin-top:10px">Если это один из этих ПК — открой его карточку, там железо уже есть:</div><div class="row" style="justify-content:flex-start;flex-wrap:wrap">${W.map(x=>`<button class="go" onclick="close_();usvOpen(${+x.n})">✏️ ${esc(x.l)} · ${esc(x.pc)}${x.st==="site"?" · на сайте":""}</button>`).join("")}</div>`:""}<div class="row"><button class="no" data-x>Отмена</button><button class="no" onclick="close_();usvNew()">✍️ Всё равно вручную</button></div>`)}
 async function usvNew(){const j=await usvApi("/api/used",{act:"new"});if(j.n){toast(j.msg||"Готово");usvOpen(j.n)}else toast(j.msg||"Не вышло")}
 async function usvLoad(){const j=await usvApi("/api/used");const it=(j.items||[]).find(x=>+x.n===USV.n);
   if(!it){toast("Карточки нет");usvClose();return}
