@@ -149,14 +149,14 @@ function render(){
   }else if(m==="out"||m==="up"){
     const list=INIT.orders.filter(o=>m==="up"?o.up:!o.up),o=ORDER&&ORDER.id===S.order?ORDER:null;
     if(o&&!S.pickOrd){
-      ctx=`<div class="ohead"><span><b>${esc(o.id)}</b> · ${esc(o.client)} <small>· ${esc(o.stage)}${o.miss&&o.miss.length?" · осталось "+o.miss.length:" · всё пикнуто ✅"}</small></span><button class="link" data-a="chord" style="margin-left:auto">сменить</button></div>`;
+      ctx=`<div class="ohead"><span><b>${esc(o.id)}</b> · ${esc(o.client)} <small>· ${esc(o.stage)}${o.free&&!o.rows.length?" · пикай детали по одной":o.miss&&o.miss.length?" · осталось "+o.miss.length:o.free?" · пикнуто "+o.rows.length+" дет.":" · всё пикнуто ✅"}</small></span><button class="link" data-a="chord" style="margin-left:auto">сменить</button></div>`+(o.term&&o.rows.length?`<div class="row" style="margin-top:6px"><button class="btn" data-a="finbuild" style="flex:1">${o.printed?"🖨 Напечатать лист ещё раз":"✅ Готово — напечатать лист"}</button></div>`:"");
       CHK=`<div class="chk">${o.rows.map(r=>{const n=r.got.length+(r.boxed||0),ns=r.nosn&&n<r.need,ok=r.done!==undefined?(r.done&&!ns):(n>=r.need||r.box==="ok"),bx=!ok&&!ns&&r.box==="ok";
         return `<div class="cr${ok?" done":ns?(r.bind?" nsr":" nsy"):""}${SLOT===r.k?" cur":""}" data-slot="${r.k}"><span class="ic">${ok?"✅":ns?(r.bind?"🔴":"🟡"):bx?"📦":r.opt?"▫️":"⬜"}</span><span class="nm">${esc(r.name)}</span><span class="vl">${esc(r.val)}</span>`
           +(r.need>1?`<span class="cnt">${n}/${r.need}</span>`:"")
           +`<span class="sns">${r.got.map(sn=>`<span class="sn">${esc(sn)}<button class="del" data-del="${esc(r.k)}|${esc(sn)}">✕</button></span>`).join("")}${r.boxed?`<span class="sn">📦 без S/N ×${r.boxed}<button class="del" data-boxundo="${esc(r.k)}">✕</button></span>`:""}`
           +(ns?`<button class="nsb on" data-nosn="${esc(r.k)}">без S/N ✕</button>`:(!ok&&!ns&&!r.opt&&!n?`<button class="nsb${r.bind?" red":""}" data-nosn="${esc(r.k)}">без S/N</button>`:""))+`</span></div>`}).join("")}</div>`;
     }else{
-      ctx=`<h4>Пикни штрихкод заказа на листе (вверху справа) или выбери:</h4>${list.length?list.map(x=>`<button class="ord${x.id===S.order?" on":""}" data-ord="${esc(x.id)}"><b>${esc(x.id)}</b> · ${esc(x.client)}<br><small>${esc(x.title)} · ${esc(x.stage)}</small></button>`).join(""):`<div class="muted">${m==="up"?"Апгрейдов в работе нет":"Заказов в работе нет"}</div>`}`;
+      ctx=(m==="out"?`<div class="row" style="gap:6px;margin-bottom:8px"><button class="btn" data-a="newfree" style="flex:1">➕ Новая сборка</button><button class="btn" data-a="newnum" style="flex:1">➕ По № с сайта</button></div>`:"")+`<h4>Пикни штрихкод заказа на листе (вверху справа) или выбери:</h4>${list.length?list.map(x=>`<button class="ord${x.id===S.order?" on":""}" data-ord="${esc(x.id)}"><b>${esc(x.id)}</b> · ${esc(x.client)}<br><small>${esc(x.title)} · ${esc(x.stage)}</small></button>`).join(""):`<div class="muted">${m==="up"?"Апгрейдов в работе нет":"Заказов в работе нет"}</div>`}`;
     }
   }else if(m==="count"){const k=INIT.count;
     ctx=k?`<div class="sel"><span>Пересчёт с <b>${esc(k.started)}</b><br><small class="muted">пикнуто ${k.n}${k.new?" · новых в базе "+k.new:""}${k.flag?" · ⚠️ проверить "+k.flag:""}</small></span>
@@ -574,6 +574,15 @@ document.addEventListener("click",async e=>{
   if(b.dataset.rmacancel){if(!b.classList.contains("sure")){b.classList.add("sure");const t=b.textContent;b.textContent="точно убрать?";setTimeout(()=>{b.classList.remove("sure");b.textContent=t},4000);return}
     const j=await call({act:"rma_cancel",iid:+b.dataset.rmacancel});beep(j.t!=="err");show("info","",j.msg);RMA=null;await rmaCount();render();return}
   if(b.dataset.sup){S.supplier=b.dataset.sup;S.pickSup=0;S.pickWait=0;CUR=null;save();render();if(REPLAY)replay();return}
+  if(b.dataset.a==="finbuild"&&S.order){show("info","⏳","Отправляю лист на принтер…");const j=await call({act:"finish_build",order:S.order});
+    if(j.order)ORDER=j.order;beep(j.t!=="err");render();show(j.t==="err"?"bad":"ok","",j.msg);focusScan();return}
+  if(b.dataset.a==="newfree"||b.dataset.a==="newnum"){   // 07.12: новая сборка на витрину прямо с терминала
+    let num="";if(b.dataset.a==="newnum"){num=(prompt("Номер сборки с сайта (например 1041):")||"").replace(/\D/g,"");if(!num){focusScan();return}}
+    else if(!b.classList.contains("sure")){b.classList.add("sure");const t=b.textContent;b.textContent="создать? нажми ещё раз";setTimeout(()=>{b.classList.remove("sure");b.textContent=t},4000);return}
+    show("info","⏳","Создаю сборку…");const j=await call({act:"new_build",num});
+    if(j.t!=="order"){beep(false);show("bad","⛔ "+(j.msg||"Ошибка"),"");focusScan();return}
+    if(j.orders)INIT.orders=j.orders;const o=j.order;S.mode="out";S.order=o.id;S.pickOrd=0;SLOT="";SLOTNAME="";ORDER=o;save();render();beep(true);
+    show("ok","🆕 Сборка "+o.id+" · на витрину",j.msg);focusScan();return}
   if(b.dataset.ord){S.order=b.dataset.ord;S.pickOrd=0;SLOT="";save();const j=await call({act:"order",order:S.order});if(j.order)ORDER=j.order;render();if(REPLAY)replay();return}
   if(b.dataset.cact)return cardAct(b.dataset.cact);
   if(b.dataset.esf&&CUR){const j=await call({act:"esf_pick",cur:CUR.pkey,esf:b.dataset.esf});await esfSet(j);return}
@@ -626,7 +635,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="dc236c4888";
+const APPV="64ef4066a5";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
