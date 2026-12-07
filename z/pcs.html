@@ -1115,6 +1115,18 @@ function usvPoll(){if(!USV)return;clearTimeout(USV.t);const it=USV.it||{},proc=(
   if(!(it.busy||proc||USV.up))return;USV.t=setTimeout(async()=>{if(!USV)return;const was=it.busy;try{await usvLoad()}catch(e){}
     if(USV){if(was&&!USV.it.busy&&USV.it.res&&USV.it.res.msg)toast(USV.it.res.msg);if(!document.activeElement||!document.activeElement.closest||!document.activeElement.closest("#usv input,#usv textarea,#usv select"))usvRender();usvPoll()}},3000)}
 function usvImg(f){return `${API}/api/usedimg/${USV.n}/${encodeURIComponent(f)}?d=${encodeURIComponent(DEV)}`}
+// 07.12 17:59 (Алмаз: «по ноутам не сильно шарю — пусть заходит на OLX и примерно знает цену»): только у ноутбука
+// (used_showcase._olx ← laptop_estimate.get_spec): вилка цен б/у на OLX, середина, 3 примера; «Поставить» — в поле цены.
+function olxHTML(o,d){if(d.kind!=="nb"||!o)return"";
+  if(o.wait)return`<div class="mut" style="margin:8px 0">🔎 Смотрю цены таких ноутбуков на OLX… через минуту закрой и открой карточку</div>`;
+  if(o.err||!o.median)return`<div class="mut" style="margin:8px 0">🔎 OLX: ${esc(o.err||"не нашёл")}${o.q?` (искал «${esc(o.q)}»)`:""} — если название не модель (например «LENOVO 82RC»), впиши модель с коробки или снизу ноутбука, например «Lenovo IdeaPad 5 15IAL7», и сохрани</div>`;
+  const ex=(o.ex||[]).map(x=>`<div><a href="${esc(x[1])}" target="_blank" style="color:#9cc8ff">${fmt(x[0])} ₸</a> <span class="mut">${esc(x[2]||"")}</span></div>`).join("");
+  return`<div class="ub" style="margin:8px 0;border-color:#2f6f45"><b>💰 На OLX такие б/у: ${fmt(o.s_lo||o.median)}–${fmt(o.s_hi||o.median)} ₸</b>
+    <div class="mut">${o.n} объявл. · ${esc(o.where||"")}${o.by?" · "+esc(o.by):""} · середина ${fmt(o.median)} ₸. У нас проверка и гарантия 30 дней — можно ставить около середины.</div>
+    ${ex?`<details><summary class="mut">Примеры</summary>${ex}</details>`:""}
+    <button class="ulk" data-uolx="${+(o.sell||o.median)}">📋 Поставить ${fmt(o.sell||o.median)} ₸</button></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-uolx]");if(!b||!USV)return;
+  USV.d=USV.d||{};USV.d.cash=+b.dataset.uolx;USV.dirty=true;const i=document.querySelector('[data-uf="cash"]');if(i)i.value=fmt(USV.d.cash);toast("Цена подставлена — сохранится сама")});
 function usvRender(){const w=USVW;if(!w||!USV||!USV.it)return;const it=USV.it,d=USV.d||{},T=it.test;
   const st=it.busy?`<div class="st i">⏳ ${it.req==="sold"?"Снимаю с сайта…":"Выкладываю на сайт… 1–2 минуты"}</div>`
     :it.res&&it.res.msg?`<div class="st ${it.res.ok?"ok":"b"}">${it.res.ok?"✅":"⚠️"} ${esc(it.res.msg)}</div>`:"";
@@ -1145,6 +1157,7 @@ function usvRender(){const w=USVW;if(!w||!USV||!USV.it)return;const it=USV.it,d=
     <div class="ub"><h4>Состояние и цена</h4>
       <div class="row2"><div><label class="f">Состояние</label><select data-uf="cond">${cs}</select></div>
       <div><label class="f">Цена наличными, ₸</label><input data-uf="cash" inputmode="numeric" value="${d.cash?fmt(d.cash):""}" placeholder="например 165 000"></div></div>
+      ${olxHTML(it.olx,d)}
       <label class="f">Что важно знать <span class="mut">(царапины, что меняли — честно, клиент увидит)</span></label><textarea data-uf="note">${esc(d.note||"")}</textarea>
       <label class="f">Новый такой стоит, ₸ <span class="mut">(необязательно — покажем «новый ≈ …»)</span></label><input data-uf="new_price" inputmode="numeric" value="${d.new_price?fmt(d.new_price):""}">
       <div class="mut" style="margin-top:8px">Рассрочка и гарантия 30 дней посчитаются сами.${onSite?` · <a href="${esc(it.url)}" target="_blank" style="color:#9cc8ff">Открыть на сайте</a>`:""}</div></div>
