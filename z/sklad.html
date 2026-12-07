@@ -237,7 +237,7 @@ function drawExtra(){
     <div class="row"><button class="btn" data-a="sns" style="flex:1">📋 Что на складе (${CUR.stock})</button><button class="btn" data-a="photo" style="flex:1">📷 Фото наклеек</button></div>${SNS&&SNS.pk===CUR.pkey?snsHTML(SNS):""}</div>`}
   else if(S.mode==="in"||S.mode==="count"){h=`<div class="row"><button class="btn" data-a="photo" style="flex:1">📷 Фото наклеек — коробка и серийники сразу</button></div>`+(PEND.length?`<div class="muted" style="margin-top:6px">🔖 Ждут коробку: ${PEND.map(esc).join(", ")} <button class="link" data-a="nopend">сбросить</button></div>`:"")}
   else if(S.mode!=="in"&&S.mode!=="sale"&&SLOT&&!ORDER){h=`<div class="cur show"><small>Сейчас пикаешь:</small> <span class="n">${esc(SLOTNAME||SLOT)}</span> <button class="link" data-a="noslot">сбросить</button></div>`}
-  el.innerHTML=batchHTML()+h}
+  el.innerHTML=dupsHTML()+batchHTML()+h}
 // 08.12 (Алмаз: «как переименовать, сколько там нолей — поле маленькое»): название-артикул — сразу поле названия; сумма крупно и прописью
 let RENAME=false;
 const bareName=x=>!!x&&(!x.name||!/[\s]/.test(x.name.trim())||(x.pn&&x.name.trim().toUpperCase()===String(x.pn).trim().toUpperCase()));
@@ -305,6 +305,10 @@ function esfListHTML(L){
 // 08.12 (Алмаз: «кнопку, которая завершает партию, чтобы он понимал, что я продолжаю»): после первой записи товар —
 // «партия»: сверху плашка «пикай следующие», «✅ Завершить партию» — карточка закрывается, следующий пик — новая коробка
 let BATCH=null;
+// 08.12 (Алмаз: «записал как 5060, а это 5070 Python, цена не та — как удалить или исправить?»): у «уже есть» — кнопка удалить
+let DUPS=[],DUPCODES=[];
+function dupsHTML(){if(!DUPS.length||S.mode!=="in")return "";
+  return `<div class="cur show" style="border-color:#e5a03a"><div class="n">Записано не так? Удали и пикни наклейку заново</div>${DUPS.map(x=>`<div class="li"><span><b>${esc(x.code)}</b><br><small class="muted">${esc(x.name||"")}</small></span><button class="x" data-snsdel="${x.iid}" data-snsn="${esc(x.code)}">🗑</button></div>`).join("")}<button class="btn" data-a="dupfix" style="width:100%;margin-top:6px">❌ Это не «${esc(DUPS[0].name||"")}» — удалить и забыть коробку</button><small class="muted">🗑 — удалить одну запись · ❌ — удалить и забыть коды этой наклейки, следующий пик спросит заново</small></div>`}
 function batchHTML(){if(!BATCH||S.mode!=="in"||!CUR||CUR.pkey!==BATCH.pkey)return "";
   return `<div class="cur show" style="border-color:#3ecf8e"><div class="n">📦 Партия: ${esc(BATCH.name)}</div><small>записано ${BATCH.n} шт.${BATCH.who?" · "+esc(BATCH.who):""}${BATCH.cost?" · "+money(BATCH.cost):""} — пикай следующие, встанут сюда же</small>
     <div class="row" style="margin-top:6px"><button class="btn green" data-a="batchend" style="flex:1">✅ Завершить партию</button></div></div>`}
@@ -404,6 +408,7 @@ async function onMulti(codes,src){
   show("info","⏳ "+(src||"Связка")+": "+codes.length+" код"+(codes.length<5?"а":"ов"),"Разбираю…");
   const j=await call(Object.assign({act:"multi",mode:S.mode,codes,supplier:S.supplier,cur:CUR&&CUR.pkey,cost:CUR&&CUR.cost,one:src?0:1},S.mode==="in"?curEsf():{}));   // one: один пик сканера = одна наклейка (01.12)
   if(j.t==="unknown"){sound("ask","новая коробка");unkSet(j);UNKCODES=codes.slice();for(const c of j.hold||[])if(!PEND.includes(c))PEND.push(c);show("warn","🆕 Новая коробка",j.msg);drawExtra();focusScan();return}
+  DUPS=(j.items||[]).filter(x=>x.t==="err"&&/^уже есть/.test(x.msg||"")&&x.iid);DUPCODES=codes.slice();
   if(j.t!=="multi"){beep(false);show("bad","⛔ "+(j.msg||"Ошибка"),"");focusScan();return}
   if(j.product)curMerge(j.product);
   if(j.hold&&j.hold.length){for(const c of j.hold)if(!PEND.includes(c))PEND.push(c);sound("ask","выбери строку");show("warn","📦 "+(j.name||"Товар"),j.msg+"\nЖдут выбора: "+PEND.length+" серийн.");drawExtra();
@@ -547,6 +552,10 @@ async function doAct(a,el){
   if(a==="noslot"){SLOT="";SLOTNAME="";drawExtra();focusScan();return}
   if(a==="nosale"){SALEITEM=null;drawExtra();show("info","","Продажа отменена");focusScan();return}
   if(a==="sns"){if(SNS&&SNS.pk===CUR.pkey){SNS=null;render();focusScan();return}const j=await call({act:"sns",cur:CUR.pkey});if(j.t==="err"){show("bad","",j.msg);return}SNS={pk:CUR.pkey,items:j.items};CUR.stock=j.items.length;render();focusScan();return}
+  if(a==="dupfix"&&DUPS.length){const pk=DUPS[0].pkey,ds=DUPS.slice();
+    for(const x of ds)await call({act:"undo",iid:x.iid});
+    const j=await call({act:"unlink",pkey:pk,codes:DUPCODES});DUPS=[];DUPCODES=[];if(CUR&&CUR.pkey===pk){CUR=null;BATCH=null}PEND=[];
+    beep(j.t!=="err");render();show(j.t==="err"?"bad":"ok","❌ Удалил "+ds.length+" шт.",j.msg);focusScan();return}
   if(a==="batchend"){const b=BATCH;BATCH=null;CUR=null;SNS=null;PEND=[];beep(true);render();show("ok","✅ Партия завершена",b?b.name+": "+b.n+" шт.":"");focusScan();return}
   if(a==="renameon"){RENAME=true;render();setTimeout(()=>document.getElementById("rname")?.focus(),50);return}
   if(a==="rename"){const v=document.getElementById("rname").value;const j=await call({act:"rename",cur:CUR.pkey,name:v});beep(j.t!=="err");
@@ -577,7 +586,8 @@ document.addEventListener("click",async e=>{
   const b=e.target.closest("button,[data-slot]");
   if(!b){setTimeout(focusScan,50);return}
   if(b.dataset.snsdel){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="удалить?";setTimeout(()=>{b.classList.remove("sure");b.textContent="🗑"},3000);return}
-    const j=await call({act:"undo",iid:+b.dataset.snsdel});beep(j.t!=="err");show(j.t==="err"?"bad":"ok","🗑 "+b.dataset.snsn,j.t==="err"?j.msg:"Удалён из базы");
+    const j=await call({act:"undo",iid:+b.dataset.snsdel});beep(j.t!=="err");const wasDup=DUPS.some(x=>String(x.iid)===b.dataset.snsdel);DUPS=DUPS.filter(x=>String(x.iid)!==b.dataset.snsdel);
+    show(j.t==="err"?"bad":"ok","🗑 "+b.dataset.snsn,j.t==="err"?j.msg:"Удалён из базы"+(wasDup?" — пикни наклейку заново и выбери, откуда товар":""));
     if(CUR){const k=await call({act:"sns",cur:CUR.pkey});if(k.items){SNS={pk:CUR.pkey,items:k.items};CUR.stock=k.items.length}}render();focusScan();return}
   if(b.dataset.del){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="убрать?";setTimeout(()=>{b.classList.remove("sure");b.textContent="✕"},3000);return}
     const [slot,sn]=b.dataset.del.split("|");const j=await call({act:"undo_out",order:S.order,slot,sn});if(j.order&&j.order.id)ORDER=j.order;
@@ -665,7 +675,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="e67953a5e2";
+const APPV="dccbbc6daf";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
