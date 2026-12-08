@@ -1,5 +1,5 @@
 {
- "updated": "08.12.2026 17:01",
+ "updated": "08.12.2026 17:23",
  "builds": [
   {
    "number": 1046,
@@ -34001,6 +34001,20 @@
    "img": "img/dev/087b9220345a9d.jpg"
   },
   {
+   "title": "Acer Aspire Lite AL15-410P",
+   "cpu": "Ryzen 5 3500U",
+   "gpu": "Встроенная графика",
+   "ram": "8GB",
+   "ssd": "512GB",
+   "screen": "15.6″",
+   "no_os": false,
+   "gaming": false,
+   "cash": 290000,
+   "installment": 342000,
+   "monthly": 14300,
+   "img": "img/dev/149b9f122614a6.jpg"
+  },
+  {
    "title": "Ninkear A15 Pro",
    "cpu": "Ryzen 5 5500U",
    "gpu": "Встроенная графика",
@@ -34027,20 +34041,6 @@
    "installment": 354000,
    "monthly": 14800,
    "img": "img/dev/f20127c669f7df.jpg"
-  },
-  {
-   "title": "Acer Aspire Lite AL15-410P",
-   "cpu": "Ryzen 5 3500U",
-   "gpu": "Встроенная графика",
-   "ram": "8GB",
-   "ssd": "512GB",
-   "screen": "15.6″",
-   "no_os": true,
-   "gaming": false,
-   "cash": 300000,
-   "installment": 354000,
-   "monthly": 14800,
-   "img": "img/dev/588272ed789a53.jpg"
   },
   {
    "title": "Lenovo V15 G5 IRL",
@@ -34865,20 +34865,6 @@
    "img": "img/dev/7dbfdac0435078.jpg"
   },
   {
-   "title": "ASUS TUF Gaming A18 FA808UH-S80",
-   "cpu": "Ryzen 7 260",
-   "gpu": "RTX 5050",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "18″",
-   "no_os": false,
-   "gaming": true,
-   "cash": 865000,
-   "installment": 1021000,
-   "monthly": 42600,
-   "img": "img/dev/819b3f4823df4d.jpg"
-  },
-  {
    "title": "ASUS TUF Gaming F16 FX608JPR-RV118",
    "cpu": "Core i5-14450HX",
    "gpu": "RTX 5070",
@@ -34893,6 +34879,20 @@
    "img": "img/dev/c2912535c1e308.jpg"
   },
   {
+   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
+   "cpu": "Ryzen 7 260",
+   "gpu": "RTX 5050",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "18″ 144 Гц",
+   "no_os": false,
+   "gaming": true,
+   "cash": 865000,
+   "installment": 1021000,
+   "monthly": 42600,
+   "img": "img/dev/819b3f4823df4d.jpg"
+  },
+  {
    "title": "ASUS B1503CVA-S78195X",
    "cpu": "Core 7 150U",
    "gpu": "Встроенная графика",
@@ -34905,20 +34905,6 @@
    "installment": 1026000,
    "monthly": 42800,
    "img": "img/dev/415e54c319e913.jpg"
-  },
-  {
-   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
-   "cpu": "Ryzen 7 260",
-   "gpu": "RTX 5050",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "18″ 144 Гц",
-   "no_os": false,
-   "gaming": true,
-   "cash": 890000,
-   "installment": 1050000,
-   "monthly": 43800,
-   "img": "img/dev/60da85fbb11876.jpg"
   },
   {
    "title": "ASUS B3605CCA-MB2350X",
@@ -35101,6 +35087,20 @@
    "installment": 1233000,
    "monthly": 51400,
    "img": "img/dev/a2477d2e9a8a1f.jpg"
+  },
+  {
+   "title": "ASUS TUF Gaming A18 FA808UH-S80",
+   "cpu": "Ryzen 7 260",
+   "gpu": "RTX 5050",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "18″",
+   "no_os": false,
+   "gaming": true,
+   "cash": 1050000,
+   "installment": 1239000,
+   "monthly": 51700,
+   "img": "img/dev/f2fa0ec2a3ac05.jpg"
   },
   {
    "title": "HP HyperX OMEN 15-gb0073ci",
@@ -35435,6 +35435,20 @@
    "img": "img/dev/f319b3cf3d6f56.jpg"
   },
   {
+   "title": "ASUS Zenbook DUO UX8407AA-SN062W",
+   "cpu": "Core Ultra 7 355",
+   "gpu": "Встроенная графика",
+   "ram": "32GB",
+   "ssd": "1TB",
+   "screen": "14″ 144 Гц",
+   "no_os": false,
+   "gaming": false,
+   "cash": 1420000,
+   "installment": 1675000,
+   "monthly": 69800,
+   "img": "img/dev/f8c03d31a0adc6.jpg"
+  },
+  {
    "title": "ASUS ROG Strix G18 G815LP-TT229W",
    "cpu": "Core Ultra 9 290HX",
    "gpu": "RTX 5070",
@@ -35462,20 +35476,6 @@
    "monthly": 72300
   },
   {
-   "title": "ASUS Zenbook DUO UX8407AA-SN062W",
-   "cpu": "Core Ultra 7 355",
-   "gpu": "Встроенная графика",
-   "ram": "32GB",
-   "ssd": "1TB",
-   "screen": "14″ 144 Гц",
-   "no_os": false,
-   "gaming": false,
-   "cash": 1500000,
-   "installment": 1769000,
-   "monthly": 73800,
-   "img": "img/dev/f8c03d31a0adc6.jpg"
-  },
-  {
    "title": "ASUS ROG Zephyrus G14 GA403GM-SY193W",
    "cpu": "Ryzen AI 9 465",
    "gpu": "RTX 5060",
@@ -35490,6 +35490,20 @@
    "img": "img/dev/5c0013e924024b.jpg"
   },
   {
+   "title": "ASUS Zenbook DUO UX8407AA-SN153W",
+   "cpu": "Core Ultra X9 388H",
+   "gpu": "Встроенная графика",
+   "ram": "32GB",
+   "ssd": "1TB",
+   "screen": "14″ 144 Гц",
+   "no_os": false,
+   "gaming": false,
+   "cash": 1535000,
+   "installment": 1811000,
+   "monthly": 75500,
+   "img": "img/dev/f8c03d31a0adc6.jpg"
+  },
+  {
    "title": "ASUS Zenbook DUO UX8407AA-SN152W",
    "cpu": "Core Ultra 9 386H",
    "gpu": "Встроенная графика",
@@ -35502,20 +35516,6 @@
    "installment": 1887000,
    "monthly": 78700,
    "img": "img/dev/6b12c244c22cac.jpg"
-  },
-  {
-   "title": "ASUS Zenbook DUO UX8407AA-SN153W",
-   "cpu": "Core Ultra X9 388H",
-   "gpu": "Встроенная графика",
-   "ram": "32GB",
-   "ssd": "1TB",
-   "screen": "14″ 144 Гц",
-   "no_os": false,
-   "gaming": false,
-   "cash": 1610000,
-   "installment": 1899000,
-   "monthly": 79200,
-   "img": "img/dev/f8c03d31a0adc6.jpg"
   },
   {
    "title": "ASUS ROG Zephyrus G16 GU605CM-QR104W",
@@ -35544,20 +35544,6 @@
    "installment": 2023000,
    "monthly": 84300,
    "img": "img/dev/b4dfd976e2e029.jpg"
-  },
-  {
-   "title": "14-inch MacBook Pro with PROLED XDR display: Apple M5 Pro chip with 15-core CPU and 16-core GPU",
-   "cpu": "Apple M5",
-   "gpu": "Встроенная графика",
-   "ram": "24GB",
-   "ssd": "1TB",
-   "screen": "",
-   "no_os": false,
-   "gaming": false,
-   "cash": 1785000,
-   "installment": 2105000,
-   "monthly": 87800,
-   "img": "img/dev/90a83f886330e0.jpg"
   },
   {
    "title": "MSI Raider 16 HX B2WI-057XKZ",
