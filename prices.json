@@ -1,5 +1,5 @@
 {
- "updated": "08.12.2026 12:01",
+ "updated": "08.12.2026 12:32",
  "builds": [
   {
    "number": 1046,
@@ -130,24 +130,24 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -213000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": -195000,
-       "psu": 650
+       "delta": -227000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -187000,
+       "delta": -201000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -187000,
+       "delta": -201000,
        "sub": "в наличии в Астане",
        "own": true
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -195000,
+       "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -562,7 +562,19 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": 46000,
+       "delta": 30000,
+       "sub": "в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB White",
+       "delta": 60000,
+       "sub": "1 шт · в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB, 3 вентилятора",
+       "delta": 60000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -572,18 +584,6 @@
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
-      },
-      {
-       "label": "RTX 5060 8GB White",
-       "delta": 76000,
-       "sub": "1 шт · в наличии в Астане",
-       "own": true
-      },
-      {
-       "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 76000,
-       "sub": "в наличии в Астане",
-       "own": true
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -1213,7 +1213,19 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": 245000,
+       "delta": 229000,
+       "sub": "в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB White",
+       "delta": 259000,
+       "sub": "1 шт · в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB, 3 вентилятора",
+       "delta": 259000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -1223,18 +1235,6 @@
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
-      },
-      {
-       "label": "RTX 5060 8GB White",
-       "delta": 275000,
-       "sub": "1 шт · в наличии в Астане",
-       "own": true
-      },
-      {
-       "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 275000,
-       "sub": "в наличии в Астане",
-       "own": true
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -1638,24 +1638,24 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -157000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": -138000,
-       "psu": 650
+       "delta": -170000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -130000,
+       "delta": -144000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -130000,
+       "delta": -144000,
        "sub": "в наличии в Астане",
        "own": true
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -138000,
+       "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -2038,24 +2038,24 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -27000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": -9000,
-       "psu": 650
+       "delta": -41000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -1000,
+       "delta": -15000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -1000,
+       "delta": -15000,
        "sub": "в наличии в Астане",
        "own": true
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -9000,
+       "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
@@ -2478,24 +2478,24 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -27000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": -9000,
-       "psu": 650
+       "delta": -41000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -1000,
+       "delta": -15000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -1000,
+       "delta": -15000,
        "sub": "в наличии в Астане",
        "own": true
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -9000,
+       "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
@@ -2916,7 +2916,19 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": 245000,
+       "delta": 229000,
+       "sub": "в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB White",
+       "delta": 259000,
+       "sub": "1 шт · в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB, 3 вентилятора",
+       "delta": 259000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -2926,18 +2938,6 @@
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
-      },
-      {
-       "label": "RTX 5060 8GB White",
-       "delta": 275000,
-       "sub": "1 шт · в наличии в Астане",
-       "own": true
-      },
-      {
-       "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 275000,
-       "sub": "в наличии в Астане",
-       "own": true
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -3247,7 +3247,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 157000,
+       "delta": 158000,
        "need": {
         "mb": "B760",
         "psu": 600
@@ -3373,7 +3373,19 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": 168000,
+       "delta": 152000,
+       "sub": "в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB White",
+       "delta": 182000,
+       "sub": "1 шт · в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB, 3 вентилятора",
+       "delta": 182000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -3383,18 +3395,6 @@
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
-      },
-      {
-       "label": "RTX 5060 8GB White",
-       "delta": 198000,
-       "sub": "1 шт · в наличии в Астане",
-       "own": true
-      },
-      {
-       "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 198000,
-       "sub": "в наличии в Астане",
-       "own": true
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -3686,9 +3686,9 @@
     "Кулер башня",
     "Корпус PCCooler C3N300"
    ],
-   "cash": 590000,
-   "installment": 696000,
-   "monthly": 29000,
+   "cash": 570000,
+   "installment": 673000,
+   "monthly": 28100,
    "ready": 0,
    "left": null,
    "options": [
@@ -3831,29 +3831,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -3868,39 +3861,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -4313,17 +4313,17 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -18000
+       "delta": -32000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": 9000,
+       "delta": -6000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 9000,
+       "delta": -6000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -4574,9 +4574,9 @@
     "Кулер ID-Cooling Frozn A410",
     "Корпус Age A3"
    ],
-   "cash": 1000000,
-   "installment": 1180000,
-   "monthly": 49200,
+   "cash": 980000,
+   "installment": 1156000,
+   "monthly": 48200,
    "ready": 0,
    "left": null,
    "options": [
@@ -4709,29 +4709,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -4746,39 +4739,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -5395,7 +5395,19 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": 245000,
+       "delta": 229000,
+       "sub": "в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB White",
+       "delta": 259000,
+       "sub": "1 шт · в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB, 3 вентилятора",
+       "delta": 259000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -5405,18 +5417,6 @@
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
-      },
-      {
-       "label": "RTX 5060 8GB White",
-       "delta": 275000,
-       "sub": "1 шт · в наличии в Астане",
-       "own": true
-      },
-      {
-       "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 275000,
-       "sub": "в наличии в Астане",
-       "own": true
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -5979,7 +5979,7 @@
       },
       {
        "label": "i7-14700F + кулер-башня",
-       "delta": 163000,
+       "delta": 164000,
        "sub": "кулер из коробки i3 для него слабоват, горячий: нужна плата получше и кулер-башня",
        "need": {
         "mb": "B760",
@@ -6080,7 +6080,19 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": 245000,
+       "delta": 229000,
+       "sub": "в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB White",
+       "delta": 259000,
+       "sub": "1 шт · в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB, 3 вентилятора",
+       "delta": 259000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -6090,18 +6102,6 @@
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
-      },
-      {
-       "label": "RTX 5060 8GB White",
-       "delta": 275000,
-       "sub": "1 шт · в наличии в Астане",
-       "own": true
-      },
-      {
-       "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 275000,
-       "sub": "в наличии в Астане",
-       "own": true
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -6486,9 +6486,9 @@
     "Кулер простой",
     "Корпус Age A3"
    ],
-   "cash": 760000,
-   "installment": 897000,
-   "monthly": 37400,
+   "cash": 750000,
+   "installment": 885000,
+   "monthly": 36900,
    "ready": 0,
    "left": null,
    "options": [
@@ -6642,29 +6642,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -6679,39 +6672,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -7097,9 +7097,9 @@
     "Кулер простой",
     "Корпус Age A3"
    ],
-   "cash": 740000,
-   "installment": 873000,
-   "monthly": 36400,
+   "cash": 720000,
+   "installment": 850000,
+   "monthly": 35500,
    "ready": 0,
    "left": null,
    "options": [
@@ -7279,29 +7279,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -7316,39 +7309,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -7929,7 +7929,19 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": 245000,
+       "delta": 229000,
+       "sub": "в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB White",
+       "delta": 259000,
+       "sub": "1 шт · в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB, 3 вентилятора",
+       "delta": 259000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -7939,18 +7951,6 @@
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
-      },
-      {
-       "label": "RTX 5060 8GB White",
-       "delta": 275000,
-       "sub": "1 шт · в наличии в Астане",
-       "own": true
-      },
-      {
-       "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 275000,
-       "sub": "в наличии в Астане",
-       "own": true
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -8242,9 +8242,9 @@
     "Кулер башня",
     "Корпус DS900M"
    ],
-   "cash": 770000,
-   "installment": 908000,
-   "monthly": 37900,
+   "cash": 760000,
+   "installment": 897000,
+   "monthly": 37400,
    "ready": 0,
    "left": null,
    "options": [
@@ -8392,29 +8392,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -8429,39 +8422,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -8675,9 +8675,9 @@
     "Кулер простой",
     "Корпус бюджетный"
    ],
-   "cash": 630000,
-   "installment": 743000,
-   "monthly": 31000,
+   "cash": 620000,
+   "installment": 732000,
+   "monthly": 30500,
    "ready": 0,
    "left": null,
    "options": [
@@ -8856,29 +8856,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -8893,39 +8886,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -9350,24 +9350,24 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -224000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": -205000,
-       "psu": 650
+       "delta": -238000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -198000,
+       "delta": -212000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -198000,
+       "delta": -212000,
        "sub": "в наличии в Астане",
        "own": true
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -205000,
+       "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -9606,9 +9606,9 @@
    "extra": [
     "Корпус Ocypus C50"
    ],
-   "cash": 930000,
-   "installment": 1097000,
-   "monthly": 45800,
+   "cash": 910000,
+   "installment": 1074000,
+   "monthly": 44800,
    "ready": 0,
    "left": null,
    "options": [
@@ -9700,29 +9700,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -9737,39 +9730,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -9983,9 +9983,9 @@
     "Кулер башня",
     "Корпус бюджетный"
    ],
-   "cash": 730000,
-   "installment": 861000,
-   "monthly": 35900,
+   "cash": 720000,
+   "installment": 850000,
+   "monthly": 35500,
    "ready": 0,
    "left": null,
    "options": [
@@ -10117,29 +10117,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -10154,39 +10147,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -10582,29 +10582,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -10619,39 +10612,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -10908,9 +10908,9 @@
     "Кулер башня",
     "Корпус SAMA"
    ],
-   "cash": 810000,
-   "installment": 956000,
-   "monthly": 39900,
+   "cash": 800000,
+   "installment": 944000,
+   "monthly": 39400,
    "ready": 0,
    "left": null,
    "options": [
@@ -10921,23 +10921,23 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -136000
+       "delta": -137000
       },
       {
        "label": "i3-13100F",
-       "delta": -116000
+       "delta": -117000
       },
       {
        "label": "i5-13400F",
-       "delta": -100000
+       "delta": -101000
       },
       {
        "label": "i5-14400F",
-       "delta": -98000
+       "delta": -99000
       },
       {
        "label": "i5-12600KF",
-       "delta": -89000,
+       "delta": -90000,
        "need": {
         "psu": 600
        },
@@ -10945,7 +10945,7 @@
       },
       {
        "label": "i5-13600K",
-       "delta": -69000,
+       "delta": -70000,
        "need": {
         "psu": 600
        },
@@ -10961,7 +10961,7 @@
       },
       {
        "label": "i7-13700F",
-       "delta": -32000,
+       "delta": -33000,
        "need": {
         "psu": 600
        },
@@ -11090,29 +11090,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -11127,39 +11120,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -11476,7 +11476,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 157000,
+       "delta": 158000,
        "need": {
         "mb": "B760",
         "psu": 600
@@ -11604,7 +11604,19 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": 168000,
+       "delta": 152000,
+       "sub": "в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB White",
+       "delta": 182000,
+       "sub": "1 шт · в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB, 3 вентилятора",
+       "delta": 182000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -11614,18 +11626,6 @@
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
-      },
-      {
-       "label": "RTX 5060 8GB White",
-       "delta": 198000,
-       "sub": "1 шт · в наличии в Астане",
-       "own": true
-      },
-      {
-       "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 198000,
-       "sub": "в наличии в Астане",
-       "own": true
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -11917,9 +11917,9 @@
     "Кулер башня",
     "Корпус DS900M"
    ],
-   "cash": 850000,
-   "installment": 1003000,
-   "monthly": 41800,
+   "cash": 840000,
+   "installment": 991000,
+   "monthly": 41300,
    "ready": 0,
    "left": null,
    "options": [
@@ -12067,29 +12067,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -12104,39 +12097,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -12410,7 +12410,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 42000,
+       "delta": 43000,
        "need": {
         "psu": 600
        },
@@ -12510,24 +12510,24 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -157000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": -138000,
-       "psu": 650
+       "delta": -170000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -130000,
+       "delta": -144000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -130000,
+       "delta": -144000,
        "sub": "в наличии в Астане",
        "own": true
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -138000,
+       "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -12697,7 +12697,7 @@
       },
       {
        "label": "B760M WiFi",
-       "delta": 26000,
+       "delta": 25000,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
      ]
@@ -12924,24 +12924,24 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -224000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": -205000,
-       "psu": 650
+       "delta": -238000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -198000,
+       "delta": -212000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -198000,
+       "delta": -212000,
        "sub": "в наличии в Астане",
        "own": true
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -205000,
+       "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -13161,9 +13161,9 @@
     "Кулер простой",
     "Корпус бюджетный"
    ],
-   "cash": 730000,
-   "installment": 861000,
-   "monthly": 35900,
+   "cash": 720000,
+   "installment": 850000,
+   "monthly": 35500,
    "ready": 0,
    "left": null,
    "options": [
@@ -13316,29 +13316,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -13353,39 +13346,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -13600,9 +13600,9 @@
     "Кулер простой",
     "Корпус Age A3"
    ],
-   "cash": 760000,
-   "installment": 897000,
-   "monthly": 37400,
+   "cash": 740000,
+   "installment": 873000,
+   "monthly": 36400,
    "ready": 0,
    "left": null,
    "options": [
@@ -13782,29 +13782,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -13819,39 +13812,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -14061,9 +14061,9 @@
     "Кулер башня",
     "Корпус бюджетный"
    ],
-   "cash": 900000,
-   "installment": 1062000,
-   "monthly": 44300,
+   "cash": 890000,
+   "installment": 1050000,
+   "monthly": 43800,
    "ready": 0,
    "left": null,
    "options": [
@@ -14195,29 +14195,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -14232,39 +14225,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -14858,7 +14858,19 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": 46000,
+       "delta": 30000,
+       "sub": "в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB White",
+       "delta": 60000,
+       "sub": "1 шт · в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB, 3 вентилятора",
+       "delta": 60000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -14868,18 +14880,6 @@
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
-      },
-      {
-       "label": "RTX 5060 8GB White",
-       "delta": 76000,
-       "sub": "1 шт · в наличии в Астане",
-       "own": true
-      },
-      {
-       "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 76000,
-       "sub": "в наличии в Астане",
-       "own": true
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -15325,9 +15325,9 @@
     "Кулер башня",
     "Корпус Wintek Aquabox S05"
    ],
-   "cash": 760000,
-   "installment": 897000,
-   "monthly": 37400,
+   "cash": 740000,
+   "installment": 873000,
+   "monthly": 36400,
    "ready": 0,
    "left": null,
    "options": [
@@ -15378,7 +15378,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 38000,
+       "delta": 39000,
        "need": {
         "psu": 600
        },
@@ -15480,29 +15480,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -15517,39 +15510,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -15805,9 +15805,9 @@
     "Кулер башня",
     "Корпус DS900M"
    ],
-   "cash": 780000,
-   "installment": 920000,
-   "monthly": 38400,
+   "cash": 760000,
+   "installment": 897000,
+   "monthly": 37400,
    "ready": 0,
    "left": null,
    "options": [
@@ -15992,29 +15992,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -16029,39 +16022,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -16444,7 +16444,19 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": 46000,
+       "delta": 30000,
+       "sub": "в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB White",
+       "delta": 60000,
+       "sub": "1 шт · в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB, 3 вентилятора",
+       "delta": 60000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -16454,18 +16466,6 @@
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
-      },
-      {
-       "label": "RTX 5060 8GB White",
-       "delta": 76000,
-       "sub": "1 шт · в наличии в Астане",
-       "own": true
-      },
-      {
-       "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 76000,
-       "sub": "в наличии в Астане",
-       "own": true
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -16885,7 +16885,19 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": 46000,
+       "delta": 30000,
+       "sub": "в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB White",
+       "delta": 60000,
+       "sub": "1 шт · в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB, 3 вентилятора",
+       "delta": 60000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -16895,18 +16907,6 @@
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
-      },
-      {
-       "label": "RTX 5060 8GB White",
-       "delta": 76000,
-       "sub": "1 шт · в наличии в Астане",
-       "own": true
-      },
-      {
-       "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 76000,
-       "sub": "в наличии в Астане",
-       "own": true
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -17221,7 +17221,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 157000,
+       "delta": 158000,
        "need": {
         "mb": "B760",
         "cool": 1,
@@ -17352,7 +17352,19 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": 168000,
+       "delta": 152000,
+       "sub": "в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB White",
+       "delta": 182000,
+       "sub": "1 шт · в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB, 3 вентилятора",
+       "delta": 182000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -17362,18 +17374,6 @@
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
-      },
-      {
-       "label": "RTX 5060 8GB White",
-       "delta": 198000,
-       "sub": "1 шт · в наличии в Астане",
-       "own": true
-      },
-      {
-       "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 198000,
-       "sub": "в наличии в Астане",
-       "own": true
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -17797,7 +17797,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 81000,
+       "delta": 82000,
        "need": {
         "psu": 600
        },
@@ -17902,24 +17902,24 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -157000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": -138000,
-       "psu": 650
+       "delta": -170000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -130000,
+       "delta": -144000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -130000,
+       "delta": -144000,
        "sub": "в наличии в Астане",
        "own": true
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -138000,
+       "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -18409,24 +18409,24 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -224000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": -205000,
-       "psu": 650
+       "delta": -238000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -198000,
+       "delta": -212000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -198000,
+       "delta": -212000,
        "sub": "в наличии в Астане",
        "own": true
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -205000,
+       "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -18708,9 +18708,9 @@
     "Кулер башня",
     "Корпус средний"
    ],
-   "cash": 800000,
-   "installment": 944000,
-   "monthly": 39400,
+   "cash": 780000,
+   "installment": 920000,
+   "monthly": 38400,
    "ready": 0,
    "left": null,
    "options": [
@@ -18845,29 +18845,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -18882,39 +18875,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -19246,24 +19246,24 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -224000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": -205000,
-       "psu": 650
+       "delta": -238000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -198000,
+       "delta": -212000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -198000,
+       "delta": -212000,
        "sub": "в наличии в Астане",
        "own": true
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -205000,
+       "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -19621,24 +19621,24 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -427000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": -408000,
-       "psu": 650
+       "delta": -441000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -401000,
+       "delta": -415000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -401000,
+       "delta": -415000,
        "sub": "в наличии в Астане",
        "own": true
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -408000,
+       "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -20037,24 +20037,24 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -427000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": -408000,
-       "psu": 650
+       "delta": -441000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -401000,
+       "delta": -415000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -401000,
+       "delta": -415000,
        "sub": "в наличии в Астане",
        "own": true
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -408000,
+       "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -20222,7 +20222,7 @@
       },
       {
        "label": "B760M WiFi",
-       "delta": 26000,
+       "delta": 25000,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
      ]
@@ -20290,9 +20290,9 @@
     "Кулер башня",
     "Корпус Huntkey S900"
    ],
-   "cash": 730000,
-   "installment": 861000,
-   "monthly": 35900,
+   "cash": 720000,
+   "installment": 850000,
+   "monthly": 35500,
    "ready": 0,
    "left": null,
    "options": [
@@ -20343,7 +20343,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 104000,
+       "delta": 105000,
        "need": {
         "psu": 600
        },
@@ -20460,29 +20460,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -20497,39 +20490,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -20723,9 +20723,9 @@
     "Кулер башня",
     "Корпус Ocypus C60"
    ],
-   "cash": 710000,
-   "installment": 838000,
-   "monthly": 35000,
+   "cash": 690000,
+   "installment": 814000,
+   "monthly": 34000,
    "ready": 0,
    "left": null,
    "options": [
@@ -20776,7 +20776,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 81000,
+       "delta": 82000,
        "need": {
         "psu": 600
        },
@@ -20905,29 +20905,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -20942,39 +20935,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -21230,9 +21230,9 @@
     "Кулер башня",
     "Корпус Huntkey S900"
    ],
-   "cash": 700000,
-   "installment": 826000,
-   "monthly": 34500,
+   "cash": 690000,
+   "installment": 814000,
+   "monthly": 34000,
    "ready": 0,
    "left": null,
    "options": [
@@ -21404,29 +21404,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -21441,39 +21434,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -21729,9 +21729,9 @@
     "Кулер простой",
     "Корпус бюджетный"
    ],
-   "cash": 640000,
-   "installment": 755000,
-   "monthly": 31500,
+   "cash": 630000,
+   "installment": 743000,
+   "monthly": 31000,
    "ready": 0,
    "left": null,
    "options": [
@@ -21884,29 +21884,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -21921,39 +21914,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -22167,9 +22167,9 @@
     "Кулер простой",
     "Корпус бюджетный"
    ],
-   "cash": 550000,
-   "installment": 649000,
-   "monthly": 27100,
+   "cash": 530000,
+   "installment": 625000,
+   "monthly": 26100,
    "ready": 0,
    "left": null,
    "options": [
@@ -22348,29 +22348,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -22385,39 +22378,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -22839,24 +22839,24 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -157000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": -138000,
-       "psu": 650
+       "delta": -170000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -130000,
+       "delta": -144000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -130000,
+       "delta": -144000,
        "sub": "в наличии в Астане",
        "own": true
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -138000,
+       "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -23026,7 +23026,7 @@
       },
       {
        "label": "B760M WiFi",
-       "delta": 26000,
+       "delta": 25000,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
      ]
@@ -23290,7 +23290,19 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": 168000,
+       "delta": 152000,
+       "sub": "в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB White",
+       "delta": 182000,
+       "sub": "1 шт · в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB, 3 вентилятора",
+       "delta": 182000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -23300,18 +23312,6 @@
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
-      },
-      {
-       "label": "RTX 5060 8GB White",
-       "delta": 198000,
-       "sub": "1 шт · в наличии в Астане",
-       "own": true
-      },
-      {
-       "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 198000,
-       "sub": "в наличии в Астане",
-       "own": true
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -23603,9 +23603,9 @@
     "Кулер башня",
     "Корпус SAMA"
    ],
-   "cash": 830000,
-   "installment": 979000,
-   "monthly": 40800,
+   "cash": 820000,
+   "installment": 967000,
+   "monthly": 40300,
    "ready": 0,
    "left": null,
    "options": [
@@ -23752,29 +23752,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -23789,39 +23782,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -24097,7 +24097,7 @@
       },
       {
        "label": "i7-14700F + кулер-башня",
-       "delta": 163000,
+       "delta": 164000,
        "sub": "кулер из коробки i3 для него слабоват, горячий: нужна плата получше и кулер-башня",
        "need": {
         "mb": "B760",
@@ -24195,7 +24195,19 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": 168000,
+       "delta": 152000,
+       "sub": "в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB White",
+       "delta": 182000,
+       "sub": "1 шт · в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB, 3 вентилятора",
+       "delta": 182000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -24205,18 +24217,6 @@
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
-      },
-      {
-       "label": "RTX 5060 8GB White",
-       "delta": 198000,
-       "sub": "1 шт · в наличии в Астане",
-       "own": true
-      },
-      {
-       "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 198000,
-       "sub": "в наличии в Астане",
-       "own": true
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -24508,9 +24508,9 @@
     "Кулер башня",
     "Корпус Ocypus C60"
    ],
-   "cash": 790000,
-   "installment": 932000,
-   "monthly": 38900,
+   "cash": 780000,
+   "installment": 920000,
+   "monthly": 38400,
    "ready": 0,
    "left": null,
    "options": [
@@ -24657,29 +24657,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -24694,39 +24687,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -25067,7 +25067,19 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": 168000,
+       "delta": 152000,
+       "sub": "в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB White",
+       "delta": 182000,
+       "sub": "1 шт · в наличии в Астане",
+       "own": true
+      },
+      {
+       "label": "RTX 5060 8GB, 3 вентилятора",
+       "delta": 182000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -25077,18 +25089,6 @@
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
-      },
-      {
-       "label": "RTX 5060 8GB White",
-       "delta": 198000,
-       "sub": "1 шт · в наличии в Астане",
-       "own": true
-      },
-      {
-       "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 198000,
-       "sub": "в наличии в Астане",
-       "own": true
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -25318,9 +25318,9 @@
     "Кулер башня",
     "Корпус SAMA"
    ],
-   "cash": 830000,
-   "installment": 979000,
-   "monthly": 40800,
+   "cash": 820000,
+   "installment": 967000,
+   "monthly": 40300,
    "ready": 0,
    "left": null,
    "options": [
@@ -25471,29 +25471,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -25508,39 +25501,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -25754,9 +25754,9 @@
     "Кулер башня",
     "Корпус средний"
    ],
-   "cash": 670000,
-   "installment": 791000,
-   "monthly": 33000,
+   "cash": 660000,
+   "installment": 779000,
+   "monthly": 32500,
    "ready": 0,
    "left": null,
    "options": [
@@ -25928,29 +25928,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -25965,39 +25958,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -26252,9 +26252,9 @@
    "extra": [
     "Корпус SAMA"
    ],
-   "cash": 910000,
-   "installment": 1074000,
-   "monthly": 44800,
+   "cash": 890000,
+   "installment": 1050000,
+   "monthly": 43800,
    "ready": 0,
    "left": null,
    "options": [
@@ -26352,29 +26352,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -26389,39 +26382,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -26635,9 +26635,9 @@
     "Кулер башня",
     "Корпус бюджетный"
    ],
-   "cash": 670000,
-   "installment": 791000,
-   "monthly": 33000,
+   "cash": 660000,
+   "installment": 779000,
+   "monthly": 32500,
    "ready": 0,
    "left": null,
    "options": [
@@ -26742,29 +26742,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -26779,39 +26772,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -27128,24 +27128,24 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -224000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": -205000,
-       "psu": 650
+       "delta": -238000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -198000,
+       "delta": -212000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -198000,
+       "delta": -212000,
        "sub": "в наличии в Астане",
        "own": true
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -205000,
+       "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -27385,9 +27385,9 @@
     "Кулер башня",
     "Корпус SAMA"
    ],
-   "cash": 810000,
-   "installment": 956000,
-   "monthly": 39900,
+   "cash": 790000,
+   "installment": 932000,
+   "monthly": 38900,
    "ready": 0,
    "left": null,
    "options": [
@@ -27534,29 +27534,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -27571,39 +27564,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -27935,24 +27935,24 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -157000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": -138000,
-       "psu": 650
+       "delta": -170000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -130000,
+       "delta": -144000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -130000,
+       "delta": -144000,
        "sub": "в наличии в Астане",
        "own": true
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -138000,
+       "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -28345,24 +28345,24 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -157000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": -138000,
-       "psu": 650
+       "delta": -170000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -130000,
+       "delta": -144000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -130000,
+       "delta": -144000,
        "sub": "в наличии в Астане",
        "own": true
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -138000,
+       "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -28532,7 +28532,7 @@
       },
       {
        "label": "B760M WiFi",
-       "delta": 26000,
+       "delta": 25000,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
      ]
@@ -28600,9 +28600,9 @@
     "Кулер простой",
     "Корпус бюджетный"
    ],
-   "cash": 640000,
-   "installment": 755000,
-   "monthly": 31500,
+   "cash": 620000,
+   "installment": 732000,
+   "monthly": 30500,
    "ready": 0,
    "left": null,
    "options": [
@@ -28712,29 +28712,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -28749,39 +28742,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -29094,24 +29094,24 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -224000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": -205000,
-       "psu": 650
+       "delta": -238000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -198000,
+       "delta": -212000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -198000,
+       "delta": -212000,
        "sub": "в наличии в Астане",
        "own": true
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -205000,
+       "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -29350,9 +29350,9 @@
    "extra": [
     "Корпус SAMA"
    ],
-   "cash": 760000,
-   "installment": 897000,
-   "monthly": 37400,
+   "cash": 750000,
+   "installment": 885000,
+   "monthly": 36900,
    "ready": 0,
    "left": null,
    "options": [
@@ -29411,7 +29411,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 66000,
+       "delta": 67000,
        "need": {
         "psu": 600
        },
@@ -29491,29 +29491,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -29528,39 +29521,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -29816,9 +29816,9 @@
     "Кулер простой",
     "Корпус средний"
    ],
-   "cash": 740000,
-   "installment": 873000,
-   "monthly": 36400,
+   "cash": 730000,
+   "installment": 861000,
+   "monthly": 35900,
    "ready": 0,
    "left": null,
    "options": [
@@ -29974,29 +29974,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -30011,39 +30004,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -30451,17 +30451,17 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -18000
+       "delta": -32000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": 9000,
+       "delta": -6000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 9000,
+       "delta": -6000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -30640,7 +30640,7 @@
       },
       {
        "label": "B760M WiFi",
-       "delta": 26000,
+       "delta": 25000,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
      ]
@@ -30832,24 +30832,24 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -224000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": -205000,
-       "psu": 650
+       "delta": -238000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -198000,
+       "delta": -212000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -198000,
+       "delta": -212000,
        "sub": "в наличии в Астане",
        "own": true
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -205000,
+       "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -31149,7 +31149,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 66000,
+       "delta": 67000,
        "need": {
         "psu": 600
        },
@@ -31248,17 +31248,17 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -18000
+       "delta": -32000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": 9000,
+       "delta": -6000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 9000,
+       "delta": -6000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -31551,9 +31551,9 @@
     "Кулер простой",
     "Корпус средний"
    ],
-   "cash": 520000,
-   "installment": 614000,
-   "monthly": 25600,
+   "cash": 500000,
+   "installment": 590000,
+   "monthly": 24600,
    "ready": 0,
    "left": null,
    "options": [
@@ -31616,7 +31616,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 157000,
+       "delta": 158000,
        "need": {
         "mb": "B760",
         "cool": 1,
@@ -31735,29 +31735,22 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -212000
+       "delta": -198000
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -145000
+       "delta": -131000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -129000,
+       "delta": -115000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -39000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
-       "sub": "в наличии в Астане",
-       "own": true,
-       "psu": 650
+       "delta": -25000
       },
       {
        "label": "RTX 5060 8GB White",
@@ -31772,39 +31765,46 @@
        "own": true
       },
       {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": 38000,
+       "sub": "в наличии в Астане",
+       "own": true,
+       "psu": 650
+      },
+      {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 32000,
+       "delta": 48000,
        "psu": 650
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 197000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 246000,
+       "delta": 262000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 258000,
+       "delta": 274000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 492000,
+       "delta": 508000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 791000,
+       "delta": 807000,
        "psu": 850
       }
      ]
@@ -32217,17 +32217,17 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -18000
+       "delta": -32000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": 9000,
+       "delta": -6000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 9000,
+       "delta": -6000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -32634,24 +32634,24 @@
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -157000
-      },
-      {
-       "label": "RTX 5060 Ti 8GB",
-       "delta": -138000,
-       "psu": 650
+       "delta": -170000
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -130000,
+       "delta": -144000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -130000,
+       "delta": -144000,
        "sub": "в наличии в Астане",
        "own": true
+      },
+      {
+       "label": "RTX 5060 Ti 8GB",
+       "delta": -138000,
+       "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
@@ -34427,6 +34427,20 @@
    "img": "img/dev/149b9f122614a6.jpg"
   },
   {
+   "title": "Tecno MEGABOOK K15SDA",
+   "cpu": "Ryzen 5-7430U",
+   "gpu": "Встроенная графика",
+   "ram": "8GB",
+   "ssd": "512GB",
+   "screen": "15.6″",
+   "no_os": false,
+   "gaming": false,
+   "cash": 270000,
+   "installment": 319000,
+   "monthly": 13300,
+   "img": "img/dev/087b9220345a9d.jpg"
+  },
+  {
    "title": "Ninkear A15 Pro",
    "cpu": "Ryzen 5 5500U",
    "gpu": "Встроенная графика",
@@ -34539,20 +34553,6 @@
    "img": "img/dev/636464151856f0.jpg"
   },
   {
-   "title": "ASUS B5404CVA-QN0083/I5-1335U",
-   "cpu": "I5-1335U",
-   "gpu": "Встроенная графика",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "14″",
-   "no_os": true,
-   "gaming": false,
-   "cash": 355000,
-   "installment": 419000,
-   "monthly": 17500,
-   "img": "img/dev/c676dc6950bc9d.jpg"
-  },
-  {
    "title": "Lenovo V15 G5 IRL",
    "cpu": "Core 5 220U",
    "gpu": "Встроенная графика",
@@ -34565,6 +34565,20 @@
    "installment": 419000,
    "monthly": 17500,
    "img": "img/dev/190e7f455cf02d.jpg"
+  },
+  {
+   "title": "ASUS B5404CVA-QN0083/I5-1335U",
+   "cpu": "I5-1335U",
+   "gpu": "Встроенная графика",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "14″",
+   "no_os": true,
+   "gaming": false,
+   "cash": 360000,
+   "installment": 425000,
+   "monthly": 17800,
+   "img": "img/dev/c676dc6950bc9d.jpg"
   },
   {
    "title": "Acer Aspire Lite",
@@ -34665,20 +34679,6 @@
    "img": "img/dev/7af6a9d4a33908.jpg"
   },
   {
-   "title": "ASUS P3606CCAP-MB0101",
-   "cpu": "Core Ultra 5 225H",
-   "gpu": "Встроенная графика",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "",
-   "no_os": true,
-   "gaming": false,
-   "cash": 500000,
-   "installment": 590000,
-   "monthly": 24600,
-   "img": "img/dev/e9dca95025c0d2.jpg"
-  },
-  {
    "title": "ASUS VivoBook 17 X1704MA-AU218W",
    "cpu": "Core 5 320",
    "gpu": "Встроенная графика",
@@ -34715,9 +34715,9 @@
    "screen": "15.6″",
    "no_os": false,
    "gaming": false,
-   "cash": 540000,
-   "installment": 637000,
-   "monthly": 26600,
+   "cash": 545000,
+   "installment": 643000,
+   "monthly": 26800,
    "img": "img/dev/d8e14c9e82aece.jpg"
   },
   {
@@ -34966,9 +34966,9 @@
    "screen": "15″",
    "no_os": true,
    "gaming": true,
-   "cash": 705000,
-   "installment": 832000,
-   "monthly": 34700,
+   "cash": 710000,
+   "installment": 838000,
+   "monthly": 35000,
    "img": "img/dev/5d962b01a3883c.jpg"
   },
   {
@@ -35126,20 +35126,6 @@
    "img": "img/dev/36dca59d9dce60.jpg"
   },
   {
-   "title": "ASUS P5605CAA-MB0260X",
-   "cpu": "Core Ultra 7 256H",
-   "gpu": "Встроенная графика",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "16.0″",
-   "no_os": false,
-   "gaming": false,
-   "cash": 770000,
-   "installment": 908000,
-   "monthly": 37900,
-   "img": "img/dev/7b6a229a033d31.jpg"
-  },
-  {
    "title": "MSI Cyborg 15 C2WE-061XKZ",
    "cpu": "Core 5 210H",
    "gpu": "RTX 5050",
@@ -35152,6 +35138,20 @@
    "installment": 914000,
    "monthly": 38100,
    "img": "img/dev/53a57b36ca071c.jpg"
+  },
+  {
+   "title": "ASUS P5605CAA-MB0260X",
+   "cpu": "Core Ultra 7 256H",
+   "gpu": "Встроенная графика",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "16.0″",
+   "no_os": false,
+   "gaming": false,
+   "cash": 775000,
+   "installment": 914000,
+   "monthly": 38100,
+   "img": "img/dev/7b6a229a033d31.jpg"
   },
   {
    "title": "MSI Cyborg 15 B2RWFKG-1051XKZ",
@@ -35397,9 +35397,9 @@
    "screen": "",
    "no_os": false,
    "gaming": false,
-   "cash": 895000,
-   "installment": 1056000,
-   "monthly": 44000,
+   "cash": 900000,
+   "installment": 1062000,
+   "monthly": 44300,
    "img": "img/dev/12cce0c0551b94.jpg"
   },
   {
@@ -35439,9 +35439,9 @@
    "screen": "14.0″",
    "no_os": false,
    "gaming": false,
-   "cash": 945000,
-   "installment": 1115000,
-   "monthly": 46500,
+   "cash": 950000,
+   "installment": 1121000,
+   "monthly": 46800,
    "img": "img/dev/153851e58e535b.jpg"
   },
   {
@@ -35459,20 +35459,6 @@
    "img": "img/dev/636bdd22953fb5.jpg"
   },
   {
-   "title": "ROG Strix/Black/G834JZR-N6019",
-   "cpu": "i9-14900HX",
-   "gpu": "RTX 4080",
-   "ram": "32GB",
-   "ssd": "1TB",
-   "screen": "18.0″",
-   "no_os": true,
-   "gaming": true,
-   "cash": 965000,
-   "installment": 1138000,
-   "monthly": 47500,
-   "img": "img/dev/5c06f7ae6ddd0e.jpg"
-  },
-  {
    "title": "APPLE MacBook Air 15-inch",
    "cpu": "Apple M5",
    "gpu": "Встроенная графика",
@@ -35485,6 +35471,20 @@
    "installment": 1138000,
    "monthly": 47500,
    "img": "img/dev/7e380ca354c071.jpg"
+  },
+  {
+   "title": "ROG Strix/Black/G834JZR-N6019",
+   "cpu": "i9-14900HX",
+   "gpu": "RTX 4080",
+   "ram": "32GB",
+   "ssd": "1TB",
+   "screen": "18.0″",
+   "no_os": true,
+   "gaming": true,
+   "cash": 970000,
+   "installment": 1144000,
+   "monthly": 47700,
+   "img": "img/dev/5c06f7ae6ddd0e.jpg"
   },
   {
    "title": "Gigabyte GAMING A18 3WH",
@@ -35515,20 +35515,6 @@
    "img": "img/dev/1af9f8e63f86a4.jpg"
   },
   {
-   "title": "HP HyperX OMEN 15-gb0074ci",
-   "cpu": "Ryzen 7 260",
-   "gpu": "RTX 5050",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "15.3″",
-   "no_os": false,
-   "gaming": true,
-   "cash": 990000,
-   "installment": 1168000,
-   "monthly": 48700,
-   "img": "img/dev/8ddf702e95462c.jpg"
-  },
-  {
    "title": "13-inch MacBook Air: Apple M5 chip with 10-core CPU and 10-core GPU",
    "cpu": "Apple M5",
    "gpu": "Встроенная графика",
@@ -35541,6 +35527,20 @@
    "installment": 1168000,
    "monthly": 48700,
    "img": "img/dev/765b3c668cd21b.jpg"
+  },
+  {
+   "title": "HP HyperX OMEN 15-gb0074ci",
+   "cpu": "Ryzen 7 260",
+   "gpu": "RTX 5050",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "15.3″",
+   "no_os": false,
+   "gaming": true,
+   "cash": 995000,
+   "installment": 1174000,
+   "monthly": 49000,
+   "img": "img/dev/8ddf702e95462c.jpg"
   },
   {
    "title": "APPLE MacBook Air 13-inch",
@@ -35593,9 +35593,9 @@
    "screen": "15.3″",
    "no_os": false,
    "gaming": true,
-   "cash": 1065000,
-   "installment": 1256000,
-   "monthly": 52400,
+   "cash": 1070000,
+   "installment": 1262000,
+   "monthly": 52600,
    "img": "img/dev/9ac2965d08e679.jpg"
   },
   {
@@ -35607,9 +35607,9 @@
    "screen": "165 Гц",
    "no_os": false,
    "gaming": true,
-   "cash": 1085000,
-   "installment": 1280000,
-   "monthly": 53400,
+   "cash": 1090000,
+   "installment": 1286000,
+   "monthly": 53600,
    "img": "img/dev/7b42306a511071.jpg"
   },
   {
