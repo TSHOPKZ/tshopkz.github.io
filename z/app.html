@@ -1133,7 +1133,7 @@ function side(o){
       ${o.dlv&&o.dlv.text?"":`<div class="row"><span class="k">Доставка</span><span>${esc(o.ship)}</span></div>`}
       ${o.pay&&!(o.rcpt&&(o.rcpt.paid||o.rcpt.files&&o.rcpt.files.length))&&!(o.rcpt&&o.rcpt.kind&&/уточнить/i.test(o.pay))?`<div class="row"><span class="k">Оплата</span><span>${esc(o.pay)}</span></div>`:""}
       ${o.cash&&o.qty>1?`<div class="row"><span class="k">Сумма</span><span><b>${money(o.cash)}</b> за ${o.qty} шт${o.disc?` · скидка ${o.disc}%`:""}<br><small style="color:var(--dim)">${money(Math.floor(o.cash/o.qty))} за 1 шт</small></span></div>`
-        :o.cash?`<div class="row"><span class="k">Сумма</span><span><b>${money(o.cash)}</b>${o.inst?` · рассрочка ${money(o.inst)}`:""}</span></div>`:""}
+        :o.cash?`<div class="row"><span class="k">Сумма</span><span><b>${money(o.cash)}</b>${o.rest&&o.restI?` · остаток ${money(o.rest)}, в рассрочку ${money(o.restI)}`:o.inst?` · рассрочка ${money(o.inst)}`:""}</span></div>`:""}
       ${o.shipFee?`<div class="row"><span class="k">${o.shipHow==="taxi"?"🚕 InDrive":"🚆 Поезд"}</span><span style="color:#ffc107;font-weight:700">${money(o.shipFee)} — клиент оплатил нам, ${o.shipHow==="taxi"?"водителю":"проводнику"} платишь ты</span></div>`:""}
       ${o.gift?`<div class="row"><span class="k">🎁 Подарок</span><span><b>${esc(o.gift)}</b> — не забыть положить</span></div>`:""}
     </div>
@@ -1450,10 +1450,10 @@ function asideHTML(c){
     const wish=[(o.games||[]).length?"🎮 "+o.games.join(", "):"",o.note?"💬 "+o.note:"",o.tradein?"♻️ "+o.tradein:""].filter(Boolean);
     return `<div class="xo ${stageCls(o.stage)}" data-oid="${o.id}"><div class="xh"><b>${o.id}</b><span class="xs">${o.emoji||""} ${esc(o.stageName||"")}</span></div>
       ${o.payCheck?`<div class="cw">⚠️ Квитанция ${esc(o.payCheck.bank||"")} ${money(o.payCheck.sum)} — сверь поступление</div>`:""}
-      ${o.rest?`<div class="cw">💰 Аванс ${money(o.prepaid)} · остаток <b>${money(o.rest)}</b> — взять при выдаче / до отправки</div>`:""}
+      ${o.rest?`<div class="cw">${o.ti&&o.ti.sum?`♻️ Зачёт ${money(o.ti.sum)}${o.prepaid?` + аванс ${money(o.prepaid)}`:""}`:`💰 Аванс ${money(o.prepaid)}`} · остаток <b>${money(o.rest)}</b> — взять при выдаче / до отправки</div>`:""}
       ${o.gift&&o.stage!=="done"?`<div class="cw">🎁 Подарок: <b>${esc(o.gift)}</b> — положить</div>`:""}
       <div class="xr"><span>Сумма</span><b class="xsum">${o.cash?money(o.cash):"—"}${o.qty>1?` за ${o.qty} шт`:""}</b></div>
-      ${o.inst?`<div class="xr"><span>В рассрочку</span><b>${money(o.inst)}</b></div>`:""}
+      ${o.rest&&o.restI?`<div class="xr"><span>Остаток в рассрочку</span><b>${money(o.restI)}</b></div>`:o.inst?`<div class="xr"><span>В рассрочку</span><b>${money(o.inst)}</b></div>`:""}
       ${o.rcpt&&(o.rcpt.paid||o.rcpt.files&&o.rcpt.files.length)?"":`<div class="xr"><span>Оплата</span><b>${o.rcpt&&o.rcpt.kind?"✅ "+esc(o.rcpt.kind):o.rcpt&&o.rcpt.paid?"✅ оплачено":o.pay&&!/уточнить/i.test(o.pay)?esc(o.pay):'<i>не выбрана</i>'}</b></div>`}
       ${o.ship&&!(o.dlv&&o.dlv.text)?`<div class="xr"><span>Доставка</span><b>${esc(o.ship)}</b></div>`:""}
       ${o.rcpt?rcptHTML(o,1):""}
@@ -2202,7 +2202,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="7a94285357";
+const APPV="9637d536f9";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
