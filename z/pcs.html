@@ -53,6 +53,7 @@ details.tsd{margin-top:2px}details.tsd summary{font-size:12.5px}
 .spin{display:inline-block;width:12px;height:12px;border:2px solid #9cc8ff55;border-top-color:#9cc8ff;border-radius:50%;animation:spn .8s linear infinite;vertical-align:-1px;margin-right:4px}@keyframes spn{to{transform:rotate(360deg)}}
 .wss{display:flex;gap:5px;flex-wrap:wrap;font-size:12.5px;align-items:center}.wss span{padding:2px 8px;border-radius:12px;background:#1f2a3a;color:var(--mut)}.wss span.on{background:#2a4b75;color:#fff;font-weight:700}.wss span.ok{color:#8fd6a0}
 .wss b{color:var(--mut);font-weight:400}.ws .wsn{margin-top:6px;font-size:13px}.ws button{margin:8px 6px 0 0;background:#232833;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:13px;cursor:pointer}
+.wkb{margin:8px 0;padding:9px 11px;border-radius:10px;background:#1b2435;border:1px solid #2c3a55;font-size:14px}.wkb summary{cursor:pointer;color:#9cc8ff;font-weight:600}.wkr{padding:7px 0;border-top:1px solid #2c3a55}.wkr small{color:#8a97ad}.wkb input{background:#0f1622;color:#fff;border:1px solid #3d5a8a;border-radius:8px;padding:6px 8px;font-size:14px}
 .nx{margin:8px 0;padding:9px 11px;border-radius:10px;background:#1b2435;border:1px solid #2c3a55;font-size:14px}.nx>b{display:block;color:#9cc8ff;margin-bottom:4px}
 .nx div{display:flex;gap:8px;align-items:center;padding:3px 0}.nx div span{flex:1}.nx button{flex:none;background:#2a3f63;color:#fff;border:1px solid #3d5a8a;border-radius:8px;padding:5px 10px;font-size:13px;cursor:pointer}
 /* 29.11 21:45 живой статус прогона сервисного меню (srvLive) */
@@ -254,6 +255,43 @@ function ago(s){if(s<90)return "только что";if(s<3600)return Math.round
 function txt(h){return String(h||"").replace(/<br\s*\/?>/g,"\n").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"')}
 // 25.11 18:45 (Алмаз): ПК принесли без установки — флешка TEST\DIAG.bat в Windows клиента, выбор режима и итог здесь
 const MODEN={warranty:"🛠 Гарантия / сервис",tradein:"💰 Трейд-ин / выкуп",quick:"⚡ Быстрая проверка"};
+// 08.12 (Алмаз, XSY6: «устройство пришло — кроме меня никто не знает, что с ним; бот видит характеристики, смотрит чаты
+// и заказы и предлагает мне, я выбираю»): «🧰 Чьё и зачем» — клиент и цель, дальше клиенту пишет сам (workshop.py)
+const money=n=>fmt(n)+" ₸";const WSR={},WSG={ti:"♻️ Trade-in",buy:"💵 Выкуп",fix:"🛠 Ремонт"};
+function wsRow(p,x){const pc=esc(p.pc),nm=esc(x.name||x.phone||"клиент"),b=(g,t)=>`<button data-wsb="${pc}|${esc(x.chat)}|${esc(x.oid||"")}|${g}|${nm}">${t}</button>`;
+  return `<div class="wkr"><div><b>${nm}</b>${x.oid?` · заказ ${esc(x.oid)}`:""}${(x.hit||[]).length?` · <span style="color:#8fd6a0">совпало: ${esc(x.hit.join(", "))}</span>`:""}<br><small>${esc(x.why||"")}</small></div>
+  <div class="acts">${x.oid?b("ti","♻️ Trade-in в "+esc(x.oid)):""}${b("buy","💵 Выкуп")}${b("fix","🛠 Ремонт")}</div></div>`}
+function wsHTML(p){const w=p.ws;if(!w)return "";const pc=esc(p.pc);
+  if(!w.bound){const sg=w.sug||[],r=WSR[p.pc];
+    return `<details class="wkb"${sg.length||r?" open":""}><summary>🧰 Чьё это и зачем?${sg.length?` · похоже на ${esc(sg[0].name||"клиента")}`:""} — пока не выберешь, клиенту ничего не уходит</summary>
+    ${sg.length?`<div class="eta">Похожие по чатам и заказам — только подсказка:</div>${sg.map(x=>wsRow(p,x)).join("")}`:`<div class="eta">По чатам и заказам похожих не нашёл — найди клиента:</div>`}
+    <div class="acts"><input data-wsq="${pc}" placeholder="🔍 имя, номер или код заказа" style="flex:1;min-width:160px"><button data-wss="${pc}">Найти</button></div>
+    ${r?(r.length?r.map(x=>wsRow(p,x)).join(""):`<div class="eta">Не нашёл</div>`):""}</details>`}
+  const S={test:"⏳ Идёт проверка — клиенту ушло «начали проверку»",eval:"✅ Проверка готова — клиенту ушло «смотрим отчёт». Предложи сумму ↓",
+    offer:`📨 Клиенту предложено ${money(w.sum)} — ждём ответа (бот запишет «да» сам)`,yes:`✅ Клиент согласился на ${money(w.sum)}${w.goal==="ti"?" — зачёт в заказе":" — выдай деньги"}`,
+    no:`✖ Клиент не согласен на ${money(w.sum)} — реши сам (можно предложить другую сумму)`,done:"✅ Диагностика закончена — клиенту ушло «смотрим результат», итог напиши сам"};
+  const can=(w.goal==="ti"||w.goal==="buy")&&w.st!=="yes";
+  const sug=w.lo?`<button data-wso="${pc}|${w.lo}" style="border-color:#2f6f45;color:#8fd6a0">✅ Предложить ${money(w.lo)}</button>`:"";
+  return `<div class="wkb nx"><b>🧰 ${esc(WSG[w.goal]||w.gl)} · ${esc(w.name||"клиент")}${w.oid?` · заказ ${esc(w.oid)}`:""}</b>
+  <div>${esc(w.what)}</div><div class="now">${S[w.st]||""}</div>
+  ${can&&w.st!=="test"?`${w.lo?`<div class="eta">По таблице ${w.goal==="ti"?"в зачёт":"деньгами"}: ${money(w.lo)}–${money(w.hi)}</div>`:""}
+  <div class="acts">${sug}<input data-wsn="${pc}" inputmode="numeric" placeholder="своя сумма" style="width:120px"><button data-wsn2="${pc}">Предложить</button></div>`:""}
+  ${w.est?`<details><summary>💰 Оценка по таблице</summary><pre>${esc(w.est)}</pre></details>`:""}
+  <div class="acts"><button class="dn" data-wsx="${pc}">✂️ Отвязать клиента</button></div></div>`}
+async function wsApi(q){try{const b=await apiBase();const r=await fetch(b+"/api/workshop",{method:"POST",headers:{"X-Dev":DEV,"Content-Type":"application/json"},body:JSON.stringify(q)});
+  const j=await r.json().catch(()=>({}));if(!(r.ok&&j.ok)){toast("❌ "+(j.error||"не вышло"));return null}return j}catch(e){toast("❌ нет связи с сервером");return null}}
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-wsb],[data-wss],[data-wso],[data-wsn2],[data-wsx]");if(!t)return;
+  if(t.dataset.wsb){const [pc,chat,oid,goal,name]=t.dataset.wsb.split("|");
+    if(!confirm(`${WSG[goal]}: ${name}${oid?" · заказ "+oid:""}?\nКлиенту сразу уйдёт «начали проверку».`))return;
+    const j=await wsApi({pc,act:"bind",chat,oid,goal,name});if(j){delete WSR[pc];toast(j.msg);load()}return}
+  if(t.dataset.wss){const pc=t.dataset.wss,q=(document.querySelector(`[data-wsq="${CSS.escape(pc)}"]`)||{}).value||"";
+    const j=await wsApi({pc,act:"search",q});if(j){WSR[pc]=j.rows||[];load()}return}
+  if(t.dataset.wso||t.dataset.wsn2){let pc,sum;if(t.dataset.wso)[pc,sum]=t.dataset.wso.split("|");else{pc=t.dataset.wsn2;sum=((document.querySelector(`[data-wsn="${CSS.escape(pc)}"]`)||{}).value||"").replace(/\D/g,"")}
+    if(!sum||+sum<1000){toast("Впиши сумму");return}
+    if(!confirm(`Клиенту уйдёт оценка ${money(+sum)} и вопрос «устраивает?». Отправить?`))return;
+    const j=await wsApi({pc,act:"offer",sum});if(j){toast(j.msg);load()}return}
+  if(t.dataset.wsx){if(!confirm("Отвязать клиента? Больше ничего не уйдёт."))return;const j=await wsApi({pc:t.dataset.wsx,act:"unbind"});if(j){toast(j.msg);load()}}});
+document.addEventListener("keydown",e=>{const i=e.target.closest&&e.target.closest("[data-wsq]");if(i&&e.key==="Enter"){const b=document.querySelector(`[data-wss="${CSS.escape(i.dataset.wsq)}"]`);if(b)b.click()}});
 function checkCard(p){
   const bad=(p.items||[]).filter(x=>x.s==="FAIL"),w=(p.items||[]).filter(x=>x.s==="WARN"),ok=(p.items||[]).filter(x=>x.s==="OK");
   const cls=p.off&&!p.fin?"off":p.fin?(bad.length?"bad":w.length?"warn":"ok"):"";
@@ -268,6 +306,7 @@ function checkCard(p){
   ${p.fin?"":`<div class="bar"><i style="width:${Math.max(2,Math.min(100,p.pct||0))}%"></i></div>`}
   ${p.now&&!p.fin?`<div class="now">▶ ${esc(p.now)}</div>`:""}
   ${pick}
+  ${wsHTML(p)}
   ${p.own?`<div class="now" style="font-weight:600">${esc(p.own)}</div>`:""}
   ${p.fin?`<ul class="it">${li(bad,"❌","fa")}${li(w,"⚠️","wa")}${li(ok,"✅","ok")}</ul>`:""}
   ${p.fin&&(p.mode==="warranty"||p.mode==="quick"||p.mode==="tradein")?(p.ai?`<details open><summary>${p.mode==="tradein"?"🧠 Подробный разбор и вердикт Claude":"🧠 Вывод: что было и гарантия ли это"}</summary><pre>${esc(p.ai)}</pre></details>`:`<div class="now">🧠 ${p.mode==="tradein"?"Claude разбирает проверку и готовит вердикт…":"ИИ разбирает, что было с компьютером…"}</div>`):""}
@@ -423,6 +462,7 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,lost=s.busy&&p.off,
   ${pu}
   ${s.warn?`<div class="need" style="background:#3a1d1d;color:#ffb3b0">${esc(s.warn)}</div>`:""}
   ${runing}${pick}${cl}
+  ${wsHTML(p)}
   ${p.own&&p.fin?`<div class="now" style="font-weight:600">${esc(p.own)}</div>`:""}
   ${(s.cmp||[]).length?`<div class="nx"><b>📈 Было / стало</b>${s.cmp.map(x=>`<div><span>${esc(x)}</span></div>`).join("")}</div>`:""}
   ${p.fin?`<ul class="it">${li(bad,"❌","fa")}${li(w,"⚠️","wa")}${li(ok,"✅","ok")}</ul>`:""}
@@ -601,6 +641,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   ${custHTML(p)}
   ${hw?`<div class="hw">${hw}</div>`:""}
   ${uBlock(p)}
+  ${p.order?"":wsHTML(p)}
   ${cardPulse(p,wst,wq,rb,rb?"":now)}
   <div class="bar"><i style="width:${Math.max(2,Math.min(100,p.pct||0))}%"></i></div>
   <div class="cb"><div class="ct">${passPc(p)}${benchPc(p)}</div>
@@ -1223,7 +1264,7 @@ async function load(){
     for(const p of ps)if(WSENT[p.pc]&&(p.wreq||SNOW-WSENT[p.pc]>90))delete WSENT[p.pc];
     if(document.getElementById("sheet").classList.contains("on"))return;   // открыт выбор — не перерисовываем под рукой
     AGRUN=[...ps,...(j.diag||[])].some(p=>p.agent&&((p.agent.task&&["run","ask"].includes(p.agent.task.st))||p.agent.pend));
-    if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".ag textarea,[data-vans],#usv input,#usv textarea,#usv select")){DG=j.diag||[];return}
+    if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".ag textarea,[data-vans],#usv input,#usv textarea,#usv select,.wkb input")){DG=j.diag||[];return}
     // 07.12 04:18 (Алмаз: «фотки выгружаю — прыгает постоянно, наверх дёргается»): пока открыт редактор витрины в карточке,
     // список не перерисовываем вообще (иначе раз в 3–10 с карточки пересоздаются и страница прыгает) — обновится, когда свернёшь
     if(USV&&USVW&&USVW.classList.contains("inl")&&USVW.isConnected){DG=j.diag||[];USED=j.used||USED;return}   // 29.11: пишет задачу — не стираем
