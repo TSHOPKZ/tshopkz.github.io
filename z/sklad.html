@@ -154,6 +154,7 @@ function render(){
         return `<div class="cr${ok?" done":ns?(r.bind?" nsr":" nsy"):""}${SLOT===r.k?" cur":""}" data-slot="${r.k}"><span class="ic">${ok?"✅":ns?(r.bind?"🔴":"🟡"):bx?"📦":r.opt?"▫️":"⬜"}</span><span class="nm">${esc(r.name)}</span><span class="vl">${esc(r.val)}</span>`
           +(r.need>1?`<span class="cnt">${n}/${r.need}</span>`:"")
           +`<span class="sns">${r.got.map(sn=>`<span class="sn">${esc(sn)}<button class="del" data-del="${esc(r.k)}|${esc(sn)}">✕</button></span>`).join("")}${r.boxed?`<span class="sn">📦 без S/N ×${r.boxed}<button class="del" data-boxundo="${esc(r.k)}">✕</button></span>`:""}`
+          +(r.model?`<span class="sn">✏️ ${esc(r.model)}</span>`:"")+(!r.got.length&&!r.boxed?`<button class="nsb" data-model="${esc(r.k)}">✏️ ${r.model?"модель":"вписать модель"}</button>`:"")
           +(ns?`<button class="nsb on" data-nosn="${esc(r.k)}">без S/N ✕</button>`:(!ok&&!ns&&!r.opt&&!n?`<button class="nsb${r.bind?" red":""}" data-nosn="${esc(r.k)}">без S/N</button>`:""))+`</span></div>`}).join("")}</div>`;
     }else{
       ctx=(m==="out"?`<div class="row" style="gap:6px;margin-bottom:8px"><button class="btn" data-a="newfree" style="flex:1">➕ Новая сборка</button><button class="btn" data-a="newnum" style="flex:1">➕ По № с сайта</button></div>`:"")+`<h4>Пикни штрихкод заказа на листе (вверху справа) или выбери:</h4>${list.length?list.map(x=>`<button class="ord${x.id===S.order?" on":""}" data-ord="${esc(x.id)}"><b>${esc(x.id)}</b> · ${esc(x.client)}<br><small>${esc(x.title)} · ${esc(x.stage)}</small></button>`).join(""):`<div class="muted">${m==="up"?"Апгрейдов в работе нет":"Заказов в работе нет"}</div>`}`;
@@ -594,6 +595,10 @@ document.addEventListener("click",async e=>{
     beep(j.t!=="err");SLOT=slot;SLOTNAME=(ORDER.rows.find(x=>x.k===slot)||{}).name||"";render();show(j.t==="err"?"bad":"info","↩️ Убрал "+sn,"Пикни правильный серийник: "+SLOTNAME);return}
   if(b.dataset.boxundo){if(!b.classList.contains("sure")){b.classList.add("sure");setTimeout(()=>b.classList.remove("sure"),3000);return}
     const j=await call({act:"box_undo",order:S.order,slot:b.dataset.boxundo});if(j.order&&j.order.id)ORDER=j.order;beep(j.t!=="err");render();show(j.t==="err"?"bad":"info","",j.msg);focusScan();return}
+  if(b.dataset.model){const k=b.dataset.model,r=(ORDER&&ORDER.rows||[]).find(x=>x.k===k)||{};   // 10.12: модель руками (корпус, Wi-Fi без наклеек)
+    const t=prompt("Модель — "+(r.name||k)+(r.model?" (пусто — убрать)":"")+":",r.model||"");if(t===null){focusScan();return}
+    const j=await call({act:"model_out",order:S.order,slot:k,model:t});if(j.order&&j.order.id)ORDER=j.order;if(SLOT===k){SLOT="";SLOTNAME=""}
+    beep(j.t!=="err");render();show(j.t==="err"?"bad":"ok","",j.msg);focusScan();return}
   if(b.dataset.nosn){const k=b.dataset.nosn,r=(ORDER&&ORDER.rows||[]).find(x=>x.k===k);
     if(r&&!r.nosn&&!b.classList.contains("sure")){b.classList.add("sure");b.textContent=r.bind?"ПК не узнает заказ — точно?":"точно без S/N?";setTimeout(()=>{b.classList.remove("sure");b.textContent="без S/N"},4000);return}
     const j=await call({act:"nosn_out",order:S.order,slot:k});if(j.order&&j.order.id)ORDER=j.order;if(SLOT===k){SLOT="";SLOTNAME=""}
@@ -687,7 +692,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="8441dee3a1";
+const APPV="e0fb1039cd";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
