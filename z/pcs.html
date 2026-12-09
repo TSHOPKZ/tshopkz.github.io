@@ -108,6 +108,18 @@ body.agbon main{padding-bottom:76px}.ag.flash,.c.flash{animation:agf 1.8s}@keyfr
 .agq{margin:8px 0;padding:9px 11px;border-radius:10px;background:#3a2f15;color:#ffe2a3;font-size:14px}.agq .agr button{border-radius:9px;padding:6px 14px;font-size:14px;cursor:pointer;border:1px solid #6b5420;background:#4a3a14;color:#fff}
 .agrep{margin:8px 0 4px;padding:9px 11px;border-radius:10px;background:#173222;color:#cdeed6;font-size:14px;white-space:pre-wrap}.agrep.w{background:#2a2312;color:#f3dca2}.agrep.f{background:#2a1616;color:#ffc9c7}
 .cp{margin-left:auto;flex:none;font-size:12px;padding:2px 8px;border-radius:8px;border:1px solid #5a2a2a;background:#2a1616;color:#ff8c8a;cursor:pointer}
+.tl{margin:10px 0 4px}.tl h4{margin:8px 0 5px;font-size:12.5px;color:var(--mut);font-weight:600}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.ti{position:relative;border:1px solid var(--line);border-radius:11px;padding:7px 6px 6px;background:#1d2129;text-align:center;min-height:74px;cursor:default}
+.ti .e{font-size:22px;line-height:26px}.ti .n{font-size:11.5px;line-height:13px;margin-top:3px;max-height:26px;overflow:hidden;color:#cfcac2}
+.ti .s{font-size:11px;margin-top:3px;color:var(--mut)}.ti .b{position:absolute;top:3px;right:4px;font-size:11px}
+.ti.ok{border-color:#2f6f45;background:#16241b}.ti.wa{border-color:#6b5a1e;background:#2a2412}.ti.fa{border-color:#7a2e2e;background:#2a1616;cursor:pointer}
+.ti.fa .s{color:#ff8c8a;font-weight:700}.ti.pl{opacity:.55}
+.ti.ru{border-color:var(--blue);background:#14213a;animation:tpul 1.2s ease-in-out infinite}.ti.ru .e{animation:tblk 1.2s ease-in-out infinite}
+@keyframes tpul{0%,100%{box-shadow:0 0 0 0 rgba(74,158,255,.55)}50%{box-shadow:0 0 0 5px rgba(74,158,255,0)}}
+@keyframes tblk{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.88)}}
+.ti .rtb{display:block;margin:4px auto 0;font-size:11px;padding:2px 6px;border-radius:7px;border:1px solid #2f4f7a;background:#16202e;color:#8fbcf0;cursor:pointer}
+.bvl{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}.bvl .mut{flex:1;min-width:160px}
 .cp.rt.off{opacity:.55}details.snd>summary{list-style:none;cursor:pointer}details.snd>summary::-webkit-details-marker{display:none}details.snd[open]>summary{display:none}.sr.s-fa+small.sn,.s-fa~small.sn{color:#c9a3a2}
 .cp.rt{border-color:#2f4f7a;background:#16202e;color:#8fbcf0}.cp.hp{border-color:#6a5a1f;background:#2a2512;color:#f3c35c}.sn .cp{margin:5px 6px 0 0}.rt .cp{margin:0 0 0 6px;padding:0 6px}
 .bvp .mut,#pbv .mut{color:var(--mut);font-size:13px}.bvp .agr .mut{margin-left:4px}
@@ -646,6 +658,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   ${uBlock(p)}
   ${p.order?"":wsHTML(p)}
   ${cardPulse(p,wst,wq,rb,rb?"":now)}
+  ${tilesHTML(p,now)}
   ${lostHTML(p)}
   <div class="bar"><i style="width:${Math.max(2,Math.min(100,p.pct||0))}%"></i></div>
   <div class="cb"><div class="ct">${passPc(p)}${benchPc(p)}</div>
@@ -730,6 +743,34 @@ const isHeatHold=h=>!!h&&(h.heat||/плёнк/i.test(String(h.why||"")));   // 0
 const resumeBtn=p=>hasHold(p)&&(p.caps||[]).includes("resumetest")&&!p.off&&!cmdBusy(p)?`<button data-act="resumetest" data-pc="${esc(p.pc)}">${isXmpHold(p.hold)?"▶ Продолжить так":isHeatHold(p.hold)?"▶ Продолжить":"🔁 Допроверить"}</button>`:"";
 const holdWhy=h=>!h.why?"остановлен вручную":/^hot$/i.test(h.why)?"🔥 перегрев":h.why;
 function rtBtn(p,t,small){const sc=rtScope(t);if(!sc)return "";if(!canRetest(p)){const w=rtWhy(p);return w?`<button class="cp rt off" data-rtwhy="${esc(w)}" title="${esc(w)}">${small?"🔁":"🔁 Допроверить"}</button>`:""}return `<button class="cp rt" data-rt="${esc(p.pc)}|${sc}" title="Допроверить этап заново — без повтора всего теста">${small?"🔁":"🔁 Допроверить"}</button>`}
+// 10.12 03:23 (Алмаз, 275D: «этапы блоками, чтобы всё было видно без сворачивания; иконками — CPU, GPU; что проверяется сейчас — мигает»):
+// плитки над подробным списком: «Подготовка» (программы, драйверы, игры, обновления) и «Проверки» (этапы стресс-теста, CS2 с ботами, бенчмарк).
+// Красная плитка — нажал: что не так; у неё же «🔁» допроверки. Подробный список со всеми строками остаётся ниже, свёрнутым.
+const TICO=[[/бот/i,"🤖","CS2 с ботами"],[/бенчмарк|benchmark/i,"🎬","Бенчмарк CS2"],[/обновлен|update/i,"🔄",""],[/драйвер/i,"🖥",""],[/xmp|expo|bios/i,"⚙️",""],
+  [/игры с ssd|steam|^игры|игр[аы] из/i,"🎮",""],[/блок питания|psu/i,"⚡","БП"],[/видеокарт|видеопамят|furmark|heaven|vram|gpu/i,"🟩","GPU"],
+  [/процессор|per.?core|ядр|y-cruncher|prime|cpu/i,"🧠","CPU"],[/памят|ram|memtest/i,"💾","ОЗУ"],[/диск|ssd|nvme|smart|hdd/i,"💽","Диск"],
+  [/ролик|видео/i,"🎬",""],[/cs2|игра:|игровой/i,"🎯",""],[/температур|перегрев|охлажд/i,"🌡",""],[/журнал|синий|bsod|whea/i,"🪟",""],
+  [/chrome|office|visual|directx|nvidia app|7-zip|vlc|faceit|программ/i,"📦",""],[/windows|актив/i,"🪟",""]];
+function tIco(t){for(const [r,e,l] of TICO)if(r.test(t))return [e,l];return ["🔧",""]}
+function tShort(t,l){if(l&&/^игра/i.test(String(t)))return l;t=String(t||"").replace(/\s*\(.*?\)\s*/g," ").trim();const a=t.split(/[:—–]/);const tail=(a[1]||"").trim();
+  if(l&&tail)return l+" · "+tail.split(" ").slice(0,2).join(" ");return (l&&!tail?l+" · ":"")+a[0].trim()}
+function tileHTML(p,t,st,extra,i){const [e,l]=tIco(t);const c={OK:"ok",WARN:"wa",FAIL:"fa",STOP:"fa",RUN:"ru",WAIT:"pl",SKIP:"pl"}[st]||"pl";
+  const S={OK:"✅",WARN:"⚠️ замечание",FAIL:"❌ ошибка",STOP:"⛔ оборвался",RUN:"идёт…",WAIT:"впереди",SKIP:"пропущен"}[st]||"";
+  return `<div class="ti ${c}"${c==="fa"||c==="wa"?` data-tinfo="${esc(p.pc)}|${i}"`:""} title="${esc(t)}"><div class="e">${e}</div><div class="n">${esc(tShort(t,l))}</div><div class="s">${extra||S}</div>${c==="fa"?(()=>{const sc=rtScope(t);return sc&&canRetest(p)?`<button class="rtb" data-rt="${esc(p.pc)}|${sc}">🔁 Допроверить</button>`:""})():""}</div>`}
+let TINFO={};
+function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
+  const it=(p.items||[]).filter(x=>(x.s||"").toUpperCase()!=="SKIP"&&x.k!=="test"&&!/^(сторож|стресс)/i.test(x.t||""));
+  const rows=testRows(p);const tpl=!rows.length&&(NORMS.test_tpl||[]).length&&!p.fin?NORMS.test_tpl.map(t=>({t,s:"WAIT"})):rows;
+  if(!it.length&&!tpl.length&&!(p.plan||[]).length)return "";
+  TINFO[p.pc]=[];let i=0;const add=(t,n)=>{TINFO[p.pc].push({t,n});return i++};
+  const prep=it.map(x=>{const s=(x.s||"").toUpperCase();const run=!p.fin&&now&&sameGrp(x.t,now)&&!["OK","FAIL","WARN"].includes(s);return tileHTML(p,gLbl(p,x.t),run?"RUN":s,"",add(x.t,x.n))});
+  (p.fin?[]:(p.plan||[]).filter(t=>!/стресс/i.test(t))).forEach(t=>{const run=now&&sameGrp(t,now);prep.push(tileHTML(p,gLbl(p,t),run?"RUN":"WAIT","",add(t,"")))});
+  const test=tpl.map(x=>{let ex="";if(x.s==="RUN"){const ri=runInfo(x.t,(p.tr0||{})[nk(x.t)]||p.cur0,1);ex=ri.pct+"%"}else if(x.s==="OK"&&x.m)ex="✅ "+x.m+" мин";return tileHTML(p,x.t,x.s,ex,add(x.t,x.n))});
+  const okP=it.filter(x=>(x.s||"").toUpperCase()==="OK").length;
+  return `<div class="tl">${prep.length?`<h4>Подготовка · ✅ ${okP} из ${prep.length}</h4><div class="tg">${prep.join("")}</div>`:""}${test.length?`<h4>Проверки${testRun(p)?" · идёт":""}</h4><div class="tg">${test.join("")}</div>`:""}</div>`}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-tinfo]");if(!t||e.target.closest("[data-rt]"))return;
+  const [pc,i]=t.dataset.tinfo.split("|"),x=(TINFO[pc]||[])[+i];if(!x)return;
+  sheet(`<h3>${esc(x.t)}</h3><div>${esc(x.n||"подробностей нет")}</div><div class="row"><button class="no" data-x>Закрыть</button></div>`)});
 // 10.12 (Алмаз, 275D: «этап отвалился — кнопку прям рядом нажал, допроверить»): кнопка у красной строки есть всегда; нельзя сейчас — говорит почему
 function rtWhy(p){if(p.off||p.gone)return "ПК не на связи — включи его в сети мастерской, кнопка заработает";
   if(!(p.caps||[]).includes("retest")||!verOk(p,[2026,12,2,1]))return "На ПК старый скрипт установки — включи ПК в сети мастерской, он обновится сам за 2–5 мин";
@@ -867,9 +908,14 @@ function actsHTML(p){const b=(a,t,c)=>`<button data-act="${a}" data-pc="${esc(p.
   return `<div class="acts">${stopBtn(p,hotRows(p).length)}${resumeBtn(p)}${p.order?`<button onclick="goOrder('${esc(p.order)}')" style="border-color:#2f6f45;color:#8fd6a0">📦 Открыть заказ ${esc(p.order)}</button>`:""}${p.order?b("bind","🔁 Сменить заказ")+b("unbind","✂️ Отвязать","dn"):p.svc?"":b("bind","🔗 Привязать к заказу")}${!p.order&&!p.used&&(!p.svc||p.svc==="trade")?b("tovit","♻️ На витрину б/у"):""}${(p.games||[]).length?b("games","🎮 Игры"):""}${b("app","📦 Программа")}${p.office?"":b("gametest","🎯 Игровой тест")}${p.fin?b("fulltest","🔁 Весь тест заново"):""}${p.order&&p.fin?b("wipe","🧹 Почистить к выдаче","dn"):b("rush",p.fin?"🧹 Почистить к выдаче":"⚡ Срочно отдать","dn")}${b("reboot","🔄 Перезагрузить","dn")}${b("off","⏻ Выключить","dn")}</div>`}
 // 30.11 (Алмаз: «видео теста в Телеге смотреть неудобно — открыл, посмотрел, нажал «Отправить клиенту»): ролик в карточке ПК.
 // Плеер — поверх окна (не в карточке: она перерисовывается и сбивала бы видео). Отправка — тот же act benchsend, что в заказе
-function benchPc(p){const L=p.bench||[];if(!L.length||!p.order)return "";const b=L.find(x=>x.pend)||L[L.length-1];
-  return `<div class="bvp${b.pend?" on":""}"><b>🎬 Видео теста${b.pend?" готово — посмотри и отправь клиенту":""}</b><div class="mut">${esc(b.line)}</div>
-  <div class="agr"><button class="go1" data-bvw="${esc(p.order)}|${esc(b.id)}">▶️ Смотреть${b.pend?" и отправить":""}</button><span class="mut">${b.sent?"✅ клиенту отправлено "+esc(b.sent):b.skip?"🚫 не отправляли":b.shelf?"витрина — ждёт «Одобрить»":""}</span></div></div>`}
+// 10.12 (Алмаз: «видео бывает несколько — бракованное сразу удалить»): все ролики заказа, у каждого «🗑 Удалить» (act benchdel)
+function benchPc(p){const L=p.bench||[];if(!L.length||!p.order)return "";const pend=L.some(x=>x.pend);
+  return `<div class="bvp${pend?" on":""}"><b>🎬 Видео теста${pend?" — посмотри и отправь клиенту":""}${L.length>1?" · "+L.length:""}</b>${L.map(b=>`<div class="bvl"><span class="mut">${esc(b.line)}${b.sent?" · ✅ отправлено "+esc(b.sent):b.skip?" · 🚫 не отправляли":b.shelf&&b.pend?" · витрина — ждёт «Одобрить»":""}</span><button class="go1" data-bvw="${esc(p.order)}|${esc(b.id)}">▶️ Смотреть${b.pend?" и отправить":""}</button>${b.sent?"":`<button class="dn" data-bvdel="${esc(p.order)}|${esc(b.id)}">🗑 Удалить</button>`}</div>`).join("")}</div>`}
+document.addEventListener("click",e=>{const d=e.target.closest&&e.target.closest("[data-bvdel]");if(!d)return;e.stopPropagation();const [oid,bid]=d.dataset.bvdel.split("|");
+  sheet(`<h3>🗑 Удалить это видео?</h3><div>Ролик уйдёт из заказа, клиенту и в контент не попадёт, файл удалится с сервера. Новый запишет «🎯 Игровой тест» или «🔁 Весь тест заново».</div><div class="row"><button class="no" data-x>Отмена</button><button class="go" data-bvdy="${esc(oid)}|${esc(bid)}"><i></i><span style="position:relative">✅ Да, удалить</span></button></div>`)},true);
+document.addEventListener("click",async e=>{const d=e.target.closest&&e.target.closest("[data-bvdy]");if(!d)return;e.stopPropagation();const [oid,bid]=d.dataset.bvdy.split("|");close_();
+  try{const b=await apiBase();const r=await fetch(b+"/api/act",{method:"POST",headers:{"X-Dev":DEV,"Content-Type":"text/plain"},body:JSON.stringify({id:oid,act:"benchdel",bid})});
+    const j=await r.json().catch(()=>({}));if(r.ok&&!j.error){toast("🗑 Видео удалено");load()}else toast("❌ "+(j.error||"не вышло"))}catch(_){toast("❌ нет связи с сервером")}},true);
 // 02.12 (Алмаз: «сюда прикрепить паспорт, чтобы я видел, что всё ок»): паспорт ПК этого заказа — открыть PDF прямо из карточки
 function passPc(p){const x=p.pass;if(!x||!x.oid)return "";const d=x.at?new Date(x.at*1000):null,
   when=d?d.toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}):"";
@@ -961,7 +1007,7 @@ document.addEventListener("click",e=>{
   const rw=e.target.closest("[data-rtwhy]");if(rw){toast(rw.dataset.rtwhy);return}
   const rt=e.target.closest("[data-rt]");
   if(rt){const [pc,sc]=rt.dataset.rt.split("|");const p=PCS.find(x=>x.pc===pc)||{};const who=p.order?"заказ "+esc(p.order):p.svc?"сервис "+esc(p.svc):esc(pc);
-    sheet(`<h3>🔁 Допроверить: ${RTN[sc]}</h3><div>Только этот этап на ${who}, ~${RTM[sc]} минут, без CS2. ПК не трогать и не выключать. Строка этапа в отчёте заменится новой. Если в первый раз была ошибка самого железа (память, блок питания, перегрев) — она останется в отчёте, новый результат встанет рядом. Паспорт пересоберётся сам; если всё станет зелёным — поставится «Готов».</div><div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="retest" data-pc="${esc(pc)}" data-arg="${sc}"><i></i><span style="position:relative">Запустить допроверку</span></button></div>`);return}
+    sheet(`<h3>🔁 Допроверить: ${RTN[sc]}</h3><div>Только этот этап на ${who}, ~${RTM[sc]} минут, без CS2. ПК не трогать и не выключать. Строка этапа в отчёте заменится новой. Если в первый раз была ошибка самого железа (память, блок питания, перегрев) — она останется в отчёте, новый результат встанет рядом. Паспорт пересоберётся сам; если всё станет зелёным — поставится «Готов».<br><br><b>Поменял деталь</b> (${RTN[sc]} вылетела — поставил другую)? Жми «🔧 Заменил деталь» — прежняя ошибка уйдёт из паспорта, в нём будет «деталь заменена, проверена заново».</div><div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="retest" data-pc="${esc(pc)}" data-arg="${sc}:new"><i></i><span style="position:relative">🔧 Заменил деталь</span></button><button class="go" data-go="retest" data-pc="${esc(pc)}" data-arg="${sc}"><i></i><span style="position:relative">Запустить допроверку</span></button></div>`);return}
   const md=e.target.closest("[data-mode]");
   if(md){send(md.dataset.pc,"mode",md.dataset.mode);return}
   const cpc=e.target.closest("[data-cpc]");
