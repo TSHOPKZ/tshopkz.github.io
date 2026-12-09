@@ -1,5 +1,5 @@
 {
- "updated": "09.12.2026 14:01",
+ "updated": "09.12.2026 14:31",
  "builds": [
   {
    "number": 1046,
@@ -440,7 +440,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 115000,
+       "delta": 118000,
        "need": {
         "mb": "B760",
         "psu": 600
@@ -2320,7 +2320,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 115000,
+       "delta": 118000,
        "need": {
         "mb": "B760",
         "psu": 600
@@ -3191,7 +3191,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 160000,
+       "delta": 162000,
        "need": {
         "mb": "B760",
         "psu": 600
@@ -3683,7 +3683,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 115000,
+       "delta": 118000,
        "need": {
         "mb": "B760",
         "psu": 600
@@ -5174,7 +5174,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 115000,
+       "delta": 118000,
        "need": {
         "mb": "B760",
         "psu": 600
@@ -5883,7 +5883,7 @@
       },
       {
        "label": "i7-14700F + кулер-башня",
-       "delta": 165000,
+       "delta": 167000,
        "sub": "кулер из коробки i3 для него слабоват, горячий: нужна плата получше и кулер-башня",
        "need": {
         "mb": "B760",
@@ -7050,7 +7050,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 115000,
+       "delta": 118000,
        "need": {
         "mb": "B760",
         "cool": 1,
@@ -7675,7 +7675,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 115000,
+       "delta": 118000,
        "need": {
         "mb": "B760",
         "cool": 1,
@@ -8604,7 +8604,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 115000,
+       "delta": 118000,
        "need": {
         "mb": "B760",
         "cool": 1,
@@ -10299,7 +10299,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 115000,
+       "delta": 118000,
        "need": {
         "mb": "B760",
         "cool": 1,
@@ -10747,23 +10747,23 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -138000
+       "delta": -140000
       },
       {
        "label": "i3-13100F",
-       "delta": -118000
+       "delta": -120000
       },
       {
        "label": "i5-13400F",
-       "delta": -101000
+       "delta": -103000
       },
       {
        "label": "i5-14400F",
-       "delta": -99000
+       "delta": -102000
       },
       {
        "label": "i5-12600KF",
-       "delta": -91000,
+       "delta": -93000,
        "need": {
         "psu": 600
        },
@@ -10771,7 +10771,7 @@
       },
       {
        "label": "i5-13600K",
-       "delta": -69000,
+       "delta": -72000,
        "need": {
         "psu": 600
        },
@@ -10779,7 +10779,7 @@
       },
       {
        "label": "i5-14600K",
-       "delta": -67000,
+       "delta": -69000,
        "need": {
         "psu": 600
        },
@@ -10787,7 +10787,7 @@
       },
       {
        "label": "i7-13700F",
-       "delta": -33000,
+       "delta": -35000,
        "need": {
         "psu": 600
        },
@@ -10795,7 +10795,7 @@
       },
       {
        "label": "i9-14900K",
-       "delta": 118000,
+       "delta": 115000,
        "sub": "вместе с водяным охлаждением 360 мм"
       }
      ]
@@ -11294,7 +11294,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 160000,
+       "delta": 162000,
        "need": {
         "mb": "B760",
         "psu": 600
@@ -12212,7 +12212,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 45000,
+       "delta": 47000,
        "need": {
         "psu": 600
        },
@@ -12619,7 +12619,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": -85000,
+       "delta": -82000,
        "need": {
         "psu": 600
        },
@@ -13445,7 +13445,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 115000,
+       "delta": 118000,
        "need": {
         "mb": "B760",
         "cool": 1,
@@ -15134,7 +15134,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 39000,
+       "delta": 41000,
        "need": {
         "psu": 600
        },
@@ -15614,7 +15614,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 115000,
+       "delta": 118000,
        "need": {
         "mb": "B760",
         "psu": 600
@@ -16945,7 +16945,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 160000,
+       "delta": 162000,
        "need": {
         "mb": "B760",
         "cool": 1,
@@ -17513,7 +17513,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 81000,
+       "delta": 83000,
        "need": {
         "psu": 600
        },
@@ -17968,7 +17968,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 115000,
+       "delta": 118000,
        "need": {
         "psu": 600
        },
@@ -19620,7 +19620,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": -85000,
+       "delta": -82000,
        "need": {
         "psu": 600
        },
@@ -20019,7 +20019,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 106000,
+       "delta": 108000,
        "need": {
         "psu": 600
        },
@@ -20444,7 +20444,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 81000,
+       "delta": 83000,
        "need": {
         "psu": 600
        },
@@ -20951,7 +20951,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 115000,
+       "delta": 118000,
        "need": {
         "mb": "B760",
         "psu": 600
@@ -21876,7 +21876,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 115000,
+       "delta": 118000,
        "need": {
         "mb": "B760",
         "cool": 1,
@@ -22370,7 +22370,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": -85000,
+       "delta": -82000,
        "need": {
         "psu": 600
        },
@@ -22787,7 +22787,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 115000,
+       "delta": 118000,
        "need": {
         "mb": "B760",
         "cool": 1,
@@ -23709,7 +23709,7 @@
       },
       {
        "label": "i7-14700F + кулер-башня",
-       "delta": 165000,
+       "delta": 167000,
        "sub": "кулер из коробки i3 для него слабоват, горячий: нужна плата получше и кулер-башня",
        "need": {
         "mb": "B760",
@@ -25391,7 +25391,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 115000,
+       "delta": 118000,
        "need": {
         "mb": "B760",
         "psu": 600
@@ -27776,7 +27776,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 78000,
+       "delta": 80000,
        "need": {
         "psu": 600
        },
@@ -28919,7 +28919,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 68000,
+       "delta": 70000,
        "need": {
         "psu": 600
        },
@@ -29807,7 +29807,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 115000,
+       "delta": 118000,
        "need": {
         "psu": 600
        },
@@ -30627,7 +30627,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 68000,
+       "delta": 70000,
        "need": {
         "psu": 600
        },
@@ -31086,7 +31086,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 160000,
+       "delta": 162000,
        "need": {
         "mb": "B760",
         "cool": 1,
@@ -34076,9 +34076,9 @@
    "screen": "14″",
    "no_os": false,
    "gaming": false,
-   "cash": 485000,
-   "installment": 572000,
-   "monthly": 23900,
+   "cash": 490000,
+   "installment": 578000,
+   "monthly": 24100,
    "img": "img/dev/a4e4296e2e68e8.jpg"
   },
   {
@@ -34264,20 +34264,6 @@
    "img": "img/dev/ab1cfa88efadf4.jpg"
   },
   {
-   "title": "ASUS PM5406CKA-LY1080X",
-   "cpu": "Ryzen 5 330",
-   "gpu": "Встроенная графика",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "14.0″",
-   "no_os": false,
-   "gaming": false,
-   "cash": 665000,
-   "installment": 785000,
-   "monthly": 32800,
-   "img": "img/dev/1f591e33c47149.jpg"
-  },
-  {
    "title": "ASUS TUF Gaming 16 FX610JH-TU172W",
    "cpu": "Core i5 14450HX",
    "gpu": "RTX 5050",
@@ -34290,6 +34276,20 @@
    "installment": 791000,
    "monthly": 33000,
    "img": "img/dev/00ee6498623745.jpg"
+  },
+  {
+   "title": "ASUS PM5406CKA-LY1080X",
+   "cpu": "Ryzen 5 330",
+   "gpu": "Встроенная графика",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "14.0″",
+   "no_os": false,
+   "gaming": false,
+   "cash": 675000,
+   "installment": 796000,
+   "monthly": 33200,
+   "img": "img/dev/1f591e33c47149.jpg"
   },
   {
    "title": "ASUS Zenbook 14 UX3405CA-QD1704W",
@@ -34369,9 +34369,9 @@
    "screen": "15″",
    "no_os": true,
    "gaming": true,
-   "cash": 715000,
-   "installment": 844000,
-   "monthly": 35200,
+   "cash": 725000,
+   "installment": 855000,
+   "monthly": 35700,
    "img": "img/dev/5d962b01a3883c.jpg"
   },
   {
@@ -34515,20 +34515,6 @@
    "img": "img/dev/981c9abe26f64f.jpg"
   },
   {
-   "title": "ASUS B1503CVA-S71784X",
-   "cpu": "Core 7 150U",
-   "gpu": "Встроенная графика",
-   "ram": "16GB",
-   "ssd": "1TB",
-   "screen": "15.6″",
-   "no_os": false,
-   "gaming": false,
-   "cash": 770000,
-   "installment": 908000,
-   "monthly": 37900,
-   "img": "img/dev/36dca59d9dce60.jpg"
-  },
-  {
    "title": "MSI Cyborg 15 B2RWFKG-1051XKZ",
    "cpu": "Core 7 240H",
    "gpu": "RTX 5060",
@@ -34556,18 +34542,18 @@
    "img": "img/dev/07cbec6d81c302.jpg"
   },
   {
-   "title": "ASUS P5605CAA-MB0260X",
-   "cpu": "Core Ultra 7 256H",
+   "title": "ASUS B1503CVA-S71784X",
+   "cpu": "Core 7 150U",
    "gpu": "Встроенная графика",
    "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "16.0″",
+   "ssd": "1TB",
+   "screen": "15.6″",
    "no_os": false,
    "gaming": false,
    "cash": 780000,
    "installment": 920000,
    "monthly": 38400,
-   "img": "img/dev/7b6a229a033d31.jpg"
+   "img": "img/dev/36dca59d9dce60.jpg"
   },
   {
    "title": "MSI Cyborg 15 Max C13WEO-869XKZY",
@@ -34581,6 +34567,20 @@
    "cash": 780000,
    "installment": 920000,
    "monthly": 38400
+  },
+  {
+   "title": "ASUS P5605CAA-MB0260X",
+   "cpu": "Core Ultra 7 256H",
+   "gpu": "Встроенная графика",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "16.0″",
+   "no_os": false,
+   "gaming": false,
+   "cash": 790000,
+   "installment": 932000,
+   "monthly": 38900,
+   "img": "img/dev/7b6a229a033d31.jpg"
   },
   {
    "title": "MSI Cyborg 15 C2WE-061XKZ",
@@ -34772,9 +34772,9 @@
    "screen": "15.6″",
    "no_os": false,
    "gaming": false,
-   "cash": 880000,
-   "installment": 1038000,
-   "monthly": 43300,
+   "cash": 890000,
+   "installment": 1050000,
+   "monthly": 43800,
    "img": "img/dev/415e54c319e913.jpg"
   },
   {
@@ -34786,9 +34786,9 @@
    "screen": "",
    "no_os": false,
    "gaming": false,
-   "cash": 905000,
-   "installment": 1068000,
-   "monthly": 44500,
+   "cash": 915000,
+   "installment": 1079000,
+   "monthly": 45000,
    "img": "img/dev/12cce0c0551b94.jpg"
   },
   {
@@ -34820,20 +34820,6 @@
    "img": "img/dev/765b3c668cd21b.jpg"
   },
   {
-   "title": "ASUS PM5406CGA-SF0184X",
-   "cpu": "Ryzen 7 445",
-   "gpu": "Встроенная графика",
-   "ram": "32GB",
-   "ssd": "1TB",
-   "screen": "14.0″",
-   "no_os": false,
-   "gaming": false,
-   "cash": 955000,
-   "installment": 1127000,
-   "monthly": 47000,
-   "img": "img/dev/153851e58e535b.jpg"
-  },
-  {
    "title": "ASUS TUF Gaming A18 FA808UM-S8146W",
    "cpu": "Ryzen 7 260",
    "gpu": "RTX 5060",
@@ -34862,6 +34848,20 @@
    "img": "img/dev/7e380ca354c071.jpg"
   },
   {
+   "title": "ASUS PM5406CGA-SF0184X",
+   "cpu": "Ryzen 7 445",
+   "gpu": "Встроенная графика",
+   "ram": "32GB",
+   "ssd": "1TB",
+   "screen": "14.0″",
+   "no_os": false,
+   "gaming": false,
+   "cash": 970000,
+   "installment": 1144000,
+   "monthly": 47700,
+   "img": "img/dev/153851e58e535b.jpg"
+  },
+  {
    "title": "Gigabyte GAMING A18 3WH",
    "cpu": "Ryzen 7 260",
    "gpu": "RTX 5070",
@@ -34876,20 +34876,6 @@
    "img": "img/dev/7e59a0d58dd0ab.jpg"
   },
   {
-   "title": "ROG Strix/Black/G834JZR-N6019",
-   "cpu": "i9-14900HX",
-   "gpu": "RTX 4080",
-   "ram": "32GB",
-   "ssd": "1TB",
-   "screen": "18.0″",
-   "no_os": true,
-   "gaming": true,
-   "cash": 980000,
-   "installment": 1156000,
-   "monthly": 48200,
-   "img": "img/dev/5c06f7ae6ddd0e.jpg"
-  },
-  {
    "title": "ASUS TUF Gaming 16 FX610JP-TU094W",
    "cpu": "Core i7-14650HX",
    "gpu": "RTX 5070",
@@ -34902,6 +34888,20 @@
    "installment": 1162000,
    "monthly": 48500,
    "img": "img/dev/1af9f8e63f86a4.jpg"
+  },
+  {
+   "title": "ROG Strix/Black/G834JZR-N6019",
+   "cpu": "i9-14900HX",
+   "gpu": "RTX 4080",
+   "ram": "32GB",
+   "ssd": "1TB",
+   "screen": "18.0″",
+   "no_os": true,
+   "gaming": true,
+   "cash": 990000,
+   "installment": 1168000,
+   "monthly": 48700,
+   "img": "img/dev/5c06f7ae6ddd0e.jpg"
   },
   {
    "title": "13-inch MacBook Air: Apple M5 chip with 10-core CPU and 10-core GPU",
@@ -34926,9 +34926,9 @@
    "screen": "15.3″",
    "no_os": false,
    "gaming": true,
-   "cash": 1005000,
-   "installment": 1186000,
-   "monthly": 49500,
+   "cash": 1020000,
+   "installment": 1203000,
+   "monthly": 50200,
    "img": "img/dev/8ddf702e95462c.jpg"
   },
   {
@@ -34982,9 +34982,9 @@
    "screen": "15.3″",
    "no_os": false,
    "gaming": true,
-   "cash": 1080000,
-   "installment": 1274000,
-   "monthly": 53100,
+   "cash": 1090000,
+   "installment": 1286000,
+   "monthly": 53600,
    "img": "img/dev/9ac2965d08e679.jpg"
   },
   {
@@ -35010,9 +35010,9 @@
    "screen": "165 Гц",
    "no_os": false,
    "gaming": true,
-   "cash": 1100000,
-   "installment": 1298000,
-   "monthly": 54100,
+   "cash": 1115000,
+   "installment": 1315000,
+   "monthly": 54800,
    "img": "img/dev/7b42306a511071.jpg"
   },
   {
