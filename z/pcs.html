@@ -760,9 +760,10 @@ const TICO=[[/бот/i,"🤖","CS2 боты"],[/бенчмарк|benchmark/i,"�
 function tIco(t){for(const [r,e,l] of TICO)if(r.test(t))return [e,l];return ["🔧",""]}
 function tShort(t,l){if(l)return l;t=String(t||"").replace(/\s*\(.*?\)\s*/g," ").trim();return t.split(/[:—–]/)[0].trim()}
 const GAME_RE=/cs2|бенчмарк|benchmark|бот|игров|^игра|ролик/i;
-function tileHTML(p,t,st,extra,i,pct){const [e,l]=tIco(t);const c={OK:"ok",WARN:"wa",FAIL:"fa",STOP:"fa",RUN:"ru",WAIT:"pl",SKIP:"pl"}[st]||"pl";
+const PROG_RE=/chrome|office|visual|vc\+\+|directx|nvidia app|7-?zip|vlc|faceit|steam|discord|программ|winrar|telegram|anydesk|rustdesk/i;
+function tileHTML(p,t,st,extra,i,pct,ico,info){const [e,l]=ico?[ico,t]:tIco(t);const c={OK:"ok",WARN:"wa",FAIL:"fa",STOP:"fa",RUN:"ru",WAIT:"pl",SKIP:"pl"}[st]||"pl";
   const S={OK:"✓",WARN:"⚠️",FAIL:"✕ ошибка",STOP:"✕ обрыв",RUN:"идёт…",WAIT:"",SKIP:"пропущен"}[st]||"";
-  return `<div class="ti ${c}"${c==="fa"||c==="wa"?` data-tinfo="${esc(p.pc)}|${i}"`:""} title="${esc(t)}"><span class="e">${e}</span><span class="n">${esc(tShort(t,l))}</span><span class="s">${extra||S}</span>${c==="ru"&&pct!=null?`<i class="pg" style="width:${Math.max(3,Math.min(100,pct))}%"></i>`:""}</div>`}
+  return `<div class="ti ${c}"${info||c==="fa"||c==="wa"?` data-tinfo="${esc(p.pc)}|${i}"`:""} title="${esc(t)}"><span class="e">${e}</span><span class="n">${esc(tShort(t,l))}</span><span class="s">${extra||S}</span>${c==="ru"&&pct!=null?`<i class="pg" style="width:${Math.max(3,Math.min(100,pct))}%"></i>`:""}</div>`}
 // плашка под блоком у красной/жёлтой строки: что не так и что нажать
 function tBad(p,x,test){const s=(x.s||"").toUpperCase(),[e,l]=tIco(x.t),nm=tShort(x.t,l),wa=s==="WARN";
   const why=String(x.n||"").replace(/\s+/g," ").trim();const sc=test?rtScope(x.t):"";
@@ -788,7 +789,18 @@ function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
     else if(s==="FAIL"||s==="STOP"){if(!bad)bad=tShort(tl,tIco(tl)[1])}
     else{const m=normMin(x.t,test?1:0);left+=m;ex=p.fin&&s!=="SKIP"?"не начат":"~"+fm(m)+" мин"}
     return {h:tileHTML(p,tl,s,ex,add(x.t,x.n),pct),s,x}};
-  const prep=it.map(x=>one(x,0));(p.fin?[]:(p.plan||[]).filter(t=>!/стресс/i.test(t))).forEach(t=>prep.push(one({t,s:"WAIT"},0)));
+  // 10.12 04:04 (Алмаз: «программы — в одну плитку, с ними почти не бывает проблем; игры клиента — каждая отдельно с галочкой»)
+  const og=p.ogames||[],ogOn=og.length>0;
+  const pre=it.filter(x=>!(ogOn&&/игр[аы]? из заказа/i.test(x.t||"")));
+  const prep0=pre.map(x=>one(x,0));(p.fin?[]:(p.plan||[]).filter(t=>!/стресс/i.test(t))).forEach(t=>prep0.push(one({t,s:"WAIT"},0)));
+  const prg=prep0.filter(r=>PROG_RE.test(r.x.t||"")&&!/драйвер/i.test(r.x.t||""));const prep=prep0.filter(r=>!prg.includes(r));
+  if(prg.length){const okN=prg.filter(r=>r.s==="OK"||r.s==="WARN").length,ru=prg.find(r=>r.s==="RUN"),fa=prg.some(r=>r.s==="FAIL"||r.s==="STOP");
+    const gs=fa?"FAIL":ru?"RUN":okN===prg.length?"OK":"WAIT";
+    const ii=add("Программы: "+okN+" из "+prg.length,prg.map(r=>((TSI[r.s]||["•"])[0])+" "+r.x.t).join("\n"));
+    const gt={h:tileHTML(p,"Программы",gs,ru?esc(tShort(gLbl(p,ru.x.t)))+" · "+okN+"/"+prg.length:okN+"/"+prg.length,ii,null,"📦",1),s:gs,x:{t:"Программы",s:gs}};
+    prep.unshift(gt);prg.filter(r=>["FAIL","STOP","WARN"].includes(r.s)).forEach(r=>prep.push(r))}
+  const ogr=og.map(g=>{const s=g.s||"WAIT";all++;if(s==="OK")done++;
+    return {h:tileHTML(p,g.n,s,s==="RUN"?"качается…":s==="WAIT"?(p.fin?"не стоит":"впереди"):s==="FAIL"?"не стоит":"",add(g.n,s==="FAIL"?"Игры нет на ПК — 🎮 Игры или Claude поставит":""),null,"🎮"),s,x:{t:g.n,s,n:"Игры нет на ПК"}}});
   const st=[],gm=[];tpl.forEach(x=>(GAME_RE.test(x.t)?gm:st).push(one(x,1)));
   const blk=(name,L,test)=>{if(!L.length)return "";const ok=L.filter(r=>r.s==="OK"||r.s==="WARN").length,f=L.some(r=>r.s==="FAIL"||r.s==="STOP");
     const lf=L.filter(r=>r.s==="WAIT").reduce((a,r)=>a+normMin(r.x.t,test),0);
@@ -800,7 +812,7 @@ function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
   const head=bad?`<div class="tn bad"><div class="w">⛔ Остановилось: ${esc(bad)} — нужна проверка</div><div class="br"><i style="width:${pc}%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span>ждёт решения</span></div></div>`
     :done===all&&all?`<div class="tn done"><div class="w">✅ Всё прошло</div><div class="br"><i style="width:100%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span></span></div></div>`
     :`<div class="tn"><div class="w">▶ Сейчас: ${esc(cur||now||"ждёт следующего шага")}${curPct!=null?" — "+curPct+"%":""}</div><div class="br"><i style="width:${pc}%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span>${left&&!p.off?"всего ещё ~"+lt:""}</span></div></div>`;
-  return `<div class="tl">${head}${blk("Подготовка",prep,0)}${blk("Стресс-тест",st,1)}${blk("Игры и видео",gm,1)}</div>`}
+  return `<div class="tl">${head}${blk("Подготовка",prep,0)}${blk("Игры клиента",ogr,0)}${blk("Стресс-тест",st,1)}${blk("Игровой тест и видео",gm,1)}</div>`}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-tinfo]");if(!t||e.target.closest("[data-rt]"))return;
   const [pc,i]=t.dataset.tinfo.split("|"),x=(TINFO[pc]||[])[+i];if(!x)return;
   sheet(`<h3>${esc(x.t)}</h3><div>${esc(x.n||"подробностей нет")}</div><div class="row"><button class="no" data-x>Закрыть</button></div>`)});
