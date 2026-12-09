@@ -117,7 +117,8 @@ body.agbon main{padding-bottom:76px}.ag.flash,.c.flash{animation:agf 1.8s}@keyfr
 #pbv .agr button:not(.go1):not(.dn){background:#232833;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:7px 12px;font-size:14px;cursor:pointer}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.acts button{background:#232833;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:13px;cursor:pointer}
 .acts button:hover{border-color:#4a9eff}.acts button.dn{color:#ff8c8a}
-.cm{margin-top:8px;font-size:12.5px;color:var(--mut)}.cm div{padding:1px 0}.cm .run{color:#7fb6ff}.cm .ok{color:#8fd6a0}.cm .fail,.cm .lost{color:#ff8c8a}
+.cm{margin-top:8px;font-size:12.5px;color:var(--mut)}.cm div{padding:1px 0}.cm .run{color:#7fb6ff}.cm .ok{color:#8fd6a0}.cm .fail,.cm .lost{color:#ff8c8a}.cm .fixed{color:var(--mut);opacity:.75}
+.lq{margin:8px 0;padding:10px 12px;border-radius:12px;background:#2a2410;border:1px solid #6b5a1e;font-size:14px}.lq b{display:block;margin-bottom:6px}.lq .acts{margin-top:8px}.lq.a{background:transparent;border-color:#333;color:var(--mut);font-size:13px;padding:6px 10px}
 #sheet{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:9}#sheet.on{display:flex}
 #sheet .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;width:min(460px,94vw);max-height:84vh;overflow:auto}
 #sheet h3{margin:0 0 10px;font-size:16px}#sheet label{display:flex;gap:8px;padding:5px 0;font-size:14px;cursor:pointer}#sheet label.hv{color:var(--mut)}
@@ -361,7 +362,7 @@ function tText(x){const s=tShort(x);return s===x?esc(x):`${esc(s)}<details class
 function agentHTML(a,pc,cw,quiet,prep){if(!a)return"";const k=pc,acc=a.acc,t=a.task,now=nowS();
   const run=t&&(t.st==="run"||t.st==="ask"),open=acc&&acc.alive,pend=!run&&a.pend,opening=acc&&!acc.alive&&acc.new;
   let h=`<div class="ag" data-agpc="${esc(k)}"><b>🤖 Задача для Claude</b>`;
-  if(t&&!run&&(quiet||t.st==="lost"||pend))h+=`<details class="agd"><summary>Прошлая задача ${hm(t.t0)}: ${t.st==="lost"?"❌ не закончена — сервер перезапускался":t.st==="ok"?"✅ готово":t.st==="fail"?"❌ не вышло":"⚠️ с замечаниями"}</summary><div class="agt">${tText(t.text)}</div>${t.report?`<div class="agrep">${esc(t.report)}</div>`:""}</details>`;
+  if(t&&!run&&(quiet||t.st==="lost"||pend))h+=`<details class="agd"><summary>Прошлая задача ${hm(t.t0)}: ${t.fixed?"✔ уже исправлено — всё зелёное":t.st==="lost"?"❌ не закончена — сервер перезапускался":t.st==="ok"?"✅ готово":t.st==="fail"?"❌ не вышло":"⚠️ с замечаниями"}</summary><div class="agt">${tText(t.text)}</div>${t.report?`<div class="agrep">${esc(t.report)}</div>`:""}</details>`;
   else if(t&&(run||now-(t.t1||now)<3*3600)){
     const ic={ok:"✅",run:"▶",fail:"❌",warn:"⚠️",wait:"⏳"},cm=(t.cmds||[]),cur=[...cm].reverse().find(c=>["new","sent","run"].includes(c.st));
     h+=`<div class="agt">${tText(t.text)} <small>· ${hm(t.t0)}${t.t1?" – "+hm(t.t1):""}${t.kind==="recipe"?" · готовый скрипт, без ИИ":t.model?" · "+(t.model==="opus"?"Opus":"Sonnet")+(t.esc?" → Opus":""):""}</small></div>`;
@@ -644,6 +645,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   ${uBlock(p)}
   ${p.order?"":wsHTML(p)}
   ${cardPulse(p,wst,wq,rb,rb?"":now)}
+  ${lostHTML(p)}
   <div class="bar"><i style="width:${Math.max(2,Math.min(100,p.pct||0))}%"></i></div>
   <div class="cb"><div class="ct">${passPc(p)}${benchPc(p)}</div>
   <div class="cl">${revBox(p)}${dxBox(p.pc,"it",itemsTitle(p,nx),itemsHTML(p,now,rb)||(st?`<ul class="st">${st}</ul>`:""))}
@@ -667,10 +669,12 @@ function itemsTitle(p,nx){const it=(p.items||[]).filter(x=>(x.s||"").toUpperCase
 const AGPOPEN=new Set();
 function prepAgent(p,wst){const a=p.agent;if(!a||wst==="wiped"||wst==="wipestart"||(wst==="wsent"&&!agBusy(a)))return "";   // 01.12: ушёл на чистку — старые отчёты Claude не висят
   if(SIDE()&&agShown(p.pc))return agStub(p.pc);
-  const t=a.task,live=agBusy(a)||(t&&t.report&&t.st!=="ok"&&nowS()-(t.t1||0)<1200),acc=a.acc&&a.acc.alive;   // 01.12: отчёт крупно 20 мин (✅ — сразу свёрнут, итог в строке статуса)
-  const body=agentHTML(a,p.pc,p.off?0:1,(p.test||{}).run,1);
+  // 09.12 (XSY6): потом всё стало зелёным — старый ❌-отчёт не висит крупно, в заголовке «✔ уже исправлено»
+  const fx=!!(p.allok&&a.task&&a.task.t1&&a.task.st!=="ok"&&!agBusy(a));const a2=fx?Object.assign({},a,{task:Object.assign({},a.task,{fixed:1})}):a;
+  const t=a2.task,live=agBusy(a)||(t&&t.report&&t.st!=="ok"&&!fx&&nowS()-(t.t1||0)<1200),acc=a.acc&&a.acc.alive;   // 01.12: отчёт крупно 20 мин (✅ — сразу свёрнут, итог в строке статуса)
+  const body=agentHTML(a2,p.pc,p.off?0:1,(p.test||{}).run||fx,1);
   if(live)return body;
-  return `<details class="agpw" data-agpw="${esc(p.pc)}"${AGPOPEN.has(p.pc)?" open":""}><summary>🤖 Задача для Claude${acc?" · доступ открыт":p.off?"":a.acc&&a.acc.lost?" · 🔴 нет связи с ПК":" · доступ откроется сам"}${t&&t.t1?" · прошлая "+hm(t.t1)+(t.st==="ok"?" ✅":t.st==="fail"?" ❌":" ⚠️"):""}</summary>${body}</details>`}
+  return `<details class="agpw" data-agpw="${esc(p.pc)}"${AGPOPEN.has(p.pc)?" open":""}><summary>🤖 Задача для Claude${acc?" · доступ открыт":p.off?"":a.acc&&a.acc.lost?" · 🔴 нет связи с ПК":" · доступ откроется сам"}${t&&t.t1?" · прошлая "+hm(t.t1)+(t.fixed?" · ✔ уже исправлено":t.st==="ok"?" ✅":t.st==="fail"?" ❌":" ⚠️"):""}</summary>${body}</details>`}
 document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("agpw")){d.open?AGPOPEN.add(d.dataset.agpw):AGPOPEN.delete(d.dataset.agpw)}},true);
 
 // 28.11 (Алмаз): ход чистки после нажатия — 1 ПК забирает команду → 2 чистится → 3 можно отдавать; бегущая полоска и сколько прошло.
@@ -691,6 +695,12 @@ function wipeFlow(p,step,t){const el=Math.max(0,nowS()-(t||nowS())),m=Math.floor
   const bt=step===1?`${late?`<button data-act="${p.order?"wipe":"rush"}" data-pc="${esc(p.pc)}">🔁 Отправить ещё раз</button>`:""}${p.order&&p.wreq?`<button data-wx="${esc(p.order)}">✖️ Отменить чистку</button>`:""}`:"";
   return `<div class="ws${late?" late":""}"><div class="wsh">${head} · ${step===1?`нажал в ${hm(t)}, прошло ${pass}`:`идёт ${pass}`}</div>${late?"":`<div class="wsb"><i></i></div>`}<div class="wss">${steps}</div><div class="wsn">${note}</div>${bt}</div>`}
 
+// 09.12 (Алмаз: «если связи нет — пусть спросит, отключал ли я; отвечу сразу — чтобы у Claude был контекст»): вопрос
+// в карточке, пока ПК не на связи и ещё 2 ч после; ответ → act lost (pc_live.lost_answer): «да» — оборванную задачу Claude
+// повторит сам, «нет» — Claude разберёт по журналам, почему ПК пропал
+function lostHTML(p){const L=p.lost;if(!L||!L.t)return "";
+  if(L.ans)return `<div class="lq a">${L.ans==="me"?"✋ Связь пропадала в "+hm(L.t)+" — ты отключал сам, Claude это учёл":"📴 Связь пропадала в "+hm(L.t)+" — ты не трогал, Claude разбирает почему"}</div>`;
+  return `<div class="lq"><b>📴 ПК пропал со связи в ${hm(L.t)}${L.back?" (вернулся в "+hm(L.back)+")":""}. Ты отключал или перезагружал?</b>Ответ нужен Claude — чтобы не гадал, что сломалось.<div class="acts"><button data-lostq="${esc(p.pc)}|me">✋ Да, я</button><button class="dn" data-lostq="${esc(p.pc)}|no">Нет, не трогал</button></div></div>`}
 // 25.11 17:46 (Алмаз): весь список — ✅ встало (зелёным), ⏳ впереди (серым), ▶ идёт (синим), ❌ ошибка + «Для Claude» — скопировать и вставить в чат Claude
 let PCS=[],APPS={},DG=[];
 // 25.11 19:28 (Алмаз: «раздел про стресс-тест пусть показывает этапы — где сломалось и на чём»): этапы теста с ПК (p.test.rows)
@@ -809,9 +819,9 @@ function itemsHTML(p,now,rb){
   if(!testShown&&testRows(p).length)L.push(testGroup(p,p.fin?"done":"run",{t:"Стресс-тест",s:"OK"}));
   return `<ul class="sp">${L.join("")}</ul>`}
 const CMDN={stoptest:"Остановить тест",resumetest:"Допроверить после паузы",servis:"Сервис",retest:"Допроверка этапа",steam:"Скачать из Steam",mode:"Режим",svc:"Сервис",rush:"Срочно отдать",games:"Игры",app:"Программа",gametest:"Игровой тест",off:"Выключить",reboot:"Перезагрузить",bind:"Привязать к",unbind:"Отвязать"};
-const CMDS={new:"⏳ ждёт ПК",run:"▶ выполняется",ok:"✅ готово",fail:"❌ не вышло",lost:"⚠️ не дошла"};
+const CMDS={new:"⏳ ждёт ПК",run:"▶ выполняется",ok:"✅ готово",fail:"❌ не вышло",lost:"⚠️ не дошла",fixed:"✔ уже исправлено"};   // fixed — 09.12: потом прошло, серым
 function cmdsHTML(p){const c=(p.cmds||[]).filter(x=>Date.now()/1000-x.t<6*3600),hp=(p.help||[]).map(h=>`<div class="run">🆘 Claude позван · «${esc(h.stage)}» · ${hm(h.t)} — взялся сразу, ход в «🤖 Задача для Claude»</div>`).join("");if(!c.length)return hp?`<div class="cm">${hp}</div>`:"";
-  return `<div class="cm">${hp}${c.slice(-4).map(x=>`<div class="${x.st}">${CMDS[x.st]||x.st} · ${CMDN[x.act]||x.act}${x.act==="app"&&APPS[x.arg]?" "+esc(APPS[x.arg]):x.act==="bind"?" "+esc(x.arg):""}${x.n?" — "+esc(x.n):""}</div>`).join("")}</div>`}
+  return `<div class="cm">${hp}${c.slice(-4).map(x=>`<div class="${x.st}">${CMDS[x.st]||x.st} · ${CMDN[x.act]||x.act}${x.act==="app"&&APPS[x.arg]?" "+esc(APPS[x.arg]):x.act==="bind"?" "+esc(x.arg):""}${x.n&&x.st!=="fixed"?" — "+esc(x.n):""}</div>`).join("")}</div>`}
 // 25.11 20:16 (Алмаз: «не совсем понятно, что делать дальше — просто стоит и всё»): блок «👉 Что дальше» — один-два шага с кнопкой.
 // Состояние теста с ПК — p.gs {g: не хватает только игрового теста, v: не хватает только роликов} (TSHOP.ps1 .14+), у старых версий — по тексту строки теста.
 function nextList(p,wst){
@@ -935,6 +945,8 @@ document.addEventListener("click",e=>{
   if(sc){const pc=sc.dataset.srvc;const p=PCS.find(x=>x.pc===pc)||{};send(pc,"servis","claude");setTimeout(()=>send(pc,"help","Сервис: "+((p.items||[]).filter(x=>x.s!=="OK").map(x=>x.t).join("; ")||p.now||"посмотреть ПК")),800);return}
   const sx=e.target.closest("[data-srvx]");
   if(sx){const pc=sx.dataset.srvx;sheet(`<h3>✖ Закрыть сеанс на ${esc(pc)}?</h3><div>Окно на ПК закроется: уберёт временную CS2, выйдет из тестового Steam, сотрёт программы теста (если их не было до сеанса). Отчёты останутся в папке ПК.</div><div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="servis" data-pc="${esc(pc)}" data-arg="close"><i></i><span style="position:relative">Закрыть сеанс</span></button></div>`);return}
+  const lq=e.target.closest("[data-lostq]");
+  if(lq){const [pc,a]=lq.dataset.lostq.split("|");lq.disabled=true;send(pc,"lost",a);return}
   const hp=e.target.closest("[data-help]");
   if(hp){const [pc,t]=hp.dataset.help.split("|");send(pc,"help",t);return}
   const rt=e.target.closest("[data-rt]");
