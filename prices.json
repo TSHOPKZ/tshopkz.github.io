@@ -1,5 +1,5 @@
 {
- "updated": "09.12.2026 15:11",
+ "updated": "09.12.2026 15:13",
  "builds": [
   {
    "number": 1046,
@@ -33900,20 +33900,6 @@
    "img": "img/dev/0b08e165167b5c.jpg"
   },
   {
-   "title": "Acer Aspire Lite AL15-410P",
-   "cpu": "Ryzen 5 3500U",
-   "gpu": "Встроенная графика",
-   "ram": "8GB",
-   "ssd": "512GB",
-   "screen": "15.6″",
-   "no_os": false,
-   "gaming": false,
-   "cash": 290000,
-   "installment": 342000,
-   "monthly": 14300,
-   "img": "img/dev/149b9f122614a6.jpg"
-  },
-  {
    "title": "Acer Aspire Lite AL15-46P",
    "cpu": "Ryzen 3 5400U",
    "gpu": "Встроенная графика",
@@ -33926,6 +33912,20 @@
    "installment": 354000,
    "monthly": 14800,
    "img": "img/dev/f20127c669f7df.jpg"
+  },
+  {
+   "title": "Acer Aspire Lite AL15-410P",
+   "cpu": "Ryzen 5 3500U",
+   "gpu": "Встроенная графика",
+   "ram": "8GB",
+   "ssd": "512GB",
+   "screen": "15.6″",
+   "no_os": true,
+   "gaming": false,
+   "cash": 300000,
+   "installment": 354000,
+   "monthly": 14800,
+   "img": "img/dev/588272ed789a53.jpg"
   },
   {
    "title": "Lenovo V15 G5 IRL",
@@ -33996,6 +33996,19 @@
    "installment": 425000,
    "monthly": 17800,
    "img": "img/dev/636464151856f0.jpg"
+  },
+  {
+   "title": "ASUS Vivobook 15 X1504MA-BQ885W",
+   "cpu": "Core 5 315",
+   "gpu": "Встроенная графика",
+   "ram": "8GB",
+   "ssd": "256GB",
+   "screen": "15.6″ 60 Гц",
+   "no_os": false,
+   "gaming": false,
+   "cash": 365000,
+   "installment": 431000,
+   "monthly": 18000
   },
   {
    "title": "Acer Aspire Lite",
@@ -34722,12 +34735,12 @@
    "img": "img/dev/7e380ca354c071.jpg"
   },
   {
-   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
+   "title": "ASUS TUF Gaming A18 FA808UH-S80",
    "cpu": "Ryzen 7 260",
    "gpu": "RTX 5050",
    "ram": "16GB",
    "ssd": "512GB",
-   "screen": "18″ 144 Гц",
+   "screen": "18″",
    "no_os": false,
    "gaming": true,
    "cash": 865000,
@@ -34748,6 +34761,20 @@
    "installment": 1026000,
    "monthly": 42800,
    "img": "img/dev/7dbfdac0435078.jpg"
+  },
+  {
+   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
+   "cpu": "Ryzen 7 260",
+   "gpu": "RTX 5050",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "18″ 144 Гц",
+   "no_os": false,
+   "gaming": true,
+   "cash": 890000,
+   "installment": 1050000,
+   "monthly": 43800,
+   "img": "img/dev/60da85fbb11876.jpg"
   },
   {
    "title": "ASUS B1503CVA-S78195X",
@@ -34932,20 +34959,6 @@
    "img": "img/dev/a2477d2e9a8a1f.jpg"
   },
   {
-   "title": "ASUS TUF Gaming A18 FA808UH-S80",
-   "cpu": "Ryzen 7 260",
-   "gpu": "RTX 5050",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "18″",
-   "no_os": false,
-   "gaming": true,
-   "cash": 1060000,
-   "installment": 1250000,
-   "monthly": 52100,
-   "img": "img/dev/f2fa0ec2a3ac05.jpg"
-  },
-  {
    "title": "Gigabyte Gaming A18 (3WHK3KZC94SD)",
    "cpu": "Ryzen 7 260",
    "gpu": "RTX 5070",
@@ -35096,6 +35109,19 @@
    "installment": 1374000,
    "monthly": 57300,
    "img": "img/dev/00862969a3214f.jpg"
+  },
+  {
+   "title": "ASUS TUF Gaming A18 FA808PP-S8050W",
+   "cpu": "Ryzen 9 8940HX",
+   "gpu": "RTX 5070",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "18″ 144 Гц",
+   "no_os": false,
+   "gaming": true,
+   "cash": 1190000,
+   "installment": 1404000,
+   "monthly": 58500
   },
   {
    "title": "APPLE MacBook Air 13-inch",
