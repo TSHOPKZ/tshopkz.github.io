@@ -1956,12 +1956,24 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-qr]");if(!
   if(b.dataset.qr==="edit"){sheet(`<div style="padding:4px 6px;color:#e9edef;font-weight:700">Быстрые ответы — по одному на строку</div><textarea id="qre" rows="10" style="width:100%;background:#2a3942;border:0;border-radius:10px;color:#e9edef;padding:10px;font:inherit;font-size:15px">${esc((QUICK||[]).join("\n"))}</textarea><button data-mm="qsave" style="text-align:center;color:#25d366;font-weight:700">Сохранить</button><button data-mm="x" class="mm-x">Отмена</button>`);return}
   if(t){t.value=QUICK[+b.dataset.qr]||"";t.oninput&&t.oninput();t.focus()}$("#cqr").hidden=true},true);
 function freshInput(){const o=$("#ctext");if(!o)return;const n=o.cloneNode(false);n.value="";o.replaceWith(n);bindInput(n);n.focus()}
+const CHUNK=8e6;
 async function chatUpload(blob,name,caption,label){
   if(!CHAT)return false;if(blob.size>300e6){toast("⚠️ Файл больше 300 МБ");return false}
   const kind=/^voice\./.test(name||"")?"voice":"file";
-  const p=pendAdd(kind,label||((/^image\//.test(blob.type)?"📷 фото":"📎 "+(name||"файл"))+(caption?" · "+caption:"")));
-  try{const r=await fetch(await apiBase()+"/api/chatfile",{method:"POST",body:blob,headers:H({"Content-Type":blob.type||"application/octet-stream","X-Chat":CHAT,
-      "X-Name":encodeURIComponent(name||""),"X-Caption":encodeURIComponent(caption||"")})});
+  const lab=label||((/^image\//.test(blob.type)?"📷 фото":"📎 "+(name||"файл"))+(caption?" · "+caption:""));
+  const p=pendAdd(kind,lab),chat=CHAT;
+  try{let up="";
+    if(blob.size>CHUNK){   // 10.12 (XSY6, видео с iPhone ⚠️): большое — частями по 8 МБ с повтором, одним куском обрывалось
+      up=Date.now().toString(36)+Math.random().toString(36).slice(2,10);const n=Math.ceil(blob.size/CHUNK);
+      for(let i=0;i<n;i++){let ok=false;
+        for(let a=0;a<4&&!ok;a++){if(a)await new Promise(r=>setTimeout(r,1500*a));
+          try{const r=await fetch(await apiBase()+"/api/chatpart",{method:"POST",body:blob.slice(i*CHUNK,(i+1)*CHUNK),
+            headers:H({"Content-Type":"application/octet-stream","X-Chat":chat,"X-Up":up,"X-Part":i+"/"+n})});ok=r.ok}catch(_){}}
+        if(!ok){pendSet(p,"failed");toast("⚠️ Связь оборвалась — нажми отправить ещё раз");return false}
+        p.x=lab+" · "+Math.round((i+1)*100/n)+"%";pendSet(p,"wait")}
+      p.x=lab;blob=new Blob([],{type:blob.type})}
+    const r=await fetch(await apiBase()+"/api/chatfile",{method:"POST",body:blob,headers:H({"Content-Type":blob.type||"application/octet-stream","X-Chat":chat,
+      "X-Name":encodeURIComponent(name||""),"X-Caption":encodeURIComponent(caption||""),...(up?{"X-Up":up}:{})})});
     const j=await r.json().catch(()=>({}));if(!r.ok){pendSet(p,"failed");toast("⚠️ "+(j.error||"не отправилось"));return false}
     pendSet(p,"sent");setTimeout(()=>openChat(CHAT,true),1200);return true}catch(e){pendSet(p,"failed");toast("⚠️ нет связи — не отправилось");return false}}
 // фото с телефона — уменьшаем до 1600 px (быстрее уходит, WhatsApp всё равно сжимает)
@@ -2202,7 +2214,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="c868238c9f";
+const APPV="c52866f9f9";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
