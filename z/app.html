@@ -1118,7 +1118,7 @@ function side(o){
   if(o.payRemind)acts.push(`<a class="btn" href="${o.payRemind}" target="_blank" rel="noopener">🔔 Напомнить</a>`);
   // 30.11: «📄 Акт» — своим блоком в карточке (открыть / печать / клиенту), см. actHTML
   if(["parts","build","win","test"].includes(o.stage))acts.push(`<button class="btn" data-act="sheet">🖨 Лист сборщику</button>`);
-  if(o.stage!=="pay")acts.push(`<button class="btn" data-act="label">🖨 Напечатать наклейку</button>`);
+  if(o.stage!=="pay")acts.push(`<button class="btn" data-act="label">🏷 Наклейка-паспорт</button>`);
   if(o.parts.length&&o.stage!=="cancel"&&o.stage!=="pay"&&!o.slink)acts.push(`<button class="btn" data-act="story">📸 Для сторис</button>`);   // после создания — блок «Для сторис» выше, кнопка не нужна
   if(o.client&&o.stage!=="cancel")acts.push(o.cwa?`<a class="btn" href="${o.cwa}" target="_blank" rel="noopener">📤 Ссылка клиенту</a>`:`<button class="btn" data-act="clink">📤 Ссылка клиенту</button>`);
   if(o.canBack)acts.push(`<button class="btn ghost" data-act="back">↩️ Шаг назад</button>`);
@@ -1328,7 +1328,7 @@ async function doAct(body,confirmText){
     if(CHAT_OPEN)NEED_RENDER=true;else render();if(SEL===j.order.id)side(j.order);   // сразу перекладываем карточку в новую колонку
     if(CHAT_OPEN){try{loadChats()}catch(_){}}
     if(CHAT_OPEN&&CHAT)refreshChat();             // открыт чат — плашка заказа и правая колонка меняются сразу (23.11)
-    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?"📤 Видео уходит клиенту":body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🖨 Наклейка отправлена на принтер":body.act==="shelfprice"?"💰 Цена витрины сохранена":body.act==="sheet"?"🖨 Лист сборщику уйдёт на принтер через ~10 секунд":body.act==="shiplabel"?"🏷 Наклейки на коробки уходят на принтер этикеток":body.act==="prep"?"🖨 Акт и наклейки уходят на принтер — через 20–30 секунд здесь появится ✅":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
+    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?"📤 Видео уходит клиенту":body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🏷 Наклейка-паспорт — на принтер, если этот ПК уже прошёл тест":body.act==="shelfprice"?"💰 Цена витрины сохранена":body.act==="sheet"?"🖨 Лист сборщику уйдёт на принтер через ~10 секунд":body.act==="shiplabel"?"🏷 Наклейки на коробки уходят на принтер этикеток":body.act==="prep"?"🖨 Акт и наклейки уходят на принтер — через 20–30 секунд здесь появится ✅":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
     return true
   }catch(e){toast("⚠️ нет связи")}
   finally{BUSY=false;if(btn)btn.classList.remove("busy");await load()}
@@ -1467,7 +1467,7 @@ function asideHTML(c){
       ${o.rest&&full?`<div class="xbs"><button class="qbtn" data-act="restpaid">💰 Остаток получен</button></div>`:""}
       ${o.payCheck?`<div class="xbs"><button class="qbtn" data-act="paychk">✅ Поступление есть</button><button class="xbtn" data-act="unpaid">↩️ Не пришло</button></div>`:""}
       ${q&&canPrt(o)?`<div class="xbs"><button class="qbtn" data-qact="${q[0]}" data-id="${o.id}">${esc(q[1])}</button>${prtBtn(o,"qbtn")}</div>`:q?`<button class="qbtn" data-qact="${q[0]}" data-id="${o.id}">${esc(q[1])}</button>`:""}
-      <div class="xbs"><button class="xbtn" data-openorder="${o.id}">Весь заказ</button>${full&&o.stage!=="pay"?`<button class="xbtn" data-act="label">🖨 Наклейка</button>`:""}</div></div>`}).join("");
+      <div class="xbs"><button class="xbtn" data-openorder="${o.id}">Весь заказ</button>${full&&o.stage!=="pay"?`<button class="xbtn" data-act="label">🏷 Паспорт</button>`:""}</div></div>`}).join("");
   return `${ph||win?`<div class="xl">Связь</div><div class="xd">${ph?`<a href="tel:+${ph}">📞 +${ph}</a><br>`:""}${win}</div>`:""}
     <div class="xl">Заказ</div>${oh||'<div class="xe">Заказов пока нет</div>'}
     ${c.note?`<div class="xl">Твоя заметка</div><div class="xd">${esc(c.note)}</div>`:""}
@@ -2202,7 +2202,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="9637d536f9";
+const APPV="c868238c9f";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
