@@ -108,17 +108,22 @@ body.agbon main{padding-bottom:76px}.ag.flash,.c.flash{animation:agf 1.8s}@keyfr
 .agq{margin:8px 0;padding:9px 11px;border-radius:10px;background:#3a2f15;color:#ffe2a3;font-size:14px}.agq .agr button{border-radius:9px;padding:6px 14px;font-size:14px;cursor:pointer;border:1px solid #6b5420;background:#4a3a14;color:#fff}
 .agrep{margin:8px 0 4px;padding:9px 11px;border-radius:10px;background:#173222;color:#cdeed6;font-size:14px;white-space:pre-wrap}.agrep.w{background:#2a2312;color:#f3dca2}.agrep.f{background:#2a1616;color:#ffc9c7}
 .cp{margin-left:auto;flex:none;font-size:12px;padding:2px 8px;border-radius:8px;border:1px solid #5a2a2a;background:#2a1616;color:#ff8c8a;cursor:pointer}
-.tl{margin:10px 0 4px}.tl h4{margin:8px 0 5px;font-size:12.5px;color:var(--mut);font-weight:600}
-.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
-.ti{position:relative;border:1px solid var(--line);border-radius:11px;padding:7px 6px 6px;background:#1d2129;text-align:center;min-height:74px;cursor:default}
-.ti .e{font-size:22px;line-height:26px}.ti .n{font-size:11.5px;line-height:13px;margin-top:3px;max-height:26px;overflow:hidden;color:#cfcac2}
-.ti .s{font-size:11px;margin-top:3px;color:var(--mut)}.ti .b{position:absolute;top:3px;right:4px;font-size:11px}
-.ti.ok{border-color:#2f6f45;background:#16241b}.ti.wa{border-color:#6b5a1e;background:#2a2412}.ti.fa{border-color:#7a2e2e;background:#2a1616;cursor:pointer}
-.ti.fa .s{color:#ff8c8a;font-weight:700}.ti.pl{opacity:.55}
-.ti.ru{border-color:var(--blue);background:#14213a;animation:tpul 1.2s ease-in-out infinite}.ti.ru .e{animation:tblk 1.2s ease-in-out infinite}
-@keyframes tpul{0%,100%{box-shadow:0 0 0 0 rgba(74,158,255,.55)}50%{box-shadow:0 0 0 5px rgba(74,158,255,0)}}
-@keyframes tblk{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.88)}}
-.ti .rtb{display:block;margin:4px auto 0;font-size:11px;padding:2px 6px;border-radius:7px;border:1px solid #2f4f7a;background:#16202e;color:#8fbcf0;cursor:pointer}
+.tl{margin:8px 0 4px}.tl h4{display:flex;justify-content:space-between;margin:8px 0 4px;font-size:12px;color:var(--mut);font-weight:600}.tl h4 .g{color:#6fd68a}.tl h4 .r{color:#ff8c8a}
+.tn{background:#0f141b;border:1px solid var(--line);border-radius:10px;padding:7px 10px 6px}.tn .w{font-size:13px;color:#8fbcf0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tn.bad .w{color:#ff8c8a}.tn.done .w{color:#6fd68a}
+.tn .br{height:6px;background:#2a2f37;border-radius:4px;overflow:hidden;margin:5px 0 3px}.tn .br i{display:block;height:100%;background:var(--blue)}.tn.bad .br i{background:#e5534b}.tn.done .br i{background:#3fb950}
+.tn .e{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut)}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:3px 5px}@media(max-width:330px){.tg{grid-template-columns:1fr}}
+.ti{position:relative;display:flex;align-items:center;gap:5px;padding:4px 7px;border-radius:7px;font-size:12.5px;background:#1d2129;border:1px solid transparent;white-space:nowrap;overflow:hidden;cursor:default}
+.ti .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#d9d4cc}.ti .s{flex:none;margin-left:auto;font-size:11.5px;color:var(--mut)}
+.ti.ok{border-color:#2f6f4566}.ti.ok .s{color:#6fd68a}.ti.wa{border-color:#6b5a1e;background:#2a2412;cursor:pointer}.ti.wa .s{color:#f3c35c}
+.ti.fa{border-color:#c0413d;background:#2a1616;cursor:pointer}.ti.fa .s{color:#ff8c8a;font-weight:700}
+.ti.pl{background:transparent;border:1px dashed #333a44}.ti.pl .n,.ti.pl .s{color:#6e7681}
+.ti.ru{border-color:var(--blue);background:#14213a;animation:tpul 1.4s ease-in-out infinite}.ti.ru .s{color:#8fbcf0;font-weight:700}.ti.ru .e{animation:tblk 1.4s ease-in-out infinite}
+.ti .pg{position:absolute;left:0;bottom:0;height:2px;background:#58a6ff;transition:width .5s}
+@keyframes tpul{0%,100%{box-shadow:0 0 0 0 rgba(74,158,255,.5)}50%{box-shadow:0 0 0 4px rgba(74,158,255,0)}}
+@keyframes tblk{0%,100%{opacity:1}50%{opacity:.35}}
+.tbd{margin:5px 0 2px;background:#2a1215;border:1px solid #c0413d;border-radius:9px;padding:7px 9px}.tbd b{color:#ff8c8a;font-size:13px}.tbd .w{font-size:12.5px;color:#d9d4cc;margin:2px 0 5px}
+.tbd.wa{background:#2a2412;border-color:#6b5a1e}.tbd.wa b{color:#f3c35c}.tbd .cp{margin:2px 5px 2px 0;padding:4px 9px;font-size:12.5px}
 .bvl{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}.bvl .mut{flex:1;min-width:160px}
 .cp.rt.off{opacity:.55}details.snd>summary{list-style:none;cursor:pointer}details.snd>summary::-webkit-details-marker{display:none}details.snd[open]>summary{display:none}.sr.s-fa+small.sn,.s-fa~small.sn{color:#c9a3a2}
 .cp.rt{border-color:#2f4f7a;background:#16202e;color:#8fbcf0}.cp.hp{border-color:#6a5a1f;background:#2a2512;color:#f3c35c}.sn .cp{margin:5px 6px 0 0}.rt .cp{margin:0 0 0 6px;padding:0 6px}
@@ -743,31 +748,59 @@ const isHeatHold=h=>!!h&&(h.heat||/плёнк/i.test(String(h.why||"")));   // 0
 const resumeBtn=p=>hasHold(p)&&(p.caps||[]).includes("resumetest")&&!p.off&&!cmdBusy(p)?`<button data-act="resumetest" data-pc="${esc(p.pc)}">${isXmpHold(p.hold)?"▶ Продолжить так":isHeatHold(p.hold)?"▶ Продолжить":"🔁 Допроверить"}</button>`:"";
 const holdWhy=h=>!h.why?"остановлен вручную":/^hot$/i.test(h.why)?"🔥 перегрев":h.why;
 function rtBtn(p,t,small){const sc=rtScope(t);if(!sc)return "";if(!canRetest(p)){const w=rtWhy(p);return w?`<button class="cp rt off" data-rtwhy="${esc(w)}" title="${esc(w)}">${small?"🔁":"🔁 Допроверить"}</button>`:""}return `<button class="cp rt" data-rt="${esc(p.pc)}|${sc}" title="Допроверить этап заново — без повтора всего теста">${small?"🔁":"🔁 Допроверить"}</button>`}
-// 10.12 03:23 (Алмаз, 275D: «этапы блоками, чтобы всё было видно без сворачивания; иконками — CPU, GPU; что проверяется сейчас — мигает»):
-// плитки над подробным списком: «Подготовка» (программы, драйверы, игры, обновления) и «Проверки» (этапы стресс-теста, CS2 с ботами, бенчмарк).
-// Красная плитка — нажал: что не так; у неё же «🔁» допроверки. Подробный список со всеми строками остаётся ниже, свёрнутым.
-const TICO=[[/бот/i,"🤖","CS2 с ботами"],[/бенчмарк|benchmark/i,"🎬","Бенчмарк CS2"],[/обновлен|update/i,"🔄",""],[/драйвер/i,"🖥",""],[/xmp|expo|bios/i,"⚙️",""],
-  [/игры с ssd|steam|^игры|игр[аы] из/i,"🎮",""],[/блок питания|psu/i,"⚡","БП"],[/видеокарт|видеопамят|furmark|heaven|vram|gpu/i,"🟩","GPU"],
-  [/процессор|per.?core|ядр|y-cruncher|prime|cpu/i,"🧠","CPU"],[/памят|ram|memtest/i,"💾","ОЗУ"],[/диск|ssd|nvme|smart|hdd/i,"💽","Диск"],
+// 10.12 03:23 (Алмаз, 275D: «этапы блоками, всё видно без сворачивания; что идёт — мигает»), 03:41 — вариант Б (Алмаз: «плитки крупные; Б — делай»):
+// сверху «Сейчас: …», общая полоска и остаток; ниже блоки «Подготовка / Стресс-тест / Игры и видео» по 2 строки в ряд со счётчиком.
+// Зелёная — сделано (сколько заняло), синяя пульсирует — идёт (% и остаток, полоска снизу), серый пунктир — впереди (примерное время).
+// Красная/жёлтая — под блоком плашка: причина и кнопки (🔁 Допроверить / 🎯 Переснять игру и ролик, 🤖 Claude). Подробный список — ниже, свёрнутым.
+const TICO=[[/бот/i,"🤖","CS2 боты"],[/бенчмарк|benchmark/i,"🎯","Бенчмарк"],[/обновлен|update/i,"🔄","Обновления"],[/драйвер/i,"🎬","Драйвер"],[/xmp|expo|bios/i,"🧠","XMP"],
+  [/игры с ssd|steam|^игры|игр[аы] из/i,"💾",""],[/блок питания|psu/i,"⚡","БП"],[/heaven/i,"🔷","Heaven"],[/видеокарт|видеопамят|furmark|vram|gpu/i,"🎮","Видеокарта"],
+  [/процессор|per.?core|ядр|y-cruncher|prime|cpu/i,"⚙️","Процессор"],[/памят|ram|memtest/i,"🧩","Память"],[/диск|ssd|nvme|smart|hdd/i,"💽","Диск"],
   [/ролик|видео/i,"🎬",""],[/cs2|игра:|игровой/i,"🎯",""],[/температур|перегрев|охлажд/i,"🌡",""],[/журнал|синий|bsod|whea/i,"🪟",""],
   [/chrome|office|visual|directx|nvidia app|7-zip|vlc|faceit|программ/i,"📦",""],[/windows|актив/i,"🪟",""]];
 function tIco(t){for(const [r,e,l] of TICO)if(r.test(t))return [e,l];return ["🔧",""]}
-function tShort(t,l){if(l&&/^игра/i.test(String(t)))return l;t=String(t||"").replace(/\s*\(.*?\)\s*/g," ").trim();const a=t.split(/[:—–]/);const tail=(a[1]||"").trim();
-  if(l&&tail)return l+" · "+tail.split(" ").slice(0,2).join(" ");return (l&&!tail?l+" · ":"")+a[0].trim()}
-function tileHTML(p,t,st,extra,i){const [e,l]=tIco(t);const c={OK:"ok",WARN:"wa",FAIL:"fa",STOP:"fa",RUN:"ru",WAIT:"pl",SKIP:"pl"}[st]||"pl";
-  const S={OK:"✅",WARN:"⚠️ замечание",FAIL:"❌ ошибка",STOP:"⛔ оборвался",RUN:"идёт…",WAIT:"впереди",SKIP:"пропущен"}[st]||"";
-  return `<div class="ti ${c}"${c==="fa"||c==="wa"?` data-tinfo="${esc(p.pc)}|${i}"`:""} title="${esc(t)}"><div class="e">${e}</div><div class="n">${esc(tShort(t,l))}</div><div class="s">${extra||S}</div>${c==="fa"?(()=>{const sc=rtScope(t);return sc&&canRetest(p)?`<button class="rtb" data-rt="${esc(p.pc)}|${sc}">🔁 Допроверить</button>`:""})():""}</div>`}
+function tShort(t,l){if(l)return l;t=String(t||"").replace(/\s*\(.*?\)\s*/g," ").trim();return t.split(/[:—–]/)[0].trim()}
+const GAME_RE=/cs2|бенчмарк|benchmark|бот|игров|^игра|ролик/i;
+function tileHTML(p,t,st,extra,i,pct){const [e,l]=tIco(t);const c={OK:"ok",WARN:"wa",FAIL:"fa",STOP:"fa",RUN:"ru",WAIT:"pl",SKIP:"pl"}[st]||"pl";
+  const S={OK:"✓",WARN:"⚠️",FAIL:"✕ ошибка",STOP:"✕ обрыв",RUN:"идёт…",WAIT:"",SKIP:"пропущен"}[st]||"";
+  return `<div class="ti ${c}"${c==="fa"||c==="wa"?` data-tinfo="${esc(p.pc)}|${i}"`:""} title="${esc(t)}"><span class="e">${e}</span><span class="n">${esc(tShort(t,l))}</span><span class="s">${extra||S}</span>${c==="ru"&&pct!=null?`<i class="pg" style="width:${Math.max(3,Math.min(100,pct))}%"></i>`:""}</div>`}
+// плашка под блоком у красной/жёлтой строки: что не так и что нажать
+function tBad(p,x,test){const s=(x.s||"").toUpperCase(),[e,l]=tIco(x.t),nm=tShort(x.t,l),wa=s==="WARN";
+  const why=String(x.n||"").replace(/\s+/g," ").trim();const sc=test?rtScope(x.t):"";
+  const game=test&&!sc&&GAME_RE.test(x.t)&&!p.office;let b="";
+  if(sc)b+=rtBtn(p,x.t);
+  else if(game&&p.fin&&!p.off&&!cmdBusy(p))b+=`<button class="cp rt" data-act="gametest" data-pc="${esc(p.pc)}">🎯 Переснять игру и ролик</button>`;
+  if(test)b+=p.fin?`<button class="cp hp" data-help="${esc(p.pc)}|${esc(x.t)}" title="Claude подключится, посмотрит и исправит">🤖 Claude</button>`:"";
+  else if(p.agent&&!p.off&&!agBusy(p.agent))b+=`<button class="cp hp" data-agfix="${esc(p.pc)}|${esc(x.t)}">🤖 Claude, почини</button>`;
+  b+=`<button class="cp" data-cp="${esc(p.pc)}|${esc(x.t)}">📋 Для Claude</button>`;
+  return `<div class="tbd${wa?" wa":""}"><b>${e} ${esc(nm)} — ${wa?"замечание":s==="STOP"?"оборвался":"ошибка"}</b>${why?`<div class="w">${esc(why.length>170?why.slice(0,160)+"…":why)}</div>`:""}<div>${b}</div></div>`}
 let TINFO={};
 function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
   const it=(p.items||[]).filter(x=>(x.s||"").toUpperCase()!=="SKIP"&&x.k!=="test"&&!/^(сторож|стресс)/i.test(x.t||""));
   const rows=testRows(p);const tpl=!rows.length&&(NORMS.test_tpl||[]).length&&!p.fin?NORMS.test_tpl.map(t=>({t,s:"WAIT"})):rows;
   if(!it.length&&!tpl.length&&!(p.plan||[]).length)return "";
   TINFO[p.pc]=[];let i=0;const add=(t,n)=>{TINFO[p.pc].push({t,n});return i++};
-  const prep=it.map(x=>{const s=(x.s||"").toUpperCase();const run=!p.fin&&now&&sameGrp(x.t,now)&&!["OK","FAIL","WARN"].includes(s);return tileHTML(p,gLbl(p,x.t),run?"RUN":s,"",add(x.t,x.n))});
-  (p.fin?[]:(p.plan||[]).filter(t=>!/стресс/i.test(t))).forEach(t=>{const run=now&&sameGrp(t,now);prep.push(tileHTML(p,gLbl(p,t),run?"RUN":"WAIT","",add(t,"")))});
-  const test=tpl.map(x=>{let ex="";if(x.s==="RUN"){const ri=runInfo(x.t,(p.tr0||{})[nk(x.t)]||p.cur0,1);ex=ri.pct+"%"}else if(x.s==="OK"&&x.m)ex="✅ "+x.m+" мин";return tileHTML(p,x.t,x.s,ex,add(x.t,x.n))});
-  const okP=it.filter(x=>(x.s||"").toUpperCase()==="OK").length;
-  return `<div class="tl">${prep.length?`<h4>Подготовка · ✅ ${okP} из ${prep.length}</h4><div class="tg">${prep.join("")}</div>`:""}${test.length?`<h4>Проверки${testRun(p)?" · идёт":""}</h4><div class="tg">${test.join("")}</div>`:""}</div>`}
+  let done=0,all=0,left=0,cur="",curPct=null,bad=null;
+  const one=(x,test)=>{let s=(x.s||"").toUpperCase();if(!test&&!p.fin&&now&&sameGrp(x.t,now)&&!["OK","FAIL","WARN"].includes(s))s="RUN";
+    all++;let ex="",pct=null;const tl=test?x.t:gLbl(p,x.t);
+    if(s==="OK"||s==="WARN"){done++;if(test&&x.m)ex=(s==="OK"?"✓ ":"⚠️ ")+x.m+" мин"}
+    else if(s==="RUN"){const ri=runInfo(x.t,test?((p.tr0||{})[nk(x.t)]||p.cur0):p.cur0,test?1:0,test?x.n:p.cur);pct=ri.pct;
+      const m=ri.txt.match(/ещё ~?(\S+) мин/);ex=pct+"%";left+=m?(+m[1]||1):1;cur=tShort(tl,tIco(tl)[1]);curPct=pct}
+    else if(s==="FAIL"||s==="STOP"){if(!bad)bad=tShort(tl,tIco(tl)[1])}
+    else{const m=normMin(x.t,test?1:0);left+=m;ex=p.fin&&s!=="SKIP"?"не начат":"~"+fm(m)+" мин"}
+    return {h:tileHTML(p,tl,s,ex,add(x.t,x.n),pct),s,x}};
+  const prep=it.map(x=>one(x,0));(p.fin?[]:(p.plan||[]).filter(t=>!/стресс/i.test(t))).forEach(t=>prep.push(one({t,s:"WAIT"},0)));
+  const st=[],gm=[];tpl.forEach(x=>(GAME_RE.test(x.t)?gm:st).push(one(x,1)));
+  const blk=(name,L,test)=>{if(!L.length)return "";const ok=L.filter(r=>r.s==="OK"||r.s==="WARN").length,f=L.some(r=>r.s==="FAIL"||r.s==="STOP");
+    const lf=L.filter(r=>r.s==="WAIT").reduce((a,r)=>a+normMin(r.x.t,test),0);
+    const tag=f?`<span class="r">${ok}/${L.length} · ошибка</span>`:ok===L.length?`<span class="g">${ok}/${L.length} ✓</span>`:`<span>${ok}/${L.length}${lf&&!p.fin?" · ~"+(lf>=60?Math.round(lf/6)/10+" ч":fm(lf)+" мин"):""}</span>`;
+    const bx=L.filter(r=>["FAIL","STOP","WARN"].includes(r.s)).map(r=>tBad(p,r.x,test)).join("");
+    return `<h4><span>${name}</span>${tag}</h4><div class="tg">${L.map(r=>r.h).join("")}</div>${bx}`};
+  const pc=all?Math.round((done+(curPct||0)/100)/all*100):0;
+  const lt=left>=60?Math.floor(left/60)+" ч "+String(Math.round(left%60)).padStart(2,"0")+" мин":fm(left)+" мин";
+  const head=bad?`<div class="tn bad"><div class="w">⛔ Остановилось: ${esc(bad)} — нужна проверка</div><div class="br"><i style="width:${pc}%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span>ждёт решения</span></div></div>`
+    :done===all&&all?`<div class="tn done"><div class="w">✅ Всё прошло</div><div class="br"><i style="width:100%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span></span></div></div>`
+    :`<div class="tn"><div class="w">▶ Сейчас: ${esc(cur||now||"ждёт следующего шага")}${curPct!=null?" — "+curPct+"%":""}</div><div class="br"><i style="width:${pc}%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span>${left&&!p.off?"всего ещё ~"+lt:""}</span></div></div>`;
+  return `<div class="tl">${head}${blk("Подготовка",prep,0)}${blk("Стресс-тест",st,1)}${blk("Игры и видео",gm,1)}</div>`}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-tinfo]");if(!t||e.target.closest("[data-rt]"))return;
   const [pc,i]=t.dataset.tinfo.split("|"),x=(TINFO[pc]||[])[+i];if(!x)return;
   sheet(`<h3>${esc(x.t)}</h3><div>${esc(x.n||"подробностей нет")}</div><div class="row"><button class="no" data-x>Закрыть</button></div>`)});
