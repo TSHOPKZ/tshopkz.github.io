@@ -233,6 +233,8 @@ select.f{background:var(--card2);border:1px solid var(--line);border-radius:8px;
 .chats .mg.me .w{color:#ffd279}
 .chats .mg .tm{float:right;margin:6px 0 -3px 10px;color:rgba(233,237,239,.6);font-size:11px}
 .chats .mg .cdoc{display:block;margin:2px 0 6px;color:#53bdeb;text-decoration:underline;word-break:break-all}
+.chats .mg .dlb{display:inline-block;margin:4px 0 2px;padding:5px 12px;border:0;border-radius:14px;background:#2a3942;color:#53bdeb;font:inherit;font-size:13px;cursor:pointer}
+.chats .mg .dlb.rdy{background:#005c4b;color:#e9edef}
 .chats .mg.bot .tm:after,.chats .mg.me .tm:after{content:" ✓";color:rgba(233,237,239,.6)}
 .chats .mg .tm.st-delivered:after{content:" ✓✓";color:rgba(233,237,239,.6)}
 .chats .mg .tm.st-read:after{content:" ✓✓";color:#53bdeb}
@@ -1620,7 +1622,7 @@ function drawChat(id,keep,j){
       if(m.w==="note")return sep+`<div class="mg note">🔒 ${noteHTML(m.x||"")}<div class="tm">${new Date(m.t*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</div></div>`;
       const img=m.img?(m.img.startsWith("http")?m.img:API+"/api/chatmedia/"+m.img+"?d="+encodeURIComponent(DEV)):"";
       const re=m.re||{},reH=re.in||re.me?`<span class="re${re.me?" mine":""}">${esc(re.in||"")}${esc(re.me&&re.me!==re.in?re.me:"")}${re.in&&re.me&&re.in===re.me?"²":""}</span>`:"";
-      return sep+`<div class="mg ${m.w}${reH?" hre":""}" data-t="${m.t}"${re.me?` data-re="${esc(re.me)}"`:""}${re.in?` data-rin="${esc(re.in)}"`:""}${m.w==="in"&&m.mid?` data-mid="${esc(m.mid)}"`:""} data-x="${esc((m.x||(m.img?"📷 фото":m.aud?"🎤 голосовое":m.doc?"📎 "+(m.dn||"файл"):"")).slice(0,140))}">${m.rqt?rqtHTML(m.rqt,j.msgs):m.rq?rqHTML(m.rq,j.msgs):""}${m.w==="bot"?'<div class="w">🤖 Бот</div>':m.w==="me"?'<div class="w">Вы</div>':""}${img?`<img src="${esc(img)}" loading="lazy" alt="">`:""}${aud?vpHTML(aud):""}${m.doc?(/\.(mp4|m4v|webm)$/i.test(m.doc)?`<video controls playsinline preload="metadata" src="${esc(API+"/api/chatmedia/"+m.doc+"?d="+encodeURIComponent(DEV))}"></video>`:`<a class="cdoc" href="${esc(API+"/api/chatmedia/"+m.doc+"?d="+encodeURIComponent(DEV))}" target="_blank" rel="noopener">📎 Открыть ${esc(m.dn||"файл")}</a>`):""}${aud&&m.x?`<div class="vtx">${esc(String(m.x).replace(/^\s*🎤\s*голосовое:?\s*/i,""))}</div>`:esc(m.cap!=null?m.cap:m.rqt?String(m.x||"").replace(/^↩ «[^\n]*»\n?/,""):(m.x||""))}<div class="tm${m.st?" st-"+m.st:""}">${new Date(m.t*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</div>${reH}</div>`}).join("")+pend.map(pendHTML).join("");
+      return sep+`<div class="mg ${m.w}${reH?" hre":""}" data-t="${m.t}"${re.me?` data-re="${esc(re.me)}"`:""}${re.in?` data-rin="${esc(re.in)}"`:""}${m.w==="in"&&m.mid?` data-mid="${esc(m.mid)}"`:""} data-x="${esc((m.x||(m.img?"📷 фото":m.aud?"🎤 голосовое":m.doc?"📎 "+(m.dn||"файл"):"")).slice(0,140))}">${m.rqt?rqtHTML(m.rqt,j.msgs):m.rq?rqHTML(m.rq,j.msgs):""}${m.w==="bot"?'<div class="w">🤖 Бот</div>':m.w==="me"?'<div class="w">Вы</div>':""}${img?`<img src="${esc(img)}" loading="lazy" alt="">${dlHTML(img,"фото")}`:""}${aud?vpHTML(aud):""}${m.doc?(/\.(mp4|m4v|webm)$/i.test(m.doc)?`<video controls playsinline preload="metadata" src="${esc(API+"/api/chatmedia/"+m.doc+"?d="+encodeURIComponent(DEV))}"></video>${dlHTML(API+"/api/chatmedia/"+m.doc+"?d="+encodeURIComponent(DEV),"видео")}`:`<a class="cdoc" href="${esc(API+"/api/chatmedia/"+m.doc+"?d="+encodeURIComponent(DEV))}" target="_blank" rel="noopener">📎 Открыть ${esc(m.dn||"файл")}</a>`):""}${aud&&m.x?`<div class="vtx">${esc(String(m.x).replace(/^\s*🎤\s*голосовое:?\s*/i,""))}</div>`:esc(m.cap!=null?m.cap:m.rqt?String(m.x||"").replace(/^↩ «[^\n]*»\n?/,""):(m.x||""))}<div class="tm${m.st?" st-"+m.st:""}">${new Date(m.t*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</div>${reH}</div>`}).join("")+pend.map(pendHTML).join("");
     const shell=JSON.stringify([id,c.human,!!c.typing,(c.orders||[]).map(o=>o.id+o.stageName),c.dossier,c.card,c.note,AISUM[id]||"",SUG&&SUG.chat===id?1:0]);
     if(keep&&CHAT===id&&SHELL_SIG===shell&&$("#cmsgs")){     // обновляем только ленту — поле ввода и клавиатура не трогаются
       patchMsgs(msgs);return}
@@ -1752,10 +1754,31 @@ const MI={reply:'<path d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-1
   img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
   instr:'<rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 15h6"/>'};
 const mi=(k,label,cls)=>`<button data-mm="${k}"${cls?` class="${cls}"`:""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${MI[k]}</svg>${label}</button>`;
+// 10.12 (Алмаз: «видео бенчмарка отправил клиенту — хочу скачать себе в Инсту, кнопки нет»): фото и видео из переписки —
+// «⬇️ Сохранить». На iPhone — лист «Поделиться» (Сохранить видео / Instagram), на компьютере — обычная загрузка.
+// Телефон разрешает лист только сразу после нажатия: большое видео сначала качается, потом «📤 Нажми ещё раз».
+const MEDIA_F={};
+function dlHTML(url,kind){if(!url||!url.includes("/api/chatmedia/"))return"";
+  return `<div><button class="dlb" data-dl="${esc(url)}" data-dk="${kind}">⬇️ Сохранить ${kind}</button></div>`}
+function dlName(url,kind){const m=url.match(/\/api\/chatmedia\/([^?]+)/),n=m?m[1]:"";const ext=(n.split(".").pop()||(kind==="видео"?"mp4":"jpg")).toLowerCase();
+  return "TSHOP_"+(n.split(".")[0]||Date.now())+"."+(ext==="mov"?"mp4":ext)}
+async function shareFile(f){if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return true}return false}
+function blobSave(f){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+async function saveMedia(b){const url=b.dataset.dl,kind=b.dataset.dk||"файл";if(!url||b.dataset.busy)return;
+  const f0=MEDIA_F[url];
+  if(f0){try{if(!await shareFile(f0))blobSave(f0)}catch(e){if(e&&e.name!=="AbortError")blobSave(f0)}return}
+  b.dataset.busy=1;const t0=b.textContent;b.textContent="⏳ Загружаю…";
+  try{const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error(r.status);const bl=await r.blob();
+    const f=new File([bl],dlName(url,kind),{type:bl.type||(kind==="видео"?"video/mp4":"image/jpeg")});MEDIA_F[url]=f;
+    try{if(!await shareFile(f))blobSave(f);b.textContent=t0}
+    catch(e){if(e&&e.name==="AbortError"){b.textContent=t0}else{b.textContent="📤 Готово — нажми ещё раз";b.classList.add("rdy")}}}
+  catch(_){b.textContent=t0;location.href=url+(url.includes("?")?"&":"?")+"dl=1"}
+  finally{delete b.dataset.busy}}
+document.addEventListener("click",e=>{const b=e.target.closest(".dlb");if(!b)return;e.preventDefault();e.stopPropagation();saveMedia(b)},true);
 function msgMenu(mg){closeMenus();MM=mg;
   const isWA=String(CHAT||"").length>=19&&String(CHAT).startsWith("9"),own=!mg.classList.contains("in"),txt=(mg.dataset.x||"").trim();
   const items=(mg.dataset.t?mi("reply","Ответить"):"")+(mg.dataset.t&&txt&&!/^(📷|🎤|📎)/.test(txt)?mi("fwd","Переслать"):"")+mi("copy","Копировать")
-    +(mg.querySelector("img")?mi("img","Открыть фото"):"")+(!own&&mg.dataset.t?mi("sug","Как ответить — суфлёр"):"")+(mg.dataset.t?mi("instr","Указание боту по этому"):"");
+    +(mg.querySelector("img")?mi("img","Открыть фото"):"")+(mg.querySelector(".dlb")?mi("dl",mg.querySelector("video")?"Сохранить видео":"Сохранить фото"):"")+(!own&&mg.dataset.t?mi("sug","Как ответить — суфлёр"):"")+(mg.dataset.t?mi("instr","Указание боту по этому"):"");
   const cur=mg.dataset.re||"",canRe=isWA&&!!mg.dataset.t;
   const w=document.createElement("div");w.className="mm-bg wap chats";
   w.innerHTML=(canRe?`<div class="wap-re">${REACTS.map(e=>`<button data-react="${e}"${e===cur?' class="on"':""}>${e}</button>`).join("")}</div>`:"")
@@ -1792,6 +1815,7 @@ function msgMenuDo(a){
   if(a==="reply")startReply(mg);
   else if(a==="copy"){const c=mg.cloneNode(true);c.querySelectorAll(".w,.tm,.rq").forEach(x=>x.remove());navigator.clipboard.writeText(c.innerText.trim()).then(()=>toast("📋 Скопировано"),()=>{})}
   else if(a==="img"){const i=mg.querySelector("img");i&&viewImg(i.src)}
+  else if(a==="dl"){const b=mg.querySelector(".dlb");b&&saveMedia(b)}
   else if(a==="fwd"){FWD=(mg.dataset.x||"").trim();fwdSheet("")}
   else if(a==="sug"){startReply(mg);const b=document.querySelector('[data-ch="sug"]');b&&b.click()}
   else if(a==="instr"){startReply(mg);const t=$("#ctext");if(t){t.value="! ";t.oninput&&t.oninput();t.focus()}toast("Напиши после «!», что ответить — бот оформит сам")}
@@ -2214,7 +2238,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="c52866f9f9";
+const APPV="6f034ba8e2";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
