@@ -108,6 +108,7 @@ body.agbon main{padding-bottom:76px}.ag.flash,.c.flash{animation:agf 1.8s}@keyfr
 .agq{margin:8px 0;padding:9px 11px;border-radius:10px;background:#3a2f15;color:#ffe2a3;font-size:14px}.agq .agr button{border-radius:9px;padding:6px 14px;font-size:14px;cursor:pointer;border:1px solid #6b5420;background:#4a3a14;color:#fff}
 .agrep{margin:8px 0 4px;padding:9px 11px;border-radius:10px;background:#173222;color:#cdeed6;font-size:14px;white-space:pre-wrap}.agrep.w{background:#2a2312;color:#f3dca2}.agrep.f{background:#2a1616;color:#ffc9c7}
 .cp{margin-left:auto;flex:none;font-size:12px;padding:2px 8px;border-radius:8px;border:1px solid #5a2a2a;background:#2a1616;color:#ff8c8a;cursor:pointer}
+.cp.rt.off{opacity:.55}details.snd>summary{list-style:none;cursor:pointer}details.snd>summary::-webkit-details-marker{display:none}details.snd[open]>summary{display:none}.sr.s-fa+small.sn,.s-fa~small.sn{color:#c9a3a2}
 .cp.rt{border-color:#2f4f7a;background:#16202e;color:#8fbcf0}.cp.hp{border-color:#6a5a1f;background:#2a2512;color:#f3c35c}.sn .cp{margin:5px 6px 0 0}.rt .cp{margin:0 0 0 6px;padding:0 6px}
 .bvp .mut,#pbv .mut{color:var(--mut);font-size:13px}.bvp .agr .mut{margin-left:4px}
 .bvp{margin:8px 0;padding:10px 12px;border-radius:12px;background:#141a24;border:1px solid #2c3a55}.bvp>b{display:block;color:#9cc8ff;margin-bottom:4px}.bvp.on{border-color:#f2b33d;background:#2a2312}.bvp.on>b{color:#ffd27a}
@@ -652,7 +653,8 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   ${(p.items||[]).length?"":pr(bad,"")+pr(w,"w")}</div>
   <div class="cbt">${prepAgent(p,wst)}
   ${wst==="wipestart"?wipeFlow(p,2,W.t||wq):wst==="wsent"?wipeFlow(p,1,wq):""}
-  ${dxBox(p.pc,"ac","Кнопки: заказ, игры, программа, перезагрузить…"+((p.cmds||[]).length?" · история команд":""),cmdsHTML(p)+(p.off||wst==="wipestart"||wst==="wiped"||wst==="wsent"?"":actsHTML(p)))}
+  ${wst==="wipestart"||wst==="wiped"?"":p.off?`<div class="eta">📴 ПК не на связи — кнопки появятся, как только он включится в сети мастерской (команды доходят за 3–5 секунд).</div>`:actsHTML(p)}
+  ${(p.cmds||[]).length?dxBox(p.pc,"ac","История команд",cmdsHTML(p)):""}
   ${p.text?`<details><summary>Подробно</summary><pre>${esc(txt(p.text))}</pre></details>`:""}</div></div></div>`}
 // заголовок свёрнутого списка этапов: сколько готово, сколько замечаний, сколько впереди
 // 02.12: рецензия Claude по пунктам (accept_check → acc_chk.items): тесты, температуры, программы, игры клиента, CS2, ролик, железо
@@ -727,7 +729,14 @@ const isXmpHold=h=>!!h&&/XMP|EXPO/i.test(String(h.why||""));
 const isHeatHold=h=>!!h&&(h.heat||/плёнк/i.test(String(h.why||"")));   // 09.12 (XSY6): ранний тест на перегрев после Windows
 const resumeBtn=p=>hasHold(p)&&(p.caps||[]).includes("resumetest")&&!p.off&&!cmdBusy(p)?`<button data-act="resumetest" data-pc="${esc(p.pc)}">${isXmpHold(p.hold)?"▶ Продолжить так":isHeatHold(p.hold)?"▶ Продолжить":"🔁 Допроверить"}</button>`:"";
 const holdWhy=h=>!h.why?"остановлен вручную":/^hot$/i.test(h.why)?"🔥 перегрев":h.why;
-function rtBtn(p,t,small){const sc=rtScope(t);if(!sc||!canRetest(p))return "";return `<button class="cp rt" data-rt="${esc(p.pc)}|${sc}" title="Допроверить этап заново — без повтора всего теста">${small?"🔁":"🔁 Допроверить"}</button>`}
+function rtBtn(p,t,small){const sc=rtScope(t);if(!sc)return "";if(!canRetest(p)){const w=rtWhy(p);return w?`<button class="cp rt off" data-rtwhy="${esc(w)}" title="${esc(w)}">${small?"🔁":"🔁 Допроверить"}</button>`:""}return `<button class="cp rt" data-rt="${esc(p.pc)}|${sc}" title="Допроверить этап заново — без повтора всего теста">${small?"🔁":"🔁 Допроверить"}</button>`}
+// 10.12 (Алмаз, 275D: «этап отвалился — кнопку прям рядом нажал, допроверить»): кнопка у красной строки есть всегда; нельзя сейчас — говорит почему
+function rtWhy(p){if(p.off||p.gone)return "ПК не на связи — включи его в сети мастерской, кнопка заработает";
+  if(!(p.caps||[]).includes("retest")||!verOk(p,[2026,12,2,1]))return "На ПК старый скрипт установки — включи ПК в сети мастерской, он обновится сам за 2–5 мин";
+  if(cmdBusy(p))return "ПК сейчас выполняет другую команду — дождись её";
+  if(!p.fin&&!hasHold(p))return "Тест ещё идёт — когда закончится, этап можно будет допроверить";return ""}
+// длинное пояснение ошибки — одна строка, нажал — целиком (раньше красный текст разрастался на пол-экрана)
+function noteSn(n){n=String(n||"");if(!n)return "";if(n.length<=140)return `<small class="sn">${esc(n)}</small>`;return `<details class="snd"><summary><small class="sn">${esc(n.slice(0,130))}… <b>подробнее</b></small></summary><small class="sn">${esc(n)}</small></details>`}
 function helpBtn(p,t){return `<button class="cp hp" data-help="${esc(p.pc)}|${esc(t)}" title="Записать заявку: Claude посмотрит и исправит причину">🆘 Позвать Claude</button>`}
 function testText(p){return testRows(p).map(x=>`${(TSI[x.s]||["•"])[0]} ${x.t}${TSW[x.s]?" ("+TSW[x.s]+")":""}${x.n&&x.s!=="OK"?" — "+x.n:""}`).join("\n")}
 // 26.11 02:31–02:37 (Алмаз): у каждого этапа полоска с анимацией и процентами, стресс-тест разворачивается — внутри все его этапы
@@ -757,15 +766,15 @@ function testGroup(p,state,item){let r=testRows(p),tpl=false;
   let doneM=0;const okR=[];const sub=r.map(x=>{const k=nk(x.t),m=normMin(x.t,1);
     const fz=(p.fast||{})[k];   // 26.11: этап прошёл подозрительно быстро (pc_live._timing)
     if(fz&&(x.s==="OK"||x.s==="WARN")){doneM+=m;return bar("s-wa","⚡",x.t,100,`за ${fm(fz[0])} из ${fz[1]} мин`,`<small class="sn">Слишком быстро — ПК повторяет этот этап сам${x.n?" · "+esc(x.n):""}</small>`)}
-    const fx=()=>p.fin?`<small class="sn">${rtBtn(p,x.t)}${helpBtn(p,x.t)}<button class="cp" data-cp="${esc(p.pc)}|${esc(x.t)}">📋 Для Claude</button></small>`:"";
+    const fx=()=>`<small class="sn">${rtBtn(p,x.t)}${p.fin?helpBtn(p,x.t):""}<button class="cp" data-cp="${esc(p.pc)}|${esc(x.t)}">📋 Для Claude</button></small>`;
     // 30.11 (PLYV, Алмаз: «в телеге ошибка, а в мастерской всё норм»): окно ошибки, которое закрыл сторож (gw), и повтор этапа
     // самим тестом («перезапущен в окне», «повтор») — у зелёного этапа видно ⚠️ и что было; не прячем под ✅
     const gw=(p.gw||{})[k]||[],rp=/перезапущ|повтор/i.test(x.n||"")?String(x.n).split(" · ").filter(z=>/перезапущ|повтор|не нагрузил|не открыл/i.test(z)):[];
     const gwN=(gw.length?`<small class="sn">⚠️ Сторож закрыл окно ошибки: ${esc(gw[gw.length-1]).slice(0,220)}</small>`:"")+(rp.length?`<small class="sn">🔁 ${esc(rp.join(" · "))}</small>`:"");
     if(x.s==="OK"&&(gw.length||rp.length)){doneM+=m;return bar("s-wa","⚠️",x.t,100,(x.m?`${x.m} мин`:"готово")+(rp.length&&!gw.length?" · повтор":""),gwN+(rp.length?"":`<small class="sn">Тест засчитал этап — проверь, что программа реально работала</small>`)+fx())}
     if(x.s==="OK"){doneM+=m;okR.push(bar("s-ok","✅",x.t,100,x.m?`${x.m} мин`:"готово"));return ""}
-    if(x.s==="WARN"){doneM+=m;return bar("s-wa","⚠️",x.t,100,x.m?`${x.m} мин`:"замечание",(x.n?`<small class="sn">${esc(x.n)}</small>`:"")+(gw.length?gwN.split("</small>")[0]+"</small>":"")+fx())}
-    if(x.s==="FAIL"||x.s==="STOP"){doneM+=m;return bar("s-fa","❌",x.t,100,x.s==="STOP"?"оборвался":"ошибка",(x.n?`<small class="sn">${esc(x.n)}</small>`:"")+fx())}
+    if(x.s==="WARN"){doneM+=m;return bar("s-wa","⚠️",x.t,100,x.m?`${x.m} мин`:"замечание",noteSn(x.n)+(gw.length?gwN.split("</small>")[0]+"</small>":"")+fx())}
+    if(x.s==="FAIL"||x.s==="STOP"){doneM+=m;return bar("s-fa","❌",x.t,100,x.s==="STOP"?"оборвался":"ошибка",noteSn(x.n)+fx())}
     if(x.s==="SKIP"){doneM+=m;return bar("s-wait","⏭",x.t,0,"пропущен")}
     if(x.s==="RUN"){const ri=runInfo(x.t,(p.tr0||{})[k]||p.cur0,1);doneM+=m*ri.pct/100;return bar("s-run"+(ri.slow?" s-slow":""),gw.length?"⚠️":"▶",x.t,ri.pct,ri.txt,gw.length?gwN:"")}
     return bar("s-wait","⏳",x.t,0,`~${fm(m)} мин`)}).join("");
@@ -778,7 +787,7 @@ function testGroup(p,state,item){let r=testRows(p),tpl=false;
   else{cls="s-wait";ic="⏳";pct=0;rt=`~${fm(tot)} мин`}
   const name=(item&&item.t)||"Стресс-тест";
   const open=run||bad||w;
-  return `<li class="grp"><details class="tsd"${open?" open":""}><summary><div class="sr ${cls}"><span class="ic">${ic}</span><span class="nm">${esc(name)}</span><span class="pb"><i style="width:${pct}%"></i></span><span class="rt">${rt}</span></div></summary>${r.length?`<ul class="sp">${subAll}</ul>`:`<small class="sn">этапы появятся, когда тест начнётся</small>`}${tpl?`<small class="sn">список этапов — как на прошлом ПК</small>`:""}</details>${item&&item.n&&(item.s||"").toUpperCase()!=="OK"?`<small class="sn">${esc(item.n)}</small>`:""}</li>`}
+  return `<li class="grp"><details class="tsd"${open?" open":""}><summary><div class="sr ${cls}"><span class="ic">${ic}</span><span class="nm">${esc(name)}</span><span class="pb"><i style="width:${pct}%"></i></span><span class="rt">${rt}</span></div></summary>${r.length?`<ul class="sp">${subAll}</ul>`:`<small class="sn">этапы появятся, когда тест начнётся</small>`}${tpl?`<small class="sn">список этапов — как на прошлом ПК</small>`:""}</details>${item&&item.n&&(item.s||"").toUpperCase()!=="OK"?noteSn(item.n):""}</li>`}
 // перезагрузка, которую ПК делает сам (проверка памяти до Windows, обновления) — это не «нет связи» (Алмаз 26.11 02:45)
 function rebootInfo(p){const t=(p.now||"")+" "+(p.plan||[]).join(" ")+" "+String(p.text||"").slice(-600);
   if(/памят|memdiag|mdsched/i.test(t))return {t:"Проверка памяти (до Windows) — перезагрузка",m:15};
@@ -802,7 +811,7 @@ function itemsHTML(p,now,rb){
     const cls=s==="OK"?"s-ok":s==="FAIL"?"s-fa":s==="WARN"?"s-wa":"s-ok",ic=s==="OK"?"✅":s==="FAIL"?"❌":s==="WARN"?"⚠️":"•";
     const k=nk(x.t),tk=(p.tk||{})[k];
     const right=s==="FAIL"?"ошибка":s==="WARN"?"замечание":tk>=1?`готово · ${fm(tk)} мин`:"готово";
-    const extra=(x.n&&s!=="OK"?`<small class="sn">${esc(x.n)}</small>`:"")+(s==="FAIL"||s==="WARN"?`<small class="sn">${p.agent&&!p.off&&!agBusy(p.agent)?`<button class="cp" data-agfix="${esc(p.pc)}|${esc(x.t)}">🤖 Починить</button> `:""}<button class="cp" data-cp="${esc(p.pc)}|${esc(x.t)}">📋 Для Claude</button></small>`:"");
+    const extra=(x.n&&s!=="OK"?noteSn(x.n):"")+(s==="FAIL"||s==="WARN"?`<small class="sn">${p.agent&&!p.off&&!agBusy(p.agent)?`<button class="cp" data-agfix="${esc(p.pc)}|${esc(x.t)}">🤖 Починить</button> `:""}<button class="cp" data-cp="${esc(p.pc)}|${esc(x.t)}">📋 Для Claude</button></small>`:"");
     const xt=gLbl(p,x.t);
     if(s==="OK"&&FX[x.t]&&nowS()-FX[x.t]<6*3600){L.push(bar(cls,ic,xt,100,`<span class="sfix">исправил Claude · ${hm(FX[x.t])}</span>`,""));return}   // 01.12: починенное — зелёным на виду, не в свёртке
     if(s==="OK"){okM+=tk||0;OK.push(bar(cls,ic,xt,100,right,extra));return}
@@ -818,7 +827,7 @@ function itemsHTML(p,now,rb){
   pl.forEach(t=>{if(/стресс/i.test(t)&&!testShown){L.push(testGroup(p,"wait",{t}));testShown=true}else L.push(bar("s-wait","⏳",gLbl(p,t),0,`~${fm(normMin(t))} мин`))});
   if(!testShown&&testRows(p).length)L.push(testGroup(p,p.fin?"done":"run",{t:"Стресс-тест",s:"OK"}));
   return `<ul class="sp">${L.join("")}</ul>`}
-const CMDN={stoptest:"Остановить тест",resumetest:"Допроверить после паузы",servis:"Сервис",retest:"Допроверка этапа",steam:"Скачать из Steam",mode:"Режим",svc:"Сервис",rush:"Срочно отдать",games:"Игры",app:"Программа",gametest:"Игровой тест",off:"Выключить",reboot:"Перезагрузить",bind:"Привязать к",unbind:"Отвязать"};
+const CMDN={fulltest:"Весь тест заново",stoptest:"Остановить тест",resumetest:"Допроверить после паузы",servis:"Сервис",retest:"Допроверка этапа",steam:"Скачать из Steam",mode:"Режим",svc:"Сервис",rush:"Срочно отдать",games:"Игры",app:"Программа",gametest:"Игровой тест",off:"Выключить",reboot:"Перезагрузить",bind:"Привязать к",unbind:"Отвязать"};
 const CMDS={new:"⏳ ждёт ПК",run:"▶ выполняется",ok:"✅ готово",fail:"❌ не вышло",lost:"⚠️ не дошла",fixed:"✔ уже исправлено"};   // fixed — 09.12: потом прошло, серым
 function cmdsHTML(p){const c=(p.cmds||[]).filter(x=>Date.now()/1000-x.t<6*3600),hp=(p.help||[]).map(h=>`<div class="run">🆘 Claude позван · «${esc(h.stage)}» · ${hm(h.t)} — взялся сразу, ход в «🤖 Задача для Claude»</div>`).join("");if(!c.length)return hp?`<div class="cm">${hp}</div>`:"";
   return `<div class="cm">${hp}${c.slice(-4).map(x=>`<div class="${x.st}">${CMDS[x.st]||x.st} · ${CMDN[x.act]||x.act}${x.act==="app"&&APPS[x.arg]?" "+esc(APPS[x.arg]):x.act==="bind"?" "+esc(x.arg):""}${x.n&&x.st!=="fixed"?" — "+esc(x.n):""}</div>`).join("")}</div>`}
@@ -855,7 +864,7 @@ function nextList(p,wst){
 function nextHTML(p,wst){const L=nextList(p,wst);if(!L.length)return "";
   return `<div class="nx"><b>👉 Что дальше</b>${L.map(x=>`<div>${x[0]} <span>${x[1]}</span>${x[2]||""}</div>`).join("")}</div>`}
 function actsHTML(p){const b=(a,t,c)=>`<button data-act="${a}" data-pc="${esc(p.pc)}"${c?` class="${c}"`:""}>${t}</button>`;
-  return `<div class="acts">${stopBtn(p,hotRows(p).length)}${resumeBtn(p)}${p.order?`<button onclick="goOrder('${esc(p.order)}')" style="border-color:#2f6f45;color:#8fd6a0">📦 Открыть заказ ${esc(p.order)}</button>`:""}${p.order?b("bind","🔁 Сменить заказ")+b("unbind","✂️ Отвязать","dn"):p.svc?"":b("bind","🔗 Привязать к заказу")}${!p.order&&!p.used&&(!p.svc||p.svc==="trade")?b("tovit","♻️ На витрину б/у"):""}${(p.games||[]).length?b("games","🎮 Игры"):""}${b("app","📦 Программа")}${p.office?"":b("gametest","🎯 Игровой тест")}${p.order&&p.fin?b("wipe","🧹 Почистить к выдаче","dn"):b("rush",p.fin?"🧹 Почистить к выдаче":"⚡ Срочно отдать","dn")}${b("reboot","🔄 Перезагрузить","dn")}${b("off","⏻ Выключить","dn")}</div>`}
+  return `<div class="acts">${stopBtn(p,hotRows(p).length)}${resumeBtn(p)}${p.order?`<button onclick="goOrder('${esc(p.order)}')" style="border-color:#2f6f45;color:#8fd6a0">📦 Открыть заказ ${esc(p.order)}</button>`:""}${p.order?b("bind","🔁 Сменить заказ")+b("unbind","✂️ Отвязать","dn"):p.svc?"":b("bind","🔗 Привязать к заказу")}${!p.order&&!p.used&&(!p.svc||p.svc==="trade")?b("tovit","♻️ На витрину б/у"):""}${(p.games||[]).length?b("games","🎮 Игры"):""}${b("app","📦 Программа")}${p.office?"":b("gametest","🎯 Игровой тест")}${p.fin?b("fulltest","🔁 Весь тест заново"):""}${p.order&&p.fin?b("wipe","🧹 Почистить к выдаче","dn"):b("rush",p.fin?"🧹 Почистить к выдаче":"⚡ Срочно отдать","dn")}${b("reboot","🔄 Перезагрузить","dn")}${b("off","⏻ Выключить","dn")}</div>`}
 // 30.11 (Алмаз: «видео теста в Телеге смотреть неудобно — открыл, посмотрел, нажал «Отправить клиенту»): ролик в карточке ПК.
 // Плеер — поверх окна (не в карточке: она перерисовывается и сбивала бы видео). Отправка — тот же act benchsend, что в заказе
 function benchPc(p){const L=p.bench||[];if(!L.length||!p.order)return "";const b=L.find(x=>x.pend)||L[L.length-1];
@@ -949,6 +958,7 @@ document.addEventListener("click",e=>{
   if(lq){const [pc,a]=lq.dataset.lostq.split("|");lq.disabled=true;send(pc,"lost",a);return}
   const hp=e.target.closest("[data-help]");
   if(hp){const [pc,t]=hp.dataset.help.split("|");send(pc,"help",t);return}
+  const rw=e.target.closest("[data-rtwhy]");if(rw){toast(rw.dataset.rtwhy);return}
   const rt=e.target.closest("[data-rt]");
   if(rt){const [pc,sc]=rt.dataset.rt.split("|");const p=PCS.find(x=>x.pc===pc)||{};const who=p.order?"заказ "+esc(p.order):p.svc?"сервис "+esc(p.svc):esc(pc);
     sheet(`<h3>🔁 Допроверить: ${RTN[sc]}</h3><div>Только этот этап на ${who}, ~${RTM[sc]} минут, без CS2. ПК не трогать и не выключать. Строка этапа в отчёте заменится новой. Если в первый раз была ошибка самого железа (память, блок питания, перегрев) — она останется в отчёте, новый результат встанет рядом. Паспорт пересоберётся сам; если всё станет зелёным — поставится «Готов».</div><div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="retest" data-pc="${esc(pc)}" data-arg="${sc}"><i></i><span style="position:relative">Запустить допроверку</span></button></div>`);return}
@@ -995,6 +1005,9 @@ document.addEventListener("click",e=>{
   if(act==="stoptest"){const hot=a.dataset.arg==="hot";sheet(`<h3>⏹ Остановить тест на ${who}?</h3><div>${hot?"🔥 Перегрев — дальше гонять нельзя. ":""}Стресс-тест прервётся и встанет на паузу, ПК останется включённым и на связи. Почини причину (${hot?"кулер: плёнка, прижим, CPU_FAN, паста":"что нужно"}) — потом «🔁 Допроверить» здесь же, тест продолжится.</div>${yes("остановить",hot?"hot":"")}`);return}
   if(act==="resumetest"&&isHeatHold(p.hold)){sheet(`<h3>▶ Продолжить — ${who}?</h3><div>Плёнку с кулера сняли, кулер прижат? ПК ещё раз минуту нагрузит процессор: остыл — установка пойдёт дальше, снова горячо — опять пауза.</div>${yes("продолжить")}`);return}
   if(act==="resumetest"&&isXmpHold(p.hold)){sheet(`<h3>▶ Продолжить на этой частоте — ${who}?</h3><div>Память останется ниже паспорта, в паспорте будет замечание. Лучше в BIOS включить EXPO или поднять частоту вручную и перезагрузить — тогда всё пойдёт само. Продолжать так — если у планок нет профиля или плата не тянет.</div>${yes("продолжить так")}`);return}
+  if(act==="fulltest"){if(!(p.caps||[]).includes("fulltest")){sheet(`<h3>🔁 Весь тест заново — ${who}</h3><div>На этом ПК старый скрипт установки — он ещё не знает эту кнопку. Включи ПК в сети мастерской и подожди 2–5 минут: скрипт обновится сам, кнопка заработает. Срочно — загрузи ПК по сети заново (Windows поставится с нуля, тест пройдёт целиком).</div><div class="row"><button class="no" data-x>Понятно</button></div>`);return}
+    const g=(m,t)=>`<button class="go" data-go="fulltest" data-pc="${esc(pc)}" data-arg="${m}"><i></i><span style="position:relative">${t}</span></button>`;
+    sheet(`<h3>🔁 Весь тест заново — ${who}</h3><div>Без переустановки Windows: проверка памяти (ПК сам перезагрузится), XMP/EXPO, стресс-тест, CS2 с ботами, бенчмарк и новый ролик, новый паспорт — как в подготовке. Старые результаты теста заменятся. ПК не трогать и не выключать.</div><div class="row"><button class="no" data-x>Отмена</button>${g(45,"45 мин")}${g(60,"1 час")}${g(120,"2 часа")}</div>`);return}
   if(act==="resumetest"){const h=p.hold||{};sheet(`<h3>🔁 Допроверить ${who}?</h3><div>Тест на паузе: ${esc(holdWhy(h))}${h.at?", этап «"+esc(h.at)+"»":""}. ПК снимет паузу и допроверит. ПК не трогать и не выключать.</div>${yes("допроверить")}`);return}
   if(act==="games"){const hv=new Set(p.have||[]);sheet(`<h3>🎮 Игры на ${who}</h3>${(p.games||[]).map(g=>`<label class="${hv.has(g.id)?"hv":""}"><input type="checkbox" value="${esc(g.id)}"${hv.has(g.id)?" disabled checked":""}>${esc(g.n)}${hv.has(g.id)?" — уже в списке":""}</label>`).join("")}${foot("Поставить")}`);return}
   if(act==="bind"){const SN={pay:"ждёт оплаты",parts:"ждёт железо",build:"собрать",win:"Windows",test:"тест",ready:"выдать",shelf:"витрина"};
@@ -1293,7 +1306,7 @@ async function load(){
     const nrb=on.filter(isRb).length;
     document.getElementById("sum").innerHTML=`в работе <i>${on.length}</i>${nrb?` (перезагружается ${nrb})`:""} · готовы <i>${on.filter(p=>p.fin).length}</i> · с ошибкой <i${bad.length?' class="r"':""}>${bad.length}</i> · обновлено ${new Date().toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit",second:"2-digit"})} <button class="sadd" onclick="usvAsk()">➕ Б/у вручную</button>`;
     try{if(IN)window.parent.postMessage({pcs:"n",n:on.length,bad:bad.length},location.origin)}catch(_){}
-    const open=new Set([...document.querySelectorAll(".c details[open]:not(.tsd):not(.agd):not(.okd):not(.dx):not(.agpw)")].filter(d=>!d.closest("#usv")).map(d=>d.closest(".c").querySelector(".pc").textContent));
+    const open=new Set([...document.querySelectorAll(".c details[open]:not(.tsd):not(.agd):not(.okd):not(.dx):not(.agpw):not(.snd)")].filter(d=>!d.closest("#usv")).map(d=>d.closest(".c").querySelector(".pc").textContent));
     const tsOpen=new Map([...document.querySelectorAll(".c details.tsd")].map(d=>[d.closest(".c").querySelector(".pc").textContent,d.open]));   // свернул/развернул стресс-тест — так и остаётся
     const okOpen=new Map();document.querySelectorAll(".c details.okd[open]").forEach(d=>{const k=d.closest(".c").querySelector(".pc").textContent;if(!okOpen.has(k))okOpen.set(k,new Set());okOpen.get(k).add(d.dataset.ok)});   // 30.11: развернул «✅ готово» — так и остаётся
     DG=j.diag||[];AGL=agList();
@@ -1307,7 +1320,7 @@ async function load(){
       +(old.length?`<details id="pcarch" style="grid-column:1/-1"${wasOld?" open":""}><summary style="font-size:14px;padding:6px 2px">🗄 Отключённые и отданные ПК за 3 дня (${old.length})</summary><div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));margin-top:10px">${old.map(card).join("")}</div></details>`:"")
       +diagBlock();
     usvPlace();   // сразу, до замеров высоты ниже (agSide) — иначе страница на миг короче и прыгает наверх
-    document.querySelectorAll(".c").forEach(c=>{const k=c.querySelector(".pc").textContent;if(open.has(k)){const d=c.querySelector("details:not(.tsd):not(.agd):not(.okd):not(.dx):not(.agpw)");if(d)d.open=true}if(okOpen.has(k))c.querySelectorAll("details.okd").forEach(d=>{if(okOpen.get(k).has(d.dataset.ok))d.open=true});if(tsOpen.has(k)){const d=c.querySelector("details.tsd");if(d)d.open=tsOpen.get(k)}});
+    document.querySelectorAll(".c").forEach(c=>{const k=c.querySelector(".pc").textContent;if(open.has(k)){const d=c.querySelector("details:not(.tsd):not(.agd):not(.okd):not(.dx):not(.agpw):not(.snd)");if(d)d.open=true}if(okOpen.has(k))c.querySelectorAll("details.okd").forEach(d=>{if(okOpen.get(k).has(d.dataset.ok))d.open=true});if(tsOpen.has(k)){const d=c.querySelector("details.tsd");if(d)d.open=tsOpen.get(k)}});
     agSide();agBar();usvPlace();scrollBack(keep);
   }catch(e){document.getElementById("sum").textContent="нет связи с сервером, пробую ещё…";API=""}}
 // 07.12 15:06: из приложения нажали карточку б/у в колонке «На витрине» — сразу открываем её редактор
