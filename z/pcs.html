@@ -788,7 +788,7 @@ function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
       const m=ri.txt.match(/ещё ~?(\S+) мин/);ex=pct+"%";left+=m?(+m[1]||1):1;cur=tShort(tl,tIco(tl)[1]);curPct=pct}
     else if(s==="FAIL"||s==="STOP"){if(!bad)bad=tShort(tl,tIco(tl)[1])}
     else{const m=normMin(x.t,test?1:0);left+=m;ex=p.fin&&s!=="SKIP"?"не начат":"~"+fm(m)+" мин"}
-    return {h:tileHTML(p,tl,s,ex,add(x.t,x.n),pct),s,x}};
+    return {h:tileHTML(p,tl,s,ex,add(x.t,x.n),pct),s,x,lb:tShort(tl,tIco(tl)[1]),tl,ex,pct}};
   // 10.12 04:04 (Алмаз: «программы — в одну плитку, с ними почти не бывает проблем; игры клиента — каждая отдельно с галочкой»)
   const og=p.ogames||[],ogOn=og.length>0;
   const pre=it.filter(x=>!(ogOn&&/игр[аы]? из заказа/i.test(x.t||"")));
@@ -806,7 +806,13 @@ function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
     const lf=L.filter(r=>r.s==="WAIT").reduce((a,r)=>a+normMin(r.x.t,test),0);
     const tag=f?`<span class="r">${ok}/${L.length} · ошибка</span>`:ok===L.length?`<span class="g">${ok}/${L.length} ✓</span>`:`<span>${ok}/${L.length}${lf&&!p.fin?" · ~"+(lf>=60?Math.round(lf/6)/10+" ч":fm(lf)+" мин"):""}</span>`;
     const bx=L.filter(r=>["FAIL","STOP","WARN"].includes(r.s)).map(r=>tBad(p,r.x,test)).join("");
-    return `<h4><span>${name}</span>${tag}</h4><div class="tg">${L.map(r=>r.h).join("")}</div>${bx}`};
+    // 10.12 04:11 (Алмаз: «процессор зачем 4 раза показывает? нажимаешь — вылазит список»): одинаковые плитки — одной, нажал — список
+    const G=[],seen={};L.forEach(r=>{if(!r.lb){G.push([r]);return}if(seen[r.lb])seen[r.lb].push(r);else{seen[r.lb]=[r];G.push(seen[r.lb])}});
+    const tiles=G.map(g=>{if(g.length<2)return g[0].h;const n=g.length,okN=g.filter(r=>r.s==="OK"||r.s==="WARN").length,ru=g.find(r=>r.s==="RUN");
+      const gs=g.some(r=>r.s==="FAIL"||r.s==="STOP")?"FAIL":ru?"RUN":g.some(r=>r.s==="WARN")?"WARN":okN===n?"OK":"WAIT";
+      const ii=add(g[0].lb+": "+okN+" из "+n,g.map(r=>((TSI[r.s]||["•"])[0])+" "+r.x.t+(r.x.m?" — "+r.x.m+" мин":"")+(r.x.n&&r.s!=="OK"?" — "+r.x.n:"")).join("\n"));
+      return tileHTML(p,g[0].tl,gs,ru&&ru.pct!=null?ru.pct+"% · "+okN+"/"+n:gs==="WAIT"&&!okN?g[0].ex||"":okN+"/"+n,ii,ru?ru.pct:null,"",1)});
+    return `<h4><span>${name}</span>${tag}</h4><div class="tg">${tiles.join("")}</div>${bx}`};
   const pc=all?Math.round((done+(curPct||0)/100)/all*100):0;
   const lt=left>=60?Math.floor(left/60)+" ч "+String(Math.round(left%60)).padStart(2,"0")+" мин":fm(left)+" мин";
   const head=bad?`<div class="tn bad"><div class="w">⛔ Остановилось: ${esc(bad)} — нужна проверка</div><div class="br"><i style="width:${pc}%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span>ждёт решения</span></div></div>`
@@ -815,7 +821,7 @@ function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
   return `<div class="tl">${head}${blk("Подготовка",prep,0)}${blk("Игры клиента",ogr,0)}${blk("Стресс-тест",st,1)}${blk("Игровой тест и видео",gm,1)}</div>`}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-tinfo]");if(!t||e.target.closest("[data-rt]"))return;
   const [pc,i]=t.dataset.tinfo.split("|"),x=(TINFO[pc]||[])[+i];if(!x)return;
-  sheet(`<h3>${esc(x.t)}</h3><div>${esc(x.n||"подробностей нет")}</div><div class="row"><button class="no" data-x>Закрыть</button></div>`)});
+  sheet(`<h3>${esc(x.t)}</h3><div style="white-space:pre-line;line-height:1.6">${esc(x.n||"подробностей нет")}</div><div class="row"><button class="no" data-x>Закрыть</button></div>`)});
 // 10.12 (Алмаз, 275D: «этап отвалился — кнопку прям рядом нажал, допроверить»): кнопка у красной строки есть всегда; нельзя сейчас — говорит почему
 function rtWhy(p){if(p.off||p.gone)return "ПК не на связи — включи его в сети мастерской, кнопка заработает";
   if(!(p.caps||[]).includes("retest")||!verOk(p,[2026,12,2,1]))return "На ПК старый скрипт установки — включи ПК в сети мастерской, он обновится сам за 2–5 мин";
