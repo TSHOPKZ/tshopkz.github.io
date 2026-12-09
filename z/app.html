@@ -2238,10 +2238,13 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="6f034ba8e2";
+const APPV="63f70d84f4";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
-    const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask"))location.reload()}catch(e){}};
+    const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
+      // 10.12 (Алмаз: «зашёл — сразу чёрный экран», айфон и Андроид): reload() брал страницу из кеша сайта (до 10 мин старая) —
+      // старая снова видела «есть новая» и перезагружалась по кругу. Теперь — на свежий адрес и одна попытка на версию.
+      LS.set("tshop_vtry_app",m[1]);const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q+location.hash)}}catch(e){}};
   window.appCheck=chk;chk();setInterval(chk,120000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 </script>
