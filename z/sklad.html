@@ -177,7 +177,7 @@ function render(){
   <div class="row" style="align-items:center"><span id="raw" class="muted" style="flex:1"></span><button class="link" data-a="kb" id="kbb"></button></div>
   <div id="res" class="res"></div><div id="chkw"></div><div id="extra"></div>
   <div class="log" id="logw"><h4>Сейчас</h4><div id="log"></div></div>`}
-  document.getElementById("hd").innerHTML=`<div class="top"><div class="logo"><b>T</b>SHOP Склад</div><span class="dot on"></span></div>
+  document.getElementById("hd").innerHTML=`<div class="top"><div class="logo"><b>T</b>SHOP Склад</div><span id="codever" style="margin-left:auto;margin-right:8px;font-size:11px;line-height:1.25;color:#9a9eab;text-align:right">${esc(CODETXT)}</span><span class="dot on" style="margin-left:0"></span></div>
   <div class="modes">${MODES.map(([k,e,n])=>`<button data-mode="${k}" class="${k===m?"on":""}">${e}<br>${n}</button>`).join("")}</div>
   <div class="ctx">${ctx}</div>`;
   const sc=document.getElementById("scan");sc.placeholder=hint;const im=S.kb?"text":"none";if(sc.getAttribute("inputmode")!==im)sc.setAttribute("inputmode",im);
@@ -657,12 +657,10 @@ document.addEventListener("click",async e=>{
 async function refresh(){const j=await call({act:"init"});if(j.t==="init"){INIT=j;codeChk(j.code);verChk(j.v)}}
 // 09.12 (Алмаз: «выложил — а я пикаю на старом коде; дай знак, что всё встало»): код сервера поменялся — зелёная плашка
 // сверху со звуком и тем, что поменяли; висит, пока не нажмёшь. Внизу всегда видно, какой код сейчас и с какого времени.
+var CODETXT="";
 function codeChk(c){if(!c||!c.h)return;const was=LS.get("tshop_code");LS.set("tshop_code",c.h);
   const t=c.t?new Date(c.t*1000).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
-  let f=document.getElementById("codever");if(!f){f=document.createElement("div");f.id="codever";
-    f.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:50;text-align:center;font-size:12px;color:#9a9eab;background:#14161ce6;padding:4px 0";
-    document.body.style.paddingBottom="26px";document.body.appendChild(f)}
-  f.textContent="✅ Код сервера: "+c.h+(t?" · выложен "+t:"");
+  CODETXT="Код "+c.h+(t?" · "+t:"");const f=document.getElementById("codever");if(f)f.textContent=CODETXT;
   if(!was||was===c.h)return;
   let b=document.getElementById("codenew");if(!b){b=document.createElement("div");b.id="codenew";
     b.style.cssText="position:fixed;left:8px;right:8px;top:8px;z-index:9999;background:#1f7a3a;color:#fff;border-radius:12px;padding:12px 14px;font-size:15px;box-shadow:0 4px 18px #0008";
@@ -689,7 +687,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="9a967a7ceb";
+const APPV="8441dee3a1";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
