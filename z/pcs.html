@@ -581,6 +581,7 @@ function cardPulse(p,wst,wq,rb,now){
   const ap=agPulse(p);if(ap)return ap;
   const run=(p.cmds||[]).find(c=>(c.st==="run"||c.st==="new")&&nowS()-c.t<3600);
   if(run)return puHTML("go",`▶ Идёт «${CMDN[run.act]||run.act}»`,"ничего не нажимать — итог появится здесь");
+  if(hasHold(p)&&isHeatHold(p.hold)){const h=p.hold;return puHTML("you",esc(h.why||"🔥 Перегрев — проверь плёнку на кулере"),"установка на паузе · сними плёнку / проверь кулер — потом «▶ Продолжить», ПК проверит процессор ещё раз",resumeBtn(p))}   // 09.12 (XSY6)
   if(hasHold(p)&&isXmpHold(p.hold)){const h=p.hold;return puHTML("you","🔧 Память ниже паспорта — тест ждёт тебя",esc(h.why||"")+" · Del → включи EXPO; EXPO даёт ниже паспорта — подними частоту вручную; F10 — дальше само · так и надо — «▶ Продолжить так»",resumeBtn(p))}   // 03.12 (H58Q): ждал 30 мин молча с «ничего не делать»
   if(hasHold(p)){const h=p.hold;return puHTML("you","⏸ Тест на паузе: "+esc(holdWhy(h)),[h.at?"этап «"+esc(h.at)+"»":"",h.t?"с "+hm(h.t):"","почини и нажми «🔁 Допроверить» — тест продолжится"].filter(Boolean).join(" · "),resumeBtn(p))}
   {const H=hotRows(p);if(H.length&&canStop(p))return puHTML("bad","🔥 Перегрев на тесте: "+esc(H[0].t),esc(String(H[0].n||"").split(" · ")[0])+" · останови тест и проверь кулер",stopBtn(p,1))}
@@ -713,7 +714,8 @@ const hotRows=p=>testRows(p).filter(x=>(x.s==="WARN"||x.s==="FAIL")&&HOT_RE.test
 function canStop(p){return (p.caps||[]).includes("stoptest")&&testRun(p)&&!hasHold(p)&&!p.off&&!p.gone&&!(p.cmds||[]).some(c=>c.act==="stoptest"&&(c.st==="new"||c.st==="run")&&Date.now()/1000-c.t<900)}
 const stopBtn=(p,hot)=>canStop(p)?`<button class="dn" data-act="stoptest" data-pc="${esc(p.pc)}"${hot?' data-arg="hot"':""}>⏹ Остановить тест</button>`:"";
 const isXmpHold=h=>!!h&&/XMP|EXPO/i.test(String(h.why||""));
-const resumeBtn=p=>hasHold(p)&&(p.caps||[]).includes("resumetest")&&!p.off&&!cmdBusy(p)?`<button data-act="resumetest" data-pc="${esc(p.pc)}">${isXmpHold(p.hold)?"▶ Продолжить так":"🔁 Допроверить"}</button>`:"";
+const isHeatHold=h=>!!h&&(h.heat||/плёнк/i.test(String(h.why||"")));   // 09.12 (XSY6): ранний тест на перегрев после Windows
+const resumeBtn=p=>hasHold(p)&&(p.caps||[]).includes("resumetest")&&!p.off&&!cmdBusy(p)?`<button data-act="resumetest" data-pc="${esc(p.pc)}">${isXmpHold(p.hold)?"▶ Продолжить так":isHeatHold(p.hold)?"▶ Продолжить":"🔁 Допроверить"}</button>`:"";
 const holdWhy=h=>!h.why?"остановлен вручную":/^hot$/i.test(h.why)?"🔥 перегрев":h.why;
 function rtBtn(p,t,small){const sc=rtScope(t);if(!sc||!canRetest(p))return "";return `<button class="cp rt" data-rt="${esc(p.pc)}|${sc}" title="Допроверить этап заново — без повтора всего теста">${small?"🔁":"🔁 Допроверить"}</button>`}
 function helpBtn(p,t){return `<button class="cp hp" data-help="${esc(p.pc)}|${esc(t)}" title="Записать заявку: Claude посмотрит и исправит причину">🆘 Позвать Claude</button>`}
@@ -822,6 +824,7 @@ function nextList(p,wst){
   // 07.12: ♻️ Б/у на витрину — номер уже есть, фото и цену Алмаз шлёт в личный бот
   if(p.used&&p.used.st==="wait")L.push(["♻️",`Витрина ${esc(p.used.l)}: нажми «✏️ Фото, видео, цена» в этой карточке — допиши блок питания, состояние, цену, добавь фото и видео. Железо и паспорт теста подтянутся сами`]);
   if(p.used&&p.used.st==="site")L.push(["♻️",`${esc(p.used.l)} уже на сайте: tshopkz.kz/#u${p.used.n}. Продадут через сайт — снимется сам`]);
+  else if(hasHold(p)&&isHeatHold(p.hold))L.push(["🔥",`${esc(p.hold.why||"Перегрев")}. Сними плёнку / проверь кулер — потом «▶ Продолжить»`,resumeBtn(p)]);
   else if(hasHold(p))L.push(["⏸",`Тест на паузе (${esc(holdWhy(p.hold))}). Почини причину — потом «🔁 Допроверить», тест продолжится`,resumeBtn(p)]);
   else if(!p.fin){
     L.push(["⏳","Ничего не делать — ПК всё делает сам"+(p.eta?`, готов примерно к ${esc(p.eta)}`:"")]);
@@ -978,6 +981,7 @@ document.addEventListener("click",e=>{
   const yes=(t,arg)=>`<div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="${act}" data-pc="${esc(pc)}"${arg?` data-arg="${arg}"`:""}><i></i><span style="position:relative">✅ Да, ${t}</span></button></div>`;
   if(act==="tovit"){sheet(`<h3>♻️ ${esc(pc)} — на витрину б/у?</h3><div>${p.kind==="check"?"Получишь номер на сайте (Б-…). Железо, модель, экран и батарею (у ноутбука) сервер считает с ПК сам, итог проверки станет паспортом на сайте. Для продажи лучше гнать «🏷 Продажа: всё».":"Для ПК ничего не меняется — тест идёт как трейд-ин. Получишь номер на сайте (Б-…)."} Фото, видео, цену и состояние — тут же, в блоке «♻️ Витрина» этой карточки.</div><div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="svc" data-pc="${esc(pc)}" data-arg="used"><i></i><span style="position:relative">✅ Да, на витрину</span></button></div>`);return}
   if(act==="stoptest"){const hot=a.dataset.arg==="hot";sheet(`<h3>⏹ Остановить тест на ${who}?</h3><div>${hot?"🔥 Перегрев — дальше гонять нельзя. ":""}Стресс-тест прервётся и встанет на паузу, ПК останется включённым и на связи. Почини причину (${hot?"кулер: плёнка, прижим, CPU_FAN, паста":"что нужно"}) — потом «🔁 Допроверить» здесь же, тест продолжится.</div>${yes("остановить",hot?"hot":"")}`);return}
+  if(act==="resumetest"&&isHeatHold(p.hold)){sheet(`<h3>▶ Продолжить — ${who}?</h3><div>Плёнку с кулера сняли, кулер прижат? ПК ещё раз минуту нагрузит процессор: остыл — установка пойдёт дальше, снова горячо — опять пауза.</div>${yes("продолжить")}`);return}
   if(act==="resumetest"&&isXmpHold(p.hold)){sheet(`<h3>▶ Продолжить на этой частоте — ${who}?</h3><div>Память останется ниже паспорта, в паспорте будет замечание. Лучше в BIOS включить EXPO или поднять частоту вручную и перезагрузить — тогда всё пойдёт само. Продолжать так — если у планок нет профиля или плата не тянет.</div>${yes("продолжить так")}`);return}
   if(act==="resumetest"){const h=p.hold||{};sheet(`<h3>🔁 Допроверить ${who}?</h3><div>Тест на паузе: ${esc(holdWhy(h))}${h.at?", этап «"+esc(h.at)+"»":""}. ПК снимет паузу и допроверит. ПК не трогать и не выключать.</div>${yes("допроверить")}`);return}
   if(act==="games"){const hv=new Set(p.have||[]);sheet(`<h3>🎮 Игры на ${who}</h3>${(p.games||[]).map(g=>`<label class="${hv.has(g.id)?"hv":""}"><input type="checkbox" value="${esc(g.id)}"${hv.has(g.id)?" disabled checked":""}>${esc(g.n)}${hv.has(g.id)?" — уже в списке":""}</label>`).join("")}${foot("Поставить")}`);return}
