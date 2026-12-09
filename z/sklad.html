@@ -597,8 +597,9 @@ document.addEventListener("click",async e=>{
     const j=await call({act:"box_undo",order:S.order,slot:b.dataset.boxundo});if(j.order&&j.order.id)ORDER=j.order;beep(j.t!=="err");render();show(j.t==="err"?"bad":"info","",j.msg);focusScan();return}
   if(b.dataset.model){const k=b.dataset.model,r=(ORDER&&ORDER.rows||[]).find(x=>x.k===k)||{};   // 10.12: модель руками (корпус, Wi-Fi без наклеек)
     const t=prompt("Модель — "+(r.name||k)+(r.model?" (пусто — убрать)":"")+":",r.model||"");if(t===null){focusScan();return}
-    const j=await call({act:"model_out",order:S.order,slot:k,model:t});if(j.order&&j.order.id)ORDER=j.order;if(SLOT===k){SLOT="";SLOTNAME=""}
-    beep(j.t!=="err");render();show(j.t==="err"?"bad":"ok","",j.msg);focusScan();return}
+    await modelSave({slot:k,model:t});return}
+  if(b.dataset.mesf!==undefined&&MODELQ){const m=MODELQ;MODELQ=null;   // строка ЭСФ к модели вручную (или «Без ЭСФ»)
+    await modelSave(b.dataset.mesf==="-"?{slot:m.slot,model:m.model,noesf:1}:{slot:m.slot,model:m.model,esf:b.dataset.mesf});return}
   if(b.dataset.nosn){const k=b.dataset.nosn,r=(ORDER&&ORDER.rows||[]).find(x=>x.k===k);
     if(r&&!r.nosn&&!b.classList.contains("sure")){b.classList.add("sure");b.textContent=r.bind?"ПК не узнает заказ — точно?":"точно без S/N?";setTimeout(()=>{b.classList.remove("sure");b.textContent="без S/N"},4000);return}
     const j=await call({act:"nosn_out",order:S.order,slot:k});if(j.order&&j.order.id)ORDER=j.order;if(SLOT===k){SLOT="";SLOTNAME=""}
@@ -659,6 +660,13 @@ document.addEventListener("click",async e=>{
     if(l.undo.count&&j.t!=="err")cntBump(l.undo.fl?0:-1,-(l.undo.nw||0),-(l.undo.fl||0));
     if(j.order&&j.order.id)ORDER=j.order;if(j.t!=="err"){l.undone=1;if(j.order)render();show("info","↩️ Отменено",l.text)}else show("bad",j.msg,"");drawLog();focusScan();return}
   if(b.dataset.a)return doAct(b.dataset.a,b)});
+var MODELQ=null;
+async function modelSave(p){const j=await call(Object.assign({act:"model_out",order:S.order},p));if(j.order&&j.order.id)ORDER=j.order;
+  if(SLOT===p.slot){SLOT="";SLOTNAME=""}
+  if(j.t==="model_esf"){MODELQ={slot:j.slot,model:j.model};beep(true);render();const r=document.getElementById("res");
+    r.className="res show warn";r.innerHTML=`<div class="t">📄 Откуда пришла?</div>${esc(j.msg)}`+j.lines.map(l=>`<button class="btn" data-mesf="${esc(l.id)}" style="display:block;width:100%;text-align:left;margin-top:6px"><b>${esc(l.seller)}</b> · ${esc(l.date)}${l.price?" · "+money(l.price):""}<br><small>${esc(l.name)} · пришло ${l.got} из ${l.qty}</small></button>`).join("")
+      +`<button class="btn" data-mesf="-" style="display:block;width:100%;margin-top:6px">Без ЭСФ — записать только модель</button>`;return}
+  beep(j.t!=="err");render();show(j.t==="err"?"bad":"ok","",j.msg);focusScan()}
 async function refresh(){const j=await call({act:"init"});if(j.t==="init"){INIT=j;codeChk(j.code);verChk(j.v)}}
 // 09.12 (Алмаз: «выложил — а я пикаю на старом коде; дай знак, что всё встало»): код сервера поменялся — зелёная плашка
 // сверху со звуком и тем, что поменяли; висит, пока не нажмёшь. Внизу всегда видно, какой код сейчас и с какого времени.
@@ -692,7 +700,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="e0fb1039cd";
+const APPV="6ffcdde62d";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
