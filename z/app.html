@@ -1442,7 +1442,9 @@ function rcptHTML(o,mini){const r=o&&o.rcpt;if(!r||!(r.paid||r.files&&r.files.le
   const kas=r.url?`<a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">🧾 Чек на сайте Kaspi ↗</a>`:"";
   const body=`${PL?`<div class="hint" style="margin:0 0 4px">Оплат: ${(r.pays||[]).length}</div>`+PL+(r.buyer?(mini?`<div class="xr"><span>Плательщик</span><b>${esc(r.buyer)}</b></div>`:`<div class="row"><span class="k">Плательщик</span><span>${esc(r.buyer)}</span></div>`):""):rows}${r.manual?`<div class="hint">Оплату отметили вручную — чека в системе нет.</div>`:""}${kas||f?`<div class="rfs">${kas}${f}</div>`:""}`;
   return mini?`<div class="xw rc"><div class="xsub">🧾 ${r.paid?"Оплачено":"Чек"}</div>${body}</div>`:`<div class="blk rc"><h4>🧾 ${r.paid?"Оплачено":"Чек оплаты"}</h4>${body}</div>`}
-function siteHTML(o){const s=o&&o.site;if(!s||!s.num)return "";        // фото сборки и ссылка на сайт с заменами клиента
+function siteHTML(o){const u=o&&o.used;         // 10.12, 7EWQ: б/у с витрины — номер, фото, ссылка (каким ПК отдавать)
+  if(u&&u.no)return `<a class="sitec" href="${esc(u.link||"")}" target="_blank" rel="noopener">${u.img?`<img src="${API}/api/usedimg/${u.id}/${esc(u.img)}?d=${encodeURIComponent(DEV)}" loading="lazy" alt="" onerror="this.remove()">`:""}<span>♻️ Витрина <b>${esc(u.no)}</b> · ${esc(u.title||"")} ↗</span></a>`;
+  const s=o&&o.site;if(!s||!s.num)return "";        // фото сборки и ссылка на сайт с заменами клиента
   return `<a class="sitec" href="${esc(s.url)}" target="_blank" rel="noopener"><img src="${esc(s.photo)}" loading="lazy" alt="" onerror="this.remove()"><span>№${s.num} на сайте${s.changed?" · с заменами клиента":""} ↗</span></a>`}
 // 30.11 (Алмаз: «видео и акт — в чат с клиентом и в заказ, чтобы по кнопке»): правая колонка «Чатов» на компьютере
 function asideDocs(o){const L=(o.bench||[]).filter(b=>b.has),b=L.find(x=>x.pend)||L[L.length-1],a=o.act||{};let h="";
@@ -2247,7 +2249,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="f7e5b9b390";
+const APPV="bf3d35c568";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
