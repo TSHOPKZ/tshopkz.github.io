@@ -1384,9 +1384,9 @@ function scrollBack(m){if(!m||m.y<5)return;const go=()=>{OWN_SCROLL=Date.now();l
   go();requestAnimationFrame(go)}
 async function load(){
   if(!DEV){document.getElementById("sum").textContent="";document.getElementById("list").innerHTML=`<div class="empty">Открой сначала приложение «TSHOP Заказы» на этом устройстве и подтверди вход — потом это окно заработает.</div>`;return}
-  try{const b=await apiBase();const r=await fetch(b+"/api/pcs",{headers:{"X-Dev":DEV},cache:"no-store"});
+  let GOT=0;try{const b=await apiBase();const r=await fetch(b+"/api/pcs",{headers:{"X-Dev":DEV},cache:"no-store"});
     if(r.status===403){document.getElementById("list").innerHTML=`<div class="empty">Нет доступа — подтверди это устройство в приложении «TSHOP Заказы».</div>`;return}
-    const j=await r.json();const ps=j.pcs||[];PCS=ps;APPS=j.apps||{};NORMS=Object.assign({steps:{},test:{},test_tpl:[]},j.norms||{});SNOW=j.now||Date.now()/1000;FETCHED=Date.now();
+    const j=await r.json();GOT=1;const ps=j.pcs||[];PCS=ps;APPS=j.apps||{};NORMS=Object.assign({steps:{},test:{},test_tpl:[]},j.norms||{});SNOW=j.now||Date.now()/1000;FETCHED=Date.now();
     for(const p of ps)if(WSENT[p.pc]&&(p.wreq||SNOW-WSENT[p.pc]>90))delete WSENT[p.pc];
     if(document.getElementById("sheet").classList.contains("on"))return;   // открыт выбор — не перерисовываем под рукой
     AGRUN=[...ps,...(j.diag||[])].some(p=>p.agent&&((p.agent.task&&["run","ask"].includes(p.agent.task.st))||p.agent.pend));
@@ -1419,7 +1419,13 @@ async function load(){
     usvPlace();   // сразу, до замеров высоты ниже (agSide) — иначе страница на миг короче и прыгает наверх
     document.querySelectorAll(".c").forEach(c=>{const k=c.querySelector(".pc").textContent;if(open.has(k)){const d=c.querySelector("details:not(.tsd):not(.agd):not(.okd):not(.dx):not(.agpw):not(.snd)");if(d)d.open=true}if(okOpen.has(k))c.querySelectorAll("details.okd").forEach(d=>{if(okOpen.get(k).has(d.dataset.ok))d.open=true});if(tsOpen.has(k)){const d=c.querySelector("details.tsd");if(d)d.open=tsOpen.get(k)}});
     agSide();agBar();usvPlace();scrollBack(keep);
-  }catch(e){document.getElementById("sum").textContent="нет связи с сервером, пробую ещё…";API=""}}
+  }catch(e){if(GOT){jsErr(e,"load");document.getElementById("sum").textContent="⚠️ ошибка страницы (данные пришли): "+String(e&&e.message||e).slice(0,140);return}
+    document.getElementById("sum").textContent="нет связи с сервером, пробую ещё…";API=""}}
+// 10.12 (Алмаз: «нет связи с сервером», хотя данные обновлялись): ошибка в отрисовке была без текста и выдавала себя за обрыв связи —
+// теперь текст ошибки на экране и в журнале сервера (/api/jserr)
+const JSERR={};function jsErr(e,w){try{const m=String(w||"")+": "+String(e&&(e.stack||e.message)||e).slice(0,600);if(JSERR[m])return;JSERR[m]=1;console.error(m);
+  apiBase().then(b=>fetch(b+"/api/jserr",{method:"POST",headers:{"Content-Type":"text/plain","X-Dev":DEV},body:JSON.stringify({p:"pcs",m})})).catch(()=>{})}catch(_){}}
+window.addEventListener("error",e=>jsErr(e.error||e.message,"window"));window.addEventListener("unhandledrejection",e=>jsErr(e.reason,"promise"));
 // 07.12 15:06: из приложения нажали карточку б/у в колонке «На витрине» — сразу открываем её редактор
 (()=>{let n=0;try{n=+localStorage.getItem("tshop_usv")||0;localStorage.removeItem("tshop_usv")}catch(_){}if(n&&DEV)setTimeout(()=>usvOpen(n),300)})();
 load();setInterval(load,10000);setInterval(()=>{if(AGRUN&&!document.hidden)load()},3000);   // 29.11: идёт задача Claude — ход обновляется раз в 3 с
