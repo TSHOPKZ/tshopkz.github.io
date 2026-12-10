@@ -137,7 +137,7 @@ function sndOf(j){const m=String((j&&j.msg)||"");if(/уже есть|уже пи
 const MODES=[["auto","🏠","Главная"],["in","📥","Приход"],["out","🔧","Сборка"],["up","🔩","Апгрейд"],["sale","🛒","Продажа"],["count","📋","Пересчёт"],["rma","🛠","Брак"]];
 let CHK="";
 function render(){
-  if(SLOT&&ORDER&&ORDER.rows){const r=ORDER.rows.find(x=>x.k===SLOT);if(!r||r.nosn||r.got.length+(r.boxed||0)>=r.need){SLOT="";SLOTNAME=""}}   // строка набрана — дальше не пишем в неё (29.11: серийник кулера ушёл в «Память»)
+  if(SLOT&&ORDER&&ORDER.rows){const r=ORDER.rows.find(x=>x.k===SLOT);if(!r&&ORDER.free){}else if(!r||r.nosn||r.got.length+(r.boxed||0)>=r.need){SLOT="";SLOTNAME=""}}   // строка набрана — дальше не пишем в неё (29.11: серийник кулера ушёл в «Память»)
   const m=S.mode;let ctx="";CHK="";
   if(m==="in"){
     const sup=S.supplier;
@@ -188,7 +188,7 @@ function render(){
   drawExtra();drawLog();focusScan()}
 // 29.11 (Алмаз: «пикну что-то другое — он просит, для чего это, и там можно выбрать»)
 const CACT={out:"🔧 В заказ (сборка)",in:"📥 Приход на склад",sale:"🛒 Продажа",count:"📋 Пересчёт полки",rma:"🛠 Брак / где брал",tostock:"🟢 Вернуть на склад",open:"📋 Открыть заказ",unbind:"✂️ Отвязать от заказа",usedprice:"💵 Цена б/у",del:"🗑 Удалить из базы (пикнул по ошибке)"};
-let ASKQR="",ASKSN=[];
+let ASKQR="",ASKSN=[],ASN=0;   // ASN: код из «Что это?» — писать серийником в выбранную строку (10.12)
 function askRows(j){beep(false);SLOT="";SLOTNAME="";ASKQR=j.qr?j.ean:"";ASKSN=j.sns||[];render();show("warn","❓ Что это? "+(j.ean||""),j.msg);
   const r=document.getElementById("res");if(r&&j.choices&&j.choices.length)r.insertAdjacentHTML("beforeend",'<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">'+j.choices.map(c=>`<button class="btn" data-slot="${esc(c.k)}">${esc(c.name)}</button>`).join("")+'</div>');focusScan()}
 function cardHTML(c){
@@ -454,7 +454,7 @@ async function onScan2(code){
   if(S.mode==="rma"){const j=await call({act:"scan",mode:"rma",code,pend:RMA&&!RMA.pkey&&!RMA.iid?RMA.sn:"",cur:RMA&&RMA.pkey&&!RMA.sn&&!RMA.iid?RMA.pkey:""});return onRma(j,code)}
   if(S.mode==="in"&&!S.supplier){beep(false);return show("bad","Сначала выбери, от кого пришло","")}
 
-  const j=await call(Object.assign({act:"scan",mode:S.mode,code,supplier:S.supplier,order:S.order,cur:CUR&&CUR.pkey,cost:CUR&&CUR.cost,slot:SLOT,sale:SALEDONE&&!SALEDONE.paid?SALEDONE.id:""},S.mode==="in"?curEsf():{}));
+  const j=await call(Object.assign({act:"scan",mode:S.mode,code,supplier:S.supplier,order:S.order,cur:CUR&&CUR.pkey,cost:CUR&&CUR.cost,slot:SLOT,as_sn:ASN,sale:SALEDONE&&!SALEDONE.paid?SALEDONE.id:""},S.mode==="in"?curEsf():{}));
   if(S.mode==="count"&&REPORT){REPORT=null}
   if(S.mode==="count"&&j.t==="added"){beep(true);show("ok","✅ "+(j.sn||"без серийника"),j.name+"\n"+j.msg);logAdd("📋",(j.sn||"без S/N")+" · "+j.name,{count:1,iid:j.iid,nw:j.new?1:0});if(CUR&&j.stock)CUR.stock=j.stock;cntBump(1,j.new?1:0);drawExtra();focusScan();return}
   if(S.mode==="count"&&j.t==="warn"){sound("ask");show("warn",(j.sn||"")+" · "+(j.name||""),j.msg);logAdd("⚠️",j.sn+" · "+j.name+" — проверь",{count:1,iid:j.iid,fl:1});cntBump(0,0,1);focusScan();return}
@@ -636,7 +636,7 @@ document.addEventListener("click",async e=>{
     const j=await call({act:"esf_close",reg:b.dataset.esfclose});if(j.t==="esf_list"){ESFLIST=j.docs;INIT.esf={docs:j.docs.length,left:j.docs.reduce((a,d)=>a+d.need-d.got,0)};render();show("info","","ЭСФ закрыта — больше не жду")}else{beep(false);show("bad",j.msg||"Ошибка","")}return}
   if(b.dataset.slot&&ASKSN.length&&b.closest("#res")){const sns=ASKSN;ASKSN=[];const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===b.dataset.slot);
     render();SLOT=b.dataset.slot;SLOTNAME=r?r.name:(b.textContent||"").trim();   // 10.12 (7V5G): своя сборка — строки «Процессор» ещё нет, render() стирал выбор и сервер снова спрашивал «Что это?»
-    if(sns.length>1)await onMultiOut(sns);else await onScan2(sns[0]);return}
+    if(sns.length>1)await onMultiOut(sns);else{ASN=1;try{await onScan2(sns[0])}finally{ASN=0}}return}
   if(b.dataset.slot&&ASKQR&&b.closest("#res")){const code=ASKQR;ASKQR="";const j=await call({act:"learn_qr",order:S.order,slot:b.dataset.slot,code});
     if(j.order&&j.order.id)ORDER=j.order;beep(j.t!=="err");render();show(j.t==="err"?"bad":"ok",j.title||"",j.msg);focusScan();return}
   if(b.dataset.slot){const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===b.dataset.slot);SLOT=SLOT===b.dataset.slot?"":b.dataset.slot;SLOTNAME=r?r.name:"";render();
@@ -703,7 +703,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 // со старой страницей и терминал так на ней и оставался; теперь к метке дописывается время.
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="af07369397";
+const APPV="12fec9fd9b";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
