@@ -231,7 +231,7 @@ fix();addEventListener("resize",fix)})();
 </script>
 
 <header><a href="#" onclick="goApp();return false" class="back">← Заказы</a><b>🖥 ПК в работе</b><button class="rfr" title="Обновить" onclick="rfrNow(this)">⟳ Обновить</button><span class="sum" id="sum">загружаю…</span></header>
-<main id="list"></main><aside id="agside"></aside><div id="agbar"></div><div id="sheet"><div class="box" id="sbox"></div></div><div id="toast"></div>
+<div id="lib"></div><main id="list"></main><aside id="agside"></aside><div id="agbar"></div><div id="sheet"><div class="box" id="sbox"></div></div><div id="toast"></div>
 <script>
 // Окно «ПК в работе» (решение Алмаза 25.11 17:18). Данные — GET /api/pcs (pc_live.py), ПК присылают их сами раз в минуту.
 const IN=window.top!==window;
@@ -1414,6 +1414,7 @@ async function load(){
   let GOT=0;try{const b=await apiBase();const r=await fetch(b+"/api/pcs",{headers:{"X-Dev":DEV},cache:"no-store"});
     if(r.status===403){document.getElementById("list").innerHTML=`<div class="empty">Нет доступа — подтверди это устройство в приложении «TSHOP Заказы».</div>`;return}
     const j=await r.json();GOT=1;const ps=j.pcs||[];PCS=ps;APPS=j.apps||{};NORMS=Object.assign({steps:{},test:{},test_tpl:[]},j.norms||{});SNOW=j.now||Date.now()/1000;FETCHED=Date.now();
+    try{libRender(j.lib)}catch(_){}
     for(const p of ps)if(WSENT[p.pc]&&(p.wreq||SNOW-WSENT[p.pc]>90))delete WSENT[p.pc];
     if(document.getElementById("sheet").classList.contains("on"))return;   // открыт выбор — не перерисовываем под рукой
     AGRUN=[...ps,...(j.diag||[])].some(p=>p.agent&&((p.agent.task&&["run","ask"].includes(p.agent.task.st))||p.agent.pend));
@@ -1459,4 +1460,27 @@ load();setInterval(load,10000);setInterval(()=>{if(AGRUN&&!document.hidden)load(
 // 10.12 (Алмаз: «F5 кидает на заказы — дай кнопку обновить здесь»): ⟳ — свежие данные сразу, без перезагрузки окна
 async function rfrNow(b){b.disabled=true;b.textContent="⟳ …";try{await load()}finally{b.disabled=false;b.textContent="⟳ Обновить"}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});   // 26.11: вернулся в приложение — сразу свежее
-</script></body></html>
+</script><script>
+// 11.12 (Алмаз: «чтобы в мастерской видно было, что игры на рабочем ПК обновлены и актуальны, и дата последней проверки —
+// вчера запустили PUBG, а там обновление 11 ГБ»): полоска сверху. Данные — рабочий ПК (STEAM_FRESH.ps1) → /pcs/games → j.lib
+function libRender(L){const el=document.getElementById("lib");if(!el)return;
+  if(!L||!L.games){el.innerHTML="";return}
+  const g=L.games,up=g.filter(x=>x.s==="upd"),run=g.filter(x=>x.s==="run"),ok=g.filter(x=>x.s==="ok");
+  const tm=t=>{if(!t)return"—";const d=new Date(t*1000),n=new Date();return(d.toDateString()===n.toDateString()?"сегодня ":d.toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"})+" ")+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})};
+  const gb=x=>x.gb?` ${String(x.gb).replace(".",",")} ГБ`:"";
+  let head=[],cls="ok";
+  if(up.length){cls="w";head.push("⚠️ ждут обновления: "+up.map(x=>x.n+gb(x)).join(", "))}
+  if(run.length){if(cls==="ok")cls="r2";head.push("⏬ качается: "+run.map(x=>x.n+(x.pct?` ${x.pct}%`:"")+gb(x)).join(", "))}
+  if(!up.length&&!run.length)head.push(`✅ все ${ok.length} актуальны`);else if(ok.length)head.push(`✅ ${ok.length} актуальны`);
+  let note=L.old?" · ⚠️ рабочий ПК давно не присылал — может быть устарело":(L.steam===false?" · Steam на рабочем ПК закрыт — новые обновления он не видит":"");
+  if(L.old)cls="w";
+  const rows=g.map(x=>`<div class="lr"><span>${x.s==="ok"?"✅":x.s==="run"?"⏬":"⚠️"} ${x.n}</span><span>${x.s==="ok"?"актуальна":x.s==="run"?"качается"+(x.pct?` ${x.pct}%`:"")+gb(x):"есть обновление"+gb(x)} · обновлена ${tm(x.upd)}</span></div>`).join("");
+  const was=el.querySelector("details");const op=was&&was.open;
+  const h=`<details class="lib ${cls}"${op?" open":""}><summary>🎮 Игры на рабочем ПК: ${head.join(" · ")} · проверено ${tm(L.t)}${note}</summary>${rows}</details>`;
+  if(el.dataset.h!==h.replace(/ open/,"")){el.innerHTML=h;el.dataset.h=h.replace(/ open/,"")}}
+</script>
+<style>#lib .lib{margin:8px 10px 0;padding:8px 12px;border-radius:10px;background:#12261a;border:1px solid #1f5130;font-size:13.5px}
+#lib .lib.w{background:#2b230f;border-color:#6b5317}#lib .lib.r2{background:#0f1f2e;border-color:#21507a}
+#lib summary{cursor:pointer;line-height:1.4}#lib .lr{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px solid #ffffff14;font-size:13px}
+#lib .lr span:last-child{opacity:.75;text-align:right}</style>
+</body></html>
