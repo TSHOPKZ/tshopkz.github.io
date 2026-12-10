@@ -122,7 +122,7 @@ body.agbon main{padding-bottom:76px}.ag.flash,.c.flash{animation:agf 1.8s}@keyfr
 .ti .pg{position:absolute;left:0;bottom:0;height:2px;background:#58a6ff;transition:width .5s}
 @keyframes tpul{0%,100%{box-shadow:0 0 0 0 rgba(74,158,255,.5)}50%{box-shadow:0 0 0 4px rgba(74,158,255,0)}}
 @keyframes tblk{0%,100%{opacity:1}50%{opacity:.35}}
-.tbd{margin:5px 0 2px;background:#2a1215;border:1px solid #c0413d;border-radius:9px;padding:7px 9px}.tbd b{color:#ff8c8a;font-size:13px}.tbd .w{font-size:12.5px;color:#d9d4cc;margin:2px 0 5px}
+.tbm{margin:3px 0 1px;font-size:12px;color:#9a948c;line-height:1.35}.tbd{margin:5px 0 2px;background:#2a1215;border:1px solid #c0413d;border-radius:9px;padding:7px 9px}.tbd b{color:#ff8c8a;font-size:13px}.tbd .w{font-size:12.5px;color:#d9d4cc;margin:2px 0 5px}
 .tbd.wa{background:#2a2412;border-color:#6b5a1e}.tbd.wa b{color:#f3c35c}.tbd .cp{margin:2px 5px 2px 0;padding:4px 9px;font-size:12.5px}
 .bvl{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}.bvl .mut{flex:1;min-width:160px}
 .cp.rt.off{opacity:.55}details.snd>summary{list-style:none;cursor:pointer}details.snd>summary::-webkit-details-marker{display:none}details.snd[open]>summary{display:none}.sr.s-fa+small.sn,.s-fa~small.sn{color:#c9a3a2}
@@ -643,7 +643,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   else if(rb)b.push(p.ago>45*60?`<span class="badge r">нет связи ${Math.round(p.ago/60)} мин — глянь ПК</span>`:p.ago>25*60?`<span class="badge y">долго нет связи · ${Math.round(p.ago/60)} мин</span>`:`<span class="badge b">🔁 перезагружается · ${ago(p.ago)}</span>`);
   else if(p.off)b.push(`<span class="badge">нет связи · ${ago(p.ago)}</span>`);
   else if(hasHold(p))b.push(`<span class="badge y">⏸ тест на паузе</span>`);   // 02.12: после «⏹ Остановить тест»
-  else if(fail)b.push(`<span class="badge r">ошибка</span>`);
+  else if(fail)b.push(p.fin?`<span class="badge r">ошибка</span>`:`<span class="badge">идёт · Claude поправит</span>`);
   else if(p.fin&&(p.acc_chk||{}).st==="run")b.push(`<span class="badge b">🔎 проверка Claude</span>`);   // 01.12: до приёмки — не «готов»
   else if(p.fin&&(p.acc_chk||{}).st==="fail")b.push(`<span class="badge r">приёмка не прошла</span>`);
   else if(p.fin)b.push(`<span class="badge g">готов</span>`);
@@ -768,6 +768,8 @@ function tileHTML(p,t,st,extra,i,pct,ico,info){const [e,l]=ico?[ico,t]:tIco(t);c
 // плашка под блоком у красной/жёлтой строки: что не так и что нажать
 function tBad(p,x,test){const s=(x.s||"").toUpperCase(),[e,l]=tIco(x.t),nm=tShort(x.t,l),wa=s==="WARN";
   const why=String(x.n||"").replace(/\s+/g," ").trim();const sc=test?rtScope(x.t):"";
+  // 10.12 (Алмаз: «путает — идёт или стоит?»): пока подготовка идёт, сбой — мелкой серой строкой, Claude чинит сам; красное — только когда всё закончилось
+  if(!p.fin&&!p.off)return `<div class="tbm">⏳ ${e} ${esc(nm)}: ${esc(why.length>90?why.slice(0,85)+"…":why||"не с первого раза")} — Claude поправит сам</div>`;
   const game=test&&!sc&&GAME_RE.test(x.t)&&!p.office;let b="";
   if(sc)b+=rtBtn(p,x.t);
   else if(game&&p.fin&&!p.off&&!cmdBusy(p))b+=`<button class="cp rt" data-act="gametest" data-pc="${esc(p.pc)}">🎯 Переснять игру и ролик</button>`;
@@ -781,22 +783,23 @@ function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
   const rows=testRows(p);const tpl=!rows.length&&(NORMS.test_tpl||[]).length&&!p.fin?NORMS.test_tpl.map(t=>({t,s:"WAIT"})):rows;
   if(!it.length&&!tpl.length&&!(p.plan||[]).length)return "";
   TINFO[p.pc]=[];let i=0;const add=(t,n)=>{TINFO[p.pc].push({t,n});return i++};
-  let done=0,all=0,left=0,cur="",curPct=null,bad=null;
+  let done=0,all=0,left=0,cur="",curPct=null,bad=null,badSelf=false;
   const one=(x,test)=>{let s=(x.s||"").toUpperCase();if(!test&&!p.fin&&now&&sameGrp(x.t,now)&&!["OK","FAIL","WARN"].includes(s))s="RUN";
     all++;let ex="",pct=null;const tl=test?x.t:gLbl(p,x.t);
     if(s==="OK"||s==="WARN"){done++;if(test&&x.m)ex=(s==="OK"?"✓ ":"⚠️ ")+x.m+" мин"}
     else if(s==="RUN"){const ri=runInfo(x.t,test?((p.tr0||{})[nk(x.t)]||p.cur0):p.cur0,test?1:0,test?x.n:p.cur);pct=ri.pct;
       const m=ri.txt.match(/ещё ~?(\S+) мин/);ex=pct+"%";left+=m?(+m[1]||1):1;cur=tShort(tl,tIco(tl)[1]);curPct=pct}
-    else if(s==="FAIL"||s==="STOP"){if(!bad)bad=tShort(tl,tIco(tl)[1])}
+    else if(s==="FAIL"||s==="STOP"){if(!bad){bad=tShort(tl,tIco(tl)[1]);badSelf=!test&&!p.fin&&/^(game|order_games|nvapp|vcpp|directx|chrome|steam|onlyoffice|faceit|sevenzip|vlc)/.test(x.k||"")}}
     else{const m=normMin(x.t,test?1:0);left+=m;ex=p.fin&&s!=="SKIP"?"не начат":"~"+fm(m)+" мин"}
-    return {h:tileHTML(p,tl,s,ex,add(x.t,x.n),pct),s,x,lb:tShort(tl,tIco(tl)[1]),tl,ex,pct}};
+    // 10.12: пока подготовка идёт, сбойная плитка жёлтая (Claude чинит сам), не красная
+    return {h:tileHTML(p,tl,(s==="FAIL"||s==="STOP")&&!p.fin&&!p.off?"WARN":s,ex,add(x.t,x.n),pct),s,x,lb:tShort(tl,tIco(tl)[1]),tl,ex,pct}};
   // 10.12 04:04 (Алмаз: «программы — в одну плитку, с ними почти не бывает проблем; игры клиента — каждая отдельно с галочкой»)
   const og=p.ogames||[],ogOn=og.length>0;
   const pre=it.filter(x=>!(ogOn&&/игр[аы]? из заказа/i.test(x.t||"")));
   const prep0=pre.map(x=>one(x,0));(p.fin?[]:(p.plan||[]).filter(t=>!/стресс/i.test(t))).forEach(t=>prep0.push(one({t,s:"WAIT"},0)));
   const prg=prep0.filter(r=>PROG_RE.test(r.x.t||"")&&!/драйвер/i.test(r.x.t||""));const prep=prep0.filter(r=>!prg.includes(r));
   if(prg.length){const okN=prg.filter(r=>r.s==="OK"||r.s==="WARN").length,ru=prg.find(r=>r.s==="RUN"),fa=prg.some(r=>r.s==="FAIL"||r.s==="STOP");
-    const gs=fa?"FAIL":ru?"RUN":okN===prg.length?"OK":"WAIT";
+    const gs=fa?((p.fin||p.off)?"FAIL":"WARN"):ru?"RUN":okN===prg.length?"OK":"WAIT";
     const ii=add("Программы: "+okN+" из "+prg.length,prg.map(r=>((TSI[r.s]||["•"])[0])+" "+r.x.t).join("\n"));
     const gt={h:tileHTML(p,"Программы",gs,ru?esc(tShort(gLbl(p,ru.x.t)))+" · "+okN+"/"+prg.length:okN+"/"+prg.length,ii,null,"📦",1),s:gs,x:{t:"Программы",s:gs}};
     prep.unshift(gt);prg.filter(r=>["FAIL","STOP","WARN"].includes(r.s)).forEach(r=>prep.push(r))}
@@ -805,20 +808,22 @@ function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
   // 10.12 (89QY, Алмаз: «пишет бенчмарк готов, а видео нету»): ролика нет — бенчмарк не зелёный
   const noVid=!!((p.gs||{}).v)||((p.acc_chk||{}).items||[]).some(i=>/Ролик теста|Бенчмарк/i.test(i.t||"")&&String(i.s)==="fail"),fixB=x=>(noVid&&/бенчмарк/i.test(x.t||"")&&(x.s||"").toUpperCase()==="OK")?Object.assign({},x,{s:"WARN",n:"Нет ролика бенчмарка — «🎯 Игровой тест» переснимет только его. "+(x.n||"")}):x;
   const st=[],gm=[];tpl.forEach(x=>(GAME_RE.test(x.t)?gm:st).push(one(fixB(x),1)));
-  const blk=(name,L,test)=>{if(!L.length)return "";const ok=L.filter(r=>r.s==="OK"||r.s==="WARN").length,f=L.some(r=>r.s==="FAIL"||r.s==="STOP");
+  const blk=(name,L,test)=>{if(!L.length)return "";const ok=L.filter(r=>r.s==="OK"||r.s==="WARN").length,f=(p.fin||p.off)&&L.some(r=>r.s==="FAIL"||r.s==="STOP");
     const lf=L.filter(r=>r.s==="WAIT").reduce((a,r)=>a+normMin(r.x.t,test),0);
     const tag=f?`<span class="r">${ok}/${L.length} · ошибка</span>`:ok===L.length?`<span class="g">${ok}/${L.length} ✓</span>`:`<span>${ok}/${L.length}${lf&&!p.fin?" · ~"+(lf>=60?Math.round(lf/6)/10+" ч":fm(lf)+" мин"):""}</span>`;
     const bx=L.filter(r=>["FAIL","STOP","WARN"].includes(r.s)).map(r=>tBad(p,r.x,test)).join("");
     // 10.12 04:11 (Алмаз: «процессор зачем 4 раза показывает? нажимаешь — вылазит список»): одинаковые плитки — одной, нажал — список
     const G=[],seen={};L.forEach(r=>{if(!r.lb){G.push([r]);return}if(seen[r.lb])seen[r.lb].push(r);else{seen[r.lb]=[r];G.push(seen[r.lb])}});
     const tiles=G.map(g=>{if(g.length<2)return g[0].h;const n=g.length,okN=g.filter(r=>r.s==="OK"||r.s==="WARN").length,ru=g.find(r=>r.s==="RUN");
-      const gs=g.some(r=>r.s==="FAIL"||r.s==="STOP")?"FAIL":ru?"RUN":g.some(r=>r.s==="WARN")?"WARN":okN===n?"OK":"WAIT";
+      const gs=g.some(r=>r.s==="FAIL"||r.s==="STOP")?((p.fin||p.off)?"FAIL":"WARN"):ru?"RUN":g.some(r=>r.s==="WARN")?"WARN":okN===n?"OK":"WAIT";
       const ii=add(g[0].lb+": "+okN+" из "+n,g.map(r=>((TSI[r.s]||["•"])[0])+" "+r.x.t+(r.x.m?" — "+r.x.m+" мин":"")+(r.x.n&&r.s!=="OK"?" — "+r.x.n:"")).join("\n"));
       return tileHTML(p,g[0].tl,gs,ru&&ru.pct!=null?ru.pct+"% · "+okN+"/"+n:gs==="WAIT"&&!okN?g[0].ex||"":okN+"/"+n,ii,ru?ru.pct:null,"",1)});
     return `<h4><span>${name}</span>${tag}</h4><div class="tg">${tiles.join("")}</div>${bx}`};
   const pc=all?Math.round((done+(curPct||0)/100)/all*100):0;
   const lt=left>=60?Math.floor(left/60)+" ч "+String(Math.round(left%60)).padStart(2,"0")+" мин":fm(left)+" мин";
-  const head=bad?`<div class="tn bad"><div class="w">⛔ Остановилось: ${esc(bad)} — нужна проверка</div><div class="br"><i style="width:${pc}%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span>ждёт решения</span></div></div>`
+  // 10.12 (Алмаз: «реально путает — стоит или идёт?»): пока ПК на связи и подготовка не закончена — одно состояние «идёт», без красного
+  const run=!p.fin&&!p.off,hd=bad&&!run;
+  const head=hd?`<div class="tn bad"><div class="w">⛔ Остановилось: ${esc(bad)} — нужна проверка</div><div class="br"><i style="width:${pc}%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span>ждёт решения</span></div></div>`
     :done===all&&all?`<div class="tn done"><div class="w">✅ Всё прошло</div><div class="br"><i style="width:100%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span></span></div></div>`
     :`<div class="tn"><div class="w">▶ Сейчас: ${esc(cur||now||"ждёт следующего шага")}${curPct!=null?" — "+curPct+"%":""}</div><div class="br"><i style="width:${pc}%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span>${left&&!p.off?"всего ещё ~"+lt:""}</span></div></div>`;
   return `<div class="tl">${head}${blk("Подготовка",prep,0)}${blk("Игры клиента",ogr,0)}${blk("Стресс-тест",st,1)}${blk("Игровой тест и видео",gm,1)}</div>`}
