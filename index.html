@@ -1001,6 +1001,18 @@ body.sheeton .v-bar{display:none}
 .v-miss .v-miss-r div{text-align:right}.v-miss s{display:block;color:var(--muted);font-size:12.5px}
 .v-miss .v-miss-r b{display:block;font-weight:600}.v-miss em{font-style:normal;color:var(--wait);font-size:13px}
 .v-miss .v-miss-f{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.sv-eye{position:absolute;left:8px;bottom:8px;z-index:1;background:rgba(0,0,0,.62);color:#fff;font:700 12px/1 var(--f-body);padding:5px 8px;border-radius:999px;backdrop-filter:blur(4px);pointer-events:none}
+.sv-eye.adm{background:rgba(37,120,220,.85)}
+.sv-line{margin-top:4px;font-size:12.5px;color:var(--muted);font-weight:600}.sv-line.adm{color:#3d8be8}
+#svbtn{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:70;border:0;border-radius:999px;background:#2578dc;color:#fff;font:700 14px var(--f-body);padding:10px 14px;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}
+.svsheet{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+.svp{width:100%;max-width:640px;max-height:85vh;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border-radius:18px 18px 0 0;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+.svh{display:flex;align-items:center;justify-content:space-between;font-size:17px}.svh button{border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.svs{font-size:12.5px;color:var(--muted);margin:4px 0 8px}
+.svl{overflow-y:auto;min-height:0}
+.svr{display:grid;grid-template-columns:1fr 44px 50px 54px;gap:6px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;font-size:13.5px}
+.svr b{text-align:right;font-variant-numeric:tabular-nums}.svr span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svhd{font-size:12px;color:var(--muted);border-bottom:2px solid var(--line)}.svhd b{cursor:pointer;font-weight:700}.svhd b.on{color:#2578dc}
 </style>
 </head>
 <body>
@@ -2437,6 +2449,7 @@ function openBuild(b){
   window.scrollTo(0,0);setTimeout(()=>buildTips(b),300);
   document.title=`TSHOP — ${T(bTitle(b))}${b.n?" · "+bName(b):""}`;
   ev("otkryli-"+(b.n||(b.type==="laptop"?"nb":"new")),"Открыли "+(b.n?"№"+b.n:bName(b)));
+  svHit(svKey(b));
 }
 // Перерисовать открытую карточку без события статистики и прокрутки (например, после включения зачёта)
 function refreshCard(b){if(CUR!==b)return;const y=window.scrollY;VIEW.innerHTML=cardHTML(b);
@@ -2994,7 +3007,7 @@ function uPass(t){if(!t||!Array.isArray(t.checks)||!t.checks.length)return "";
     ${temps?`<div style="font-size:13px;font-weight:600;margin-bottom:6px">Температуры под максимальной нагрузкой</div><div class="u-temps">${temps}</div>`:""}
     ${(t.notes||[]).map(n=>`<div class="u-warn">Учтите: ${esc(n)}</div>`).join("")}
     <details class="u-tests" data-upass><summary>Все проверки (${t.checks.length})</summary>${rows}</details></div>`}
-function openUsed(u){if(TIP_NOW)TIP_NOW.hide();CUR=null;CURU=u;HOME.hidden=true;VIEW.hidden=false;VIEW.innerHTML=uCardHTML(u);
+function openUsed(u){if(TIP_NOW)TIP_NOW.hide();svHit("u"+u.id);CUR=null;CURU=u;HOME.hidden=true;VIEW.hidden=false;VIEW.innerHTML=uCardHTML(u);
   document.getElementById("vb_sum").textContent=fmt(u.cash);document.getElementById("vb_sub").textContent=uHold(u)?`Забронирован до ${uHm(uHold(u))}`:`Б/у · гарантия ${uW(u.warranty)}`;
   document.getElementById("vb_go").textContent=uHold(u)?"В очередь":"Заказать";
   VBAR.hidden=false;document.body.classList.add("hasvbar");window.scrollTo(0,0);
@@ -3254,6 +3267,54 @@ fetch(BASE+"img/video.json?t="+Date.now()).then(r=>r.ok?r.json():{}).then(g=>{VI
 }).catch(err=>{console.error("Ошибка загрузки",err);
   document.getElementById("upd").textContent="Не удалось загрузить цены. Обновите страницу или напишите нам в WhatsApp.";document.getElementById("tiles").innerHTML=`<div class="empty v-empty">Не удалось загрузить цены. Обновите страницу или напишите нам в WhatsApp.</div>`;
 });
+// ---- 11.12 «глазок» (Алмаз: «сколько раз посмотрели сборку»). Сервер — tshop-bot site_views.py.
+// Открыли карточку (сборка, комплект, б/у, ноутбук) → POST /sv, один посетитель — один раз в сутки.
+// Всем: значок «👁 смотрели N раз за неделю» только у популярных (порог — site_views.MIN_PUBLIC, GET /sv/top).
+// Устройство Алмаза (есть tshop_dev — вкладка «🌐 Сайт» в приложении): своих просмотров не шлёт,
+// видит цифры у ВСЕХ карточек (GET /api/views с X-Dev) и кнопку «👁 Статистика» — список по просмотрам.
+const SV={dev:"",vid:"",api:"",ready:null,q:[],top:{},all:null,min:50,sent:{}};
+try{SV.dev=localStorage.getItem("tshop_dev")||"";SV.vid=localStorage.getItem("tshop_vid")||"";
+  if(!SV.vid){SV.vid=(Date.now().toString(36)+Math.random().toString(36).slice(2,10));localStorage.setItem("tshop_vid",SV.vid)}}catch(e){}
+const svKey=b=>b?(b.n?String(b.n):(b.type==="laptop"&&b.title?"l:"+String(b.title).slice(0,90):"")):"";
+function svApi(){if(SV.ready)return SV.ready;
+  SV.ready=fetch("/z/api.json?"+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(async j=>{
+    if(j.direct){try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),3000);const r=await fetch(j.direct+"/ping",{cache:"no-store",signal:c.signal});clearTimeout(tm);if(r.ok){SV.api=j.direct;return SV.api}}catch(e){}}
+    SV.api=j.base||"";return SV.api}).catch(()=>"");return SV.ready}
+function svHit(k){if(!k||SV.dev||navigator.webdriver||SV.sent[k])return;SV.sent[k]=1;
+  svApi().then(a=>{if(!a)return;const b=JSON.stringify({k,v:SV.vid});
+    try{if(!navigator.sendBeacon(a+"/sv",b))throw 0}catch(e){try{fetch(a+"/sv",{method:"POST",body:b,keepalive:true})}catch(_){}}})}
+function svLoad(){svApi().then(a=>{if(!a)return;
+  const f=SV.dev?fetch(a+"/api/views",{cache:"no-store",headers:{"X-Dev":SV.dev}}):fetch(a+"/sv/top",{cache:"no-store"});
+  return f.then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SV.min=j.min||50;if(SV.dev&&j.items){SV.all=j.items;SV.tot=j.total;svBtn()}else SV.top=j.top||{};svPaint()})}).catch(()=>{})}
+const svRu=n=>{const a=n%10,b=n%100;return a>=2&&a<=4&&(b<10||b>=20)?"раза":"раз"};
+function svKeyOfHref(h){h=decodeURIComponent(String(h||"").replace(/^.*#/,"")).split(/[~?]/)[0];let m;
+  if(/^\d{3,4}$/.test(h)||/^u\d+$/.test(h))return h;if(m=h.match(/^nb(\d+)$/))return svKey(D[+m[1]]);return ""}
+function svTileTxt(k){if(SV.all){const e=SV.all[k]||{d1:0,d7:0};return `👁 ${e.d7}${e.d1?` · сег. ${e.d1}`:""}`}
+  const n=SV.top[k];return n?`👁 ${n}`:""}
+function svCardTxt(k){if(SV.all){const e=SV.all[k]||{d1:0,d7:0,d30:0};return `👁 Смотрели: сегодня ${e.d1} · 7 дней ${e.d7} · 30 дней ${e.d30}`}
+  const n=SV.top[k];if(!n)return "";return LANG==="kz"?`👁 Осы аптада ${n} рет қаралды`:`👁 Смотрели ${n} ${svRu(n)} за неделю`}
+function svPaint(){if(!SV.all&&!Object.keys(SV.top).length)return;
+  document.querySelectorAll("a.v-tile").forEach(t=>{const k=svKeyOfHref(t.getAttribute("href"));const im=t.querySelector(".v-timg");if(!k||!im)return;
+    const s=svTileTxt(k);let e=im.querySelector(".sv-eye");if(!s){if(e)e.remove();return}
+    if(!e){e=document.createElement("span");e.className="sv-eye"+(SV.all?" adm":"");im.appendChild(e)}if(e.textContent!==s)e.textContent=s});
+  const k=CURU?"u"+CURU.id:(CUR?svKey(CUR):""),tl=k&&!VIEW.hidden?VIEW.querySelector(".v-ttl>div"):null;
+  if(tl){const s=svCardTxt(k);let e=tl.querySelector(".sv-line");if(!s){if(e)e.remove()}else{if(!e){e=document.createElement("div");e.className="sv-line"+(SV.all?" adm":"");tl.appendChild(e)}if(e.textContent!==s)e.textContent=s}}}
+let svT=0;new MutationObserver(()=>{if(svT)return;svT=requestAnimationFrame(()=>{svT=0;svPaint()})}).observe(document.body,{childList:true,subtree:true});
+function svBtn(){if(document.getElementById("svbtn"))return;const b=document.createElement("button");b.id="svbtn";b.type="button";b.textContent="👁 Статистика";b.onclick=svSheet;document.body.appendChild(b)}
+function svSheet(){const rows=[];
+  D.forEach(b=>{const k=svKey(b);if(k)rows.push({k,h:"#"+bRoute(b),t:b.n?`№${b.n} · ${bName(b)}${b.type==="kit"?" · комплект":""}`:"Ноутбук · "+b.title})});
+  U.forEach(u=>rows.push({k:"u"+u.id,h:"#u"+u.id,t:`${uLab(u)} · ${u.title}`}));
+  const z={d1:0,d7:0,d30:0};rows.forEach(r=>r.e=SV.all[r.k]||z);
+  let by=SV.by||"d7";const draw=()=>{rows.sort((a,b)=>b.e[by]-a.e[by]||b.e.d30-a.e.d30);
+    w.querySelector(".svl").innerHTML=rows.filter(r=>r.e.d30||r.k.length<6).map(r=>`<a href="${r.h}" class="svr"><span>${esc(r.t)}</span><b>${r.e.d1}</b><b>${r.e.d7}</b><b>${r.e.d30}</b></a>`).join("");
+    w.querySelectorAll("[data-by]").forEach(x=>x.classList.toggle("on",x.dataset.by===by))};
+  const w=document.createElement("div");w.className="svsheet";const T0=SV.tot||z;
+  w.innerHTML=`<div class="svp"><div class="svh"><b>👁 Просмотры карточек</b><button type="button" data-x>✕</button></div>
+  <div class="svs">Всего: сегодня ${T0.d1} · 7 дней ${T0.d7} · 30 дней ${T0.d30}. Один человек — один просмотр карточки в день, твои не считаются. Клиенты видят значок, только если за неделю ≥ ${SV.min}.</div>
+  <div class="svr svhd"><span>Карточка</span><b data-by="d1">Сег.</b><b data-by="d7">7 дн.</b><b data-by="d30">30 дн.</b></div><div class="svl"></div></div>`;
+  w.onclick=e=>{const s=e.target.closest("[data-by]");if(s){by=SV.by=s.dataset.by;draw();return}if(e.target===w||e.target.closest("[data-x]")||e.target.closest("a.svr"))w.remove()};
+  document.body.appendChild(w);draw()}
+svLoad();setInterval(()=>{if(!document.hidden)svLoad()},SV.dev?60000:600000);
 </script>
 <script data-goatcounter="https://tshopkz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
