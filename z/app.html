@@ -1703,8 +1703,9 @@ function ovBot(){const t=document.querySelector(".tabbar");return t&&getComputed
 function ovOpen(id,cls,src,name){closeAll(name);if($("#"+id)){ovReload($("#"+id));return}const top=ovTop(),bot=ovBot(),w=document.createElement("div");w.id=id;w.className="ovw "+(cls||"");
   w.style.cssText="position:fixed;top:0;left:0;right:0;bottom:"+bot+"px;box-sizing:border-box;padding-top:"+top+"px;z-index:90;background:#0f1115";
   w.innerHTML='<iframe allow="web-share; clipboard-write" src="'+src+'?in=1'+(top||bot?'&bar=1':'')+'&t='+Math.floor(Date.now()/60000)+'" style="border:0;width:100%;height:100%"></iframe>';
-  document.body.appendChild(w);document.body.classList.add("ov","ov-"+name);navPush(name)}
-function ovClass(){const on=[...document.querySelectorAll(".ovw")];document.body.classList.toggle("ov",on.length>0);
+  document.body.appendChild(w);document.body.classList.add("ov","ov-"+name);try{history.pushState({v:name},"",location.pathname+location.search+"#"+name)}catch(_){navPush(name)}}   // 10.12: вкладка в адресе — F5 оставляет на ней
+const OV_HASH=["#pcs","#bot","#content","#buy","#proofs"];
+function ovClass(){const on=[...document.querySelectorAll(".ovw")];document.body.classList.toggle("ov",on.length>0);if(!on.length&&OV_HASH.includes(location.hash))try{history.replaceState(history.state,"",location.pathname+location.search)}catch(_){}
   ["pcs","bot","content","buy","proofs"].forEach(n=>document.body.classList.toggle("ov-"+n,!!document.querySelector(".ovw[data-n='"+n+"'],#"+({pcs:"pcsw",bot:"botw",content:"tabw_content",buy:"tabw_buy",proofs:"tabw_proofs"})[n])))}
 function openPcs(){ovOpen("pcsw","","/z/pcs.html","pcs")}
 function closePcs(){const w=$("#pcsw");if(w)w.remove();ovClass()}
@@ -2246,7 +2247,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="da575b07b4";
+const APPV="f7e5b9b390";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
