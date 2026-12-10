@@ -286,7 +286,7 @@ function wsHTML(p){const w=p.ws;if(!w)return "";const pc=esc(p.pc);
     return `<details class="wkb"${sg.length||r?" open":""}><summary>🧰 Чьё это и зачем?${sg.length?` · похоже на ${esc(sg[0].name||"клиента")}`:""} — пока не выберешь, клиенту ничего не уходит</summary>
     ${sg.length?`<div class="eta">Похожие по чатам и заказам — только подсказка:</div>${sg.map(x=>wsRow(p,x)).join("")}`:`<div class="eta">По чатам и заказам похожих не нашёл — найди клиента:</div>`}
     <div class="acts"><input data-wsq="${pc}" placeholder="🔍 имя, номер или код заказа" style="flex:1;min-width:160px"><button data-wss="${pc}">Найти</button></div>
-    ${r?(r.length?r.map(x=>wsRow(p,x)).join(""):`<div class="eta">Не нашёл</div>`):""}</details>`}
+    ${r?(r.length?r.map(x=>wsRow(p,x)).join(""):`<div class="eta">Не нашёл</div>`):""}</details>${p.fin?`<div class="acts"><button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button></div>`:""}`}
   const S={test:"⏳ Идёт проверка — клиенту ушло «начали проверку»",eval:"✅ Проверка готова — клиенту ушло «смотрим отчёт». Предложи сумму ↓",
     offer:`📨 Клиенту предложено ${money(w.sum)} — ждём ответа (бот запишет «да» сам)`,yes:`✅ Клиент согласился на ${money(w.sum)}${w.goal==="ti"?" — зачёт в заказе":" — выдай деньги"}`,
     no:`✖ Клиент не согласен на ${money(w.sum)} — реши сам (можно предложить другую сумму)`,done:"✅ Диагностика закончена — клиенту ушло «смотрим результат», итог напиши сам"};
@@ -297,7 +297,19 @@ function wsHTML(p){const w=p.ws;if(!w)return "";const pc=esc(p.pc);
   ${can&&w.st!=="test"?`${w.lo?`<div class="eta">По таблице ${w.goal==="ti"?"в зачёт":"деньгами"}: ${money(w.lo)}–${money(w.hi)}</div>`:""}
   <div class="acts">${sug}<input data-wsn="${pc}" inputmode="numeric" placeholder="своя сумма" style="width:120px"><button data-wsn2="${pc}">Предложить</button></div>`:""}
   ${w.est?`<details><summary>💰 Оценка по таблице</summary><pre>${esc(w.est)}</pre></details>`:""}
-  <div class="acts"><button class="dn" data-wsx="${pc}">✂️ Отвязать клиента</button></div></div>`}
+  <div class="acts">${p.fin?`<button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button>`:""}<button class="dn" data-wsx="${pc}">✂️ Отвязать клиента</button></div></div>`}
+// 11.12 (Алмаз: «как клиенту показать, что с компом реально всё нормально?»): превью картинки по паспорту → «📤 Отправить клиенту»
+function wsRepShow(pc,j){let o=document.getElementById("wsrep");if(o)o.remove();o=document.createElement("div");o.id="wsrep";
+  o.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);overflow:auto;padding:14px;text-align:center";
+  o.innerHTML=`<div style="max-width:520px;margin:0 auto"><div class="eta" style="margin-bottom:8px">Так увидит клиент${j.to?" — "+esc(j.to):""}${j.sent?" · уже отправляли":""}</div>
+  <img src="${j.img}" style="width:100%;border-radius:12px"><div style="margin:8px 0;color:#ddd;font-size:14px">${esc(j.caption||"")}</div>
+  <div class="acts" style="justify-content:center">${j.to?`<button data-wsr2="${esc(pc)}" style="border-color:#2f6f45;color:#8fd6a0">📤 Отправить клиенту</button>`:`<span class="eta">Клиент не выбран — выбери в «🧰 Чьё и зачем»</span>`}<button data-wsrx="1">Закрыть</button></div></div>`;
+  document.body.appendChild(o)}
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-wsr],[data-wsr2],[data-wsrx]");if(!t)return;
+  if(t.dataset.wsrx){const o=document.getElementById("wsrep");if(o)o.remove();return}
+  if(t.dataset.wsr){t.disabled=true;const j=await wsApi({pc:t.dataset.wsr,act:"report"});t.disabled=false;if(j)wsRepShow(t.dataset.wsr,j);return}
+  if(t.dataset.wsr2){if(!confirm("Отправить отчёт клиенту в WhatsApp?"))return;t.disabled=true;const j=await wsApi({pc:t.dataset.wsr2,act:"report_send"});
+    if(j){toast(j.msg);const o=document.getElementById("wsrep");if(o)o.remove();load()}else t.disabled=false}});
 async function wsApi(q){try{const b=await apiBase();const r=await fetch(b+"/api/workshop",{method:"POST",headers:{"X-Dev":DEV,"Content-Type":"application/json"},body:JSON.stringify(q)});
   const j=await r.json().catch(()=>({}));if(!(r.ok&&j.ok)){toast("❌ "+(j.error||"не вышло"));return null}return j}catch(e){toast("❌ нет связи с сервером");return null}}
 document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-wsb],[data-wss],[data-wso],[data-wsn2],[data-wsx]");if(!t)return;
