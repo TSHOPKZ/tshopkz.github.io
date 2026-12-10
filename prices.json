@@ -1,5 +1,5 @@
 {
- "updated": "11.12.2026 02:36",
+ "updated": "11.12.2026 04:01",
  "builds": [
   {
    "number": 1046,
@@ -32610,6 +32610,127 @@
    "monthly": 200
   },
   {
+   "cat": "Коврики",
+   "name": "Коврик XL Карта мира",
+   "img_url": "none",
+   "img": "img/mat/world.jpg",
+   "spec": "90×40 см · 3 мм · края без прошивки · резиновая основа",
+   "price": 3000,
+   "left": 20,
+   "installment": 4000,
+   "monthly": 200
+  },
+  {
+   "cat": "Коврики",
+   "name": "Коврик XL Волна линиями",
+   "img_url": "none",
+   "img": "img/mat/wave-line.jpg",
+   "spec": "90×40 см · 3 мм · прошитые края · резиновая основа",
+   "price": 3000,
+   "left": 20,
+   "installment": 4000,
+   "monthly": 200
+  },
+  {
+   "cat": "Коврики",
+   "name": "Коврик XL Топо чёрный с крестиками",
+   "img_url": "none",
+   "img": "img/mat/topo-cross.jpg",
+   "spec": "90×40 см · 3 мм · прошитые края · резиновая основа",
+   "price": 3000,
+   "left": 20,
+   "installment": 4000,
+   "monthly": 200
+  },
+  {
+   "cat": "Коврики",
+   "name": "Коврик XL Сакура белая с розовым",
+   "img_url": "none",
+   "img": "img/mat/sakura-white.jpg",
+   "spec": "90×40 см · 3 мм · прошитые края · резиновая основа",
+   "price": 3000,
+   "left": 20,
+   "installment": 4000,
+   "monthly": 200
+  },
+  {
+   "cat": "Коврики",
+   "name": "Коврик XL Синий дракон",
+   "img_url": "none",
+   "img": "img/mat/dragon.jpg",
+   "spec": "90×40 см · 3 мм · прошитые края · резиновая основа",
+   "price": 3000,
+   "left": 20,
+   "installment": 4000,
+   "monthly": 200
+  },
+  {
+   "cat": "Коврики",
+   "name": "Коврик XL Тушь пейзаж",
+   "img_url": "none",
+   "img": "img/mat/ink.jpg",
+   "spec": "90×40 см · 3 мм · прошитые края · резиновая основа",
+   "price": 3000,
+   "left": 20,
+   "installment": 4000,
+   "monthly": 200
+  },
+  {
+   "cat": "Коврики",
+   "name": "Коврик XL Топо белый",
+   "img_url": "none",
+   "img": "img/mat/topo-white.jpg",
+   "spec": "90×40 см · 3 мм · прошитые края · резиновая основа",
+   "price": 3000,
+   "left": 20,
+   "installment": 4000,
+   "monthly": 200
+  },
+  {
+   "cat": "Коврики",
+   "name": "Коврик XL Топо чёрный мелкий",
+   "img_url": "none",
+   "img": "img/mat/topo-black.jpg",
+   "spec": "90×40 см · 3 мм · прошитые края · резиновая основа",
+   "price": 3000,
+   "left": 20,
+   "installment": 4000,
+   "monthly": 200
+  },
+  {
+   "cat": "Коврики",
+   "name": "Коврик XL Death Life",
+   "img_url": "none",
+   "img": "img/mat/death-life.jpg",
+   "spec": "90×40 см · 3 мм · прошитые края · резиновая основа",
+   "price": 3000,
+   "left": 20,
+   "installment": 4000,
+   "monthly": 200
+  },
+  {
+   "cat": "Коврики",
+   "name": "Коврик XL Большая волна",
+   "img_url": "none",
+   "img": "img/mat/great-wave.jpg",
+   "spec": "90×40 см · 3 мм · прошитые края · резиновая основа",
+   "price": 3000,
+   "left": 20,
+   "installment": 4000,
+   "monthly": 200
+  },
+  {
+   "cat": "Коврики",
+   "name": "Коврик XL Сакура чёрно-красная",
+   "img_url": "none",
+   "img": "img/mat/sakura-red.jpg",
+   "spec": "90×40 см · 3 мм · прошитые края · резиновая основа",
+   "price": 3000,
+   "left": 20,
+   "installment": 4000,
+   "monthly": 200
+  },
+  {
    "cat": "Кабели",
    "name": "LAN-кабель 1м",
    "spec": "Интернет-кабель RJ-45 (патч-корд)",
@@ -34817,12 +34938,12 @@
    "img": "img/dev/7dbfdac0435078.jpg"
   },
   {
-   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
+   "title": "ASUS TUF Gaming A18 FA808UH-S80",
    "cpu": "Ryzen 7 260",
    "gpu": "RTX 5050",
    "ram": "16GB",
    "ssd": "512GB",
-   "screen": "18″ 144 Гц",
+   "screen": "18″",
    "no_os": false,
    "gaming": true,
    "cash": 865000,
@@ -34843,6 +34964,20 @@
    "installment": 1044000,
    "monthly": 43500,
    "img": "img/dev/415e54c319e913.jpg"
+  },
+  {
+   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
+   "cpu": "Ryzen 7 260",
+   "gpu": "RTX 5050",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "18″ 144 Гц",
+   "no_os": false,
+   "gaming": true,
+   "cash": 890000,
+   "installment": 1050000,
+   "monthly": 43800,
+   "img": "img/dev/60da85fbb11876.jpg"
   },
   {
    "title": "ASUS B3605CCA-MB2350X",
@@ -35011,20 +35146,6 @@
    "installment": 1233000,
    "monthly": 51400,
    "img": "img/dev/a2477d2e9a8a1f.jpg"
-  },
-  {
-   "title": "ASUS TUF Gaming A18 FA808UH-S80",
-   "cpu": "Ryzen 7 260",
-   "gpu": "RTX 5050",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "18″",
-   "no_os": false,
-   "gaming": true,
-   "cash": 1060000,
-   "installment": 1250000,
-   "monthly": 52100,
-   "img": "img/dev/f2fa0ec2a3ac05.jpg"
   },
   {
    "title": "Gigabyte Gaming A18 (3WHK3KZC94SD)",
