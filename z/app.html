@@ -416,12 +416,15 @@ select.f{background:var(--card2);border:1px solid var(--line);border-radius:8px;
   body.ov .toptabs{z-index:95}
   body.ov:not(.chatson) .toptabs .t-or,body.ov.chatson .toptabs .t-ch{background:none;color:#8696a0}
   body.ov-pcs .toptabs .t-pc,body.ov-bot .toptabs .t-bt,body.ov-content .toptabs .t-cn,body.ov-buy .toptabs .t-by,body.ov-proofs .toptabs .t-pf{background:#2a3942;color:#e9edef}
+  @media (max-width:1250px){header .hbtn .t{display:none}.toptabs button{padding:6px 7px;font-size:12px}header{gap:8px}}
+  header{flex-wrap:wrap;row-gap:8px}
   .toptabs .cnN{color:#ffb4a8}.toptabs .byN{color:#8fe0a4}.toptabs .pfN{color:#ff9d9a}
   .pcN{color:#7fb6ff}.pcN.bad{color:#ff8c8a}.pcN.bad::after{content:" ●";color:#f0524f}
   #chatsBtn{display:none!important}
-  header{padding-left:410px;min-height:62px;box-sizing:border-box}
+  header{padding-left:var(--tabsw,410px);min-height:62px;box-sizing:border-box}
+  header .search{min-width:180px}
   header .logo{display:none}
-  #chl>.ch-h{min-height:62px;box-sizing:border-box;padding-left:410px}
+  #chl>.ch-h{min-height:62px;box-sizing:border-box;padding-left:var(--tabsw,410px)}
   #chl>.ch-h .tt,#chl>.ch-h .ch-back{display:none}
 }
 }
@@ -583,6 +586,12 @@ button,a,[data-chat],.mg{touch-action:manipulation}
 </head>
 <body>
 <div class="toptabs" id="gtabs"><button data-nav="orders" class="t-or">📦 Заказы</button><button data-nav="chats" class="t-ch">💬 Чаты<span class="ttN"></span></button><button class="t-pc" onclick="openPcs()">🖥 ПК в работе<span class="pcN"></span></button><button class="t-bt" onclick="openBot()">🧠 Бот<span class="btN"></span></button><button class="t-cn" onclick="openTab('content')">🎨 Контент<span class="cnN"></span></button><button class="t-by" onclick="openTab('buy')">🛒 Закупщик<span class="byN"></span></button><button class="t-pf" onclick="openTab('proofs')">📸 Пруфы<span class="pfN"></span></button></div>
+<script>
+// отступ шапки = ширина верхней панели вкладок (10.12: панель выросла до 7 вкладок и закрыла поиск)
+(function(){const g=document.getElementById("gtabs");if(!g)return;
+  const f=()=>{const r=g.getBoundingClientRect();document.documentElement.style.setProperty("--tabsw",(r.width?Math.ceil(r.right)+12:410)+"px")};
+  f();if(window.ResizeObserver)new ResizeObserver(f).observe(g);addEventListener("resize",f);addEventListener("load",f)})();
+</script>
 <header>
   <div class="logo"><b>T</b>SHOP</div>
   <button class="rfr" id="rfr" title="Обновить" onclick="refreshAll()">⟳</button>
@@ -2230,7 +2239,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="a5e5104991";
+const APPV="8b05194b04";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
