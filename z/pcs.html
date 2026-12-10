@@ -211,6 +211,7 @@ body.agbon #usv.inl .fb{bottom:70px}
 #usv .fb .in{max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px}
 #usv .fb button{flex:1 1 auto;border-radius:11px;padding:11px 12px;font:600 15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer;border:1px solid #3a4150;background:#232833;color:var(--tx)}
 #usv .fb .go{background:#2f9e4a;border-color:#3fb950;color:#fff}#usv .fb .so{background:#7a4b00;border-color:#e3a52f;color:#fff}#usv .fb button:disabled{opacity:.55}
+header .rfr{background:#22262e;border:1px solid #30353f;color:#e6e8ec;border-radius:8px;padding:5px 10px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}header .rfr:disabled{opacity:.5}
 </style></head><body data-tab="pcs">
 <script>
 // 26.11 (Алмаз: «сверху панель, чтобы не нажимать назад, а сразу переходить»): общая панель переходов во всех окнах приложения
@@ -229,7 +230,7 @@ const fix=()=>{const h=n.offsetHeight;document.querySelectorAll("header").forEac
 fix();addEventListener("resize",fix)})();
 </script>
 
-<header><a href="#" onclick="goApp();return false" class="back">← Заказы</a><b>🖥 ПК в работе</b><span class="sum" id="sum">загружаю…</span></header>
+<header><a href="#" onclick="goApp();return false" class="back">← Заказы</a><b>🖥 ПК в работе</b><button class="rfr" title="Обновить" onclick="rfrNow(this)">⟳ Обновить</button><span class="sum" id="sum">загружаю…</span></header>
 <main id="list"></main><aside id="agside"></aside><div id="agbar"></div><div id="sheet"><div class="box" id="sbox"></div></div><div id="toast"></div>
 <script>
 // Окно «ПК в работе» (решение Алмаза 25.11 17:18). Данные — GET /api/pcs (pc_live.py), ПК присылают их сами раз в минуту.
@@ -1431,5 +1432,7 @@ window.addEventListener("error",e=>jsErr(e.error||e.message,"window"));window.ad
 // 07.12 15:06: из приложения нажали карточку б/у в колонке «На витрине» — сразу открываем её редактор
 (()=>{let n=0;try{n=+localStorage.getItem("tshop_usv")||0;localStorage.removeItem("tshop_usv")}catch(_){}if(n&&DEV)setTimeout(()=>usvOpen(n),300)})();
 load();setInterval(load,10000);setInterval(()=>{if(AGRUN&&!document.hidden)load()},3000);   // 29.11: идёт задача Claude — ход обновляется раз в 3 с
+// 10.12 (Алмаз: «F5 кидает на заказы — дай кнопку обновить здесь»): ⟳ — свежие данные сразу, без перезагрузки окна
+async function rfrNow(b){b.disabled=true;b.textContent="⟳ …";try{await load()}finally{b.disabled=false;b.textContent="⟳ Обновить"}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});   // 26.11: вернулся в приложение — сразу свежее
 </script></body></html>
