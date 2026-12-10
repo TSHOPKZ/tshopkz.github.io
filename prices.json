@@ -1,5 +1,5 @@
 {
- "updated": "10.12.2026 16:59",
+ "updated": "10.12.2026 17:22",
  "builds": [
   {
    "number": 1046,
@@ -34053,6 +34053,19 @@
    "img": "img/dev/2a24d241952379.jpg"
   },
   {
+   "title": "ASUS Vivobook 17 X1704MA-AU271W",
+   "cpu": "Core 5 315",
+   "gpu": "Встроенная графика",
+   "ram": "8GB",
+   "ssd": "256GB",
+   "screen": "17.3″ 60 Гц",
+   "no_os": false,
+   "gaming": false,
+   "cash": 410000,
+   "installment": 484000,
+   "monthly": 20200
+  },
+  {
    "title": "ASUS VivoBook 15 X1504MA-BQ813W",
    "cpu": "Core 5 320",
    "gpu": "Встроенная графика",
@@ -34179,6 +34192,20 @@
    "img": "img/dev/ab1cfa88efadf4.jpg"
   },
   {
+   "title": "ASUS TUF Gaming F16 FX607VJG-TU511W",
+   "cpu": "Core 5 205H",
+   "gpu": "RTX 3050",
+   "ram": "8GB",
+   "ssd": "512GB",
+   "screen": "16″ 144 Гц",
+   "no_os": false,
+   "gaming": true,
+   "cash": 550000,
+   "installment": 649000,
+   "monthly": 27100,
+   "img": "img/dev/00ee6498623745.jpg"
+  },
+  {
    "title": "ASUS Zenbook 14 UX3480KA-U1123W",
    "cpu": "Ryzen AI 5 330",
    "gpu": "Встроенная графика",
@@ -34235,6 +34262,20 @@
    "img": "img/dev/e98948acf9c1c9.jpg"
   },
   {
+   "title": "ASUS TUF Gaming F16 FX607VJG-TU510W",
+   "cpu": "Core 5 205H",
+   "gpu": "RTX 3050",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "16″ 144 Гц",
+   "no_os": false,
+   "gaming": true,
+   "cash": 600000,
+   "installment": 708000,
+   "monthly": 29500,
+   "img": "img/dev/00ee6498623745.jpg"
+  },
+  {
    "title": "ASUS VivoBook 16 X1607CA-MB155W",
    "cpu": "Core U5-225H",
    "gpu": "Встроенная графика",
@@ -34260,6 +34301,20 @@
    "cash": 605000,
    "installment": 714000,
    "monthly": 29800,
+   "img": "img/dev/ab1cfa88efadf4.jpg"
+  },
+  {
+   "title": "ASUS Zenbook 14 UX3480AA-U1511W",
+   "cpu": "Core Ultra 5 325",
+   "gpu": "Встроенная графика",
+   "ram": "16GB",
+   "ssd": "256GB",
+   "screen": "14″ 60 Гц",
+   "no_os": false,
+   "gaming": false,
+   "cash": 615000,
+   "installment": 726000,
+   "monthly": 30300,
    "img": "img/dev/ab1cfa88efadf4.jpg"
   },
   {
@@ -34289,20 +34344,6 @@
    "installment": 767000,
    "monthly": 32000,
    "img": "img/dev/ab1cfa88efadf4.jpg"
-  },
-  {
-   "title": "ASUS TUF Gaming 16 FX610JH-TU172W",
-   "cpu": "Core i5 14450HX",
-   "gpu": "RTX 5050",
-   "ram": "8GB",
-   "ssd": "512GB",
-   "screen": "16″ 144 Гц",
-   "no_os": false,
-   "gaming": true,
-   "cash": 670000,
-   "installment": 791000,
-   "monthly": 33000,
-   "img": "img/dev/00ee6498623745.jpg"
   },
   {
    "title": "ASUS PM5406CKA-LY1080X",
@@ -34359,6 +34400,20 @@
    "installment": 826000,
    "monthly": 34500,
    "img": "img/dev/ab1cfa88efadf4.jpg"
+  },
+  {
+   "title": "ASUS TUF Gaming F16 FX607VU-TU450W",
+   "cpu": "Core 5 210H",
+   "gpu": "RTX 4050",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "16″ 144 Гц",
+   "no_os": false,
+   "gaming": true,
+   "cash": 700000,
+   "installment": 826000,
+   "monthly": 34500,
+   "img": "img/dev/00ee6498623745.jpg"
   },
   {
    "title": "Acer Extensa 15",
@@ -34469,6 +34524,20 @@
    "installment": 873000,
    "monthly": 36400,
    "img": "img/dev/895b0f094d4e9d.jpg"
+  },
+  {
+   "title": "ASUS TUF Gaming 16 FX610JH-TU172W",
+   "cpu": "Core i5 14450HX",
+   "gpu": "RTX 5050",
+   "ram": "8GB",
+   "ssd": "512GB",
+   "screen": "16″ 144 Гц",
+   "no_os": false,
+   "gaming": true,
+   "cash": 745000,
+   "installment": 879000,
+   "monthly": 36700,
+   "img": "img/dev/00ee6498623745.jpg"
   },
   {
    "title": "Gigabyte GAMING A16",
@@ -34748,12 +34817,12 @@
    "img": "img/dev/7dbfdac0435078.jpg"
   },
   {
-   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
+   "title": "ASUS TUF Gaming A18 FA808UH-S80",
    "cpu": "Ryzen 7 260",
    "gpu": "RTX 5050",
    "ram": "16GB",
    "ssd": "512GB",
-   "screen": "18″ 144 Гц",
+   "screen": "18″",
    "no_os": false,
    "gaming": true,
    "cash": 865000,
@@ -34774,6 +34843,20 @@
    "installment": 1044000,
    "monthly": 43500,
    "img": "img/dev/415e54c319e913.jpg"
+  },
+  {
+   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
+   "cpu": "Ryzen 7 260",
+   "gpu": "RTX 5050",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "18″ 144 Гц",
+   "no_os": false,
+   "gaming": true,
+   "cash": 890000,
+   "installment": 1050000,
+   "monthly": 43800,
+   "img": "img/dev/60da85fbb11876.jpg"
   },
   {
    "title": "ASUS B3605CCA-MB2350X",
@@ -34942,20 +35025,6 @@
    "installment": 1233000,
    "monthly": 51400,
    "img": "img/dev/a2477d2e9a8a1f.jpg"
-  },
-  {
-   "title": "ASUS TUF Gaming A18 FA808UH-S80",
-   "cpu": "Ryzen 7 260",
-   "gpu": "RTX 5050",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "18″",
-   "no_os": false,
-   "gaming": true,
-   "cash": 1060000,
-   "installment": 1250000,
-   "monthly": 52100,
-   "img": "img/dev/f2fa0ec2a3ac05.jpg"
   },
   {
    "title": "Gigabyte Gaming A18 (3WHK3KZC94SD)",
