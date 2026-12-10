@@ -635,7 +635,8 @@ document.addEventListener("click",async e=>{
   if(b.dataset.esfclose){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="точно закрыть?";setTimeout(()=>{b.classList.remove("sure");b.textContent="✔ Закрыть"},4000);return}
     const j=await call({act:"esf_close",reg:b.dataset.esfclose});if(j.t==="esf_list"){ESFLIST=j.docs;INIT.esf={docs:j.docs.length,left:j.docs.reduce((a,d)=>a+d.need-d.got,0)};render();show("info","","ЭСФ закрыта — больше не жду")}else{beep(false);show("bad",j.msg||"Ошибка","")}return}
   if(b.dataset.slot&&ASKSN.length&&b.closest("#res")){const sns=ASKSN;ASKSN=[];const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===b.dataset.slot);
-    SLOT=b.dataset.slot;SLOTNAME=r?r.name:"";render();if(sns.length>1)await onMultiOut(sns);else await onScan2(sns[0]);return}
+    render();SLOT=b.dataset.slot;SLOTNAME=r?r.name:(b.textContent||"").trim();   // 10.12 (7V5G): своя сборка — строки «Процессор» ещё нет, render() стирал выбор и сервер снова спрашивал «Что это?»
+    if(sns.length>1)await onMultiOut(sns);else await onScan2(sns[0]);return}
   if(b.dataset.slot&&ASKQR&&b.closest("#res")){const code=ASKQR;ASKQR="";const j=await call({act:"learn_qr",order:S.order,slot:b.dataset.slot,code});
     if(j.order&&j.order.id)ORDER=j.order;beep(j.t!=="err");render();show(j.t==="err"?"bad":"ok",j.title||"",j.msg);focusScan();return}
   if(b.dataset.slot){const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===b.dataset.slot);SLOT=SLOT===b.dataset.slot?"":b.dataset.slot;SLOTNAME=r?r.name:"";render();
@@ -700,7 +701,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="6ffcdde62d";
+const APPV="2a5fb5e87c";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
