@@ -1101,7 +1101,7 @@ body.sheeton .v-bar{display:none}
 
   <section class="mons usedsec" id="usedsec" hidden>
     <h2>Б/у с проверкой</h2>
-    <p class="note">Компьютеры и ноутбуки из трейд-ина. Каждый проверен в TSHOP и идёт с гарантией 30 дней. На фото — этот самый компьютер, как есть.</p>
+    <p class="note">Компьютеры и ноутбуки из трейд-ина. Каждый проверен в TSHOP и идёт с гарантией от 30 дней. На фото — этот самый компьютер, как есть (у партий — такая же сборка).</p>
     <div class="v-miss" id="ugone" hidden>Этот компьютер уже продан. Ниже — что есть сейчас.</div>
     <div class="chips" id="ukind" style="margin-top:12px"></div>
     <div class="chips" id="uprice" style="margin-top:8px"></div>
@@ -2809,7 +2809,7 @@ function taxiLine(name){const t=TAXI.find(r=>r[0].test(String(name||"").toLowerC
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="o_city"){const h=e.target.parentNode.querySelector("[data-otaxi]");if(h)h.textContent=taxiLine(e.target.value)}});
 function doneSheet(o){
   const b=o.b,lap=b&&b.type==="laptop",city=o.city==="astana"?"Петрова 18/1 · по Астане привезём бесплатно":(taxiLine(o.cityName)||`Доставка в ${esc(o.cityName||"ваш город")} — срок и стоимость скажем в WhatsApp`);
-  const ready=o.item.used?(o.item.hold?`Сейчас его держат за другим покупателем до ${uHm(o.item.hold)}. Не оплатит — бронь перейдёт к вам, напишем в WhatsApp`:"Компьютер уже готов — заберёте сразу после оплаты. Он в одном экземпляре: держим за вами 2 часа после заказа (вечером и ночью — до 12:00), не оплатили — бронь снимается"):lap?"Ноутбук привезём за 3–5 дней после оплаты":b&&!inStock(b)?"Детали привезём за 2–3 дня, соберём и напишем, когда готово":(qDate()?`Сейчас много заказов — собираем по очереди, готово к ${qDate()}`:"Готово завтра или послезавтра. Если успеем — сегодня");
+  const ready=o.item.used?(o.item.multi?"Заберёте в день оплаты или на следующий день — перед выдачей ставим Windows и гоняем тест":o.item.hold?`Сейчас его держат за другим покупателем до ${uHm(o.item.hold)}. Не оплатит — бронь перейдёт к вам, напишем в WhatsApp`:"Компьютер уже готов — заберёте сразу после оплаты. Он в одном экземпляре: держим за вами 2 часа после заказа (вечером и ночью — до 12:00), не оплатили — бронь снимается"):lap?"Ноутбук привезём за 3–5 дней после оплаты":b&&!inStock(b)?"Детали привезём за 2–3 дня, соберём и напишем, когда готово":(qDate()?`Сейчас много заказов — собираем по очереди, готово к ${qDate()}`:"Готово завтра или послезавтра. Если успеем — сегодня");
   const ti=o.item.tradein||(TIS.on&&tiAny());
   if(o.item.tradein){OBOX.innerHTML=`<div class="osheet"><div class="sbg" data-oclose></div><div class="spanel" role="dialog" aria-label="Заявка принята"><div class="shd"><b>Заявка принята</b><button class="sx" type="button" data-oclose aria-label="Закрыть">×</button></div><div class="olist v-opanel v-done">
     <div class="v-ok">✓</div><h2>Заявка ${o.id} принята</h2><div class="v-dsub">Оценка старого ПК</div>
@@ -2934,7 +2934,17 @@ function orderItem(it){orderSheet(null,{title:it.title,lines:it.lines||[],cash:i
 
 
 // ---- Б/у с проверкой: used.json пишет личный бот (used_pcs.py). Разовые ПК и ноутбуки из трейд-ина, гарантия 30 дней (решение Алмаза 30.11; было 14 дней) ----
-function uW(d){d=+d||30;return d>=365?"1 год":d+" дней"}
+function uW(d){d=+d||30;return d>=365?"1 год":d>=60&&d%30===0?(d/30)+(d/30<5?" месяца":" месяцев"):d+" дней"}
+// 11.12: б/у партией (used.json → qty, opts, badge): несколько одинаковых ПК, варианты памяти, своя плашка. Брони нет —
+// одинаковых несколько; продан заказом — qty уменьшает сервер (used_pcs.sold_sweep), на нуле снимает с сайта
+const uMulti=u=>u&&u.qty!=null;
+const uOpts=u=>Array.isArray(u&&u.opts)&&u.opts.length?u.opts:null;
+let UOPT={};
+const uOpt=u=>{const o=uOpts(u);return o?(o[UOPT[u.id]]||o[0]):null};
+const uCash=u=>{const o=uOpt(u);return o?o.cash:u.cash};
+const uInst=u=>{const o=uOpt(u);return o?(o.inst||o.cash):(u.inst||u.cash)};
+const uBadge=u=>u&&u.badge?`<span class="u-pbadge">${esc(u.badge)}</span>`:"";
+const uQty=u=>uMulti(u)?(u.qty>0?`В наличии ${u.qty} шт`:"Под заказ"):"";
 let U=[],U_OK=false,UGONE=false,CURU=null;const UF={kind:"all",price:"all"};
 const uLab=u=>"Б-"+String(u.id).padStart(2,"0");
 const uKind=u=>u.kind==="nb"?"ноутбук":"ПК";
@@ -2959,7 +2969,7 @@ function uHold(u){return u&&u.hold&&u.hold*1000>Date.now()?u.hold*1000:0}
 function uHm(ms){const o={timeZone:"Asia/Almaty"},d=new Date(ms),n=new Date(),dd=d.toLocaleDateString("ru",o),nd=n.toLocaleDateString("ru",o);
   return (dd===nd?"":dd===new Date(n.getTime()+864e5).toLocaleDateString("ru",o)?"завтра ":dd.slice(0,5)+" ")+d.toLocaleTimeString("ru",{...o,hour:"2-digit",minute:"2-digit"})}
 function uTile(u){const det=uDet(u);
-  return `<a class="v-tile" href="#u${u.id}"><div class="v-timg"><span class="v-tnum">${uLab(u)}</span>${uPhoto(u)}</div><div class="v-tt"><span class="u-badge">Б/у · проверено</span>${uHold(u)?`<span class="u-pbadge u-hold">Бронь до ${uHm(uHold(u))}</span>`:""}${u.test?`<span class="u-pbadge">Паспорт теста</span>`:""}${u.video?`<span class="u-pbadge">Видео</span>`:""}<div class="v-tn">${esc(u.title)}</div>${det?`<div class="v-td">${det}</div>`:""}<div class="u-cond">Состояние: ${esc(u.cond||"хорошее")}</div><div class="v-tp">${fmt(u.cash)}</div><div class="v-tm">Гарантия ${uW(u.warranty)}</div></div></a>`}
+  return `<a class="v-tile" href="#u${u.id}"><div class="v-timg"><span class="v-tnum">${uLab(u)}</span>${uPhoto(u)}</div><div class="v-tt"><span class="u-badge">Б/у · проверено</span>${uHold(u)?`<span class="u-pbadge u-hold">Бронь до ${uHm(uHold(u))}</span>`:""}${u.test?`<span class="u-pbadge">Паспорт теста</span>`:""}${u.video?`<span class="u-pbadge">Видео</span>`:""}${uBadge(u)}<div class="v-tn">${esc(u.title)}</div>${det?`<div class="v-td">${det}</div>`:""}<div class="u-cond">${uMulti(u)?esc(uQty(u)):"Состояние: "+esc(u.cond||"хорошее")}</div><div class="v-tp">${uOpts(u)?"от ":""}${fmt(u.cash)}</div><div class="v-tm">Гарантия ${uW(u.warranty)}</div></div></a>`}
 const UPR=[["all","Любая цена",()=>true],["lo","до 50 тыс.",v=>v<50000],["mid","50–150 тыс.",v=>v>=50000&&v<=150000],["hi","от 150 тыс.",v=>v>150000]];
 function renderUsed(){
   const box=document.getElementById("utiles");if(!box)return;
@@ -2983,15 +2993,16 @@ const CHK_SVG=`<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24
 function uCardHTML(u){const w=u.warranty||30,nb=u.kind==="nb",fr=new Set(u.fresh||[]);
   const rows=(u.specs||[]).map(([k,v])=>`<div class="v-row"><span>${esc(k)}</span><b>${esc(v)}${fr.has(k)?` <span class="u-new">· новый</span>`:""}</b></div>`).join("");
   const chk=(nb?["Тест под нагрузкой — работает стабильно","Температуры в норме","Экран, клавиатура и порты"]:["Тест под нагрузкой — работает стабильно","Температуры процессора и видеокарты в норме","Диск, память и порты"]).map(t=>`<div class="u-chk">${CHK_SVG}<span>${t}</span></div>`).join("");
-  const wa=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(`Здравствуйте! Интересует б/у ${uKind(u)} ${uLab(u)} (${u.title}) за ${fmt(u.cash)} — tshopkz.kz/#u${u.id}`)}`;
+  const op=uOpt(u),wa=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(`Здравствуйте! Интересует б/у ${uKind(u)} ${uLab(u)} (${u.title}${op?", "+op.label:""}) за ${fmt(uCash(u))} — tshopkz.kz/#u${u.id}`)}`;
+  const ops=uOpts(u)?`<div class="v-upd" style="margin:2px 0 8px">${esc(u.opt_name||"Вариант")}:</div><div class="chips" style="margin-bottom:10px">${uOpts(u).map((o,i)=>`<button class="chip" type="button" data-uopt="${i}" aria-pressed="${o===op}">${esc(o.label)} · ${fmt(o.cash)}</button>`).join("")}</div>`:"";
   return `<article class="v-card">
     <div class="v-photo"><button class="v-back" type="button" data-back aria-label="Назад">‹</button>${uGallery(u)}</div>
-    <div class="v-ttl"><div><h2>Б/у ${uKind(u)} ${uLab(u)}</h2><small>${esc(u.title)}</small></div>${uHold(u)?`<span class="v-st ord">Забронирован до ${uHm(uHold(u))}</span>`:`<span class="v-st in">В наличии · Астана</span>`}</div>
-    <div class="v-box v-price"><span class="u-badge">Б/у · проверено TSHOP</span>
-      <div class="v-pr"><span>Наличные / QR</span><b>${fmt(u.cash)}</b></div>
-      ${u.inst?`<div class="v-pr k"><span>Рассрочка Kaspi ${KTERM}</span><b>${fmt(u.inst)}</b></div><div class="v-mo"><b>${fmt(moOf(u.inst))}</b> в месяц · ${KMO} мес</div>`:""}
+    <div class="v-ttl"><div><h2>Б/у ${uKind(u)} ${uLab(u)}</h2><small>${esc(u.title)}</small></div>${uHold(u)?`<span class="v-st ord">Забронирован до ${uHm(uHold(u))}</span>`:uMulti(u)&&!(u.qty>0)?`<span class="v-st ord">Под заказ</span>`:`<span class="v-st in">${uMulti(u)?esc(uQty(u))+" · ":"В наличии · "}Астана</span>`}</div>
+    <div class="v-box v-price"><span class="u-badge">Б/у · проверено TSHOP</span>${uBadge(u)}
+      ${ops}<div class="v-pr"><span>Наличные / QR</span><b>${fmt(uCash(u))}</b></div>
+      ${uInst(u)?`<div class="v-pr k"><span>Рассрочка Kaspi ${KTERM}</span><b>${fmt(uInst(u))}</b></div><div class="v-mo"><b>${fmt(moOf(uInst(u)))}</b> в месяц · ${KMO} мес</div>`:""}
       ${u.new_price>u.cash?`<div class="v-upd">Новый такой ≈ ${fmt(u.new_price)}</div>`:""}
-      <div class="v-upd">${uHold(u)?`Сейчас его держат за другим покупателем до ${uHm(uHold(u))}. Можно встать в очередь: не оплатит — бронь перейдёт к вам, напишем`:"В одном экземпляре: после заказа держим его за вами 2 часа (заказ вечером и ночью — до 12:00), потом бронь снимается"}</div></div>
+      <div class="v-upd">${uMulti(u)?(u.qty>0?"Таких у нас несколько — заберёте в день оплаты или на следующий день, после установки Windows и теста":"Сейчас все разобрали — соберём под вас, срок скажем в WhatsApp"):uHold(u)?`Сейчас его держат за другим покупателем до ${uHm(uHold(u))}. Можно встать в очередь: не оплатит — бронь перейдёт к вам, напишем`:"В одном экземпляре: после заказа держим его за вами 2 часа (заказ вечером и ночью — до 12:00), потом бронь снимается"}</div></div>
     ${u.video?`<div class="v-box"><h3>Видео этого компьютера</h3><video src="${esc(uImg(u.video))}" controls playsinline preload="metadata"${(u.photos||[])[0]?` poster="${esc(uImg(u.photos[0]))}"`:""} style="width:100%;max-height:70vh;border-radius:12px;background:#000;display:block" data-uvid></video></div>`:""}
     ${rows?`<div class="v-box"><h3>Характеристики</h3>${rows}</div>`:""}
     <div class="v-box"><h3>Состояние: ${esc(u.cond||"хорошее")}</h3>${u.note?`<p class="u-note">${esc(u.note)}</p>`:""}${u.test?"":`<h3 style="margin-top:12px">Что проверено</h3>${chk}`}</div>
@@ -3009,17 +3020,18 @@ function uPass(t){if(!t||!Array.isArray(t.checks)||!t.checks.length)return "";
     ${(t.notes||[]).map(n=>`<div class="u-warn">Учтите: ${esc(n)}</div>`).join("")}
     <details class="u-tests" data-upass><summary>Все проверки (${t.checks.length})</summary>${rows}</details></div>`}
 function openUsed(u){if(TIP_NOW)TIP_NOW.hide();svHit("u"+u.id);CUR=null;CURU=u;HOME.hidden=true;VIEW.hidden=false;VIEW.innerHTML=uCardHTML(u);
-  document.getElementById("vb_sum").textContent=fmt(u.cash);document.getElementById("vb_sub").textContent=uHold(u)?`Забронирован до ${uHm(uHold(u))}`:`Б/у · гарантия ${uW(u.warranty)}`;
+  document.getElementById("vb_sum").textContent=fmt(uCash(u));document.getElementById("vb_sub").textContent=uHold(u)?`Забронирован до ${uHm(uHold(u))}`:`Б/у · гарантия ${uW(u.warranty)}`;
   document.getElementById("vb_go").textContent=uHold(u)?"В очередь":"Заказать";
   VBAR.hidden=false;document.body.classList.add("hasvbar");window.scrollTo(0,0);
   const pd=VIEW.querySelector("[data-upass]");if(pd)pd.addEventListener("toggle",()=>{if(pd.open)ev("bu-pasport","Б/у: открыли все проверки")});
   const uv=VIEW.querySelector("[data-uvid]");if(uv)uv.addEventListener("play",()=>ev("bu-video","Б/у: смотрели видео"),{once:true});
   document.title=`TSHOP — Б/у ${uKind(u)} ${uLab(u)}`;ev("bu-otkryli-"+u.id,"Б/у: открыли "+uLab(u))}
-function orderUsed(u){const fr=new Set(u.fresh||[]);
-  orderSheet(null,{title:`Б/у ${uKind(u)} ${uLab(u)} · ${u.title}`,used:true,hold:uHold(u),warranty:u.warranty||30,changes:[],cash:u.cash,inst:u.inst||u.cash,
-    lines:(u.specs||[]).map(([k,v])=>`${k}: ${v}${fr.has(k)?" (новый)":""}`).concat([`Состояние: ${u.cond||"хорошее"}`,`Б/у · проверено TSHOP · гарантия ${uW(u.warranty)}`],u.test?[`Паспорт теста ${u.test.date}: ${u.test.passed}/${u.test.total}`]:[],[`Ссылка: tshopkz.kz/#u${u.id}`])});
+function orderUsed(u){const fr=new Set(u.fresh||[]),op=uOpt(u);
+  orderSheet(null,{title:`Б/у ${uKind(u)} ${uLab(u)} · ${u.title}${op?" · "+op.label:""}`,used:true,multi:uMulti(u),hold:uHold(u),warranty:u.warranty||30,changes:[],cash:uCash(u),inst:uInst(u),
+    lines:(u.specs||[]).map(([k,v])=>`${k}: ${op&&op.spec&&k===op.spec[0]?op.spec[1]:v}${fr.has(k)?" (новый)":""}`).concat([`Состояние: ${u.cond||"хорошее"}`,`Б/у · проверено TSHOP · гарантия ${uW(u.warranty)}`],u.test?[`Паспорт теста ${u.test.date}: ${u.test.passed}/${u.test.total}`]:[],[`Ссылка: tshopkz.kz/#u${u.id}`])});
   ev("bu-zakaz-"+u.id,"Б/у: открыли заказ "+uLab(u))}
 VIEW.addEventListener("click",e=>{const o=e.target.closest("[data-uorder]");if(o){const u=uFind(o.dataset.uorder);if(u)orderUsed(u);return}
+  const uo=e.target.closest("[data-uopt]");if(uo&&CURU){UOPT[CURU.id]=+uo.dataset.uopt;const y=window.scrollY;openUsed(CURU);window.scrollTo(0,y);return}
   if(e.target.closest("[data-uall]")){UGONE=false;setTab("used");if(location.hash)location.hash="";else{closeBuild();renderHome()}window.scrollTo(0,0)}});
 // Переход из дешёвой сборки и ноутбука: «Нужно дешевле? Есть б/у с проверкой» — только если такой б/у реально есть и он дешевле
 function uHint(b){if(!U.length||!b)return "";const nb=b.type==="laptop";if(!nb&&b.cash>320000)return "";
