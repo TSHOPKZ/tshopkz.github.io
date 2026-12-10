@@ -1101,7 +1101,7 @@ body.sheeton .v-bar{display:none}
     <ol>
       <li><div><b>Найдите сборку по номеру с фото</b><span>Или откройте любую из списка. Детали можно заменить — цена пересчитается сразу.</span></div></li>
       <li><div><b>Нажмите «Заказать»</b><span>Укажите имя и телефон — заявка сразу придёт нам.</span></div></li>
-      <li><div><b>Счёт и сборка</b><span>Напишем в WhatsApp и уточним оплату: Kaspi, рассрочка или наличные. После оплаты собираем: готово завтра или послезавтра.</span></div></li>
+      <li><div><b>Счёт и сборка</b><span id="qstep">Напишем в WhatsApp и уточним оплату: Kaspi, рассрочка или наличные. После оплаты собираем: готово завтра или послезавтра.</span></div></li>
       <li><div><b>Самовывоз или доставка</b><span>Астана, ул. Петрова 18/1. По Астане привезём бесплатно, по Казахстану — 1–2 дня.</span></div></li>
     </ol>
   </section>
@@ -1335,6 +1335,8 @@ const KZ={
 const KZ_RX=[ // шаблоны с числами — до словаря
  [/^На 24 мес \((.+)\): (.+) в месяц$/,"24 айға ($1): айына $2"],
  [/^В наличии · осталось (\d+) шт$/,"Қоймада · $1 дана қалды"],
+ [/^Сейчас много заказов — собираем по очереди, готово к (\d\d\.\d\d)$/,"Қазір тапсырыс көп — кезекпен жинаймыз, $1 қарай дайын"],
+ [/^Напишем в WhatsApp и уточним оплату: Kaspi, рассрочка или наличные. После оплаты собираем по очереди: сейчас много заказов, готово к (\d\d\.\d\d)\.$/,"WhatsApp-қа жазып, төлемді нақтылаймыз: Kaspi, бөліп төлеу немесе қолма-қол. Төлемнен кейін кезекпен жинаймыз: қазір тапсырыс көп, $1 қарай дайын."],
  [/^Показать все \((\d+)\)$/,"Барлығын көрсету ($1)"],
  [/Оплата: счёт Kaspi на ваш номер, рассрочка Kaspi 0-0-(\d+) или наличные \/ QR в магазине/,"Төлем: нөміріңізге Kaspi шоты, Kaspi бөліп төлеу 0-0-$1 немесе дүкенде қолма-қол / QR"],
  [/^Рассрочка Kaspi 0-0-(\d+)$/,"Kaspi бөліп төлеу 0-0-$1"],[/Kaspi рассрочка 0-0-(\d+)/,"Kaspi бөліп төлеу 0-0-$1"],
@@ -1426,6 +1428,11 @@ function buildChips(){
     x.hidden=x.dataset.v!=="0-0"&&!pool.some(b=>(!lo||b.cash>=lo)&&(!hi||b.cash<=hi));});
 }
 let D=[],MON=[],EXTRAS=[];const HZ={};
+// 10.12 (Алмаз): срок по очереди оплаченных заказов — бот пишет prices.json → queue {on, days} (ready_queue.py)
+let QUEUE=null;
+function qDate(){if(!QUEUE||!QUEUE.days||!QUEUE.on)return "";const d=new Date(QUEUE.on+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+QUEUE.days);
+  const t=new Date(Date.now()+5*36e5);t.setUTCDate(t.getUTCDate()+1);const ds=d.toISOString().slice(0,10);
+  if(ds<=t.toISOString().slice(0,10))return "";return ds.slice(8,10)+"."+ds.slice(5,7)}
 // сетевой разъём RJ-45 с кабелем (вместо эмодзи вилки)
 const SVGA='viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
 // сетевое гнездо (значок LAN-кабеля в иконках), Wi-Fi и Wi-Fi + Bluetooth — тонкие значки
@@ -2788,7 +2795,7 @@ function taxiLine(name){const t=TAXI.find(r=>r[0].test(String(name||"").toLowerC
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="o_city"){const h=e.target.parentNode.querySelector("[data-otaxi]");if(h)h.textContent=taxiLine(e.target.value)}});
 function doneSheet(o){
   const b=o.b,lap=b&&b.type==="laptop",city=o.city==="astana"?"Петрова 18/1 · по Астане привезём бесплатно":(taxiLine(o.cityName)||`Доставка в ${esc(o.cityName||"ваш город")} — срок и стоимость скажем в WhatsApp`);
-  const ready=o.item.used?(o.item.hold?`Сейчас его держат за другим покупателем до ${uHm(o.item.hold)}. Не оплатит — бронь перейдёт к вам, напишем в WhatsApp`:"Компьютер уже готов — заберёте сразу после оплаты. Он в одном экземпляре: держим за вами 2 часа после заказа (вечером и ночью — до 12:00), не оплатили — бронь снимается"):lap?"Ноутбук привезём за 3–5 дней после оплаты":b&&!inStock(b)?"Детали привезём за 2–3 дня, соберём и напишем, когда готово":"Готово завтра или послезавтра. Если успеем — сегодня";
+  const ready=o.item.used?(o.item.hold?`Сейчас его держат за другим покупателем до ${uHm(o.item.hold)}. Не оплатит — бронь перейдёт к вам, напишем в WhatsApp`:"Компьютер уже готов — заберёте сразу после оплаты. Он в одном экземпляре: держим за вами 2 часа после заказа (вечером и ночью — до 12:00), не оплатили — бронь снимается"):lap?"Ноутбук привезём за 3–5 дней после оплаты":b&&!inStock(b)?"Детали привезём за 2–3 дня, соберём и напишем, когда готово":(qDate()?`Сейчас много заказов — собираем по очереди, готово к ${qDate()}`:"Готово завтра или послезавтра. Если успеем — сегодня");
   const ti=o.item.tradein||(TIS.on&&tiAny());
   if(o.item.tradein){OBOX.innerHTML=`<div class="osheet"><div class="sbg" data-oclose></div><div class="spanel" role="dialog" aria-label="Заявка принята"><div class="shd"><b>Заявка принята</b><button class="sx" type="button" data-oclose aria-label="Закрыть">×</button></div><div class="olist v-opanel v-done">
     <div class="v-ok">✓</div><h2>Заявка ${o.id} принята</h2><div class="v-dsub">Оценка старого ПК</div>
@@ -3192,6 +3199,7 @@ fetch(BASE+"img/video.json?t="+Date.now()).then(r=>r.ok?r.json():{}).then(g=>{VI
 .then(()=>fetch(BASE+"prices.json?t="+Date.now())).then(r=>r.json()).then(j=>{
   D=j.builds.map((b,i)=>({i,n:b.number,type:b.type,cpu:b.cpu,gpu:b.gpu,ram:b.ram,ssd:b.ssd,cash:b.cash,inst:b.installment,month:moOf(b.installment),stock:b.in_stock,left:b.left||0,ready:b.ready||0,post:b.post,postPrice:b.post_price||0,postDate:b.post_date||"",mb:b.mb||"",kit:b.kit||"",extra:b.extra||[],opts:(b.options||[]).map(g=>g.items&&g.items.some(x=>x.used)?{...g,items:g.items.filter(x=>!x.used)}:g).filter(g=>!g.items||g.items.length)}));   // 30.11: б/у со склада (used) — только бот, на сайте не показываем
   (j.laptops||[]).forEach(l=>D.push({i:D.length,n:null,type:"laptop",gaming:l.gaming,title:l.title,cpu:l.cpu,gpu:l.gpu,ram:l.ram,ssd:l.ssd,screen:l.screen,no_os:l.no_os,img:l.img||"",cash:l.cash,inst:l.installment,month:moOf(l.installment),kit:"",opts:[]}));
+  QUEUE=j.queue||null;{const q=qDate(),el=document.getElementById("qstep");if(q&&el)el.textContent=T(`Напишем в WhatsApp и уточним оплату: Kaspi, рассрочка или наличные. После оплаты собираем по очереди: сейчас много заказов, готово к ${q}.`)}
   UPDATED=j.updated||"";MON=(j.extras||[]).filter(m=>m.cat==="Мониторы"&&!m.order);
   MON.forEach(m=>{const h=m.spec.match(/(\d+)\s*Гц/);if(h)HZ[m.name]=h[1]+"\u00a0Гц"});
   D.forEach(b=>b.opts.forEach(g=>{if(g.id!=="k_mon")return;g.current=monL(g.current);g.items.forEach(o=>{if(!o.remove){o.label=monL(o.label);if(o.sub)o.sub=monS(o.sub)}})}));
