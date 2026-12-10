@@ -786,7 +786,9 @@ function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
   let done=0,all=0,left=0,cur="",curPct=null,bad=null,badSelf=false;
   const one=(x,test)=>{let s=(x.s||"").toUpperCase();if(!test&&!p.fin&&now&&sameGrp(x.t,now)&&!["OK","FAIL","WARN"].includes(s))s="RUN";
     all++;let ex="",pct=null;const tl=test?x.t:gLbl(p,x.t);
-    if(s==="OK"||s==="WARN"){done++;if(test&&x.m)ex=(s==="OK"?"✓ ":"⚠️ ")+x.m+" мин"}
+    if(s==="OK"||s==="WARN"){done++;if(test&&x.m)ex=(s==="OK"?"✓ ":"⚠️ ")+x.m+" мин";
+      // 10.12 (Алмаз: «тут не пишет игровой тест») — у игровых строк сразу средний FPS
+      const fp=test&&GAME_RE.test(x.t||"")&&String(x.n||"").match(/средн\S*\s*(?:FPS\s*)?(\d{2,4})|(\d{2,4})\s*FPS/i);if(fp)ex=(s==="OK"?"✓ ":"⚠️ ")+(fp[1]||fp[2])+" FPS"}
     else if(s==="RUN"){const ri=runInfo(x.t,test?((p.tr0||{})[nk(x.t)]||p.cur0):p.cur0,test?1:0,test?x.n:p.cur);pct=ri.pct;
       const m=ri.txt.match(/ещё ~?(\S+) мин/);ex=pct+"%";left+=m?(+m[1]||1):1;cur=tShort(tl,tIco(tl)[1]);curPct=pct}
     else if(s==="FAIL"||s==="STOP"){if(!bad){bad=tShort(tl,tIco(tl)[1]);badSelf=!test&&!p.fin&&/^(game|order_games|nvapp|vcpp|directx|chrome|steam|onlyoffice|faceit|sevenzip|vlc)/.test(x.k||"")}}
