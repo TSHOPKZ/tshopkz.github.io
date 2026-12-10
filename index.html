@@ -613,6 +613,7 @@ dl.spec dd s{font-size:12px;color:var(--muted)}
 .olist{display:grid;gap:6px;margin-top:6px;padding:6px;border-radius:12px;background:var(--chip)}
 .oim{flex:none;width:56px;height:56px;border-radius:10px;background:#fff;overflow:hidden;cursor:zoom-in;border:1px solid var(--line,#0001)}
 .oim img{width:100%;height:100%;object-fit:contain;display:block}
+.oim.w{width:126px;height:56px}.oim.w img{object-fit:cover}
 .orow{border-color:transparent}
 .orow.on{border-color:var(--ink)}
 .orow[disabled]{opacity:.45;cursor:not-allowed}
@@ -1222,7 +1223,7 @@ const KZ={
 "+ Добавить монитор, клавиатуру, мышь, наушники":"+ Монитор, пернетақта, тінтуір, құлаққап қосу",
 "Можно добавить к блоку":"Блокқа қосуға болады","В комплекте — можно заменить или убрать":"Комплектте — ауыстыруға не алып тастауға болады",
 "Клава+мышь":"Пернетақта+тінтуір","Клавиатура и мышь":"Пернетақта мен тінтуір","Клавиатуры":"Пернетақталар","Клавиатура":"Пернетақта","Клава":"Пернет.","Наушн.":"Құлақ.",
-"Мыши":"Тінтуірлер","Мышь":"Тінтуір","Наушники":"Құлаққап","Коврик":"Кілемше","Мониторы":"Мониторлар","Кронштейны":"Кронштейндер","Кронштейн":"Кронштейн","Плата":"Тақша","БП":"ҚБ","Диск 2":"2-диск",
+"Мыши":"Тінтуірлер","Мышь":"Тінтуір","Наушники":"Құлаққап","Коврик":"Кілемше","Коврики":"Кілемшелер","Мониторы":"Мониторлар","Кронштейны":"Кронштейндер","Кронштейн":"Кронштейн","Плата":"Тақша","БП":"ҚБ","Диск 2":"2-диск",
 "Второй накопитель: SSD или HDD":"Екінші жинақтағыш: SSD немесе HDD","SSD (замена)":"SSD (ауыстыру)",": заменить":": ауыстыру",
 "жёсткий диск под фото, фильмы, архив":"фото, фильм, мұрағатқа арналған HDD","простая":"қарапайым",
 "добавить":"қосу","Не нужен":"Қажет емес","Не нужно":"Қажет емес","не нужен":"қажет емес","Нет":"Жоқ",
@@ -1555,7 +1556,7 @@ function tagFor(id,l){l=l||"";
   if(id==="ssd"){if(/256/.test(l))return"Только Windows и программы";if(/512/.test(l))return"Windows + 3–4 игры";if(/2\s?TB/i.test(l))return"Много игр без удаления";if(/1\s?TB/i.test(l))return"Оптимально: 8–10 игр";return""}
   return""}
 const ICON_CHK=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>`;
-const ADDS=[["mon","Монитор","Мониторы"],["x_kb","Клавиатура","Клавиатуры"],["x_ms","Мышь","Мыши"],["x_hp","Наушники","Наушники"]];
+const ADDS=[["mon","Монитор","Мониторы"],["x_kb","Клавиатура","Клавиатуры"],["x_ms","Мышь","Мыши"],["x_hp","Наушники","Наушники"],["x_mat","Коврик","Коврики"]];
 const ADD_IDS=[...ADDS.map(a=>a[0]),"x_arm"];
 // Кронштейн предлагаем только когда в заказе есть монитор
 function armGroup(b,base){const st=SEL[b.i]||{},items=EXTRAS.filter(m=>m.cat==="Кронштейны").map(m=>({label:m.name,sub:m.spec,delta:m.price}));
@@ -1605,7 +1606,7 @@ function hintFor(b,id){
   if(id==="gpu"&&p>0&&!noGpu(b.gpu)){const pot=Math.round((idx(GPU_IDX,gpu,100)/idx(GPU_IDX,b.gpu,100)-1)*100);if(p<pot*0.6)return`Процессор сдерживает эту видеокарту: с более мощным процессором было бы до ${pctTxt(pot)} FPS.`;}
   return"";
 }
-const SROWS=[["cpu","CPU"],["gpu","GPU"],["ram","RAM"],["ssd","SSD"],["case","Корпус"],["ssd2","Диск 2"],["wifi","Wi-Fi"],["lan","LAN"],["cool","Кулер"],["mb","Плата"],["psu","БП"],["mon","Монитор"],["x_kb","Клава"],["x_ms","Мышь"],["x_hp","Наушники"],["k_mon","Монитор"],["k_kb","Клава"],["k_combo","Клава+мышь"],["k_ms","Мышь"],["k_hp","Наушники"],["k_mat","Коврик"],["x_arm","Кронштейн"]];
+const SROWS=[["cpu","CPU"],["gpu","GPU"],["ram","RAM"],["ssd","SSD"],["case","Корпус"],["ssd2","Диск 2"],["wifi","Wi-Fi"],["lan","LAN"],["cool","Кулер"],["mb","Плата"],["psu","БП"],["mon","Монитор"],["x_kb","Клава"],["x_ms","Мышь"],["x_hp","Наушники"],["x_mat","Коврик"],["k_mon","Монитор"],["k_kb","Клава"],["k_combo","Клава+мышь"],["k_ms","Мышь"],["k_hp","Наушники"],["k_mat","Коврик"],["x_arm","Кронштейн"]];
 const clean=(id,v)=>id==="ssd2"?v.replace(/^\+\s*/,""):id==="psu"?v.replace(/^БП\s*/,""):v;
 function renderSpec(b){
   const el=document.getElementById("sp"+b.i);if(!el||!el.classList.contains("specx"))return;
@@ -1637,7 +1638,7 @@ function renderSpec(b){
         const fp=perf?optPerf(b,id,x.k):0;
         return `<button class="orow${x.k===sel?" on":""}" role="radio" aria-checked="${x.k===sel}" data-i="${b.i}" data-g="${id}" data-k="${x.k}"${dis?" disabled":""}${(id==="mon"||id==="k_mon")&&x.k>=0?(a=>` data-md="${a.d}" data-mh="${a.h}"${x.k!==sel&&((MF.d&&a.d!==MF.d)||(MF.h&&a.h!==MF.h))?" hidden":""}`)(monAttr(x)):""}>
           <span class="ock">${x.k===sel?ICON_CHK:""}</span>
-          ${(im=>im?`<span class="oim" data-zoom="${im}" title="Увеличить фото"><img loading="lazy" src="${im}" alt=""></span>`:"")(x.k<0?(x.base?g.img:""):x.img)}
+          ${(im=>im?`<span class="oim${id==="x_mat"?" w":""}" data-zoom="${im}" title="Увеличить фото"><img loading="lazy" src="${im}" alt=""></span>`:"")(x.k<0?(x.base?g.img:""):x.img)}
           <span class="on2"><span>${x.k<0?x.label:clean(id,x.label)}</span>${x.base?`<small>${id.startsWith("k_")?"как в комплекте":"как в сборке"}</small>`:x.remove?`<small>убрать из комплекта</small>`:x.sub?`<small>${x.sub}</small>`:""}${perf&&x.k>=0&&Math.abs(fp)>=3?`<em class="${fp>0?"fu":"fd"}">${pctTxt(fp)} FPS</em>`:""}${dis?`<small>нужен блок от ${need}W</small>`:""}${(t=>t?`<small class="tg">${t}</small>`:"")(tagFor(id,x.k<0?(x.base?baseV[id]:""):x.label))}</span>
           ${kit&&x.k<0?`<span class="od">${fmt(g.price)}</span>`:`<span class="od ${x.delta<0?"neg":x.delta>0?"pos":""}">${x.k<0?"":sgn(x.delta)}</span>`}
         </button>`}).join("")+`</div></div></div>`;
@@ -1835,7 +1836,7 @@ function showInfo(title,text,ms=7000){const el=document.getElementById("info");e
   el.querySelector("button").onclick=()=>{el.hidden=true};clearTimeout(infoT);infoT=setTimeout(()=>el.hidden=true,ms);}
 grid.addEventListener("click",e=>{const a=e.target.closest(".ig");if(a)ev("foto-instagram","Фото в Instagram");});
 let qT;q.addEventListener("input",()=>{clearTimeout(qT);qT=setTimeout(()=>{const v=q.value.trim();if(v.length>=3)ev("poisk","Поиск: "+v.slice(0,30));},1500);});
-const SPEC_T={cool:"Охлаждение",case:"Корпус",cpu:"Процессор",gpu:"Видеокарта",ram:"Память",ssd:"SSD",ssd2:"Диск 2",wifi:"Wi-Fi",lan:"LAN-кабель",mb:"Плата",psu:"Блок питания",mon:"Монитор",x_kb:"Клавиатура",x_ms:"Мышь",x_hp:"Наушники",k_mon:"Монитор",k_kb:"Клавиатура",k_combo:"Клава+мышь",k_ms:"Мышь",k_hp:"Наушники",k_mat:"Коврик",x_arm:"Кронштейн"};
+const SPEC_T={cool:"Охлаждение",case:"Корпус",cpu:"Процессор",gpu:"Видеокарта",ram:"Память",ssd:"SSD",ssd2:"Диск 2",wifi:"Wi-Fi",lan:"LAN-кабель",mb:"Плата",psu:"Блок питания",mon:"Монитор",x_kb:"Клавиатура",x_ms:"Мышь",x_hp:"Наушники",x_mat:"Коврик",k_mon:"Монитор",k_kb:"Клавиатура",k_combo:"Клава+мышь",k_ms:"Мышь",k_hp:"Наушники",k_mat:"Коврик",x_arm:"Кронштейн"};
 function specLines(b){
   const st=SEL[b.i]||{},groups=groupsOf(b),G=Object.fromEntries(groups.map(g=>[g.id,g]));
   const base={cpu:b.cpu,gpu:b.gpu,ram:b.ram,ssd:b.ssd,ssd2:"",mb:G.mb&&G.mb.current,psu:G.psu&&clean("psu",G.psu.current)};
@@ -1850,7 +1851,7 @@ function specLines(b){
   {const g=G.case,k=st.case??-1;if(g&&k>=0)out.push(`Корпус: ${g.items[k].label} ✏️`);}
   {const g=G.cool,k=st.cool??-1;if(g&&k>=0)out.push(`Охлаждение: ${g.items[k].label} ✏️`);}
   (b.extra||[]).filter(x=>!/(простой|средний|бюджетный|башня)$/i.test(x)&&!(/^Корпус/.test(x)&&(st.case??-1)>=0)&&!(/^(Кулер|СЖО)/.test(x)&&(st.cool??-1)>=0)).forEach(x=>out.push(x.replace(/^Кулер /,"Кулер: ").replace(/^Корпус /,"Корпус: ")));
-  for(const id of ["mon","x_kb","x_ms","x_hp","k_mon","k_kb","k_combo","k_ms","k_hp","k_mat","x_arm"]){const g=G[id];if(!g)continue;const k=st[id]??-1,o=k>=0?g.items[k]:null;
+  for(const id of ["mon","x_kb","x_ms","x_hp","x_mat","k_mon","k_kb","k_combo","k_ms","k_hp","k_mat","x_arm"]){const g=G[id];if(!g)continue;const k=st[id]??-1,o=k>=0?g.items[k]:null;
     if(o)out.push(o.remove?`${SPEC_T[id]}: не нужен ✏️`:`${SPEC_T[id]}: ${o.label}${base[id]?"":" — добавить"} ✏️`);
     else if(base[id])out.push(`${SPEC_T[id]}: ${base[id]}`);}
   if(b.post)out.push("Пост: "+IGURL(b.post));
@@ -2186,11 +2187,11 @@ function specRows(b){
   if(wf.v)rows.push(["Wi-Fi",{v:"есть ✓",ch:true,ok:true}]);
   else if(mbWifi)rows.push(["Wi-Fi",{v:"есть ✓ (встроен в плату)",nosw:true,ok:true}]);
   else if(G.wifi&&(G.wifi.items||[]).length){const wmin=Math.min(...G.wifi.items.map(i=>i.delta).filter(d=>d>0));rows.push(["Wi-Fi",{v:"НЕТ",add:`+ добавить · от ${fmt(wmin)}`}])}
-  const GID={"Процессор":"cpu","Видеокарта":"gpu","Память":"ram","SSD":"ssd","Диск 2":"ssd2","Плата":"mb","Блок питания":"psu","Охлаждение":"cool","Корпус":"case","Wi-Fi":"wifi","Интернет":"wifi","LAN":"lan","Монитор":"mon","Клавиатура":"x_kb","Мышь":"x_ms","Наушники":"x_hp","Кронштейн":"x_arm"};
-  const ADDN=[["mon","Монитор"],["x_kb","Клавиатура"],["x_ms","Мышь"],["x_hp","Наушники"],["x_arm","Кронштейн"],["ssd2","Второй диск"],["wifi","Wi-Fi"],["lan","LAN-кабель"]].filter(([id])=>G[id]&&(G[id].items||[]).length&&!(id==="wifi"&&mbWifi));
+  const GID={"Процессор":"cpu","Видеокарта":"gpu","Память":"ram","SSD":"ssd","Диск 2":"ssd2","Плата":"mb","Блок питания":"psu","Охлаждение":"cool","Корпус":"case","Wi-Fi":"wifi","Интернет":"wifi","LAN":"lan","Монитор":"mon","Клавиатура":"x_kb","Мышь":"x_ms","Наушники":"x_hp","Коврик":"x_mat","Кронштейн":"x_arm"};
+  const ADDN=[["mon","Монитор"],["x_kb","Клавиатура"],["x_ms","Мышь"],["x_hp","Наушники"],["x_mat","Коврик"],["x_arm","Кронштейн"],["ssd2","Второй диск"],["wifi","Wi-Fi"],["lan","LAN-кабель"]].filter(([id])=>G[id]&&(G[id].items||[]).length&&!(id==="wifi"&&mbWifi));
   // Добавить к сборке — плитки всегда на виду (свёрнутую строку клиенты не замечали)
-  const ADD_ICO={wifi:WIFI_ICO,ssd2:"💾",lan:LAN_ICO,x_arm:"🖥"},ADD_CAT={mon:"Мониторы",x_kb:"Клавиатуры",x_ms:"Мыши",x_hp:"Наушники"};
-  const ADD_ORD=["mon","x_ms","x_kb","x_hp","wifi","ssd2","x_arm","lan"];
+  const ADD_ICO={wifi:WIFI_ICO,ssd2:"💾",lan:LAN_ICO,x_arm:"🖥"},ADD_CAT={mon:"Мониторы",x_kb:"Клавиатуры",x_ms:"Мыши",x_hp:"Наушники",x_mat:"Коврики"};
+  const ADD_ORD=["mon","x_ms","x_kb","x_hp","x_mat","wifi","ssd2","x_arm","lan"];
   const addTile=([id,t])=>{const its=(G[id].items||[]).filter(i=>i.delta>0),min=its.length?Math.min(...its.map(i=>i.delta)):0;
     const cat=ADD_CAT[id],pic=cat?(EXTRAS.filter(m=>m.cat===cat&&m.img).sort((x,y)=>x.price-y.price)[0]||{}).img:"";
     const wl=["x_ms","x_kb","x_hp"].includes(id)&&its.some(i=>/беспровод|wireless/i.test((i.label||"")+" "+(i.sub||"")));
@@ -2686,7 +2687,7 @@ function gHint(b){const sum=OGAMES.filter(g=>GSEL.has(g[0])).reduce((a,g)=>a+g[2
   const free=Math.round(ssd*0.93-80);
   return sum>free?`⚠️ Выбрано ≈${sum} ГБ, а на SSD ${ssd>=1000?ssd/1000+" ТБ":ssd+" ГБ"} под игры ≈${free} ГБ. Уберите пару игр или возьмите SSD побольше — поменять можно в «Изменить комплектующие».`:`≈${sum} ГБ из ≈${free} ГБ свободных — поместится.`}
 // ---- В форме заказа: добавить монитор, клавиатуру, мышь, наушники, Wi-Fi. Иконки серые, пока не выбраны; нажал — список моделей ----
-const OADD_IDS=[["mon","Монитор","🖥","Монитор"],["x_kb","Клава","⌨️","Клавиатура"],["x_ms","Мышь","🖱","Мышь"],["x_hp","Наушн.","🎧","Наушники"],["wifi","Wi-Fi",WIFI_ICO,"Wi-Fi"],["lan","LAN",LAN_ICO,"LAN-кабель"]];
+const OADD_IDS=[["mon","Монитор","🖥","Монитор"],["x_kb","Клава","⌨️","Клавиатура"],["x_ms","Мышь","🖱","Мышь"],["x_hp","Наушн.","🎧","Наушники"],["x_mat","Коврик","▭","Коврик"],["wifi","Wi-Fi",WIFI_ICO,"Wi-Fi"],["lan","LAN",LAN_ICO,"LAN-кабель"]];
 let OADD={open:"",all:false};
 function oaddHTML(b){
   const G=Object.fromEntries(groupsOf(b).map(g=>[g.id,g])),st=SEL[b.i]||{};
@@ -2752,7 +2753,7 @@ function orderSheet(b,item){
 const PERI_RX=/^(Монитор|Клавиатура|Мышь|Наушники|Клава\+мышь):(?! не нужен)/;
 function onlyBlock(b,item){return !!(b&&b.type!=="laptop"&&!(item.lines||[]).some(x=>PERI_RX.test(x)))}
 // ---- После заказа: «Добавить к этому же заказу?» — заказ уже отправлен, ничего не теряем ----
-const UPS_IDS=[["mon","Монитор","🖥"],["x_ms","Мышь","🖱"],["x_kb","Клавиатура","⌨️"],["x_hp","Наушники","🎧"],["lan","LAN-кабель","🔌"]];
+const UPS_IDS=[["mon","Монитор","🖥"],["x_ms","Мышь","🖱"],["x_kb","Клавиатура","⌨️"],["x_hp","Наушники","🎧"],["x_mat","Коврик","▭"],["lan","LAN-кабель","🔌"]];
 let UPS={open:"",all:false,added:[]};
 function upsHTML(o){
   if(!o||o.item.tradein||!o.b||o.b.type==="laptop")return "";
@@ -3033,7 +3034,7 @@ VIEW.addEventListener("click",e=>{const t=e.target.closest("[data-spadd]");if(!t
 VIEW.addEventListener("click",e=>{const u=e.target.closest("[data-rst1]");if(!u||!CUR)return;e.stopPropagation();e.preventDefault();
   const b=CUR,id=u.dataset.rst1;if(SEL[b.i])delete SEL[b.i][id];recalc(b);ev("vernuli-"+id,"Вернули деталь как в посте: "+id)},true);
 VIEW.addEventListener("click",e=>{const sw=e.target.closest("[data-sw]");if(!sw||!CUR)return;const b=CUR,id=sw.dataset.sw;
-  const box=document.getElementById("edit"+b.i);if(box){box.hidden=false;box.classList.add("so")}if(["mon","x_kb","x_ms","x_hp","x_arm"].includes(id))MOREADD[b.i]=true;if(["ssd2","wifi","lan","cool","mb","psu"].includes(id))MORE[b.i]=true;OPEN[b.i]=id;renderSpec(b);lockScroll();
+  const box=document.getElementById("edit"+b.i);if(box){box.hidden=false;box.classList.add("so")}if(["mon","x_kb","x_ms","x_hp","x_mat","x_arm"].includes(id))MOREADD[b.i]=true;if(["ssd2","wifi","lan","cool","mb","psu"].includes(id))MORE[b.i]=true;OPEN[b.i]=id;renderSpec(b);lockScroll();
   if(!b._evOpen){b._evOpen=1;ev("komplektaciya-"+(b.n||"new"),"Меняли комплектацию "+(b.n?"№"+b.n:"новинки"));}
   ev("zamena-"+id,"Замена из строки: "+id);try{localStorage.setItem("tshop_swhint","2")}catch(e2){}});
 
