@@ -803,7 +803,7 @@ function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
   const ogr=og.map(g=>{const s=g.s||"WAIT";all++;if(s==="OK")done++;
     return {h:tileHTML(p,g.n,s,s==="RUN"?"качается…":s==="WAIT"?(p.fin?"не стоит":"впереди"):s==="FAIL"?"не стоит":"",add(g.n,s==="FAIL"?"Игры нет на ПК — 🎮 Игры или Claude поставит":""),null,"🎮"),s,x:{t:g.n,s,n:"Игры нет на ПК"}}});
   // 10.12 (89QY, Алмаз: «пишет бенчмарк готов, а видео нету»): ролика нет — бенчмарк не зелёный
-  const noVid=!!((p.gs||{}).v),fixB=x=>(noVid&&/бенчмарк/i.test(x.t||"")&&(x.s||"").toUpperCase()==="OK")?Object.assign({},x,{s:"WARN",n:"Нет ролика бенчмарка — «🎯 Игровой тест» переснимет только его. "+(x.n||"")}):x;
+  const noVid=!!((p.gs||{}).v)||((p.acc_chk||{}).items||[]).some(i=>/Ролик теста|Бенчмарк/i.test(i.t||"")&&String(i.s)==="fail"),fixB=x=>(noVid&&/бенчмарк/i.test(x.t||"")&&(x.s||"").toUpperCase()==="OK")?Object.assign({},x,{s:"WARN",n:"Нет ролика бенчмарка — «🎯 Игровой тест» переснимет только его. "+(x.n||"")}):x;
   const st=[],gm=[];tpl.forEach(x=>(GAME_RE.test(x.t)?gm:st).push(one(fixB(x),1)));
   const blk=(name,L,test)=>{if(!L.length)return "";const ok=L.filter(r=>r.s==="OK"||r.s==="WARN").length,f=L.some(r=>r.s==="FAIL"||r.s==="STOP");
     const lf=L.filter(r=>r.s==="WAIT").reduce((a,r)=>a+normMin(r.x.t,test),0);
