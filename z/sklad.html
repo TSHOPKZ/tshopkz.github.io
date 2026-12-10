@@ -703,11 +703,12 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 // со старой страницей и терминал так на ней и оставался; теперь к метке дописывается время.
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="2ddd2ab467";
+const APPV="af07369397";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
-    if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SALEITEM&&!(a&&a.matches&&a.matches("#price,#phone,#cost,#model,#rname,#who,#sell,#esfq,#rmaq,.sin")))
+    if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SALEITEM&&!ASKSN.length&&!ASKQR&&!FOUND&&!UNKNOWN&&!PEND.length&&Date.now()-LASTT>20000&&!(a&&a.matches&&a.matches("#price,#phone,#cost,#model,#rname,#who,#sell,#esfq,#rmaq,.sin")))
       location.replace(location.pathname+"?v="+m[1]+"."+Date.now()+location.hash)}catch(e){}};
-  chk();setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})}
+  chk();setInterval(chk,60000);   // 10.12: не перезагружает, пока открыт «Что это?», ждут серийники или пикал меньше 20 с назад
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})}
 </script></body></html>
