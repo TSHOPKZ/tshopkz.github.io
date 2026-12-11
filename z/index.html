@@ -152,10 +152,11 @@ code{font-size:12px;color:var(--muted);word-break:break-all}
 .mdl{color:#3ba55d;font-size:12px}
 /* 11.12 (макет Алмаза): шапка — фото сборки, «шаг N из 7» и полоска из 7 шагов, как карточки в WhatsApp */
 .ph{position:relative;margin:-16px -16px 0;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#0b0c0f}
-.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.ph>img,.ph>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
 .ph .phs{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,16,19,.6),rgba(15,16,19,0) 25%,rgba(15,16,19,0) 30%,rgba(15,16,19,.75) 62%,var(--bg) 97%)}
 .ph.np{min-height:0}.ph.np .phs{display:none}
 .pht{position:relative;display:flex;align-items:center;justify-content:space-between;padding:16px 16px 0}
+.onl{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;color:#7DFFB0;background:rgba(0,0,0,.55);border:1px solid rgba(125,255,176,.35)}.onl i{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:onp 2s infinite}@keyframes onp{70%{box-shadow:0 0 0 7px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
 .pht .code{background:rgba(0,0,0,.55);border-color:rgba(255,255,255,.2);backdrop-filter:blur(6px)}
 .phb{position:relative;padding:120px 16px 0;text-shadow:0 1px 8px rgba(0,0,0,.7)}.ph.np .phb{padding-top:22px}
 .phb .stp{color:var(--red2);font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase}
@@ -543,9 +544,14 @@ function progHTML(p){if(!p||!p.length)return "";
 document.addEventListener("toggle",e=>{if(e.target&&e.target.id==="pgt")PG_OPEN=e.target.open},true);
 // 11.12 (макет Алмаза): шапка с фото (только настоящее фото этого ПК — «@»; нет — без фото) и «шаг N из 7» + один список «Ход работы» вместо трёх (полоска, «Этапы», «Что сделано»)
 const STG=["Заказ","Оплата","Сборка","Windows","Тест","Готов","Выдан"];
-function phHero(d,title,sub){const n=d.stepN||1;
-  return `<div class="ph${d.photo?"":" np"}">${d.photo?`<img src="${esc(String(d.photo).startsWith("@")?`${BASE}/c/${encodeURIComponent(T)}/photo.jpg?v=${String(d.photo).slice(1)}`:d.photo)}" alt="" onerror="this.parentNode.classList.add('np');this.remove()">`:""}<div class="phs"></div>
-    <div class="pht"><div class="logo"><b>T</b>SHOP</div><div class="code">Заказ <b>${esc(d.id)}</b></div></div>
+const own=(v,f)=>String(v).startsWith("@")?`${BASE}/c/${encodeURIComponent(T)}/${f}?v=${String(v).slice(1)}`:v;
+function phHero(d,title,sub){const n=d.stepN||1,pic=d.photo?own(d.photo,"photo.jpg"):"";
+  // 11.12 (Алмаз): в кабинете — видео этого ПК без звука, по кругу; нет видео — его фото; нет ничего — без картинки
+  const media=d.video?`<video src="${esc(own(d.video,"video.mp4"))}"${pic?` poster="${esc(pic)}"`:""} autoplay muted loop playsinline preload="auto"></video>`
+    :pic?`<img src="${esc(pic)}" alt="" onerror="this.parentNode.classList.add('np');this.remove()">`:"";
+  const onl=d.live&&["win","test"].includes(d.stage)?`<span class="onl"><i></i>Онлайн</span>`:"";
+  return `<div class="ph${media?"":" np"}">${media}<div class="phs"></div>
+    <div class="pht"><div style="display:flex;align-items:center"><div class="logo"><b>T</b>SHOP</div>${onl}</div><div class="code">Заказ <b>${esc(d.id)}</b></div></div>
     <div class="phb"><div class="stp">Шаг ${n} из 7</div><h1>${title}</h1><p class="sub">${sub}</p></div></div>
     <div class="seg">${STG.map((s,i)=>`<div class="${i<n-1||n===7?"d":i===n-1?"n":""}"><i></i><span>${s}</span></div>`).join("")}</div>`}
 function flowHTML(d){
@@ -557,19 +563,21 @@ function flowHTML(d){
     const dt=s.state==="done"?det[s.k]:"";
     return `<li class="${s.state}"><span class="dot">${s.state==="done"?"✓":""}</span><span class="t"><b>${esc(s.name)}</b>${dt?`<small class="sd">${esc(dt)}</small>`:""}</span><span class="at">${esc(s.at)}</span></li>${live}`}).join("");
   const w=d.work,nums=w&&w.nums&&w.nums.length?`<div class="wn">${w.nums.map(n=>`<div><b style="color:${esc(n[3]||"inherit")}">${esc(n[0])}</b><span>${esc(n[1])}</span>${n[2]?`<small>${esc(n[2])}</small>`:""}</div>`).join("")}</div>`:"";
-  return `<div class="card"><h3>Ход работы</h3><ul class="steps">${li}</ul>${nums}</div>`}
+  return `<div class="card" id="live"><h3>Ход работы</h3><ul class="steps">${li}</ul>${nums}</div>`}
 function render(d){
   if(d.svcOnly){renderSvc(d);return}
   D=d;
   if(d.cancel){fail(d.byClient?`Вы отменили заказ <b>${esc(d.id)}</b>. Передумаете — оформите заново на <a href="/" style="color:#ff5562">tshopkz.kz</a> или напишите нам.`:`Заказ <b>${esc(d.id)}</b> отменён. Если это ошибка — напишите нам.`);return}
   const now=d.steps.find(s=>s.state==="now");
   const done=d.stage==="done", ready=d.stage==="ready"||d.stage==="shelf";
-  const nm=d.name?esc(d.name)+", ":"";
+  // 11.12 (Алмаз): имя в заголовке — «Айдос, ваш компьютер собран»; имени нет или не похоже на имя — без него
+  const NM=d.nm?esc(d.nm)+", ":"", cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
   let ht,hs;
-  if(done){ht="Ваш компьютер TSHOP";hs=`Выдан ${esc(d.doneAt||"")}. Спасибо, что выбрали нас! Гарантия, документы и серийные номера — здесь.`}
-  else if(ready){ht="Компьютер готов";hs=nm+(d.pickup?"можно забирать: "+esc(d.shop.addr)+", "+esc(d.shop.hours)+".":"скоро свяжемся по доставке: "+esc(d.ship)+".")}
-  else{ht={pay:"Ждём оплату",parts:"Ждём комплектующие",build:"Собираем компьютер",win:"Windows и программы",test:"Идёт стресс-тест"}[d.stage]||esc(now?now.name:"Заказ принят");
-    hs=nm+({pay:"после оплаты сразу начнём.",parts:"собираем для вас комплектующие.",build:"мастер собирает ваш компьютер.",win:"ставим Windows, драйверы, программы и игры.",test:"проверяем компьютер под полной нагрузкой."}[d.stage]||"работаем над вашим заказом.");
+  if(done){ht=NM?NM+"это ваш компьютер TSHOP":"Ваш компьютер TSHOP";hs=`Выдан ${esc(d.doneAt||"")}. Спасибо, что выбрали нас! Гарантия, документы и серийные номера — здесь.`}
+  else if(ready){ht=NM+(NM?"ваш компьютер готов":"Компьютер готов");hs=d.pickup?"Можно забирать: "+esc(d.shop.addr)+", "+esc(d.shop.hours)+".":"Скоро свяжемся по доставке: "+esc(d.ship)+"."}
+  else{const H={pay:"ждём оплату",parts:"ждём комплектующие",build:"собираем ваш компьютер",win:"ставим Windows и программы",test:"идёт стресс-тест"}[d.stage]||(now?now.name.toLowerCase():"заказ принят");
+    ht=NM?NM+H:cap(H);
+    hs={pay:"после оплаты сразу начнём.",parts:"собираем для вас комплектующие.",build:"мастер собирает ваш компьютер.",win:"ставим Windows, драйверы, программы и игры.",test:"проверяем компьютер под полной нагрузкой."}[d.stage]||"работаем над вашим заказом.";
     if(d.live&&d.live.eta)hs+=` Будет готов примерно в ${esc(d.live.eta)}.`}
   hs=hs.charAt(0).toUpperCase()+hs.slice(1)+`<br><span style="font-size:13px;color:var(--dim)">${esc(d.title)} · от ${esc(d.created)}</span>`;
   const steps=d.steps.map((s,i)=>`<li class="${s.state}"><span class="dot">${s.state==="done"?"✓":""}</span><span class="t"><b>${esc(s.name)}</b></span><span class="at">${esc(s.at)}</span></li>`).join("");
@@ -587,7 +595,8 @@ function render(d){
     :(d.sn&&d.sn.length?`<div class="card"><h3>Серийные номера (для гарантии)</h3>${d.sn.map(x=>`<div class="part"><span class="k">${esc(x.k)}</span><span><code>S/N ${esc(x.sn)}</code></span></div>`).join("")}</div>`:"");
   const pick=ready&&d.pickup?`<div class="card"><h3>Самовывоз</h3><div>${esc(d.shop.addr)}</div><div class="k">${esc(d.shop.hours)}</div>
     <div class="btns"><a class="btn" href="https://2gis.kz/astana/search/${encodeURIComponent("Петрова 18/1")}" target="_blank" rel="noopener">📍 Открыть в 2ГИС</a></div></div>`:"";
-  const ask_=`<div class="card"><h3>Вопросы?</h3><div class="row"><span class="k">Телефон</span><a href="tel:${(d.shop.phone||"").replace(/\s/g,"")}" style="color:inherit">${esc(d.shop.phone)}</a></div>${contacts(d.shop)}</div>`;
+  const ask_=`<div class="card"><h3>Вопросы?</h3>${d.issueWa&&!done?`<a class="btn wa" style="display:block;margin-bottom:10px" href="${esc(d.issueWa)}" target="_blank" rel="noopener">💬 Вопрос мастеру по заказу ${esc(d.id)}</a>`:""}<div class="row"><span class="k">Телефон</span><a href="tel:${(d.shop.phone||"").replace(/\s/g,"")}" style="color:inherit">${esc(d.shop.phone)}</a></div>${contacts(d.shop)}</div>`;
+  const ov=$(".ph>video");
   $("#app").innerHTML=`${phHero(d,ht,hs)}
     ${d.shop&&d.shop.closed?`<div class="card" style="border-color:#6b4a12;background:#241c0e">📅 ${esc(d.shop.closed)}</div>`:""}
     <div class="cols"><div>
@@ -603,8 +612,13 @@ function render(d){
     ${d.canCancel?`<div style="text-align:center;margin:4px 0 14px"><button id="cancelOrder" style="background:none;border:0;color:#9a9eab;text-decoration:underline;font:inherit;cursor:pointer;padding:10px">Отменить заказ</button></div>`:""}
     </div></div><div class="mb">${ask_}</div>
     <div class="foot">Страница обновляется сама · TSHOP — игровые компьютеры, Астана</div>`;
+  const nv=$(".ph>video");
+  if(ov&&nv&&ov.getAttribute("src")===nv.getAttribute("src"))nv.replaceWith(ov);   // видео не начинается заново при обновлении
+  else if(nv){nv.muted=true;const pl=nv.play();if(pl&&pl.catch)pl.catch(()=>{})}
+  if(!SCROLLED&&location.hash==="#live"){SCROLLED=true;const lv=$("#live");if(lv)setTimeout(()=>lv.scrollIntoView({behavior:"smooth",block:"start"}),300)}
   clearTimeout(timer); if(!done)timer=setTimeout(()=>load(),30000);
 }
+let SCROLLED=false;
 load();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 </script>
