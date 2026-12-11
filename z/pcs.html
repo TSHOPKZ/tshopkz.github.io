@@ -334,7 +334,7 @@ function checkCard(p){
     <button data-mode="quick" data-pc="${esc(p.pc)}">⚡ Быстро · 2 мин без теста</button></div>`:"";
   const li=(a,ic,c)=>a.map(x=>`<li class="${c}"><span class="ic">${ic}</span><span>${esc(x.t)}</span>${c==="fa"?`<button class="cp" data-cpc="${esc(p.pc)}">📋 Для Claude</button>`:""}</li>`).join("");
   return `<div class="c ${cls}"><div class="top"><span class="ord">🔎 ${p.mode?MODEN[p.mode]:"Проверка без установки"}</span><span class="pc">${esc(p.pc)}</span>${st}</div>
-  ${[p.cpu,p.gpu,p.ram,p.disk].filter(Boolean).length?`<div class="hw">${[p.cpu,p.gpu,p.ram,p.disk].filter(Boolean).map(esc).join(" · ")}</div>`:""}
+  ${[p.cpu,p.gpu,p.ram].filter(Boolean).length?`<div class="hw">${[p.cpu,p.gpu,p.ram].filter(Boolean).map(esc).join(" · ")}</div>`:""}${diskHTML(p)}
   ${p.fin?"":`<div class="bar"><i style="width:${Math.max(2,Math.min(100,p.pct||0))}%"></i></div>`}
   ${p.now&&!p.fin?`<div class="now">▶ ${esc(p.now)}</div>`:""}
   ${pick}
@@ -353,7 +353,10 @@ function usedCheckBtn(p){if(p.used)return uBlock(p);if(p.off)return "";
 // 28.11 (Алмаз: «заказ тут не вышел — винда установилась, написано „без заказа“, привязать можно только на компе»): новый ПК,
 // пока ждёт выбора заказа (~3 мин после Windows), сам в окно не пишет — сервер показывает его по вопросу «какой заказ?» (pc_bind)
 const BSN={svc:"🛠 сервис",trade:"💰 трейд-ин",used:"♻️ б/у на витрину"};
-function bindCard(p){const ch=p.chosen,hw=[p.cpu,p.gpu,p.ram,p.disk,p.mb].filter(Boolean).map(esc).join(" · ");
+// 11.12 (Алмаз: «накопители и здоровье»): каждый диск своей строкой — вид, модель, объём, 🟢/🟡/🔴 здоровье по SMART
+function diskList(d){return String(d).split(" + ").map(x=>"💽 "+esc(x)).join("<br>")}
+function diskHTML(p){return p.disk?`<div class="hw">${diskList(p.disk)}</div>`:""}
+function bindCard(p){const ch=p.chosen,hw=[p.cpu,p.gpu,p.ram,p.mb].filter(Boolean).map(esc).join(" · ")+(p.disk?"<br>"+diskList(p.disk):"");
   const badge=ch?`<span class="badge g">выбран ${BSN[ch]||"заказ "+esc(ch)}</span>`:`<span class="badge y">ждёт заказ · ${ago(Math.max(0,SNOW-(p.since||p.t)))}</span>`;
   const body=ch?`<div class="now">✅ ${BSN[ch]?"Выбран "+BSN[ch]:"Привязан к заказу "+esc(ch)} — ПК подхватит в течение минуты, дальше здесь появится ход установки</div>`
     :`<div class="nx"><b>👉 Что дальше</b><div>🔗 <span>Windows установилась. Серийники с пиком не совпали — выбери, какой это заказ. Не выберешь за ~3 мин — установка пойдёт дальше без заказа (привязать можно и потом, здесь же)</span><button data-act="bind" data-pc="${esc(p.pc)}">🔗 Привязать</button></div></div>`;
@@ -490,7 +493,7 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,lost=s.busy&&p.off,
   const agBox=!ag||agLive||(SIDE()&&agShown(p.pc))?agBody:`<details class="agpw" data-agpw="${esc(p.pc)}"${AGPOPEN.has(p.pc)?" open":""}><summary>🤖 Дать задачу Claude на этом ПК${ag.acc&&ag.acc.alive?" · доступ открыт":""}${(ag.old||[]).length||agt?" · прошлые задачи":""}</summary>${agBody}</details>`;
   const acts=p.off?"":`<div class="acts">${busy?`<button data-srvstop="${esc(p.pc)}" class="dn">⏹ Остановить проверку</button>`:""}${s.claude||(p.agent&&p.agent.acc&&p.agent.acc.alive)?"":`<button data-srvc="${esc(p.pc)}">🆘 Позвать Claude</button>`}<button data-srvx="${esc(p.pc)}" class="dn">✖ Закрыть сеанс на ПК</button></div>`;
   return `<div class="c ${cls}"><div class="top"><span class="ord">🛠 Сервис${s.mode?" · "+(SRVM[s.mode]||""):""}</span><span class="pc">${esc(p.pc)}</span>${st}${accBadge(p)}</div>
-  ${[p.cpu,p.gpu,p.ram,p.disk].filter(Boolean).length?`<div class="hw">${[p.cpu,p.gpu,p.ram,p.disk].filter(Boolean).map(esc).join(" · ")}</div>`:""}
+  ${[p.cpu,p.gpu,p.ram].filter(Boolean).length?`<div class="hw">${[p.cpu,p.gpu,p.ram].filter(Boolean).map(esc).join(" · ")}</div>`:""}${diskHTML(p)}
   ${pu}
   ${s.warn?`<div class="need" style="background:#3a1d1d;color:#ffb3b0">${esc(s.warn)}</div>`:""}
   ${runing}${pick}${cl}
@@ -662,7 +665,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   else b.push(`<span class="badge">идёт · ${ago(p.ago)}</span>`);
   if(p.name&&!(p.oinfo&&p.order))b.push(`<span class="badge">${esc(p.name)}</span>`);
   {const ab=accBadge(p);if(ab)b.push(ab)}
-  const hw=[p.cpu,p.gpu,p.ram,p.disk].filter(Boolean).map(esc).join(" · ");
+  const hw=[p.cpu,p.gpu,p.ram].filter(Boolean).map(esc).join(" · ")+(p.disk?"<br>"+diskList(p.disk):"");
   const st=(p.st||[]).map(s=>{const c=s[1]==="active"||s[1]==="running"?"a":(s[1]==="failed"||s[1]==="crashed")?"f":(s[1]==="done"||s[1]==="ok")?"d":"";
     return `<li class="${c}">${ICON[s[1]]||"·"} ${esc(s[0])}</li>`}).join("");
   const act=(p.st||[]).find(s=>s[1]==="active"||s[1]==="running");
