@@ -3303,7 +3303,7 @@ function svHit(k){if(!k||SV.dev||navigator.webdriver||SV.sent[k])return;SV.sent[
     try{if(!navigator.sendBeacon(a+"/sv",b))throw 0}catch(e){try{fetch(a+"/sv",{method:"POST",body:b,keepalive:true})}catch(_){}}})}
 function svLoad(){svApi().then(a=>{if(!a)return;
   const f=SV.dev?fetch(a+"/api/views",{cache:"no-store",headers:{"X-Dev":SV.dev}}):fetch(a+"/sv/top",{cache:"no-store"});
-  return f.then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SV.min=j.min||50;if(SV.dev&&j.items){SV.all=j.items;SV.tot=j.total;svBtn()}else SV.top=j.top||{};svPaint()})}).catch(()=>{})}
+  return f.then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SV.min=j.min||50;if(SV.dev&&j.items){SV.all=j.items;SV.tot=j.total;SV.cab=j.cab;svBtn()}else SV.top=j.top||{};svPaint()})}).catch(()=>{})}
 const svRu=n=>{const a=n%10,b=n%100;return a>=2&&a<=4&&(b<10||b>=20)?"раза":"раз"};
 function svKeyOfHref(h){h=decodeURIComponent(String(h||"").replace(/^.*#/,"")).split(/[~?]/)[0];let m;
   if(/^\d{3,4}$/.test(h)||/^u\d+$/.test(h))return h;if(m=h.match(/^nb(\d+)$/))return svKey(D[+m[1]]);return ""}
@@ -3328,7 +3328,7 @@ function svSheet(){const rows=[];
     w.querySelectorAll("[data-by]").forEach(x=>x.classList.toggle("on",x.dataset.by===by))};
   const w=document.createElement("div");w.className="svsheet";const T0=SV.tot||z;
   w.innerHTML=`<div class="svp"><div class="svh"><b>👁 Просмотры карточек</b><button type="button" data-x>✕</button></div>
-  <div class="svs">Всего: сегодня ${T0.d1} · 7 дней ${T0.d7} · 30 дней ${T0.d30}. Один человек — один просмотр карточки в день, твои не считаются. Клиенты видят значок, только если за неделю ≥ ${SV.min}.</div>
+  <div class="svs">Всего: сегодня ${T0.d1} · 7 дней ${T0.d7} · 30 дней ${T0.d30}. Один человек — один просмотр карточки в день, твои не считаются. Клиенты видят значок, только если за неделю ≥ ${SV.min}.</div>${SV.cab?`<div class="svs">🔗 Кабинет заказа по ссылке открывали: 7 дней — ${SV.cab.d7.orders} клиентов (${SV.cab.d7.visits} раз), 30 дней — ${SV.cab.d30.orders} (${SV.cab.d30.visits} раз). Считаем с ${new Date(SV.cab.since*1000).toLocaleDateString("ru-RU")}, твои заходы не считаются.</div>`:""}
   <div class="svr svhd"><span>Карточка</span><b data-by="d1">Сег.</b><b data-by="d7">7 дн.</b><b data-by="d30">30 дн.</b></div><div class="svl"></div></div>`;
   w.onclick=e=>{const s=e.target.closest("[data-by]");if(s){by=SV.by=s.dataset.by;draw();return}if(e.target===w||e.target.closest("[data-x]")||e.target.closest("a.svr"))w.remove()};
   document.body.appendChild(w);draw()}
