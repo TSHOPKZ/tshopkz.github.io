@@ -342,7 +342,7 @@ function checkCard(p){
   ${p.own?`<div class="now" style="font-weight:600">${esc(p.own)}</div>`:""}
   ${p.fin?`<ul class="it">${li(bad,"❌","fa")}${li(w,"⚠️","wa")}${li(ok,"✅","ok")}</ul>`:""}
   ${p.fin&&(p.mode==="warranty"||p.mode==="quick"||p.mode==="tradein")?(p.ai?`<details open><summary>${p.mode==="tradein"?"🧠 Подробный разбор и вердикт Claude":"🧠 Вывод: что было и гарантия ли это"}</summary><pre>${esc(p.ai)}</pre></details>`:`<div class="now">🧠 ${p.mode==="tradein"?"Claude разбирает проверку и готовит вердикт…":"ИИ разбирает, что было с компьютером…"}</div>`):""}
-  ${p.est?`<details open><summary>💰 Оценка трейд-ина</summary><pre>${esc(p.est)}</pre></details>`:""}
+  ${tiHTML(p)}${p.est?`<details${p.ti?"":" open"}><summary>💰 Оценка трейд-ина (текст для бота)</summary><pre>${esc(p.est)}</pre></details>`:""}
   ${p.fin&&(p.ext||{}).progs&&p.ext.progs.length?`<details><summary>📦 Что ставили после установки Windows (${p.ext.progs.length})</summary><pre>${esc(p.ext.progs.join("\n"))}${(p.ext.drivers||[]).length?"\n\nДрайверы:\n"+esc(p.ext.drivers.join("\n")):""}</pre></details>`:""}
   ${p.text&&p.fin?`<details><summary>Подробно</summary><pre>${esc(p.text)}</pre></details>`:""}
   ${usedCheckBtn(p)}
@@ -468,6 +468,16 @@ function srvTick(){if(document.hidden)return;document.querySelectorAll("[data-li
 setInterval(srvTick,1000);
 // 11.12 (Алмаз: «проц, мать, озу — всё списком; проверил — галочка, проверяет — мигает, не проверил — серое»):
 // железо сервисной карточки — по детали на строку, у каждой статус своего этапа проверки (hw → плата и Windows, disk → диски …)
+// 11.12 (Алмаз: «где-то тут писать оценку компа»): 💰 оценка по деталям (таблица / OLX) с вычетами по проверке — только тебе
+function tiHTML(p){const t=p.ti;if(!t||!t.rows)return"";const f=n=>Number(n||0).toLocaleString("ru-RU").replace(/,/g," ");
+  const r=t.rows.map(x=>`<li class="${x.cut>=1?"fa":x.cut?"wa":""}"><span>${esc(x.n)}</span><b style="margin-left:auto;white-space:nowrap">${x.cut>=1?`<s>${f(x.lo)}–${f(x.hi)}</s> 0`:x.cut?`${f(x.lo*(1-x.cut))}–${f(x.hi*(1-x.cut))}`:`${f(x.lo)}–${f(x.hi)}`}</b>${x.why?`<small style="flex-basis:100%">↳ ${esc(x.why)}</small>`:""}</li>`).join("");
+  return `<div class="nx" style="border:1px solid #2f6f45;border-radius:10px;padding:8px 10px;margin:8px 0;background:#15241a"><b>💰 Оценка компьютера${t.pre?" · предварительно, проверка идёт":""}</b>
+  <ul class="it" style="margin:6px 0">${r.replace(/<li class="([^"]*)">/g,'<li class="$1" style="flex-wrap:wrap">')}</ul>
+  ${t.minus?`<div style="color:#f3c35c">Вычеты по проверке: −${f(t.minus)} ₸</div>`:""}
+  <div style="font-size:15px;margin-top:4px">В зачёт: <b>${f(t.lo)}–${f(t.hi)} ₸</b></div>
+  ${t.c_hi?`<div style="font-size:15px">Выкуп деньгами: <b>${f(t.c_lo)}–${f(t.c_hi)} ₸</b> <small style="color:var(--mut)">(на ${t.less}% меньше)</small></div>`:""}
+  ${(t.notes||[]).map(n=>`<div class="eta">${esc(n)}</div>`).join("")}
+  <div class="eta">Цены — таблица трейд-ина (твои цены и OLX). Клиенту ничего не уходит — сумму называешь ты.</div></div>`}
 function srvStat(p){const s=p.srv||{},its=s.items||[],sel=s.sel||[],r={};
   if(p.fin||!s.busy){(p.items||[]).forEach(x=>{if(!x.k||r[x.k])return;r[x.k]={st:x.s==="FAIL"?"fa":x.s==="WARN"?"wa":"ok",n:String(x.t||"").replace(/^[^:]*:\s*/,"")}});return r}
   const stg=String(p.stg||"").toLowerCase(),cur=k=>{const t=String((its.find(i=>i.k===k)||{}).t||k).toLowerCase();return !!stg&&(t.startsWith(stg)||stg.startsWith(t.split(/[ ,/—]/)[0]))};
@@ -532,7 +542,7 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,lost=s.busy&&p.off,
   const agBox=!ag||agLive||(SIDE()&&agShown(p.pc))?agBody:`<details class="agpw" data-agpw="${esc(p.pc)}"${AGPOPEN.has(p.pc)?" open":""}><summary>🤖 Дать задачу Claude на этом ПК${ag.acc&&ag.acc.alive?" · доступ открыт":""}${(ag.old||[]).length||agt?" · прошлые задачи":""}</summary>${agBody}</details>`;
   const acts=p.off?"":`<div class="acts">${busy?`<button data-srvstop="${esc(p.pc)}" class="dn">⏹ Остановить проверку</button>`:""}${s.claude||(p.agent&&p.agent.acc&&p.agent.acc.alive)?"":`<button data-srvc="${esc(p.pc)}">🆘 Позвать Claude</button>`}<button data-srvx="${esc(p.pc)}" class="dn">✖ Закрыть сеанс на ПК</button></div>`;
   return `<div class="c ${cls}"><div class="top"><span class="ord">🛠 Сервис${s.mode?" · "+(SRVM[s.mode]||""):""}</span><span class="pc">${esc(p.pc)}</span>${st}${accBadge(p)}</div>
-  ${srvHw(p)}
+  ${srvHw(p)}${tiHTML(p)}
   ${pu}
   ${s.warn?`<div class="need" style="background:#3a1d1d;color:#ffb3b0">${esc(s.warn)}</div>`:""}
   ${runing}${pick}${cl}
@@ -541,7 +551,7 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,lost=s.busy&&p.off,
   ${(s.cmp||[]).length?`<div class="nx"><b>📈 Было / стало</b>${s.cmp.map(x=>`<div><span>${esc(x)}</span></div>`).join("")}</div>`:""}
   ${p.fin?`<ul class="it">${li(bad,"❌","fa")}${li(w,"⚠️","wa")}${li(ok,"✅","ok")}</ul>`:""}
   ${p.fin?(p.aiv?aiHTML(p):p.ai?`<details open><summary>${p.mode==="tradein"?"🧠 Подробный разбор и вердикт Claude":"🧠 Вывод Claude"}</summary><pre>${esc(p.ai)}</pre></details>`:`<div class="now">🧠 Claude разбирает итог…</div>`):""}
-  ${p.est&&p.fin?`<details open><summary>💰 Оценка трейд-ина</summary><pre>${esc(p.est)}</pre></details>`:""}
+  ${p.est&&p.fin?`<details${p.ti?"":" open"}><summary>💰 Оценка трейд-ина (текст для бота)</summary><pre>${esc(p.est)}</pre></details>`:""}
   ${p.text&&p.fin?`<details><summary>Подробно</summary><pre>${esc(p.text)}</pre></details>`:""}
   ${s.report&&p.fin?`<div class="eta">Отчёт и ролики: ${esc(s.report)}</div>`:""}
   ${usedCheckBtn(p)}
