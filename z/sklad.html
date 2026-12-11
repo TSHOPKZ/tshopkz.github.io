@@ -225,7 +225,7 @@ function drawExtra(){
   else if(UNKNOWN){h=`<div class="cur show"><div class="n">${/^\d{8,14}$/.test(UNKNOWN)?"Новый штрихкод "+esc(UNKNOWN):"Новая коробка"+(UNKPN?" · "+esc(UNKPN):"")}</div><small>Пикни P/N с коробки или напиши модель</small>
     ${LASTCUR&&S.mode==="in"?`<button class="btn green" data-a="unklast" style="width:100%;margin:8px 0">📦 Это «${esc(LASTCUR.name)}» — как предыдущая</button>`:""}
     ${S.mode==="in"&&!/^(♻️|📦|⏳)/.test(S.supplier||"")?`<div class="esf"><div class="n">Не по ЭСФ — откуда товар:</div><div class="chips" style="margin-top:4px"><button class="chip" data-a="unkwait">⏳ ЭСФ придёт позже</button><button class="chip" data-a="unknodoc">📦 Без документов</button><button class="chip" data-a="unkused">♻️ Б/у</button></div>
-    <div class="n" style="margin-top:10px">📄 Или это из ЭСФ? Нажми строку — запомню коробку</div><div class="row" style="margin:6px 0"><input id="esfq" placeholder="🔎 Поиск в ЭСФ: B650M-A, Азерти…" value="${esc(ESFQ)}"><button class="btn" data-a="esffind">Найти</button></div>${ESFNEW.map(e=>`<button class="ord" data-esfnew="${esc(e.id)}">${esc(e.name)}<br><small>${esc(e.seller)} №${esc(e.num)} от ${esc(e.date)}${e.old?" · старая ЭСФ":""} · пришло ${e.got} из ${e.qty}${e.price?" · "+money(e.price):""}</small></button>`).join("")}</div>`:""}
+    <div class="n" style="margin-top:10px">📄 Или это из ЭСФ? Нажми строку — запомню коробку</div><div class="row" style="margin:6px 0"><input id="esfq" placeholder="🔎 Поиск в ЭСФ: модель, поставщик, № ЭСФ" value="${esc(ESFQ)}"><button class="btn" data-a="esffind">Найти</button></div>${ESFNEW.map(e=>`<button class="ord" data-esfnew="${esc(e.id)}">${esc(e.name)}<br><small>${esc(e.seller)} №${esc(e.num)} от ${esc(e.date)}${e.old?" · старая ЭСФ":""} · пришло ${e.got} из ${e.qty}${e.price?" · "+money(e.price):""}</small></button>`).join("")}</div>`:""}
     <div class="row"><input id="model" placeholder="Модель, например RTX 5060 Palit" value="${esc(UNKMODEL)}"><button class="btn red" data-a="find">Найти</button></div>${PEND.length?`<small class="muted">Ждут модель: ${PEND.length} серийн.</small>`:""}</div>`}
   else if(RMALIST&&S.mode==="rma"){h=rmaListHTML(RMALIST)}
   else if(REPORT&&S.mode==="count"){h=reportHTML(REPORT)}
@@ -703,7 +703,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 // со старой страницей и терминал так на ней и оставался; теперь к метке дописывается время.
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="12fec9fd9b";
+const APPV="470db34911";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
