@@ -1122,7 +1122,7 @@ function quickAct(o){if(o.stage==="pay")return["paid","✅ Оплачено"];if
   if(o.next)return["next",nextLbl(o).replace(/^✅\s*/,"")];return null}
 // 02.12 (Алмаз): на «Выдать» две кнопки рядом — «✅ Выдан» (статус «Выдан») и «🖨 Распечатать» (акт + наклейки).
 // Сам ПК стал «Выдать» — акт и наклейки печатаются сами; не напечаталось — кнопка «Распечатать» подсвечена
-function canPrt(o){return o.stage==="ready"&&o.prep&&o.prep.txt!==undefined}
+function canPrt(o){return false}   // 12.12 (Алмаз: «кнопки дублируются») — печать только в блоке «🖨 Печать»: корпус / коробки / акт
 function prtBtn(o,cls,ic){const done=o.prep.done;
   return `<button class="${cls}${done?" prt-ok":""}" data-qact="prep" data-id="${o.id}" title="Акт на A4 и наклейки на коробки${done?" — ещё раз":""}">🖨${ic?"":" "+(done?"Ещё раз":"Распечатать")}</button>`}
 function stageCls(s){return {pay:"st-pay",parts:"st-parts",build:"st-work",win:"st-work",test:"st-work",ready:"st-ready",shelf:"st-ready",done:"st-done"}[s]||""}
@@ -1387,7 +1387,7 @@ function side(o){
   if(o.payRemind)acts.push(`<a class="btn" href="${o.payRemind}" target="_blank" rel="noopener">🔔 Напомнить</a>`);
   // 30.11: «📄 Акт» — своим блоком в карточке (открыть / печать / клиенту), см. actHTML
   if(["parts","build","win","test"].includes(o.stage))acts.push(`<button class="btn" data-act="sheet">🖨 Лист сборщику</button>`);
-  if(o.stage!=="pay")acts.push(`<button class="btn" data-act="label">🏷 Наклейка на корпус</button>`);
+  if(o.stage!=="pay"&&!(o.act&&o.act.can))acts.push(`<button class="btn" data-act="label">🏷 Наклейка на корпус</button>`);   // есть блок «🖨 Печать» — там
   if(o.client&&o.stage!=="cancel")acts.push(o.cwa?`<a class="btn" href="${o.cwa}" target="_blank" rel="noopener">📤 Ссылка клиенту</a>`:`<button class="btn" data-act="clink">📤 Ссылка клиенту</button>`);
   if(o.mute)acts.push(`<div class="hint">🔕 Клиенту по этапам не пишем — включить: «⋯ Ещё»</div>`);
   if(o.client&&o.stage!=="cancel")acts.push(`<button class="btn ghost" data-act="mute">${o.mute?"🔔 Снова писать клиенту":"🔕 Не писать клиенту"}</button>`);
@@ -1410,7 +1410,7 @@ function side(o){
     <div class="who2">${esc(o.client||(o.src==="stock"?"Сборка на витрину":"—"))}${o.phone?` · <a class="phone" href="${o.wa||("tel:"+o.phone.replace(/\s/g,""))}" target="_blank" rel="noopener">${esc(o.phone)}</a>`:""}</div>
     <div class="tiles">${tiles.map(tileH).join("")}${chatT}</div>
     ${open?`<div class="topen"><div class="toh">${open[1]} ${open[2]}<button class="tcl" data-tile="${open[0]}">свернуть ✕</button></div>${open[6]}</div>`:""}
-    <details class="more"${MORE[o.id]?" open":""} data-more="${o.id}"><summary>⋯ Ещё: шаг назад, отменить, трейд-ин, себестоимость, лист, наклейка, ссылка клиенту</summary>
+    <details class="more"${MORE[o.id]?" open":""} data-more="${o.id}"><summary>⋯ Ещё: шаг назад, отменить, трейд-ин, себестоимость, лист, ссылка клиенту</summary>
       ${acts2.length?`<div class="blk acts2">${acts2.join("")}</div>`:""}
       ${costHTML(o)}${repriceHTML(o)}
       ${o.clink?`<div class="blk"><h4>Страница для клиента</h4><div class="row"><a href="${o.clink}" target="_blank" rel="noopener" style="word-break:break-all">${esc(o.clink)}</a></div></div>`:""}
@@ -1791,7 +1791,7 @@ function asideHTML(c){XC=c;
       ${op?`<div class="topen"><div class="toh">${op[1]} ${op[2]}<button class="tcl" data-xtile="${op[0]}">свернуть ✕</button></div>${op[6]}</div>`:""}
       ${costHTML(o)}${asideDocs(o)}
       ${q&&canPrt(o)?`<div class="xbs"><button class="qbtn" data-qact="${q[0]}" data-id="${o.id}">${esc(q[1])}</button>${prtBtn(o,"qbtn")}</div>`:q?`<button class="qbtn" data-qact="${q[0]}" data-id="${o.id}">${esc(q[1])}</button>`:""}
-      <div class="xbs"><button class="xbtn" data-openorder="${o.id}">Весь заказ</button>${o.stage!=="pay"?`<button class="xbtn" data-act="label">🏷 Паспорт</button>`:""}</div></div>`}
+      <div class="xbs"><button class="xbtn" data-openorder="${o.id}">Весь заказ</button>${o.stage!=="pay"&&!(o.act&&o.act.can)?`<button class="xbtn" data-act="label">🏷 Наклейка на корпус</button>`:""}</div></div>`}
     return `<div class="xo ${stageCls(o.stage)}" data-oid="${o.id}"><div class="xh"><b>${o.id}</b><span class="xs">${o.emoji||""} ${esc(o.stageName||"")}</span></div>
       ${o.payCheck?`<div class="cw">⚠️ Квитанция ${esc(o.payCheck.bank||"")} ${money(o.payCheck.sum)} — сверь поступление</div>`:""}
       ${o.rest?`<div class="cw">${o.ti&&o.ti.sum?`♻️ Зачёт ${money(o.ti.sum)}${o.prepaid?` + аванс ${money(o.prepaid)}`:""}`:`💰 Аванс ${money(o.prepaid)}`} · остаток <b>${money(o.rest)}</b> — взять при выдаче / до отправки</div>`:""}
@@ -1813,7 +1813,7 @@ function asideHTML(c){XC=c;
       ${o.rest&&full?`<div class="xbs"><button class="qbtn" data-act="restpaid">💰 Остаток получен</button></div>`:""}
       ${o.payCheck?`<div class="xbs"><button class="qbtn" data-act="paychk">✅ Поступление есть</button><button class="xbtn" data-act="unpaid">↩️ Не пришло</button></div>`:""}
       ${q&&canPrt(o)?`<div class="xbs"><button class="qbtn" data-qact="${q[0]}" data-id="${o.id}">${esc(q[1])}</button>${prtBtn(o,"qbtn")}</div>`:q?`<button class="qbtn" data-qact="${q[0]}" data-id="${o.id}">${esc(q[1])}</button>`:""}
-      <div class="xbs"><button class="xbtn" data-openorder="${o.id}">Весь заказ</button>${full&&o.stage!=="pay"?`<button class="xbtn" data-act="label">🏷 Паспорт</button>`:""}</div></div>`}).join("");
+      <div class="xbs"><button class="xbtn" data-openorder="${o.id}">Весь заказ</button>${full&&o.stage!=="pay"&&!(o.act&&o.act.can)?`<button class="xbtn" data-act="label">🏷 Наклейка на корпус</button>`:""}</div></div>`}).join("");
   return `${ph||win?`<div class="xl">Связь</div><div class="xd">${ph?`<a href="tel:+${ph}">📞 +${ph}</a><br>`:""}${win}</div>`:""}
     <div class="xl">Заказ</div>${oh||'<div class="xe">Заказов пока нет</div>'}
     ${c.note?`<div class="xl">Твоя заметка</div><div class="xd">${esc(c.note)}</div>`:""}
@@ -2679,7 +2679,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="b05a774f87";
+const APPV="d2b98419ef";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
