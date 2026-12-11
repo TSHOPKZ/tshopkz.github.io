@@ -157,6 +157,33 @@ code{font-size:12px;color:var(--muted);word-break:break-all}
 .ph.np{min-height:0}.ph.np .phs{display:none}
 .pht{position:relative;display:flex;align-items:center;justify-content:space-between;padding:16px 16px 0}
 .onl{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;color:#7DFFB0;background:rgba(0,0,0,.55);border:1px solid rgba(125,255,176,.35)}.onl i{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:onp 2s infinite}@keyframes onp{70%{box-shadow:0 0 0 7px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+/* 11.12 (демо, одобрено «делай»): живой экран подготовки ПК — круг %, «сейчас», этапы рядом с видео ПК, комплектующие */
+.pm{position:relative;overflow:hidden;border-radius:18px;background:#090b10;border:1px solid #23262d;padding:16px;margin-bottom:14px}
+.pm .glow{position:absolute;inset:-100px;background:radial-gradient(260px 200px at 20% 20%,rgba(255,77,87,.16),transparent 70%),radial-gradient(300px 240px at 80% 90%,rgba(37,211,102,.12),transparent 70%);animation:pmg 14s ease-in-out infinite alternate;pointer-events:none}
+.pm.test .glow{background:radial-gradient(260px 200px at 20% 20%,rgba(245,165,36,.18),transparent 70%),radial-gradient(300px 240px at 80% 90%,rgba(63,169,255,.14),transparent 70%)}
+@keyframes pmg{to{transform:translate(40px,30px)}}
+.pm>*{position:relative}
+.pm .pt{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;letter-spacing:.5px}.pm .pt i.lg{width:24px;height:24px;border-radius:7px;background:#e5232b;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:14px}
+.pm .on{margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:600;font-size:12px;color:#7dffb0;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.35);padding:4px 10px;border-radius:20px}.pm .on i{width:7px;height:7px;border-radius:50%;background:#25d366;animation:onp 2s infinite}
+.pm .rw{display:flex;gap:16px;align-items:center;margin-top:14px}
+.pm .rg{position:relative;width:128px;height:128px;flex:none}.pm .rg svg{transform:rotate(-90deg);width:128px;height:128px}.pm .rg circle{transition:stroke-dashoffset 1s}
+.pm .rg b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900}.pm .rg b small{font-size:15px}
+.pm .l{font-weight:700;font-size:10.5px;letter-spacing:2px;color:#8a8d94;display:flex;align-items:center;gap:6px}.pm .sp{width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.15);border-top-color:#fff;animation:pms .9s linear infinite}@keyframes pms{to{transform:rotate(360deg)}}
+.pm h3{font-size:20px;line-height:1.15;font-weight:800;margin:6px 0 0;letter-spacing:0;text-transform:none;color:#fff}.pm .sb2{font-weight:600;font-size:13px;color:#b4b7bd;margin-top:5px}
+.pm .pb2{height:7px;border-radius:4px;background:#20232a;margin-top:12px;overflow:hidden}.pm .pb2 i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#25d366,#7dffb0);transition:width .8s}
+.pm.test .pb2 i{background:linear-gradient(90deg,#f5a524,#ffd27a)}
+.pm .et{font-weight:600;font-size:12.5px;color:#8a8d94;margin-top:8px}.pm .et b{color:#eef0f3}
+.pm .sv{display:flex;gap:8px;margin-top:14px}
+.pm .stp2{flex:1;display:flex;flex-direction:column;gap:2px;background:rgba(22,24,30,.7);border-radius:14px;padding:8px 12px}
+.pm .s{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:#6d7078;padding:5px 0}
+.pm .s .o{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#16181d;border:2px solid #2c2f36;font-weight:700;font-size:12px;flex:none}
+.pm .s.d{color:#c9ccd1}.pm .s.d .o{background:#25d366;border-color:#25d366;color:#06140b}
+.pm .s.n{color:#fff}.pm .s.n .o{border-color:#f5a524;color:#f5a524}.pm .s small{margin-left:auto;color:#8a8d94;font-size:12px}
+.pm .vw{position:relative;width:44%;flex:none;border-radius:14px;overflow:hidden;background:#000;min-height:150px}.pm .vw video,.pm .vw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pm .vw span{position:absolute;left:8px;bottom:8px;font-weight:600;font-size:11px;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:8px}
+.pm .hwm{margin-top:12px}.pm .hwm .it{display:flex;gap:10px;align-items:center;padding:5px 0}.pm .hwm em{font-style:normal;width:32px;height:32px;border-radius:9px;background:#1f2229;display:grid;place-items:center;flex:none}
+.pm .hwm b{font-weight:600;font-size:14.5px;display:block}.pm .hwm small{font-size:12px;color:#7d8088}
+@media (min-width:980px){.pm .hwm{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}.pm .hwm .l{grid-column:1/-1}}
 .pht .code{background:rgba(0,0,0,.55);border-color:rgba(255,255,255,.2);backdrop-filter:blur(6px)}
 .phb{position:relative;padding:120px 16px 0;text-shadow:0 1px 8px rgba(0,0,0,.7)}.ph.np .phb{padding-top:22px}
 .phb .stp{color:var(--red2);font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase}
@@ -554,16 +581,36 @@ function phHero(d,title,sub){const n=d.stepN||1,pic=d.photo?own(d.photo,"photo.j
     <div class="pht"><div style="display:flex;align-items:center"><div class="logo"><b>T</b>SHOP</div>${onl}</div><div class="code">Заказ <b>${esc(d.id)}</b></div></div>
     <div class="phb"><div class="stp">Шаг ${n} из 7</div><h1>${title}</h1><p class="sub">${sub}</p></div></div>
     <div class="seg">${STG.map((s,i)=>`<div class="${i<n-1||n===7?"d":i===n-1?"n":""}"><i></i><span>${s}</span></div>`).join("")}</div>`}
+// 11.12 (демо «Экран ПК», Алмаз «делай»): живой экран подготовки — только настоящие данные с ПК (d.live), без придуманных температур
+const HW_IC={cpu:"🧠",gpu:"🎮",ram:"⚡",mb:"🧩",ssd:"💾",ssd2:"💾",hdd:"💾",psu:"🔌",cool:"❄️",case:"🖥",wifi:"📶"};
+function liveScreen(d){const L=d.live;if(!L||!["build","win","test"].includes(d.stage))return "";
+  const P=L.prog||[],top=P.filter(x=>!/^Готов/.test(x.t)),run=top.find(x=>x.st==="run")||null,sub=run&&run.sub?run.sub.find(y=>y.st==="run"):null;
+  const pct=Math.max(0,Math.min(100,+L.pct||0)),test=d.stage==="test"||(run&&/нагрузк/i.test(run.t));
+  const title=sub?sub.t:run?run.t:(L.now||{build:"Собираем компьютер",win:"Windows и программы",test:"Проверка под нагрузкой"}[d.stage]);
+  const sb=sub?run.t+(sub.pct!=null?` · ${sub.pct}%`:""):run&&run.pct!=null?`${run.pct}%`+(run.left?` · ещё ~${run.left} мин`:""):"";
+  const steps=(top.length?top:[{t:"Сборка",st:"done"},{t:"Windows и программы",st:d.stage==="build"?"wait":"run"},{t:"Проверка под нагрузкой",st:"wait"}])
+    .map((x,i)=>`<div class="s ${x.st==="done"?"d":x.st==="run"?"n":""}"><div class="o">${x.st==="done"?"✓":i+1}</div>${esc(x.t)}${x.st==="run"&&x.pct!=null?`<small>${x.pct}%</small>`:""}</div>`).join("");
+  const pic=d.photo?own(d.photo,"photo.jpg"):"";
+  const vw=d.video?`<div class="vw"><video src="${esc(own(d.video,"video.mp4"))}"${pic?` poster="${esc(pic)}"`:""} autoplay muted loop playsinline></video><span>ваш ПК</span></div>`
+    :pic?`<div class="vw"><img src="${esc(pic)}" alt=""><span>ваш ПК</span></div>`:"";
+  const hw=(d.parts||[]).filter(p=>p.val&&!/^(нет|не нужен)$/i.test(p.val)&&HW_IC[p.k]).map(p=>`<div class="it"><em>${HW_IC[p.k]}</em><span><b>${esc(p.model&&p.model.length<46?p.model:p.val)}</b><small>${esc(p.name.toLowerCase())}</small></span></div>`).join("");
+  const C=741,off=(C*(1-pct/100)).toFixed(0);
+  return `<div class="pm${test?" test":""}" id="live"><div class="glow"></div><div class="pt"><i class="lg">T</i>TSHOP<span class="on"><i></i>Онлайн</span></div>
+  <div class="rw"><div class="rg"><svg viewBox="0 0 270 270"><circle cx="135" cy="135" r="118" fill="none" stroke="#1d2027" stroke-width="22"/><circle cx="135" cy="135" r="118" fill="none" stroke="${test?"#f5a524":"#25d366"}" stroke-width="22" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}"/></svg><b>${pct}<small>%</small></b></div>
+  <div style="flex:1;min-width:0"><div class="l"><span class="sp"></span>СЕЙЧАС</div><h3>${esc(title)}</h3>${sb?`<div class="sb2">${esc(sb)}</div>`:""}</div></div>
+  <div class="pb2"><i style="width:${pct}%"></i></div>${L.eta?`<div class="et">Готов примерно <b>к ${esc(L.eta)}</b> · время уточняется само</div>`:""}
+  <div class="sv"><div class="stp2">${steps}</div>${vw}</div>
+  ${hw?`<div class="hwm"><div class="l" style="margin:6px 0 4px">КОМПЛЕКТУЮЩИЕ</div>${hw}</div>`:""}</div>`}
 function flowHTML(d){
   const W=(d.work&&d.work.steps)||[],wd=n=>{const x=W.find(s=>s[1]===n&&s[0]==="done");return x&&x[2]?x[2]:""};
   const det={paid:d.stage!=="pay"&&d.cash?money(d.cash)+(d.pay?" · "+d.pay:""):"",build:wd("Сборка"),
     win:[wd("Драйверы и программы"),wd("Игры")].filter(Boolean).join(" · "),test:wd("Стресс-тест")};
   const li=d.steps.map(s=>{
-    const live=s.state==="now"&&d.live?`<li class="lv"><div class="bar"><i style="width:${d.live.pct}%"></i></div><div class="row" style="padding:0;font-size:13px"><span class="k">${d.live.pct}%</span><span class="k">${d.live.eta?"готов примерно в "+esc(d.live.eta):""}</span></div>${progHTML((d.live.prog||[]).filter(x=>!/^Готов/.test(x.t)))}</li>`:"";
+    const live=s.state==="now"&&d.live&&!liveScreen(d)?`<li class="lv"><div class="bar"><i style="width:${d.live.pct}%"></i></div><div class="row" style="padding:0;font-size:13px"><span class="k">${d.live.pct}%</span><span class="k">${d.live.eta?"готов примерно в "+esc(d.live.eta):""}</span></div>${progHTML((d.live.prog||[]).filter(x=>!/^Готов/.test(x.t)))}</li>`:"";
     const dt=s.state==="done"?det[s.k]:"";
     return `<li class="${s.state}"><span class="dot">${s.state==="done"?"✓":""}</span><span class="t"><b>${esc(s.name)}</b>${dt?`<small class="sd">${esc(dt)}</small>`:""}</span><span class="at">${esc(s.at)}</span></li>${live}`}).join("");
   const w=d.work,nums=w&&w.nums&&w.nums.length?`<div class="wn">${w.nums.map(n=>`<div><b style="color:${esc(n[3]||"inherit")}">${esc(n[0])}</b><span>${esc(n[1])}</span>${n[2]?`<small>${esc(n[2])}</small>`:""}</div>`).join("")}</div>`:"";
-  return `<div class="card" id="live"><h3>Ход работы</h3><ul class="steps">${li}</ul>${nums}</div>`}
+  return `<div class="card"${liveScreen(d)?"":' id="live"'}><h3>Ход работы</h3><ul class="steps">${li}</ul>${nums}</div>`}
 function render(d){
   if(d.svcOnly){renderSvc(d);return}
   D=d;
@@ -602,7 +649,7 @@ function render(d){
     <div class="cols"><div>
     ${repriceCard(d)}
     ${pushHTML(d)}${minePC(d)}
-    ${done?workHTML(d):flowHTML(d)}${svcHTML(d.service)}
+    ${done?"":liveScreen(d)}${done?workHTML(d):flowHTML(d)}${svcHTML(d.service)}
     ${done?"":test}${pick}${payHTML(d)}${hw}
     <div class="dk">${ask_}</div>
     </div><div>
