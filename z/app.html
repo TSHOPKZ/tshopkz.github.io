@@ -51,6 +51,37 @@ header{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;
 .b.grn{background:rgba(47,191,113,.15);color:var(--green)}
 .empty{color:var(--dim);font-size:13px;padding:8px 4px}
 .usep{color:var(--dim);font-size:12px;margin:12px 2px 6px;border-top:1px dashed var(--line);padding-top:8px}.ucard{border-style:dashed}
+/* 11.12 Алмаз «Заказы как Чаты»: спокойные карточки, полоска этапа слева, красное — только срочное, кнопки — контуром */
+.card{border-left:3px solid var(--line)}.card.st-pay{border-left-color:#f2b33d}.card.st-parts{border-left-color:#c4b5fd}.card.st-work{border-left-color:#53bdeb}.card.st-ready{border-left-color:#25d366}
+.card .top .sum{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}.card .top .who{flex:1;min-width:0;text-align:left;margin-left:6px}
+.card .qbtn{background:transparent;border:1px solid #1f6b57;color:#25d366;padding:7px 8px;font-size:13px;font-weight:600}
+.card .qbtn:hover{background:rgba(37,211,102,.08)}.card .qbtn.ghost{border-color:var(--line);color:var(--muted);font-weight:500}
+.card .qbtn.prti{flex:0 0 auto;width:auto;padding:7px 12px}.card .qbtn.prt-ok{background:transparent;color:var(--muted);border-color:var(--line)}
+.card .cbtn{font-size:15px;min-width:40px;padding:4px 8px}
+.useg{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}.useg>summary{cursor:pointer;color:var(--dim);font-size:12px;padding:4px 2px;list-style:none}.useg>summary::-webkit-details-marker{display:none}
+.useg>summary b{color:var(--yellow);font-weight:500}.ucard .qbtn{padding:5px 8px;font-size:12px}
+/* живая полоска подготовки в карточке (Windows / Тест) */
+.lv{margin-top:8px;background:var(--card2);border-radius:8px;padding:7px 8px 6px}
+.lvb{height:6px;border-radius:4px;background:#1b2229;overflow:hidden}
+.lvb i{display:block;height:100%;border-radius:4px;background:repeating-linear-gradient(-45deg,#53bdeb 0 8px,#3a9fd0 8px 16px);background-size:22px 22px;animation:lvmv .9s linear infinite;transition:width .6s}
+@keyframes lvmv{to{background-position:22px 0}}
+.lv.ok .lvb i{background:var(--green);animation:none}.lv.bad .lvb i{background:var(--red);animation:none}.lv.off .lvb i{background:#5b6670;animation:none}
+.lvt{display:flex;justify-content:space-between;gap:6px;font-size:12px;margin-top:5px;color:var(--text)}.lvt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lvt b{color:#53bdeb}
+.lv.ok .lvt b{color:var(--green)}.lv.bad .lvt,.lv.bad .lvt b{color:var(--red2)}.lv.off .lvt,.lv.off .lvt b{color:var(--dim)}
+.lvt .spin{display:inline-block;width:9px;height:9px;margin-right:6px;border:2px solid #2a3942;border-top-color:#53bdeb;border-radius:50%;vertical-align:-1px;animation:rfspin .9s linear infinite}
+.lvs{display:flex;align-items:center;gap:3px;margin-top:5px}.lvs u{flex:1;max-width:14px;height:3px;border-radius:2px;background:#2a3942;text-decoration:none}
+.lvs u.d{background:#25d366}.lvs u.c{background:#53bdeb;animation:lvbl 1s ease-in-out infinite alternate}.lvs u.f{background:var(--red)}@keyframes lvbl{from{opacity:.35}}
+.lvs span{margin-left:auto;font-size:11px;color:var(--dim);white-space:nowrap;padding-left:6px}
+@media (min-width:761px){
+  .board{display:flex;align-items:flex-start}
+  .col{flex:1 1 0;min-width:175px}
+  .col.z{flex:0 0 44px;min-width:44px;padding:10px 4px;min-height:0;background:transparent;border-style:dashed}
+  .col.z h3{writing-mode:vertical-rl;transform:rotate(180deg);margin:0 auto;gap:8px;font-size:12px;color:var(--dim);justify-content:flex-end}
+  .col.z h3 .n{background:none;color:var(--dim);padding:0}.col.z .empty{display:none}
+  .col.d2 .card .nb{display:none}.col.d2 .card{padding:8px 10px}
+  .col.d2 .card .what,.col.shelf .card .what{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .col.shelf{flex:0 1 230px}.col.shelf .card{padding:7px 10px;margin-bottom:6px}.col.shelf .card .nb{display:none}.col.shelf .card .badges:not(:has(.b:not(.nb))){display:none}
+}
 /* правая панель */
 .side{position:fixed;top:0;right:0;width:min(480px,100vw);height:100vh;height:100dvh;padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;background:var(--panel);border-left:1px solid var(--line);z-index:10;transform:translateX(100%);transition:transform .18s ease;display:flex;flex-direction:column}
 .side.open{transform:none;box-shadow:-20px 0 60px rgba(0,0,0,.45)}
@@ -1065,8 +1096,8 @@ function quickAct(o){if(o.stage==="pay")return["paid","✅ Оплачено"];if
 // 02.12 (Алмаз): на «Выдать» две кнопки рядом — «✅ Выдан» (статус «Выдан») и «🖨 Распечатать» (акт + наклейки).
 // Сам ПК стал «Выдать» — акт и наклейки печатаются сами; не напечаталось — кнопка «Распечатать» подсвечена
 function canPrt(o){return o.stage==="ready"&&o.prep&&o.prep.txt!==undefined}
-function prtBtn(o,cls){const done=o.prep.done;
-  return `<button class="${cls}${done?" prt-ok":""}" data-qact="prep" data-id="${o.id}" title="Акт на A4 и наклейки на коробки">🖨 ${done?"Ещё раз":"Распечатать"}</button>`}
+function prtBtn(o,cls,ic){const done=o.prep.done;
+  return `<button class="${cls}${done?" prt-ok":""}" data-qact="prep" data-id="${o.id}" title="Акт на A4 и наклейки на коробки${done?" — ещё раз":""}">🖨${ic?"":" "+(done?"Ещё раз":"Распечатать")}</button>`}
 function stageCls(s){return {pay:"st-pay",parts:"st-parts",build:"st-work",win:"st-work",test:"st-work",ready:"st-ready",shelf:"st-ready",done:"st-done"}[s]||""}
 // 28.11 (Алмаз: «не всегда понимаю, кто просто пишет, кто уже оплатил, кто после выдачи пишет»):
 // у каждого чата — кто клиент (c.st с сервера: buy / work / client / lead) цветной полоской слева и плашкой,
@@ -1110,25 +1141,28 @@ function cardHTML(o){
   const b=[];
   if(o.payCheck)b.push(`<span class="b yel">⚠️ проверить оплату</span>`);
   if(o.rest)b.push(`<span class="b yel">💰 остаток ${money(o.rest)}</span>`);
-  if(o.gift&&o.stage!=="done"&&o.stage!=="cancel")b.push(`<span class="b yel">🎁 ${esc(o.gift)}</span>`);
+  if(o.gift&&o.stage!=="done"&&o.stage!=="cancel")b.push(`<span class="b nb">🎁 ${esc(o.gift)}</span>`);
   if(o.tiWait&&o.stage!=="cancel")b.push(`<span class="b yel">♻️ трейд-ин — впиши зачёт</span>`);   // 06.12
   else if(o.ti&&o.ti.over)b.push(`<span class="b red">↩️ вернуть ${money(o.ti.over)}</span>`);
   {const ln=((o.late||{}).items||[]).filter(x=>!x.ok);if(ln.length&&ACTIVE.includes(o.stage))b.push(`<span class="b late">🛒 доложить: ${esc(ln.map(x=>x.val).join(", ").slice(0,60))}</span>`)}   // 11.12
   if(o.miss)b.push(`<span class="b red">нет: ${o.miss}</span>`);
   if((o.bench||[]).some(x=>x.pend))b.push(`<span class="b yel">🎬 видео ждёт тебя</span>`);   // 30.11: посмотреть и отправить клиенту
   if(o.hwBad&&o.hwBad.length&&ACTIVE.includes(o.stage))b.push(`<span class="b red">🚨 железо ≠ заказ</span>`);
-  if(o.days>=2&&ACTIVE.includes(o.stage))b.push(`<span class="b yel">${Math.floor(o.days)} дн.</span>`);
-  else if(o.days>=1&&ACTIVE.includes(o.stage))b.push(`<span class="b">${Math.floor(o.days)} дн.</span>`);
-  if(o.serials.length)b.push(`<span class="b grn">S/N: ${o.serials.length}</span>`);
-  if(o.flash&&ACTIVE.includes(o.stage)&&!(flashStale(o)&&!["win","test"].includes(o.stage))){const f=o.flash;const fail=(f.st||[]).some(x=>x[1]==="failed"||x[1]==="crashed");
-    if(flashStale(o))b.push(`<span class="b">💿 нет связи</span>`);else b.push(f.fin?`<span class="b ${fail?"red":"grn"}">💿 флешка: готово</span>`:`<span class="b ${fail?"red":""}">💿 ${f.pct||0}%${f.eta?" · ~"+esc(f.eta):""}</span>`)}
-  if(o.city&&o.city.toLowerCase()!=="астана")b.push(`<span class="b">🚚 ${esc(o.city)}</span>`);
-  if(o.cash)b.push(`<span class="b">${money(o.cash)}</span>`);
-  return `<div class="card${SEL===o.id?" sel":""}" data-id="${o.id}">
-    <div class="top"><span class="id">${o.id}</span><span class="who">${esc(o.client||(o.src==="stock"?"витрина":"—"))}</span></div>
+  // 11.12: дни — серым, жёлтым только с 3 дней; S/N — серым (не срочное)
+  if(o.days>=3&&ACTIVE.includes(o.stage)&&o.stage!=="shelf")b.push(`<span class="b yel">${Math.floor(o.days)} дн.</span>`);
+  else if(o.days>=1&&ACTIVE.includes(o.stage)&&o.stage!=="shelf")b.push(`<span class="b nb">${Math.floor(o.days)} дн.</span>`);
+  if(o.serials.length)b.push(`<span class="b nb">S/N: ${o.serials.length}</span>`);
+  const live=flashLive(o);
+  if(!live&&o.flash&&ACTIVE.includes(o.stage)&&!(flashStale(o)&&!["win","test"].includes(o.stage))){const f=o.flash;const fail=(f.st||[]).some(x=>x[1]==="failed"||x[1]==="crashed");
+    if(flashStale(o))b.push(`<span class="b nb">💿 нет связи</span>`);else b.push(f.fin?`<span class="b ${fail?"red":"nb"}">💿 флешка: готово</span>`:`<span class="b ${fail?"red":"nb"}">💿 ${f.pct||0}%${f.eta?" · ~"+esc(f.eta):""}</span>`)}
+  if(o.city&&o.city.toLowerCase()!=="астана")b.push(`<span class="b nb">🚚 ${esc(o.city)}</span>`);
+  return `<div class="card ${stageCls(o.stage)}${SEL===o.id?" sel":""}" data-id="${o.id}">
+    <div class="top"><span class="id">${o.id}</span><span class="who">${esc(o.client||(o.src==="stock"?"":"—"))}</span>${o.cash?`<span class="sum">${money(o.cash)}</span>`:""}</div>
     <div class="what">${esc(o.title)}</div>
-    ${b.length?`<div class="badges">${b.join("")}</div>`:""}
-    ${(()=>{const q=quickAct(o);const qb=(q?`<button class="qbtn" data-qact="${q[0]}" data-id="${o.id}">${esc(q[1])}</button>`:"")+(canPrt(o)?prtBtn(o,"qbtn"):"");
+    ${b.length?`<div class="badges">${b.join("")}</div>`:""}${live}
+    ${(()=>{const q=quickAct(o);   // 11.12: «Оплачено» у неоплаченных — серая, «Выдать» короче, печать — значком
+      const ql=q&&(q[0]==="paid"?"💰 Пришла оплата":q[0]==="next"&&o.stage==="ready"&&o.src!=="stock"?"📦 Выдать":q[1]);
+      const qb=(q?`<button class="qbtn${q[0]==="paid"?" ghost":""}" data-qact="${q[0]}" data-id="${o.id}">${esc(ql)}</button>`:"")+(canPrt(o)?prtBtn(o,"qbtn prti",1):"");
       // 24.11 17:40, Алмаз: кнопка чата прямо на карточке, рядом с главной кнопкой
       const cb=o.chat?`<button class="cbtn" data-openchat="${o.chat}" title="Чат с клиентом">💬</button>`:"";
       return qb||cb?`<div class="qrow">${qb}${cb}</div>`:""})()}
@@ -1140,13 +1174,11 @@ function usedList(q){const L=D.used||[];if(!q)return L;q=q.toLowerCase();return 
 function usedCardHTML(u){const b=[],h=u.hold&&u.hold.until*1000>Date.now();
   b.push(u.st==="site"?`<span class="b grn">на сайте</span>`:`<span class="b yel">ждёт фото и цену</span>`);
   if(h)b.push(`<span class="b yel">🔒 бронь ${esc(u.hold.who||u.hold.code)} до ${new Date(u.hold.until*1000).toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Almaty"})}</span>`);
-  b.push(u.test?`<span class="b grn">🧪 тест пройден</span>`:`<span class="b">🧪 тест ещё нет</span>`);
-  if(u.ph)b.push(`<span class="b">📷 ${u.ph}</span>`);
-  if(u.lbl)b.push(`<span class="b">🏷 наклейка</span>`);
-  if(u.cash)b.push(`<span class="b">${money(u.cash)}</span>`);
-  return `<div class="card ucard" data-used="${+u.n}"><div class="top"><span class="id">♻️ ${esc(u.l)}</span><span class="who">б/у${u.pc?" · "+esc(u.pc):""}</span></div>
+  b.push(u.test?`<span class="b nb">🧪 тест пройден</span>`:`<span class="b">🧪 тест ещё нет</span>`);
+  if(u.ph)b.push(`<span class="b nb">📷 ${u.ph}</span>`);
+  return `<div class="card ucard" data-used="${+u.n}"><div class="top"><span class="id">♻️ ${esc(u.l)}</span><span class="who">${u.pc?esc(u.pc):""}</span>${u.cash?`<span class="sum">${money(u.cash)}</span>`:""}</div>
     <div class="what">${esc(u.title)}</div><div class="badges">${b.join("")}</div>
-    <div class="qrow"><button class="qbtn" data-ulbl="${+u.n}">🏷 ${u.lbl?"Наклейка ещё раз":"Распечатать наклейку"}</button></div></div>`}
+    <div class="qrow"><button class="qbtn${u.lbl?" ghost":""}" data-ulbl="${+u.n}">🏷 ${u.lbl?"Наклейка ещё раз":"Распечатать наклейку"}</button></div></div>`}
 // 07.12 15:14 (Алмаз: «2 компа уже сделал — тест прошёл, сама не выйдет; чтобы вручную мог распечатать»)
 async function usedLabel(n,btn){if(btn)btn.disabled=true;
   try{const r=await fetch(await apiBase()+"/api/used",{method:"POST",headers:H({"Content-Type":"application/json"}),body:JSON.stringify({act:"label",n})});
@@ -1172,8 +1204,10 @@ function render(){
     const s=D.stages.find(x=>x.key===k)||{};let list=os.filter(o=>o.stage===k);
     const more=(!ACTIVE.includes(k)&&!q&&list.length>60)?list.length-60:0; if(more)list=list.slice(0,60);
     const ul=k==="shelf"?usedList(q):[];   // 07.12 15:06: б/у на витрине — в той же колонке, после новых
-    return `<section class="col${TAB===k||(TAB==="all"&&(list.length||ul.length))?" on":""}"><h3><span>${s.emoji||""} ${esc(s.name||k)}</span><span class="n">${list.length+ul.length}</span></h3>
-      ${list.map(cardHTML).join("")}${ul.length?`<div class="usep">♻️ Б/у на витрине · ${ul.length}</div>`+ul.map(usedCardHTML).join(""):""}${list.length||ul.length?"":'<div class="empty">пусто</div>'}${more?`<div class="empty">ещё ${more} — найдите через поиск</div>`:""}</section>`}).join("");
+    // 11.12: пустая колонка — узкая полоска; >6 карточек — плотнее (без серых меток); витрина — узкая, б/у свёрнуты
+    const cnt=list.length+ul.length,cc=(cnt?"":" z")+(cnt>6?" d2":"")+(k==="shelf"?" shelf":"");
+    return `<section class="col${cc}${TAB===k||(TAB==="all"&&(list.length||ul.length))?" on":""}"><h3><span>${s.emoji||""} ${esc(s.name||k)}</span><span class="n">${list.length+ul.length}</span></h3>
+      ${list.map(cardHTML).join("")}${ul.length?(()=>{const w=ul.filter(u=>u.st!=="site").length;return `<details class="useg"${q||!list.length?" open":""}><summary>♻️ Б/у на витрине · ${ul.length}${w?` · <b>${w} ждут фото и цену</b>`:""} ▾</summary>`+ul.map(usedCardHTML).join("")+`</details>`})():""}${list.length||ul.length?"":'<div class="empty">пусто</div>'}${more?`<div class="empty">ещё ${more} — найдите через поиск</div>`:""}</section>`}).join("");
   $("#doneBtn").classList.toggle("on",SHOW_DONE);
   $("#needN").textContent=D.need.length?` ${D.need.length}`:"";
   $("#need").innerHTML=D.need.length?`<b>🛒 Что дозаказать</b><ul style="padding-left:18px;margin:10px 0 0">${D.need.map(n=>`<li>${esc(n.what)} — <b>${n.ids.length} шт.</b> <span style="color:var(--dim)">(${n.ids.join(", ")})</span></li>`).join("")}</ul>`:"🛒 Дозаказывать нечего — по всем заказам железо есть.";
@@ -1348,6 +1382,16 @@ function side(o){
   document.querySelectorAll(".card").forEach(c=>c.classList.toggle("sel",c.dataset.id===o.id));
 }
 function ago(t){if(!t)return"";const m=Math.round((Date.now()/1000-t)/60);return m<1?"только что":m<60?m+" мин назад":Math.round(m/60)+" ч назад"}
+// 11.12 Алмаз: «на Windows и тестах — анимация: что делает и сколько процентов, шкалой» — живая полоска в карточке доски
+function flashLive(o){const f=o.flash;if(!f||typeof f!=="object"||!["build","win","test"].includes(o.stage))return"";
+  const st=(f.st||[]).filter(x=>x[1]&&x[1]!=="skip"),bad=st.find(x=>x[1]==="failed"),boot=st.find(x=>x[1]==="crashed");
+  const cur=st.find(x=>x[1]==="active"||x[1]==="running"),n=st.findIndex(x=>x===cur)+1,pct=f.fin?100:Math.max(2,Math.min(99,f.pct||0));
+  if(flashStale(o))return `<div class="lv off"><div class="lvb"><i style="width:${pct}%"></i></div><div class="lvt"><span>⚠️ ПК молчит ${esc(ago(f.at).replace(" назад",""))}</span><b>${f.pct||0}%</b></div></div>`;
+  if(f.fin)return `<div class="lv ok"><div class="lvb"><i style="width:100%"></i></div><div class="lvt"><span>🏁 Подготовка закончена</span><b>100%</b></div></div>`;
+  const what=bad?"❌ "+bad[0]:boot?"🔁 перезагружается · "+boot[0]:cur?cur[0]:"идёт подготовка";
+  return `<div class="lv${bad?" bad":""}"><div class="lvb"><i style="width:${pct}%"></i></div>
+    <div class="lvt"><span>${bad||boot?"":'<em class="spin"></em>'}${esc(what)}</span><b>${pct}%</b></div>
+    <div class="lvs">${st.length?st.map(x=>`<u class="${x[1]==="done"?"d":x===cur?"c":x[1]==="failed"?"f":""}"></u>`).join(""):""}<span>${n?`шаг ${n} из ${st.length}`:""}${f.eta?` · готов ~${esc(f.eta)}`:""}</span></div></div>`}
 function flashHTML(o){
   const f=o.flash;if(!f)return"";
   const stale=flashStale(o);
@@ -2527,7 +2571,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="c8973a6948";
+const APPV="79996ced33";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
