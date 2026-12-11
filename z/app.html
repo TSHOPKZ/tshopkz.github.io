@@ -532,6 +532,32 @@ details.more{margin:4px 0 10px}details.more>summary{cursor:pointer;color:var(--m
 .brd .ci{padding:8px 10px}.brd .av{width:40px;height:40px;font-size:16px}.brd .ci:after{left:60px}
 .brd .ci .n{font-size:15px}.brd .ci .l{font-size:13px}.brd .dot{width:16px;height:16px}
 .bempty{color:#8696a0;font-size:13px;padding:16px 12px}
+/* 11.12 — доска спокойнее: заголовок колонки — тонкая цветная линия сверху, карточки без полосы и плашек */
+.brd .bh .bt{background:transparent!important;padding:4px 2px;border-top:3px solid var(--bc);border-radius:0;color:#e9edef}
+.brd .bh .bt .bn{display:flex;gap:10px;align-items:center;color:#8696a0;font-weight:600}.brd .bh .bt .bn i{font-style:normal;color:#e9a23b;font-size:12.5px}
+.brd .bh .bs{margin-top:2px;padding:0 2px}
+.bcol.s-lead{--bc:#3b4a54}.bcol.s-buy{--bc:#f2b33d}.bcol.s-paid{--bc:#53bdeb}.bcol.s-work{--bc:#a78bfa}.bcol.s-client{--bc:#25d366}
+.brd .ci.bc{box-shadow:none;margin:6px 8px;border-radius:12px;background:#111b21;border:1px solid #1f2c33;padding:9px 10px}
+.brd .ci.bc:after{display:none}.brd .ci.bc:hover{background:#17232a}.brd .ci.bc.sel{background:#202c33}
+.brd .ci.bc.nd{border-color:#3a3120}
+.brd .ci.bc .l{color:#8696a0}
+.bnd{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:rgba(233,162,59,.16);font-size:11px;margin-right:6px;vertical-align:1px;cursor:help}
+.bnd.me{background:rgba(83,189,235,.16)}
+.bm{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:5px;font-size:12.5px;min-width:0}
+.bm .bg{color:#8696a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.bu{font-weight:600;border-radius:8px;padding:1px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bu.r{background:rgba(241,92,109,.15);color:#ff8a96}.bu.y{background:rgba(242,179,61,.13);color:#f2b33d}
+.bwhy{display:none;font-size:12.5px;color:#d9b77a;margin-top:5px;line-height:1.35}
+.brd .ci.bc:hover .bwhy{display:block}
+/* плотность колонки: мало чатов — крупные карточки, много — меньше по высоте, очень много — плитки в 2 ряда */
+.brd .bcol.d2 .ci.bc{padding:6px 9px;margin:4px 8px}.brd .bcol.d2 .ci.bc .l{display:none}.brd .bcol.d2 .av{width:32px;height:32px;font-size:13px}
+.brd .bcol.d3 .bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;padding:6px 8px;align-content:start}
+.brd .bcol.d3{flex-grow:1.6;max-width:640px}
+.brd .bcol.d3 .ci.bc{margin:0;padding:7px 8px;align-items:center;gap:7px;position:relative;min-width:0}
+.brd .bcol.d3 .av{width:26px;height:26px;font-size:11px}.brd .bcol.d3 .av i{display:none}
+.brd .bcol.d3 .ci.bc .m{width:100%;min-width:0}.brd .bcol.d3 .ci.bc .l,.brd .bcol.d3 .ci.bc .tm{display:none}
+.brd .bcol.d3 .ci.bc .n{font-size:13px}.brd .bcol.d3 .bm{font-size:11.5px}.brd .bcol.d3 .dot{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:18px;height:18px;font-size:10px}.brd .bcol.d3 .ci.bc:has(.dot) .m{padding-right:20px}
+.brd .bcol.d3 .bempty{grid-column:1/-1}
 .rail{display:flex;flex-direction:column;align-items:center;gap:2px;padding:70px 0 14px;overflow-y:auto;flex:1;min-height:0;background:#111b21;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .rback{background:#202c33;border:0;color:#e9edef;border-radius:8px;font-size:12px;font-weight:700;padding:6px 9px;margin-bottom:8px;cursor:pointer}
@@ -598,7 +624,7 @@ button,a,[data-chat],.mg{touch-action:manipulation}
 .cdown .cdn{position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#25d366;color:#111b21;font-size:12px;font-weight:700;line-height:20px;text-align:center}
 .cdown .cdn[hidden]{display:none}
 /* цифра новых у чата в списке */
-.chats .dot{min-width:21px;width:auto;height:21px;padding:0 6px;border-radius:11px;color:#111b21;font-size:12px;font-weight:700;line-height:21px;text-align:center}
+.chats .dot.q,.dot.q{background:#2a3942;color:#8696a0}.chats .dot{min-width:21px;width:auto;height:21px;padding:0 6px;border-radius:11px;color:#111b21;font-size:12px;font-weight:700;line-height:21px;text-align:center}
 
 /* 06.12: всплывающее меню сообщения как в WhatsApp — реакции сверху, сообщение на месте, меню снизу */
 .mm-bg.wap{display:block;background:rgba(11,20,26,.55)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .15s}
@@ -1049,6 +1075,9 @@ function stageCls(s){return {pay:"st-pay",parts:"st-parts",build:"st-work",win:"
 // на сборке (Windows, тест, к выдаче) → после продажи; «нужен ты» — красная метка, такой чат наверху своей стадии
 const BUILDING=["win","test","ready","shelf"];
 const STG=["lead","buy","paid","work","client"];
+// 11.12 Алмаз: зелёная цифра только там, где нужен ты; бот ответил — чат считается прочитанным (серая цифра)
+function needUn(c){if(!c.unread)return false;if(c.grp==="need"||c.attn||c.human||c.lw==="in")return true;return (c.orders||[]).some(o=>o.payCheck||(o.late&&o.late.length))}
+function unN(){return CHATS.filter(needUn).length}
 function chatSt(c){const s=c.st||(c.grp&&c.grp!=="need"?c.grp:"lead");return STG.includes(s)?s:"lead"}
 const PRIO=(a,b)=>((b.grp==="need")-(a.grp==="need"))||(b.unread-a.unread)||(b.lt-a.lt);
 function chatStatus(c){            // третья строка в списке чатов: кто клиент и что с ним сейчас
@@ -1570,7 +1599,7 @@ const cleanName=n=>String(n||"").replace(/\s*\(WhatsApp[^)]*\)/,"");
 const phoneOf=n=>(String(n||"").match(/WhatsApp (\+\d+)/)||[])[1]||"";
 async function loadChats(){
   try{const r=await fetch(await apiBase()+"/api/chats",{cache:"no-store",headers:H()});if(!r.ok)return;
-    const jj=await r.json();CHATS=jj.chats||[];BOTMODE=jj.botmode||BOTMODE;const n=CHATS.filter(c=>c.unread).length;$("#chatsN").innerHTML=n?`<span class="cn">${n}</span>`:"";const tn=$("#tabN");if(tn)tn.innerHTML=n?`<span class="cn">${n}</span>`:"";document.querySelectorAll(".ttN").forEach(x=>x.textContent=n?" "+n:"");
+    const jj=await r.json();CHATS=jj.chats||[];BOTMODE=jj.botmode||BOTMODE;const n=unN();$("#chatsN").innerHTML=n?`<span class="cn">${n}</span>`:"";const tn=$("#tabN");if(tn)tn.innerHTML=n?`<span class="cn">${n}</span>`:"";document.querySelectorAll(".ttN").forEach(x=>x.textContent=n?" "+n:"");
     if(CHAT_OPEN&&(WIDE()||!CHAT)&&!(document.activeElement&&document.activeElement.id==="cq"&&CQ))renderChats();prefetchTop();snapSave()}catch(e){}
 }
 const CGRP=[["all","Активные"],["unread","🟢 Новые"],["need","🙋 Нужен ты"],["lead","💬 Просто пишут"],["buy","🛒 Ждут оплаты"],["paid","💰 Оплатил"],["work","🔧 На сборке"],["client","✅ После продажи"],["arch","🗄 Архив"]];
@@ -1581,7 +1610,7 @@ function chatMatch(c,q){if(!q)return true;q=q.toLowerCase();const qd=q.replace(/
 function chatArch(c){return !c.unread&&c.grp!=="need"&&!["buy","paid","work"].includes(chatSt(c))&&Date.now()/1000-c.lt>14*86400}
 // «Активные»: купившие — только если писали за 3 дня, есть новое или нужен ты (остальные — во вкладке «После продажи»)
 function chatIn(c,f){if(f==="all")return !chatArch(c)&&(c.unread||c.human||c.attn||chatSt(c)!=="client"||Date.now()/1000-c.lt<3*86400);
-  if(f==="arch")return chatArch(c);if(f==="unread")return c.unread;if(f==="need")return c.grp==="need";return chatSt(c)===f}
+  if(f==="arch")return chatArch(c);if(f==="unread")return needUn(c);if(f==="need")return c.grp==="need";return chatSt(c)===f}
 const WIDE=()=>window.matchMedia("(min-width:1000px)").matches;   // компьютер: список и переписка рядом
 function chShell(){if(!$("#chl"))$("#chats").innerHTML='<div id="chl" class="chl"></div><div id="chv" class="chv"><div class="chv-empty">Выбери чат слева</div></div><aside id="chx" class="chx"></aside>'}
 // компьютер: справа — заказ клиента (кнопка следующего шага) и досье
@@ -1668,10 +1697,10 @@ let XC=null;
 let DL="";
 function dossierLite(d,noGames){return String(d).split("\n").filter(l=>!(noGames&&/^\s*-?\s*игры/i.test(l))&&!/^\s*-?\s*(заказ(?![а-яё])|цены?(?![а-яё])|сумма|покупка не подтверждена|клиент:|имя:|кто:|для себя|первый ли|для кого)/i.test(l)&&!/:\s*(не указан|не уточн|неизвестн)[^,;]*\.?\s*$/i.test(l)).join("\n").trim()}
 function chatRow(c){
-  return `<div class="ci s-${chatSt(c)}${c.unread?" un":""}${String(c.id)===String(CHAT)?" sel":""}" data-chat="${c.id}">
+  return `<div class="ci s-${chatSt(c)}${needUn(c)?" un":""}${String(c.id)===String(CHAT)?" sel":""}" data-chat="${c.id}">
     <div class="av ${c.src}">${esc(initial(cleanName(c.name)))}${c.src==="tg"?"<i>✈️</i>":""}</div>
     <div class="m"><div class="n"><span>${esc(cleanName(c.name))}</span><span class="tm">${c.lt?fmtT(c.lt):""}</span></div>
-    <div class="l">${c.typing&&!c.human?'<b class="tpg">🤖 печатает…</b>':(c.lw==="bot"?"🤖 ":c.lw==="me"?"Вы: ":"")+esc(c.last)}</div>${chatStatus(c)}</div>${c.unread?`<span class="dot">${c.un||""}</span>`:""}</div>`}
+    <div class="l">${c.typing&&!c.human?'<b class="tpg">🤖 печатает…</b>':(c.lw==="bot"?"🤖 ":c.lw==="me"?"Вы: ":"")+esc(c.last)}</div>${chatStatus(c)}</div>${c.unread?`<span class="dot${needUn(c)?"":" q"}">${c.un||""}</span>`:""}</div>`}
 // Телефон, «Активные» — разделами по стадиям; «Просто пишут» последним (их десятки), «нужен ты» — наверху своего раздела.
 // Непрочитанные — самым первым разделом «🟢 Новые сообщения» (29.11, Алмаз: «пришло 4 сообщения, не вижу от кого — надо искать»):
 // стадию видно по полоске и плашке строки; прочитал — чат возвращается в свой раздел
@@ -1680,19 +1709,45 @@ const CSEC=[["buy","🛒 Ждут оплаты"],["paid","💰 Оплатил �
 function chatSections(list){
   // 06.12 (Алмаз: «открываю чаты — там старые переписки, а думал, будут те, кто недавно писал»): вторым разделом —
   // кто писал за последние 12 ч (уже прочитанные), свежие сверху; стадия видна по полоске и плашке строки
-  const nw=list.filter(c=>c.unread),now=Date.now()/1000;
-  const rc=list.filter(c=>!c.unread&&c.lin&&now-c.lin<RECENT_H*3600).sort((a,b)=>b.lin-a.lin);
-  const rest=list.filter(c=>!c.unread&&!rc.includes(c));
+  const nw=list.filter(needUn),now=Date.now()/1000;
+  const rc=list.filter(c=>!needUn(c)&&c.lin&&now-c.lin<RECENT_H*3600).sort((a,b)=>b.lin-a.lin);
+  const rest=list.filter(c=>!needUn(c)&&!rc.includes(c));
   const top=(nw.length?`<div class="ch-sec sec-unr"><span>🟢 Новые сообщения</span><span>${nw.length}</span></div>${nw.map(chatRow).join("")}`:"")
     +(rc.length?`<div class="ch-sec sec-rc"><span>🕐 Недавно писали</span><span>${rc.length}</span></div>${rc.map(chatRow).join("")}`:"");
   return top+CSEC.map(([k,t])=>{const g=rest.filter(c=>chatSt(c)===k);const nd=g.filter(c=>c.grp==="need").length;
     return g.length?`<div class="ch-sec"><span>${t}</span><span>${nd?`<b class="sec-nd">🙋 ${nd}</b> · `:""}${g.length}</span></div>${g.map(chatRow).join("")}`:""}).join("")}
 // Компьютер, ни один чат не открыт — доска: стадии колонками слева направо, каждая колонка листается сама
 const BCOL=[["lead","💬 Просто пишут","не покупали"],["buy","🛒 Ждут оплаты","заказ есть, денег нет"],["paid","💰 Оплатил","ждёт сборки"],["work","🔧 На сборке","Windows, тест, к выдаче"],["client","✅ После продажи","купил, пишет потом"]];
+// 11.12 (Алмаз: «ляписто, красного много»): карточка доски спокойнее — стадию и так говорит колонка,
+// поэтому без цветной полоски и плашки; одна серая строка «что с заказом»; красным — только срочное
+// (проверить оплату, доложить после оплаты), жёлтым — остаток и нет деталей; «нужен ты» / «ведёшь ты» — маленький
+// значок у имени, причина — при наведении (и в подсказке), полностью — в самом чате
+function boardMeta(c){
+  const s=chatSt(c),os=c.orders||[],u=[];let g="";
+  if(s==="buy"){const o=os.find(x=>x.stage==="pay");g=o?`${o.id}${o.cash?" · "+money(o.cash):""}`:"оформляет заказ";
+    if(o&&o.payCheck)u.push('<span class="bu r">проверить оплату</span>')}
+  else if(s==="work"||s==="paid"){const on=x=>ACTIVE.includes(x.stage)&&x.stage!=="pay";
+    const o=os.find(x=>on(x)&&(s==="work")===BUILDING.includes(x.stage))||os.find(on)||os[0];
+    if(o){g=[esc(o.stageName||""),o.id].filter(Boolean).join(" · ");
+      if(o.late&&o.late.length)u.push(`<span class="bu r" title="${esc(o.late.join(", "))}">доложить: ${esc(o.late.join(", "))}</span>`);
+      if(o.payCheck)u.push('<span class="bu r">проверить оплату</span>');
+      if(o.rest)u.push(`<span class="bu y">остаток ${money(o.rest)}</span>`);
+      if(o.miss)u.push(`<span class="bu y">нет: ${esc(String(o.miss))}</span>`)}}
+  else if(s==="client"){const w=c.wr;g=w?`купил ${esc(String(w.from).slice(0,5))} · ${w.active?"гарантия до "+esc(String(w.until).replace(/\.20(\d\d)$/,".$1")):"гарантия истекла"}`:"купил"}
+  else g=c.brief?esc(c.brief):"";
+  return g||u.length?`<div class="bm">${u.join("")}${g?`<span class="bg">${g}</span>`:""}</div>`:""}
+function boardRow(c){
+  const nd=c.human?`<span class="bnd me" title="Ведёшь ты${c.why?": "+esc(c.why):""}">✋</span>`:c.attn?`<span class="bnd" title="Нужен ты${c.why?": "+esc(c.why):""}">🙋</span>`:"";
+  const why=(c.human||c.attn)&&c.why?`<div class="bwhy">${c.human?"✋ ведёшь ты":"🙋 нужен ты"}: ${esc(c.why)}</div>`:"";
+  return `<div class="ci bc${needUn(c)?" un":""}${c.grp==="need"?" nd":""}${String(c.id)===String(CHAT)?" sel":""}" data-chat="${c.id}">
+    <div class="av ${c.src}">${esc(initial(cleanName(c.name)))}${c.src==="tg"?"<i>✈️</i>":""}</div>
+    <div class="m"><div class="n"><span>${nd}${esc(cleanName(c.name))}</span><span class="tm">${c.lt?fmtT(c.lt):""}</span></div>
+    <div class="l">${c.typing&&!c.human?'<b class="tpg">🤖 печатает…</b>':(c.lw==="me"?"Вы: ":"")+esc(c.last)}</div>${boardMeta(c)}${why}</div>${c.unread?`<span class="dot${needUn(c)?"":" q"}">${c.un||""}</span>`:""}</div>`}
 function chatBoard(list,all){
   return BCOL.map(([k,t,sub])=>{const g=list.filter(c=>chatSt(c)===k);if(!g.length&&!all)return "";const nd=g.filter(c=>c.grp==="need").length;
-    return `<div class="bcol s-${k}"><div class="bh"><div class="bt"><span>${t}</span><span>${g.length}</span></div><div class="bs"><span>${sub}</span>${nd?`<b>🙋 нужен ты · ${nd}</b>`:""}</div></div>
-      <div class="bl" data-sk="b-${k}">${g.map(chatRow).join("")||'<div class="bempty">пусто</div>'}</div></div>`}).join("")}
+    const d=g.length>14?"d3":g.length>6?"d2":"d1";
+    return `<div class="bcol s-${k} ${d}"><div class="bh"><div class="bt"><span>${t}</span><span class="bn">${nd?`<i title="нужен ты">🙋 ${nd}</i>`:""}${g.length}</span></div><div class="bs"><span>${sub}</span></div></div>
+      <div class="bl" data-sk="b-${k}">${g.map(boardRow).join("")||'<div class="bempty">пусто</div>'}</div></div>`}).join("")}
 // Компьютер, чат открыт — доска уходит в полоску аватарок слева (цвет кольца — стадия, красная точка — нужен ты, зелёная — новое)
 function railTip(c){return chatStatus(c).replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim()}
 function renderRail(){
@@ -1701,7 +1756,7 @@ function renderRail(){
     .sort((a,b)=>(STG.indexOf(chatSt(a))-STG.indexOf(chatSt(b)))||PRIO(a,b));
   let prev="",h="";
   for(const c of g){const st=chatSt(c),nm=cleanName(c.name);if(prev&&st!==prev)h+='<div class="rsep"></div>';prev=st;
-    h+=`<div class="ra s-${st}${c.unread?" un":""}${String(c.id)===cur?" sel":""}" data-chat="${c.id}" title="${esc(nm)} — ${esc(railTip(c))}"><span class="rav">${esc(initial(nm))}</span>${c.grp==="need"?'<i class="rd rd-need"></i>':""}${c.unread?'<i class="rd rd-new"></i>':""}<span class="rn">${esc(nm)}</span></div>`}
+    h+=`<div class="ra s-${st}${c.unread?" un":""}${String(c.id)===cur?" sel":""}" data-chat="${c.id}" title="${esc(nm)} — ${esc(railTip(c))}"><span class="rav">${esc(initial(nm))}</span>${c.grp==="need"?'<i class="rd rd-need"></i>':""}${needUn(c)?'<i class="rd rd-new"></i>':""}<span class="rn">${esc(nm)}</span></div>`}
   lst.innerHTML=`<div class="rail"><button class="rback" data-ch="list" title="Все чаты (Esc)">☰ Все</button>${h}</div>`;
   lst.querySelector(".rail").scrollTop=sc}
 function renderChats(){
@@ -1761,7 +1816,7 @@ function snapSave(){clearTimeout(SNAP_T);SNAP_T=setTimeout(()=>{if(!DEV||LS.get(
 function snapLoad(){if(!DEV||LS.get("tshop_ok")!=="1")return;let v=null;try{v=JSON.parse(localStorage.getItem("tshop_snap")||"null")}catch(_){}
   if(!v||Date.now()-v.t>7*86400e3)return;
   try{if(v.D&&v.D.orders)D=v.D;if(v.CHATS)CHATS=v.CHATS;Object.assign(CCACHE,v.C||{});
-    const n=CHATS.filter(c=>c.unread).length,h=n?`<span class="cn">${n}</span>`:"";$("#chatsN").innerHTML=h;const tn=$("#tabN");if(tn)tn.innerHTML=h;
+    const n=unN(),h=n?`<span class="cn">${n}</span>`:"";$("#chatsN").innerHTML=h;const tn=$("#tabN");if(tn)tn.innerHTML=h;
     if(D.orders.length)render();if(location.hash==="#chats")goNav("chats")}catch(_){}}
 // кеш переписок: открытие без ожидания сети; заранее подгружаем новые/верхние чаты (без отметки «прочитано» — peek=1)
 const CCACHE={},PF={};let OPEN_SEQ=0,UNR=null,NEWIN=0,CDATE_T=0,USR_T=0;
@@ -2472,7 +2527,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="55a9c21500";
+const APPV="c8973a6948";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
