@@ -1276,14 +1276,16 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
     const sub=LN.length?esc(LN.map(x=>x.val).join(", ")):LI.length?esc(LI.map(x=>x.val).join(", ")):"после листа ничего не добавляли";
     const det=`<div class="blk">${LI.length?LI.map(x=>`<div class="lt${x.ok?" ok":""}"><div class="ltm"><b>${x.was?"Замена: ":"+ "}${esc(x.val)}</b>
         <small>${esc(x.name)}${x.was?` · было ${esc(x.was)}`:""}${x.src?" · "+esc(x.src):""}${x.t?" · "+dt(x.t):""}${x.price?" · +"+money(x.price):""}</small></div>
-        <button class="btn${x.ok?"":" main"}" data-pack="${esc(x.key)}" data-oid="${o.id}" data-on="${x.ok?0:1}">${x.ok?"✅ Положил":x.periph||!x.was?"Положил":"Поставил"}</button></div>`).join("")
+        <button class="btn${x.ok?"":" main"}" data-pack="${esc(x.key)}" data-oid="${o.id}" data-on="${x.ok?0:1}">${x.ok?(x.pick?"✅ Пикнул":"✅ Положил"):x.periph||!x.was?"Положил":"Поставил"}</button></div>`).join("")
       :`<div class="hint">После печати листа в заказ ничего не добавляли — класть всё по листу.</div>`}
+      ${LN.length?`<div class="hint">Пикни коробку на терминале — отметится само.</div>`:""}
       ${o.gift?`<div class="row" style="margin-top:6px"><span class="k">🎁 Подарок</span><span><b>${esc(o.gift)}</b> — положить</span></div>`:""}
       ${L.old&&LI.length?`<div class="hint">Заказ оплачен до 11.12 — здесь только то, что добавили после оплаты через бота и кабинет.</div>`:""}
       ${un?`<button class="btn main" style="margin-top:8px;width:100%" data-act="addpaid">✅ Доплата за добавленное получена</button>`:""}</div>`;
     tiles.push(["late","🛒","Докупки",main,sub,LN.length?"r":LI.length?"g":"",det]);
     // 🔁 Изменения после оплаты — лентой
-    const ev=LI.map(x=>({t:x.t,h:`${x.was?"Замена":"+"} ${esc(x.val)} <i class="tg r">положить</i>`,s:`${x.src||"после листа"}${x.was?" · было "+esc(x.was):""}${x.price?" · +"+money(x.price):""}`}))
+    // 11.12: докупки здесь не повторяем — они в плитке «Докупки» (Алмаз: «две плитки дублируют друг друга»)
+    const ev=[]
       .concat((L.removed||[]).map(x=>({t:0,h:`− ${esc(x.val)} <i class="tg y">убрали</i>`,s:`${esc(x.name)} — не класть`})))
       .concat(L.dlv?[{t:0,h:`Адрес доставки <i class="tg y">новый</i>`,s:"было: "+esc(L.dlv.was||"самовывоз / не указан")}]:[]);
     ev.sort((a,b)=>(a.t||9e9)-(b.t||9e9));
@@ -1368,7 +1370,6 @@ function side(o){
   const html=`<div class="sh"><span class="id">${o.id}</span><span class="stage">${o.emoji} ${esc(o.stageName)}</span><button class="x" id="x">✕</button></div>
   <div class="sb">
     <div class="who2">${esc(o.client||(o.src==="stock"?"Сборка на витрину":"—"))}${o.phone?` · <a class="phone" href="${o.wa||("tel:"+o.phone.replace(/\s/g,""))}" target="_blank" rel="noopener">${esc(o.phone)}</a>`:""}</div>
-    ${LN.length?`<div class="latebar" data-tile="late">🛒 ДОЛОЖИТЬ: <b>${esc(LN.map(x=>x.val).join(", "))}</b></div>`:""}
     <div class="tiles">${tiles.map(tileH).join("")}${chatT}</div>
     ${open?`<div class="topen"><div class="toh">${open[1]} ${open[2]}<button class="tcl" data-tile="${open[0]}">свернуть ✕</button></div>${open[6]}</div>`:""}
     <details class="more"${MORE[o.id]?" open":""} data-more="${o.id}"><summary>⋯ Ещё: шаг назад, отменить, трейд-ин, себестоимость, лист, наклейка, ссылка клиенту</summary>
@@ -1716,7 +1717,6 @@ function asideHTML(c){XC=c;
     if(full&&o.removed&&o.serials){    // 11.12 (Алмаз: «с чата открываешь заказ — там ничего не поменялось»): те же плитки, что в карточке, компактно
       const {tiles,LN,T}=orderTiles(o,1),op=tiles.find(t=>t[0]===T);
       return `<div class="xo ${stageCls(o.stage)}" data-oid="${o.id}"><div class="xh"><b>${o.id}</b><span class="xs">${o.emoji||""} ${esc(o.stageName||"")}</span></div>
-      ${LN.length?`<div class="latebar" data-xtile="late">🛒 ДОЛОЖИТЬ: <b>${esc(LN.map(x=>x.val).join(", "))}</b></div>`:""}
       ${o.gift&&o.stage!=="done"&&!LN.length?`<div class="cw">🎁 Подарок: <b>${esc(o.gift)}</b> — положить</div>`:""}
       <div class="tiles xtl">${tiles.map(t=>`<button class="tile c-${t[5]||"n"}${T===t[0]?" on":""}" data-xtile="${t[0]}"><span class="tt">${t[1]} ${t[2]}</span><b class="tm">${t[3]}</b><small class="ts">${t[4]||"&nbsp;"}</small><i class="tch">›</i></button>`).join("")}</div>
       ${op?`<div class="topen"><div class="toh">${op[1]} ${op[2]}<button class="tcl" data-xtile="${op[0]}">свернуть ✕</button></div>${op[6]}</div>`:""}
@@ -2601,7 +2601,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="bee15926ff";
+const APPV="35810e6cdd";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
