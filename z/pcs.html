@@ -750,7 +750,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   const rb=p.off&&!p.fin&&!wst&&p.ago<3600;   // 26.11 02:45 (Алмаз): ПК сам ушёл в перезагрузку (проверка памяти, обновления) — не «нет связи»
   const acst=(p.acc_chk||{}).st;
   const cls=acst==="fail"&&!wst?"bad":acst==="run"&&!wst&&!p.off?"":wst==="wiped"?"ok":wst==="wipefail"?"bad":wst==="wsent"?(nowS()-wq>WSLATE?"warn":""):rb?(p.ago>45*60?"bad":p.ago>25*60?"warn":"rb"):p.off&&!wst?"off":hasHold(p)?"warn":fail?"bad":p.fin?"ok":warn?"warn":"";
-  const who=p.order?`<a href="#" onclick="goOrder('${esc(p.order)}');return false" style="color:inherit">Заказ ${esc(p.order)}</a>`:p.used?`♻️ Б/у ${esc(p.used.l)} на витрину`:p.svc?(p.svc==="trade"?"💰 Трейд-ин / выкуп":`Сервис ${esc(p.svc)}`):"Без заказа";
+  const who=p.order?`<a href="#" onclick="goOrder('${esc(p.order)}');return false" style="color:inherit">${p.unit?(p.unit.n?`<b style="font-size:1.25em">${esc(p.unit.code)}</b> · ПК ${p.unit.n} из ${p.unit.q}`:`Заказ ${esc(p.order)} · <span style="color:#f3c35c">номер ПК не определён</span>`):`Заказ ${esc(p.order)}`}</a>`:p.used?`♻️ Б/у ${esc(p.used.l)} на витрину`:p.svc?(p.svc==="trade"?"💰 Трейд-ин / выкуп":`Сервис ${esc(p.svc)}`):"Без заказа";
   let b=[];
   if(wst==="wiped")b.push(`<span class="badge g">${p.off?"почищен · отключён":"почищен · можно отдавать"}</span>`);
   else if(wst==="wipestart")b.push(`<span class="badge y">чистится…</span>`);
