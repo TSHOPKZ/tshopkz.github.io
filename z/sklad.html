@@ -679,7 +679,15 @@ async function modelSave(p){const j=await call(Object.assign({act:"model_out",or
     r.className="res show warn";r.innerHTML=`<div class="t">📄 Откуда пришла?</div>${esc(j.msg)}`+j.lines.map(l=>`<button class="btn" data-mesf="${esc(l.id)}" style="display:block;width:100%;text-align:left;margin-top:6px"><b>${esc(l.seller)}</b> · ${esc(l.date)}${l.price?" · "+money(l.price):""}<br><small>${esc(l.name)} · пришло ${l.got} из ${l.qty}</small></button>`).join("")
       +`<button class="btn" data-mesf="-" style="display:block;width:100%;margin-top:6px">Без ЭСФ — записать только модель</button>`;return}
   beep(j.t!=="err");render();show(j.t==="err"?"bad":"ok","",j.msg);focusScan()}
-async function refresh(){const j=await call({act:"init"});if(j.t==="init"){INIT=j;codeChk(j.code);verChk(j.v)}}
+async function refresh(){const j=await call({act:"init"});if(j.t==="init"){INIT=j;codeChk(j.code);chkShow(j.chk);verChk(j.v)}}
+// 11.12 (Алмаз: «чтобы кто-то после пиков проверял»): сервер нашёл ошибку в приходе — красная плашка, пока не «понял»
+function chkShow(list){let b=document.getElementById("chkbar");if(!list||!list.length){if(b)b.remove();return}
+  if(!b){b=document.createElement("div");b.id="chkbar";b.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:9998;background:#b3261e;color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;box-shadow:0 4px 18px #0008;max-height:45vh;overflow:auto";document.body.appendChild(b)}
+  const sig=list.map(x=>x.key).join("|");if(b.dataset.sig===sig)return;const fresh=!b.dataset.sig;b.dataset.sig=sig;
+  b.innerHTML="<b>🔎 Проверка прихода — не так:</b>"+list.map(x=>"<div style='margin-top:4px'>• "+esc(x.text)+"</div>").join("")
+    +"<button class='btn' style='margin-top:8px;width:100%' id='chkok'>👌 Понял</button>";
+  document.getElementById("chkok").onclick=async()=>{const j=await call({act:"chk_ok",keys:list.map(x=>x.key)});chkShow(j.chk||[])};
+  if(fresh)try{sound("bad")}catch(e){}}
 // 09.12 (Алмаз: «выложил — а я пикаю на старом коде; дай знак, что всё встало»): код сервера поменялся — зелёная плашка
 // сверху со звуком и тем, что поменяли; висит, пока не нажмёшь. Внизу всегда видно, какой код сейчас и с какого времени.
 var CODETXT="";
@@ -714,7 +722,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 // со старой страницей и терминал так на ней и оставался; теперь к метке дописывается время.
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="133e75d0d8";
+const APPV="69529e3239";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
