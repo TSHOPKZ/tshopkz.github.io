@@ -1389,6 +1389,8 @@ function side(o){
   if(["parts","build","win","test"].includes(o.stage))acts.push(`<button class="btn" data-act="sheet">🖨 Лист сборщику</button>`);
   if(o.stage!=="pay")acts.push(`<button class="btn" data-act="label">🏷 Наклейка-паспорт</button>`);
   if(o.client&&o.stage!=="cancel")acts.push(o.cwa?`<a class="btn" href="${o.cwa}" target="_blank" rel="noopener">📤 Ссылка клиенту</a>`:`<button class="btn" data-act="clink">📤 Ссылка клиенту</button>`);
+  if(o.mute)acts.push(`<div class="hint">🔕 Клиенту по этапам не пишем — включить: «⋯ Ещё»</div>`);
+  if(o.client&&o.stage!=="cancel")acts.push(`<button class="btn ghost" data-act="mute">${o.mute?"🔔 Снова писать клиенту":"🔕 Не писать клиенту"}</button>`);
   if(o.canBack)acts.push(`<button class="btn ghost" data-act="back">↩️ Шаг назад</button>`);
   if(ACTIVE.includes(o.stage))acts.push(`<button class="btn ghost" data-act="cancel">❌ ${o.stage==="pay"?"Отказ":"Отменить"}</button>`);
   if(o.stage==="cancel")acts.push(`<button class="btn main" data-act="reopen">♻️ Восстановить заказ</button>`);   // 12.12: на виду, не в «Ещё»
@@ -1544,6 +1546,7 @@ const ASK={
   arrived:o=>["Всё железо пришло?",`Отметки «нет на складе» снимутся, заказ ${o.id} уйдёт в «Собрать».`],
   delete:o=>[`Удалить заказ ${o.id} насовсем?`,`${esc(o.client||"")} · ${esc(o.title)} — вернуть будет нельзя`,"Да, удалить"],
   cancel:o=>[`Отменить заказ ${o.id}?`,`${esc(o.client||"")} · ${esc(o.title)}`,"Да, отменить"],
+  mute:o=>o.mute?["Снова писать клиенту по этапам?","Карточки WhatsApp пойдут со следующего этапа"]:["Не писать клиенту по этапам?","Карточки WhatsApp, фото с ПК и вопросы про игры этому заказу не уйдут"],
   reopen:o=>o.stage==="cancel"?["Восстановить заказ?","Вернётся на этап, где был до отмены"]:["Вернуть заказ в работу?",""],
   addpaid:o=>["Доплата получена?",`За периферию: ${money((o.addons||[]).filter(x=>!x.paid).reduce((a,x)=>a+x.price,0))}`],
   sell:o=>["Сохранить покупателя?","Заказ перейдёт в «Ждут оплаты»."],
@@ -2673,7 +2676,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="553ef3bbaa";
+const APPV="25d42163c1";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
