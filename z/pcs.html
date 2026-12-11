@@ -682,6 +682,8 @@ function cardPulse(p,wst,wq,rb,now){
   if(wst==="wipestart")return puHTML("go","🧹 Чистится — всё наше удаляется","через пару минут будет «можно отдавать»");
   if(wst==="wsent")return puHTML(nowS()-wq>WSLATE?"you":"go","🧹 Команда на чистку отправлена",nowS()-wq>WSLATE?"ПК долго не забирает — проверь, что он включён":"ПК заберёт её в течение 2–3 мин");
   if(wst==="wipefail")return puHTML("bad","Уборка не прошла",esc((p.wipe||{}).n||""));
+  // 11.12 (7V5G, Алмаз: «зачем он в BIOS зашёл?»): ПК сам ушёл в BIOS включать XMP (сигнал xmp прямо перед уходом) — ждёт человека, а не «вернётся сам»
+  if(rb&&p.xmpt&&(p.t||0)-p.xmpt<600)return puHTML("you","🔧 ПК в BIOS — ждёт тебя","память ниже паспорта: включи XMP/EXPO (на H610 потолок 3200 — это норма) и нажми F10 → Yes · нет связи "+Math.round(p.ago/60)+" мин");
   if(rb)return puHTML(p.ago>45*60?"bad":p.ago>25*60?"you":"go",p.ago>25*60?"Долго нет связи после перезагрузки":"🔁 Перезагружается — вернётся сам",`нет связи ${Math.round(p.ago/60)} мин`+(p.ago>25*60?" — глянь на экран ПК":""));
   if(p.off)return puHTML("idle","Нет связи · "+ago(p.ago),"ПК выключен, завис или пропал интернет");
   const ap=agPulse(p);if(ap)return ap;
