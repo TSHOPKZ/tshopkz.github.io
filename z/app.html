@@ -562,6 +562,10 @@ details.more{margin:4px 0 10px}details.more>summary{cursor:pointer;color:var(--m
 .bcol.s-lead .bt{background:rgba(134,150,160,.13);color:#aebac1}.bcol.s-buy .bt{background:rgba(242,179,61,.14);color:#f2b33d}
 .bcol.s-paid .bt{background:rgba(83,189,235,.14);color:#53bdeb}.bcol.s-work .bt{background:rgba(167,139,250,.16);color:#b9a6ff}
 .bcol.s-client .bt{background:rgba(37,211,102,.13);color:#25d366}
+.bcol.s-warr{--bc:#f2b33d}.bcol.s-opay{--bc:#f2b33d}.bcol.s-obuild{--bc:#53bdeb}.bcol.s-owork{--bc:#a78bfa}.bcol.s-oready{--bc:#25d366}.brd .bcol.s-warr{border-left:2px solid #2a3942}
+.brd .bfcol{flex:0 0 300px;--bc:#3b4a54}.bfs{overflow-y:auto;flex:1;min-height:0}.bfold{border-bottom:1px solid #222d34}.bfold>summary{list-style:none;cursor:pointer;padding:12px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;color:#e9edef;font-size:14.5px}.bfold>summary::-webkit-details-marker{display:none}.bfold>summary:hover{background:#17232a}.bfold>summary span{color:#8696a0;font-weight:600}.bfold>summary i{font-style:normal;font-size:12.5px;color:#e9a23b}.bfold>summary i.g{color:#25d366}.bfold>summary small{flex-basis:100%;color:#667781;font-size:12px}.bfold>summary:after{content:"▾";margin-left:auto;color:#8696a0}.bfold[open]>summary:after{content:"▴"}.bfold .bl{overflow:visible}
+.bcol.s-need .bt{background:rgba(241,92,109,.14);color:#f15c6d}.bcol.s-new .bt{background:rgba(37,211,102,.13);color:#25d366}.bcol.s-ord .bt{background:rgba(83,189,235,.14);color:#53bdeb}
+.bcol.s-need{--bc:#f15c6d}.bcol.s-new{--bc:#25d366}.bcol.s-ord{--bc:#53bdeb}
 .bl{overflow-y:auto;flex:1;min-height:0}
 .brd .ci{padding:8px 10px}.brd .av{width:40px;height:40px;font-size:16px}.brd .ci:after{left:60px}
 .brd .ci .n{font-size:15px}.brd .ci .l{font-size:13px}.brd .dot{width:16px;height:16px}
@@ -1771,14 +1775,22 @@ function chatSections(list){
   return top+CSEC.map(([k,t])=>{const g=rest.filter(c=>chatSt(c)===k);const nd=g.filter(c=>c.grp==="need").length;
     return g.length?`<div class="ch-sec"><span>${t}</span><span>${nd?`<b class="sec-nd">🙋 ${nd}</b> · `:""}${g.length}</span></div>${g.map(chatRow).join("")}`:""}).join("")}
 // Компьютер, ни один чат не открыт — доска: стадии колонками слева направо, каждая колонка листается сама
-const BCOL=[["lead","💬 Просто пишут","не покупали"],["buy","🛒 Ждут оплаты","заказ есть, денег нет"],["paid","💰 Оплатил","ждёт сборки"],["work","🔧 На сборке","Windows, тест, к выдаче"],["client","✅ После продажи","купил, пишет потом"]];
+// 11.12 (Алмаз: «тут как будто дублируется»; «кто просто интересуется — мне не нужно, скрыть; главное — с кем работаю,
+// текущие заказы, и гарантия/проблемы с компом, только если бот не смог»): доска «Чаты» — две рабочие колонки и «Свёрнуто»
+const BCOL=[["opay","🛒 Ждут оплаты","заказ есть, денег нет"],["obuild","💰 Оплачен — собираем","ждёт железо, собрать"],["owork","💿 Windows и тест","ПК ставится и проверяется"],["oready","📦 Выдать","готов, ждёт клиента"],["warr","🛠 Гарантия и проблемы","купил у нас, бот не справился — нужен ты"]];
+const BFOLD=[["lead","💬 Интересуются","просто пишут, не покупали — найдёшь поиском"],["cdone","✅ Купили — бот помог","после продажи, тебя не звали"]];
+let BOPEN={};
+function boardKey(c){const s=chatSt(c);
+  if(s==="buy"||s==="paid"||s==="work"){const os=(c.orders||[]).filter(x=>ACTIVE.includes(x.stage)),rk={pay:0,parts:1,build:1,win:2,test:2,ready:3,shelf:3};
+    const o=os.sort((x,y)=>(rk[y.stage]??0)-(rk[x.stage]??0))[0];const r=o?rk[o.stage]??0:s==="buy"?0:s==="paid"?1:2;return ["opay","obuild","owork","oready"][r]}
+  if(s==="client")return c.grp==="need"||c.human||c.attn?"warr":"cdone";return "lead"}
 // 11.12 (Алмаз: «ляписто, красного много»): карточка доски спокойнее — стадию и так говорит колонка,
 // поэтому без цветной полоски и плашки; одна серая строка «что с заказом»; красным — только срочное
 // (проверить оплату, доложить после оплаты), жёлтым — остаток и нет деталей; «нужен ты» / «ведёшь ты» — маленький
 // значок у имени, причина — при наведении (и в подсказке), полностью — в самом чате
 function boardMeta(c){
   const s=chatSt(c),os=c.orders||[],u=[];let g="",oo=null;
-  if(s==="buy"){const o=os.find(x=>x.stage==="pay");oo=o;g=o?(o.cash?money(o.cash):""):"оформляет заказ";
+  if(s==="buy"){const o=os.find(x=>x.stage==="pay");oo=o;g=o?"ждёт оплаты"+(o.cash?" · "+money(o.cash):""):"оформляет заказ";
     if(o&&o.payCheck)u.push('<span class="bu r">проверить оплату</span>')}
   else if(s==="work"||s==="paid"){const on=x=>ACTIVE.includes(x.stage)&&x.stage!=="pay";
     const o=os.find(x=>on(x)&&(s==="work")===BUILDING.includes(x.stage))||os.find(on)||os[0];oo=o;
@@ -1798,11 +1810,18 @@ function boardRow(c){
     <div class="av ${c.src}">${esc(initial(cleanName(c.name)))}${c.src==="tg"?"<i>✈️</i>":""}</div>
     <div class="m"><div class="n"><span>${nd}${esc(cleanName(c.name))}</span><span class="tm">${c.lt?fmtT(c.lt):""}</span></div>
     <div class="l">${c.typing&&!c.human?'<b class="tpg">🤖 печатает…</b>':(c.lw==="me"?"Вы: ":"")+esc(c.last)}</div>${boardMeta(c)}${why}</div>${c.unread?`<span class="dot${needUn(c)?"":" q"}">${c.un||""}</span>`:""}</div>`}
+document.addEventListener("toggle",e=>{const d=e.target;if(!d.dataset||!d.dataset.bfold)return;BOPEN[d.dataset.bfold]=d.open;
+  if(d.open&&!d.querySelector(".bl").children.length)renderChats()},true);
 function chatBoard(list,all){
-  return BCOL.map(([k,t,sub])=>{const g=list.filter(c=>chatSt(c)===k);if(!g.length&&!all)return "";const nd=g.filter(c=>c.grp==="need").length;
-    const d=g.length>14?"d3":g.length>6?"d2":"d1";
-    return `<div class="bcol s-${k} ${d}"><div class="bh"><div class="bt"><span>${t}</span><span class="bn">${nd?`<i title="нужен ты">🙋 ${nd}</i>`:""}${g.length}</span></div><div class="bs"><span>${sub}</span></div></div>
-      <div class="bl" data-sk="b-${k}">${g.map(boardRow).join("")||'<div class="bempty">пусто</div>'}</div></div>`}).join("")}
+  const cols=BCOL.map(([k,t,sub])=>{const g=list.filter(c=>boardKey(c)===k);const nd=g.filter(c=>c.grp==="need"||c.human||c.attn).length;
+    const d=g.length>14?"d2":"d1";
+    return `<div class="bcol s-${k} ${d}"><div class="bh"><div class="bt"><span>${t}</span><span class="bn">${nd&&k!=="warr"?`<i title="нужен ты">🙋 ${nd}</i>`:""}${g.length}</span></div><div class="bs"><span>${sub}</span></div></div>
+      <div class="bl" data-sk="b-${k}">${g.map(boardRow).join("")||`<div class="bempty">${k==="warr"?"всё решил бот 👍":"пусто"}</div>`}</div></div>`}).join("");
+  const fold=BFOLD.map(([k,t,sub])=>{const g=list.filter(c=>boardKey(c)===k);const q=g.filter(c=>c.grp==="need"||c.attn).length;const un=g.filter(c=>c.unread).length;
+    const op=!!CQ||BOPEN[k];
+    return `<details class="bfold"${op?" open":""} data-bfold="${k}"><summary><b>${t}</b><span>${g.length}</span>${q?`<i title="бот спрашивал тебя">🙋 ${q}</i>`:""}${un?`<i class="g">${un} новых</i>`:""}<small>${sub}</small></summary>
+      <div class="bl" data-sk="b-${k}">${op?g.map(boardRow).join("")||'<div class="bempty">пусто</div>':""}</div></details>`}).join("");
+  return cols+`<div class="bcol bfcol"><div class="bh"><div class="bt"><span>📁 Свёрнуто</span></div><div class="bs"><span>нажми, чтобы открыть</span></div></div><div class="bfs">${fold}</div></div>`}
 // Компьютер, чат открыт — доска уходит в полоску аватарок слева (цвет кольца — стадия, красная точка — нужен ты, зелёная — новое)
 function railTip(c){return chatStatus(c).replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim()}
 function renderRail(){
@@ -2582,7 +2601,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="8eb20dc6fd";
+const APPV="bee15926ff";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
