@@ -628,7 +628,13 @@ details.more{margin:4px 0 10px}details.more>summary{cursor:pointer;color:var(--m
   .chats.showchat .chl{width:84px}
   .chats.showchat .chv{padding-top:62px;box-sizing:border-box}
   .chats.showchat .chx{padding-top:76px}
+  /* 12.12 (Алмаз: «чат сбоку, а не на весь экран; кнопка развернуть / свернуть»): доска остаётся, чат — панелью справа */
+  .chats.showchat.chpanel .chl{flex:1;width:auto;border-right:0}
+  .chats.showchat.chpanel .chv{flex:none;width:clamp(460px,36vw,640px);border-left:1px solid #2a3942;box-shadow:-8px 0 24px rgba(0,0,0,.35)}
+  .chats.showchat.chpanel .chx,.chats.showchat.chpanel .chxg{display:none!important}
+  .chats.chpanel .ch-info,.chats.chpanel .ch-info .ch-ord{display:flex}.chats.chpanel .ch-info .ch-brief{display:block}   /* в панели нет правой колонки — заказ плашкой над перепиской */
 }
+.hic.chfull{display:none}@media (min-width:1000px){.hic.chfull{display:inline-flex;font-size:17px}}
 .ask .hbtn{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}.ask .hbtn i{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff5}.ask .hbtn span{position:relative}.ask .hbtn.ing i{width:100%;transition:width 2s linear}
 
 /* 06.12 (Алмаз: «как будто в браузер заходишь»): ощущение приложения — без выделения текста и лупы при долгом нажатии
@@ -1715,7 +1721,12 @@ function chatArch(c){return !c.unread&&c.grp!=="need"&&!["buy","paid","work"].in
 function chatIn(c,f){if(f==="all")return !chatArch(c)&&(c.unread||c.human||c.attn||chatSt(c)!=="client"||Date.now()/1000-c.lt<3*86400);
   if(f==="arch")return chatArch(c);if(f==="unread")return needUn(c);if(f==="need")return c.grp==="need";return chatSt(c)===f}
 const WIDE=()=>window.matchMedia("(min-width:1000px)").matches;   // компьютер: список и переписка рядом
-function chShell(){if(!$("#chl"))$("#chats").innerHTML='<div id="chl" class="chl"></div><div id="chv" class="chv"><div class="chv-empty">Выбери чат слева</div></div><div id="chxg" class="chxg" title="Потяни, чтобы сделать шире или уже"></div><aside id="chx" class="chx"></aside>'}
+// 12.12: чат на компьютере — панелью сбоку (по умолчанию) или на весь экран (кнопка ⛶ в шапке чата, запоминается)
+const chPanel=()=>WIDE()&&LS.get("tshop_chfull")!=="1";
+function chMode(){const el=$("#chats");if(el)el.classList.toggle("chpanel",chPanel())}
+function chFull(){LS.set("tshop_chfull",chPanel()?"1":"");chMode();const b=document.querySelector('[data-ch="full"]');if(b){b.textContent=chPanel()?"⛶":"🗗";b.title=chPanel()?"Развернуть на весь экран":"Свернуть в панель сбоку"}
+  if(chPanel())renderChats();else renderRail()}
+function chShell(){chMode();if(!$("#chl"))$("#chats").innerHTML='<div id="chl" class="chl"></div><div id="chv" class="chv"><div class="chv-empty">Выбери чат слева</div></div><div id="chxg" class="chxg" title="Потяни, чтобы сделать шире или уже"></div><aside id="chx" class="chx"></aside>'}
 // правая колонка «Чатов» шире / уже: тянуть за левый край, ширина помнится
 (function(){const w=+localStorage.getItem("tshop_chxw");if(w)document.documentElement.style.setProperty("--chxw",w+"px");
   let d=null;document.addEventListener("pointerdown",e=>{const g=e.target.closest&&e.target.closest("#chxg");if(!g)return;const x=$("#chx");if(!x)return;d={x:e.clientX,w:x.offsetWidth,g};g.classList.add("on");g.setPointerCapture(e.pointerId);e.preventDefault()});
@@ -1888,7 +1899,7 @@ function renderRail(){
 function renderChats(){
   chShell();
   if(!WIDE()){CHAT=null;$("#chats").classList.remove("showchat");document.body.classList.remove("inchat")}
-  else if(CHAT&&$("#chats").classList.contains("showchat")){renderRail();return}
+  else if(CHAT&&$("#chats").classList.contains("showchat")&&!chPanel()){renderRail();return}
   const base=CHATS.filter(c=>chatMatch(c,CQ));
   const list=(CQ?base:base.filter(c=>chatIn(c,CFILT))).slice().sort(PRIO);
   const cnt=k=>base.filter(c=>chatIn(c,k)).length;
@@ -2002,7 +2013,7 @@ function drawChat(id,keep,j){
     const topHTML=`<div class="ch-h"><button class="ch-back" data-ch="list" title="Все чаты (Esc)">${IC.back}</button>
       <div class="av ${c.src}" style="width:36px;height:36px;font-size:15px">${esc(initial(cleanName(c.name)))}</div>
       <div class="tt">${esc(cleanName(c.name))}<span class="sub">${c.typing&&!c.human?'<b class="tpg">🤖 бот печатает…</b>':(c.src==="wa"?"WhatsApp"+(ph?" · "+ph:""):"Telegram")}</span></div>
-      <button class="hic" data-ch="sum" title="⚡ О чём речь">${IC.bolt}</button><button class="hic" data-ch="dz" title="📋 Досье${c.note?" · есть заметка":""}">${IC.info}${c.note?'<i class="hdot"></i>':""}</button>
+      <button class="hic chfull" data-ch="full" title="${chPanel()?"Развернуть на весь экран":"Свернуть в панель сбоку"}">${chPanel()?"⛶":"🗗"}</button><button class="hic" data-ch="sum" title="⚡ О чём речь">${IC.bolt}</button><button class="hic" data-ch="dz" title="📋 Досье${c.note?" · есть заметка":""}">${IC.info}${c.note?'<i class="hdot"></i>':""}</button>
       ${ph?`<a class="hic" href="tel:${ph}" title="Позвонить">${IC.phone}</a>`:""}</div>
       <div class="ch-info">
       ${(c.orders||[]).filter((o,i)=>ACTIVE.includes(o.stage)||i===0).slice(0,2).map(o=>{const w=[o.payCheck?"⚠️ проверить оплату":"",o.miss?"нет деталей: "+o.miss:""].filter(Boolean).join(" · ");
@@ -2023,7 +2034,7 @@ function drawChat(id,keep,j){
       patchMsgs(msgs);return}
     if(keep&&CHAT===id&&$("#cmsgs")&&$("#chx")){const xh=asideHTML(c);if(XH!==xh){const st=$("#chx").scrollTop;$("#chx").innerHTML=xh;$("#chx").scrollTop=st;XH=xh}}
     chShell();$("#chats").classList.add("showchat");document.body.classList.add("inchat");
-    if(WIDE()&&!$("#chl .rail"))renderRail();
+    if(WIDE()&&!chPanel()&&!$("#chl .rail"))renderRail();else if(chPanel()&&$("#chl .rail"))renderChats();
     document.querySelectorAll("#chl [data-chat]").forEach(x=>x.classList.toggle("sel",x.dataset.chat===String(id)));
     $("#chx").innerHTML=asideHTML(c);
     $("#chv").innerHTML=`<div id="chtop">${topHTML}</div>
@@ -2538,6 +2549,7 @@ document.addEventListener("click",async e=>{
   const b=e.target.closest("[data-ch]");if(!b)return;const a=b.dataset.ch;
   if(a==="close"){if(history.state&&history.state.v==="chats"){history.back();return}closeChats();return}
   if(a==="list"&&history.state&&history.state.v==="chat"){history.back();return}
+  if(a==="full"){chFull();return}
   if(a==="list"){$("#chats").classList.remove("showchat");document.body.classList.remove("inchat");CHAT=null;CHAT_SIG="";SHELL_SIG="";REPLY=null;try{document.activeElement&&document.activeElement.blur()}catch(_){}renderChats();loadChats();return}   // сразу к списку, обновление — следом
   if(a==="send"){if(e.isTrusted&&Date.now()-SEND_TAP<900)return;   // уже отправлено по касанию — второй клик не шлёт дубль
     const t=$("#ctext"),text=t.value.trim();if(!text||!CHAT)return;
@@ -2661,7 +2673,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="1e619fa18b";
+const APPV="553ef3bbaa";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
