@@ -191,7 +191,7 @@ async function load(retry){
   if(!T){fail(`Введите код заказа — он в конце вашей ссылки (tshopkz.kz/<b>ARCZAZ</b>):<br><input id="tcode" class="sel" style="margin-top:10px;text-transform:uppercase" placeholder="Например ARCZAZ" autocapitalize="characters"><button class="save" onclick="const v=document.getElementById('tcode').value.trim();if(v)location.href='/z/?t='+encodeURIComponent(v.toUpperCase())">Открыть заказ</button>`);return}
   try{
     if(!BASE)await base();
-    const r=await fetch(BASE+"/c/"+encodeURIComponent(T),{cache:"no-store"});
+    const r=await fetch(BASE+"/c/"+encodeURIComponent(T)+((()=>{try{return localStorage.getItem("tshop_dev")}catch(e){}})()?"?me=1":""),{cache:"no-store"});
     if(r.status===404){fail('📨 Заказ получен и ждёт подтверждения менеджера — страница оживёт сразу после подтверждения (в рабочее время обычно в течение часа). Сохраните эту ссылку.<br><br><span style="color:#9a9eab;font-size:13px">Если заказ давний, а страница так и не открылась — напишите нам.</span>');return}
     if(!r.ok)throw 0;
     const j=await r.json();
