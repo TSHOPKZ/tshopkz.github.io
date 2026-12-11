@@ -217,7 +217,7 @@ header .rfr{background:#22262e;border:1px solid #30353f;color:#e6e8ec;border-rad
 // 26.11 (Алмаз: «сверху панель, чтобы не нажимать назад, а сразу переходить»): общая панель переходов во всех окнах приложения
 (function(){if(/[?&]bar=1/.test(location.search))return;   // панель уже есть у приложения сверху
 const IN_=window.top!==window,cur=document.body.dataset.tab||"";
-const T=[["orders","📦 Заказы"],["chats","💬 Чаты"],["pcs","🖥 ПК"],["bot","🧠 Бот"],["content","🎨 Контент"],["buy","🛒 Закуп"],["proofs","📸 Пруфы"]];
+const T=[["orders","📦 Заказы"],["chats","💬 Чаты"],["pcs","🖥 ПК"],["ti","💻 Оценки"],["bot","🧠 Бот"],["content","🎨 Контент"],["buy","🛒 Закуп"],["proofs","📸 Пруфы"]];
 const n=document.createElement("nav");n.id="tnav";
 n.innerHTML=T.map(([k,l])=>'<button data-t="'+k+'"'+(k===cur?' class="on"':'')+'>'+l+'</button>').join("");
 document.body.prepend(n);
