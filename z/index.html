@@ -158,6 +158,9 @@ code{font-size:12px;color:var(--muted);word-break:break-all}
 .pht{position:relative;display:flex;align-items:center;justify-content:space-between;padding:16px 16px 0}
 .onl{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;color:#7DFFB0;background:rgba(0,0,0,.55);border:1px solid rgba(125,255,176,.35)}.onl i{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:onp 2s infinite}@keyframes onp{70%{box-shadow:0 0 0 7px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
 /* 11.12 (демо, одобрено «делай»): живой экран подготовки ПК — круг %, «сейчас», этапы рядом с видео ПК, комплектующие */
+.dx{margin-top:12px;border-top:1px solid #1d2027;padding-top:10px;position:relative}.dx summary,.dx2 summary{cursor:pointer;list-style:none;font-weight:600;font-size:14px;color:#c9ccd3;display:flex;justify-content:space-between;align-items:center}
+.dx summary::-webkit-details-marker,.dx2 summary::-webkit-details-marker{display:none}.dx summary:after,.dx2 summary:after{content:"▾";color:#8b8f97;transition:.2s}.dx[open] summary:after,.dx2[open] summary:after{transform:rotate(180deg)}
+.dx .stp2{margin-top:10px}.dx2 summary{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#9a9eab}.dx2[open] summary{margin-bottom:10px}
 .pm{position:relative;overflow:hidden;border-radius:18px;background:#090b10;border:1px solid #23262d;padding:16px;margin-bottom:14px}
 .pm .glow{position:absolute;inset:-100px;background:radial-gradient(260px 200px at 20% 20%,rgba(255,77,87,.16),transparent 70%),radial-gradient(300px 240px at 80% 90%,rgba(37,211,102,.12),transparent 70%);animation:pmg 14s ease-in-out infinite alternate;pointer-events:none}
 .pm.test .glow{background:radial-gradient(260px 200px at 20% 20%,rgba(245,165,36,.18),transparent 70%),radial-gradient(300px 240px at 80% 90%,rgba(63,169,255,.14),transparent 70%)}
@@ -584,23 +587,21 @@ function phHero(d,title,sub){const n=d.stepN||1,pic=d.photo?own(d.photo,"photo.j
 // 11.12 (демо «Экран ПК», Алмаз «делай»): живой экран подготовки — только настоящие данные с ПК (d.live), без придуманных температур
 const HW_IC={cpu:"🧠",gpu:"🎮",ram:"⚡",mb:"🧩",ssd:"💾",ssd2:"💾",hdd:"💾",psu:"🔌",cool:"❄️",case:"🖥",wifi:"📶"};
 function liveScreen(d){const L=d.live;if(!L||!["build","win","test"].includes(d.stage))return "";
+  // 12.12 (Алмаз: «дублируется, разные проценты, долго листать»): один процент — общий круг; фото/видео и «Онлайн» — только в шапке;
+  // комплектующие — в карточке состава; этапы свёрнуты
   const P=L.prog||[],top=P.filter(x=>!/^Готов/.test(x.t)),run=top.find(x=>x.st==="run")||null,sub=run&&run.sub?run.sub.find(y=>y.st==="run"):null;
   const pct=Math.max(0,Math.min(100,+L.pct||0)),test=d.stage==="test"||(run&&/нагрузк/i.test(run.t));
   const title=sub?sub.t:run?run.t:(L.now||{build:"Собираем компьютер",win:"Windows и программы",test:"Проверка под нагрузкой"}[d.stage]);
-  const sb=sub?run.t+(sub.pct!=null?` · ${sub.pct}%`:""):run&&run.pct!=null?`${run.pct}%`+(run.left?` · ещё ~${run.left} мин`:""):"";
-  const steps=(top.length?top:[{t:"Сборка",st:"done"},{t:"Windows и программы",st:d.stage==="build"?"wait":"run"},{t:"Проверка под нагрузкой",st:"wait"}])
-    .map((x,i)=>`<div class="s ${x.st==="done"?"d":x.st==="run"?"n":""}"><div class="o">${x.st==="done"?"✓":i+1}</div>${esc(x.t)}${x.st==="run"&&x.pct!=null?`<small>${x.pct}%</small>`:""}</div>`).join("");
-  const pic=d.photo?own(d.photo,"photo.jpg"):"";
-  const vw=d.video?`<div class="vw"><video src="${esc(own(d.video,"video.mp4"))}"${pic?` poster="${esc(pic)}"`:""} autoplay muted loop playsinline></video><span>ваш ПК</span></div>`
-    :pic?`<div class="vw"><img src="${esc(pic)}" alt=""><span>ваш ПК</span></div>`:"";
-  const hw=(d.parts||[]).filter(p=>p.val&&!/^(нет|не нужен)$/i.test(p.val)&&HW_IC[p.k]).map(p=>`<div class="it"><em>${HW_IC[p.k]}</em><span><b>${esc(p.model&&p.model.length<46?p.model:p.val)}</b><small>${esc(p.name.toLowerCase())}</small></span></div>`).join("");
+  const sb=sub?run.t:"";
+  const list=(top.length?top:[{t:"Сборка",st:"done"},{t:"Windows и программы",st:d.stage==="build"?"wait":"run"},{t:"Проверка под нагрузкой",st:"wait"}]);
+  const nd=list.filter(x=>x.st==="done").length;
+  const steps=list.map((x,i)=>`<div class="s ${x.st==="done"?"d":x.st==="run"?"n":""}"><div class="o">${x.st==="done"?"✓":i+1}</div>${esc(x.t)}</div>`).join("");
   const C=741,off=(C*(1-pct/100)).toFixed(0);
-  return `<div class="pm${test?" test":""}" id="live"><div class="glow"></div><div class="pt"><i class="lg">T</i>TSHOP<span class="on"><i></i>Онлайн</span></div>
+  return `<div class="pm${test?" test":""}" id="live"><div class="glow"></div>
   <div class="rw"><div class="rg"><svg viewBox="0 0 270 270"><circle cx="135" cy="135" r="118" fill="none" stroke="#1d2027" stroke-width="22"/><circle cx="135" cy="135" r="118" fill="none" stroke="${test?"#f5a524":"#25d366"}" stroke-width="22" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}"/></svg><b>${pct}<small>%</small></b></div>
   <div style="flex:1;min-width:0"><div class="l"><span class="sp"></span>СЕЙЧАС</div><h3>${esc(title)}</h3>${sb?`<div class="sb2">${esc(sb)}</div>`:""}</div></div>
-  <div class="pb2"><i style="width:${pct}%"></i></div>${L.eta?`<div class="et">Готов примерно <b>к ${esc(L.eta)}</b> · время уточняется само</div>`:""}
-  <div class="sv"><div class="stp2">${steps}</div>${vw}</div>
-  ${hw?`<div class="hwm"><div class="l" style="margin:6px 0 4px">КОМПЛЕКТУЮЩИЕ</div>${hw}</div>`:""}</div>`}
+  ${L.eta?`<div class="et">Готов примерно <b>к ${esc(L.eta)}</b> · время уточняется само</div>`:""}
+  <details class="dx"${OPEN.lst?" open":""} data-o="lst"><summary>Этапы подготовки · ${nd} из ${list.length} готово</summary><div class="stp2">${steps}</div></details></div>`}
 function flowHTML(d){
   const W=(d.work&&d.work.steps)||[],wd=n=>{const x=W.find(s=>s[1]===n&&s[0]==="done");return x&&x[2]?x[2]:""};
   const det={paid:d.stage!=="pay"&&d.cash?money(d.cash)+(d.pay?" · "+d.pay:""):"",build:wd("Сборка"),
@@ -610,7 +611,8 @@ function flowHTML(d){
     const dt=s.state==="done"?det[s.k]:"";
     return `<li class="${s.state}"><span class="dot">${s.state==="done"?"✓":""}</span><span class="t"><b>${esc(s.name)}</b>${dt?`<small class="sd">${esc(dt)}</small>`:""}</span><span class="at">${esc(s.at)}</span></li>${live}`}).join("");
   const w=d.work,nums=w&&w.nums&&w.nums.length?`<div class="wn">${w.nums.map(n=>`<div><b style="color:${esc(n[3]||"inherit")}">${esc(n[0])}</b><span>${esc(n[1])}</span>${n[2]?`<small>${esc(n[2])}</small>`:""}</div>`).join("")}</div>`:"";
-  return `<div class="card"${liveScreen(d)?"":' id="live"'}><h3>Ход работы</h3><ul class="steps">${li}</ul>${nums}</div>`}
+  if(liveScreen(d))return `<details class="card dx2"${OPEN.flow?" open":""} data-o="flow"><summary>История заказа · с датами</summary><ul class="steps">${li}</ul>${nums}</details>`;
+  return `<div class="card" id="live"><h3>Ход работы</h3><ul class="steps">${li}</ul>${nums}</div>`}
 function render(d){
   if(d.svcOnly){renderSvc(d);return}
   D=d;
@@ -648,8 +650,7 @@ function render(d){
     ${d.shop&&d.shop.closed?`<div class="card" style="border-color:#6b4a12;background:#241c0e">📅 ${esc(d.shop.closed)}</div>`:""}
     <div class="cols"><div>
     ${repriceCard(d)}
-    ${pushHTML(d)}${minePC(d)}
-    ${done?"":liveScreen(d)}${done?workHTML(d):flowHTML(d)}${svcHTML(d.service)}
+    ${done?"":liveScreen(d)}${pushHTML(d)}${minePC(d)}${done?workHTML(d):flowHTML(d)}${svcHTML(d.service)}
     ${done?"":test}${pick}${payHTML(d)}${hw}
     <div class="dk">${ask_}</div>
     </div><div>
@@ -666,6 +667,8 @@ function render(d){
   clearTimeout(timer); if(!done)timer=setTimeout(()=>load(),30000);
 }
 let SCROLLED=false;
+const OPEN={};   // 12.12: какие свёрнутые блоки открыл клиент — не закрываются при обновлении раз в 30 с
+document.addEventListener("toggle",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.o)OPEN[t.dataset.o]=t.open},true);
 load();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 </script>
