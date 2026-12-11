@@ -1005,12 +1005,10 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-shel
   if(t.dataset.shelfauto)return doAct({id:t.dataset.shelfauto,act:"shelfprice",price:0});
   const v=prompt("Цена наличными, ₸ (можно «550» = 550 000)","");if(v===null)return;
   doAct({id:t.dataset.shelfp,act:"shelfprice",price:v})});
-function costHTML(o){const c=o.cost;if(!c)return "";
+function costHTML(o,opn){const c=o.cost;if(!c)return "";
   const m=v=>v==null?"?":Number(v).toLocaleString("ru-RU").replace(/,/g," ")+" ₸",bad=c.low||c.unknown||c.guessed;
   const R=(a,b,st)=>`<div class="row"${st?` style="${st}"`:""}><span>${a}</span><span style="white-space:nowrap">${b}</span></div>`;
-  return `<details class="blk"${COST_OPEN.has(o.id)?" open":""} ontoggle="costTog('${o.id}',this.open)" style="${bad?"border-color:#e5a03a":""}"><summary style="cursor:pointer;list-style:none">
-    <h4 style="margin:0;display:inline">💰 Себестоимость</h4> <span style="float:right;font-weight:700;color:${c.low?"#ff5562":"var(--green)"}">чистыми ${c.net>0?"+":""}${m(c.net)} · ${c.npct}%</span>
-    <div class="hint" style="margin-top:4px">закуп ${m(c.cost)} · до налогов ${m(c.gross)}${c.unknown?` · <b style="color:#e5a03a">${c.unknown} без цены</b>`:""}${c.guessed?` · <b style="color:#e5a03a">${c.guessed} угадано — проверь</b>`:""} — нажми, чтобы раскрыть</div></summary>
+  const body=`
     <div style="margin-top:8px">${c.rows.map((r,i)=>R(`${esc(r.name)}: ${esc(r.val)}${costSrc(r)}${r.k&&!/^(Доставка)$/.test(r.name)?`<br><a href="#" data-pcost="${esc(r.k)}" data-pval="${esc(r.val)}" data-poid="${o.id}" style="color:${r.ask?"#e5a03a":"var(--dim)"};font-size:12px">${r.ask?"✏️ Впиши свой закуп":"✏️ закуп другой?"}</a>`:""}`,(r.ask&&r.cost!=null?"≈ ":"")+m(r.cost),"padding:9px 0;"+(i?"border-top:1px solid var(--line)":""))).join("")}
     ${c.qty>1?R(`Закуп 1 ПК`,m(c.unit),"border-top:1px solid var(--line);margin-top:6px;padding-top:6px"):""}
     ${R(c.qty>1?`Закуп железа × ${c.qty} шт`:"Закуп железа",`<b>${m(c.cost)}</b>`,c.qty>1?"":"border-top:1px solid var(--line);margin-top:6px;padding-top:6px")}
@@ -1022,7 +1020,11 @@ function costHTML(o){const c=o.cost;if(!c)return "";
     ${R("КПН 10%","−"+m(c.kpn))}
     ${R(`<b style="font-size:15px">Чистая маржа</b>`,`<b style="font-size:15px;color:${c.low?"#ff5562":"var(--green)"}">${m(c.net)} · ${c.npct}%</b>`,"border-top:1px solid var(--line);margin-top:6px;padding-top:6px")}
     ${c.low?`<div class="hint" style="color:#ff5562">⚠️ Чистыми мало — проверь цену или закуп.</div>`:""}
-    <div class="hint">Откуда цена: 🏠 мой склад · 📄 мой склад по ЭСФ · 🚚 дистрибьютор · 🛒 DNS · ✍️ твоя цена · 📘 справочник (у дистров нет). «купить:» — где дешевле всего сейчас.<br>Закуп — самая низкая цена в наличии у дистрибьюторов (своя партия — по своей закупке), как считает сайт. НДС = 16% с продажи минус 16% с закупа со счёт-фактурой; КПН — 10% с того, что осталось.</div></div></details>`}
+    <div class="hint">Откуда цена: 🏠 мой склад · 📄 мой склад по ЭСФ · 🚚 дистрибьютор · 🛒 DNS · ✍️ твоя цена · 📘 справочник (у дистров нет). «купить:» — где дешевле всего сейчас.<br>Закуп — самая низкая цена в наличии у дистрибьюторов (своя партия — по своей закупке), как считает сайт. НДС = 16% с продажи минус 16% с закупа со счёт-фактурой; КПН — 10% с того, что осталось.</div></div>`;
+  if(opn)return `<div class="blk" style="${bad?"border-color:#e5a03a":""}">${body}</div>`;
+  return `<details class="blk"${COST_OPEN.has(o.id)?" open":""} ontoggle="costTog('${o.id}',this.open)" style="${bad?"border-color:#e5a03a":""}"><summary style="cursor:pointer;list-style:none">
+    <h4 style="margin:0;display:inline">💰 Себестоимость</h4> <span style="float:right;font-weight:700;color:${c.low?"#ff5562":"var(--green)"}">чистыми ${c.net>0?"+":""}${m(c.net)} · ${c.npct}%</span>
+    <div class="hint" style="margin-top:4px">закуп ${m(c.cost)} · до налогов ${m(c.gross)}${c.unknown?` · <b style="color:#e5a03a">${c.unknown} без цены</b>`:""}${c.guessed?` · <b style="color:#e5a03a">${c.guessed} угадано — проверь</b>`:""} — нажми, чтобы раскрыть</div></summary>${body}</details>`}
 // 24.11, Алмаз: «не знает — пусть спросит». Нажал «Впиши свой закуп» — сумма в заказ и на будущее для той же строки.
 document.addEventListener("click",async e=>{const t=e.target.closest("[data-pcost]");if(!t)return;e.preventDefault();
   const v=prompt(`Закуп: ${t.dataset.pval}\nСумма в тенге (пусто — убрать свою цену)`,"");if(v===null)return;
@@ -1367,6 +1369,8 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
       <div class="hint">${o.hot?"🔥 Перегрев — клиенту этот паспорт НЕ показывается, пока не допроверишь.":o.passOverall==="OK"?"✅ Чистый — клиент видит его в кабинете.":"⚠️ Тест с замечаниями — клиенту этот паспорт НЕ показывается."}</div></div>`:""}`;
     tiles.push(["docs","📄","Документы",[a.url?"Акт":"",o.passport?"паспорт":""].filter(Boolean).join(" · ")||"Пока нет",a.can?"печать, клиенту":"появятся после теста","",det||'<div class="blk"><div class="hint">Акт и паспорт появятся после теста.</div></div>']);
   }
+  if(o.cost){const c=o.cost;     // 12.12, Алмаз: «куда делся блок: за сколько купили, продали, налоги, чистыми» — плиткой, не в «Ещё»
+    tiles.splice(1,0,["profit","💵","Прибыль",`${c.net>0?"+":""}${money(c.net)||"0 ₸"} · ${c.npct}%`,`закуп ${money(c.cost)} · продаём ${money(c.sale)}${c.unknown||c.guessed?" · проверь":""}`,c.low?"r":(c.unknown||c.guessed)?"y":"g",costHTML(o,1)])}
   if(mini)return {tiles:tiles.filter(t=>["pay","late","chg","dlv","parts"].includes(t[0])),LN,LI,T};
   return {tiles,LN,LI,T}}
 function side(o){
@@ -1412,9 +1416,9 @@ function side(o){
     <div class="who2">${esc(o.client||(o.src==="stock"?"Сборка на витрину":"—"))}${o.phone?` · <a class="phone" href="${o.wa||("tel:"+o.phone.replace(/\s/g,""))}" target="_blank" rel="noopener">${esc(o.phone)}</a>`:""}</div>
     <div class="tiles">${tiles.map(tileH).join("")}${chatT}</div>
     ${open?`<div class="topen"><div class="toh">${open[1]} ${open[2]}<button class="tcl" data-tile="${open[0]}">свернуть ✕</button></div>${open[6]}</div>`:""}
-    <details class="more"${MORE[o.id]?" open":""} data-more="${o.id}"><summary>⋯ Ещё: шаг назад, отменить, трейд-ин, себестоимость, лист, ссылка клиенту</summary>
+    <details class="more"${MORE[o.id]?" open":""} data-more="${o.id}"><summary>⋯ Ещё: шаг назад, отменить, трейд-ин, лист, ссылка клиенту</summary>
       ${acts2.length?`<div class="blk acts2">${acts2.join("")}</div>`:""}
-      ${costHTML(o)}${repriceHTML(o)}
+      ${repriceHTML(o)}
       ${o.clink?`<div class="blk"><h4>Страница для клиента</h4><div class="row"><a href="${o.clink}" target="_blank" rel="noopener" style="word-break:break-all">${esc(o.clink)}</a></div></div>`:""}
       <div class="blk"><h4>История</h4>${o.hist.map(h=>`<div class="row"><span>${esc(h[0])}</span><span class="k">${esc(h[1])}</span></div>`).join("")}
         <div class="hint">Создан ${esc(o.createdText)} · ${o.src==="site"?"с сайта":o.src==="stock"?"на витрину":o.src==="stock_sold"?"с витрины":"вручную"}</div></div>
@@ -2681,7 +2685,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="41ce575803";
+const APPV="ce8322c07b";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
