@@ -162,6 +162,15 @@ code{font-size:12px;color:var(--muted);word-break:break-all}
 .bell b{position:absolute;top:7px;right:8px;width:9px;height:9px;border-radius:50%;background:#e5232b;box-shadow:0 0 0 2px #0f1013;animation:bp 1.6s infinite}.bell.on i{position:absolute;right:-2px;bottom:-2px;font-style:normal;font-size:10px;background:#25d366;color:#04210f;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-weight:900}.bell.off{opacity:.7}
 @keyframes bp{50%{transform:scale(1.35);opacity:.6}}
 .bsh{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}.bsb{background:#15171c;border:1px solid #262a31;border-radius:20px 20px 0 0;padding:20px 20px 28px;width:100%;max-width:520px;font-size:15px;line-height:1.5}.bsb h3{margin:0 0 8px}.bsb ol{margin:8px 0 0;padding-left:20px}.bsb p{margin:0;color:#c9ccd3}
+.pm .rg circle.arc{transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px rgba(245,165,36,.55));animation:pmglw 2.6s ease-in-out infinite}
+.pm:not(.test) .rg circle.arc{filter:drop-shadow(0 0 6px rgba(37,211,102,.5))}
+.pm .rg circle.cmt{transform-origin:135px 135px;animation:pmcmt 3.2s linear infinite;opacity:.8}
+@keyframes pmglw{50%{stroke-opacity:.82}}@keyframes pmcmt{to{transform:rotate(360deg)}}
+.stp2 .s.n .o{animation:pmpul 1.8s ease-out infinite}@keyframes pmpul{0%{box-shadow:0 0 0 0 rgba(245,165,36,.55)}100%{box-shadow:0 0 0 10px rgba(245,165,36,0)}}
+.dx[open] .stp2 .s{animation:pmin .35s ease-out both}.dx[open] .stp2 .s:nth-child(2){animation-delay:.06s}.dx[open] .stp2 .s:nth-child(3){animation-delay:.12s}.dx[open] .stp2 .s:nth-child(4){animation-delay:.18s}.dx[open] .stp2 .s:nth-child(5){animation-delay:.24s}
+.dx[open] .stp2 .s.d .o{animation:pmpop .45s cubic-bezier(.3,1.6,.5,1) both}@keyframes pmin{from{opacity:0;transform:translateY(6px)}}@keyframes pmpop{from{transform:scale(0)}}
+
+@media (prefers-reduced-motion:reduce){.pm *{animation:none!important;transition:none!important}}
 .dx{margin-top:12px;border-top:1px solid #1d2027;padding-top:10px;position:relative}
 .dx summary,.dx2 summary,.dx3 summary{cursor:pointer;list-style:none;font-weight:600;font-size:14px;color:#e6e7ea;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px}
 .dx summary::-webkit-details-marker,.dx2 summary::-webkit-details-marker,.dx3 summary::-webkit-details-marker{display:none}
@@ -169,6 +178,17 @@ code{font-size:12px;color:var(--muted);word-break:break-all}
 .dx[open] summary:after,.dx2[open] summary:after,.dx3[open] summary:after{content:"Скрыть ▴"}
 .dx .stp2{margin-top:10px}.dx2 summary{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#9a9eab}.dx2[open] summary{margin-bottom:10px}
 .dx3{margin-top:10px;border-top:1px solid #23262d;padding-top:10px}.dx3[open] summary{margin-bottom:6px}.dx3 .mdl{display:block}
+.pm.hasbg{border-color:rgba(255,255,255,.12)}
+.pm .pbg{position:absolute;inset:-6px;background:center/cover no-repeat;filter:blur(.6px) saturate(1.2) brightness(.72);animation:pbz 7s ease-in-out infinite alternate,pbh 10s ease-in-out infinite alternate;pointer-events:none}
+@keyframes pbz{to{transform:scale(1.1) translateX(-8px)}}@keyframes pbh{to{filter:blur(.6px) saturate(1.35) brightness(.8)}}
+.pm .psh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.1) 35%,rgba(0,0,0,.3) 60%,rgba(0,0,0,.8));pointer-events:none}
+.pm>*:not(.pbg):not(.psh):not(.glow){position:relative}
+.pm.hasbg .l{color:#d6d8dd}.pm.hasbg .et{color:#d6d8dd}.pm.hasbg .rg circle:first-of-type{stroke:rgba(255,255,255,.18)}
+.pm.hasbg h3,.pm.hasbg .rg b{text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.pm.hasbg .stp2{background:rgba(10,12,16,.6);backdrop-filter:blur(6px)}
+.pm .tt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pm .tt>div{background:rgba(10,12,16,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 12px}
+.pm .tt small{color:#bbb;font-size:12px}.pm .tt b{display:block;font-size:26px;font-weight:900}.pm .tt em{font-style:normal;color:#9aa;font-size:11px}
+.pm .tt .th{height:7px;border-radius:9px;background:#262a33;margin:6px 0 4px;overflow:hidden}.pm .tt .th i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#25d366,#f5a524,#e5232b);transition:width .6s}
 .pm{position:relative;overflow:hidden;border-radius:18px;background:#090b10;border:1px solid #23262d;padding:16px;margin-bottom:14px}
 .pm .glow{position:absolute;inset:-100px;background:radial-gradient(260px 200px at 20% 20%,rgba(255,77,87,.16),transparent 70%),radial-gradient(300px 240px at 80% 90%,rgba(37,211,102,.12),transparent 70%);animation:pmg 14s ease-in-out infinite alternate;pointer-events:none}
 .pm.test .glow{background:radial-gradient(260px 200px at 20% 20%,rgba(245,165,36,.18),transparent 70%),radial-gradient(300px 240px at 80% 90%,rgba(63,169,255,.14),transparent 70%)}
@@ -611,12 +631,17 @@ function liveScreen(d){const L=d.live;if(!L||!["build","win","test"].includes(d.
   const list=(top.length?top:[{t:"Сборка",st:"done"},{t:"Windows и программы",st:d.stage==="build"?"wait":"run"},{t:"Проверка под нагрузкой",st:"wait"}]);
   const nd=list.filter(x=>x.st==="done").length;
   const steps=list.map((x,i)=>`<div class="s ${x.st==="done"?"d":x.st==="run"?"n":""}"><div class="o">${x.st==="done"?"✓":i+1}</div>${esc(x.t)}</div>`).join("");
-  const C=741,off=(C*(1-pct/100)).toFixed(0);
-  return `<div class="pm${test?" test":""}" id="live"><div class="glow"></div>
-  <div class="rw"><div class="rg"><svg viewBox="0 0 270 270"><circle cx="135" cy="135" r="118" fill="none" stroke="#1d2027" stroke-width="22"/><circle cx="135" cy="135" r="118" fill="none" stroke="${test?"#f5a524":"#25d366"}" stroke-width="22" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}"/></svg><b>${pct}<small>%</small></b></div>
+  const C=741,off=(C*(1-pct/100)).toFixed(0);const from=LASTPCT==null?0:LASTPCT,fo=(C*(1-from/100)).toFixed(0);
+  // 12.12 (Алмаз, идея 4): фото ЭТОГО ПК фоном почти без размытия; нет фото — как было (тёмный фон со свечением)
+  const pic=d.photo?own(d.photo,"photo.jpg"):"";
+  // температуры — только если ПК их прислал (L.temps {cpu,gpu,cpuLim,gpuLim}); выдуманных нет
+  const TT=L.temps||{},tb=(n,v,lim)=>v?`<div><small>${n}</small><b>${Math.round(v)}°</b><div class="th"><i style="width:${Math.min(100,v/(lim||100)*100).toFixed(0)}%"></i></div><em>норма до ${lim||100}°</em></div>`:"";
+  const temps=TT.cpu||TT.gpu?`<div class="tt">${tb("Процессор",TT.cpu,TT.cpuLim||95)}${tb("Видеокарта",TT.gpu,TT.gpuLim||85)}</div>`:"";
+  return `<div class="pm${test?" test":""}${pic?" hasbg":""}" id="live">${pic?`<div class="pbg" style="background-image:url('${esc(pic)}')"></div><div class="psh"></div>`:`<div class="glow"></div>`}
+  <div class="rw"><div class="rg"><svg viewBox="0 0 270 270"><circle cx="135" cy="135" r="118" fill="none" stroke="#1d2027" stroke-width="22"/><circle class="arc" cx="135" cy="135" r="118" fill="none" stroke="${test?"#f5a524":"#25d366"}" stroke-width="22" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${fo}" data-off="${off}"/><circle class="cmt" cx="135" cy="135" r="118" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 ${C}"/></svg><b><span class="pn" data-from="${from}" data-to="${pct}">${from}</span><small>%</small></b></div>
   <div style="flex:1;min-width:0"><div class="l"><span class="sp"></span>СЕЙЧАС</div><h3>${esc(title)}</h3>${sb?`<div class="sb2">${esc(sb)}</div>`:""}</div></div>
   ${L.eta?`<div class="et">Готов примерно <b>к ${esc(L.eta)}</b> · время уточняется само</div>`:""}
-  <details class="dx"${OPEN.lst?" open":""} data-o="lst"><summary>Этапы подготовки · ${nd} из ${list.length} готово</summary><div class="stp2">${steps}</div></details></div>`}
+  ${temps}<details class="dx"${OPEN.lst?" open":""} data-o="lst"><summary>Этапы подготовки · ${nd} из ${list.length} готово</summary><div class="stp2">${steps}</div></details></div>`}
 function flowHTML(d){
   const W=(d.work&&d.work.steps)||[],wd=n=>{const x=W.find(s=>s[1]===n&&s[0]==="done");return x&&x[2]?x[2]:""};
   const det={paid:d.stage!=="pay"&&d.cash?money(d.cash)+(d.pay?" · "+d.pay:""):"",build:wd("Сборка"),
@@ -679,10 +704,17 @@ function render(d){
   const nv=$(".ph>video");
   if(ov&&nv&&ov.getAttribute("src")===nv.getAttribute("src"))nv.replaceWith(ov);   // видео не начинается заново при обновлении
   else if(nv){nv.muted=true;const pl=nv.play();if(pl&&pl.catch)pl.catch(()=>{})}
+  liveAnim();
   if(!SCROLLED&&location.hash==="#live"){SCROLLED=true;const lv=$("#live");if(lv)setTimeout(()=>lv.scrollIntoView({behavior:"smooth",block:"start"}),300)}
   clearTimeout(timer); if(!done)timer=setTimeout(()=>load(),30000);
 }
-let SCROLLED=false;
+let SCROLLED=false,LASTPCT=null;
+// 12.12 (Алмаз: «анимаций, чтобы красиво и живо»): круг доезжает до нового процента, цифра считает вверх
+function liveAnim(){const a=$(".pm .arc"),n=$(".pm .pn");if(!a||!n)return;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>a.setAttribute("stroke-dashoffset",a.dataset.off)));
+  const f=+n.dataset.from,t=+n.dataset.to,t0=performance.now(),D_=f===t?0:1200;LASTPCT=t;
+  if(!D_){n.textContent=t;return}
+  const st=now=>{const k=Math.min(1,(now-t0)/D_),e=1-Math.pow(1-k,3);n.textContent=Math.round(f+(t-f)*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
 const OPEN={};   // 12.12: какие свёрнутые блоки открыл клиент — не закрываются при обновлении раз в 30 с
 document.addEventListener("toggle",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.o)OPEN[t.dataset.o]=t.open},true);
 load();
