@@ -260,6 +260,7 @@ function goChat(id,oid){sideOpen(oid||Object.keys(ORD_CHAT).find(k=>ORD_CHAT[k]=
 function goOrder(id){sideOpen(id,ORD_CHAT[id]||"","o")}
 // 01.12 (Алмаз: «имя клиента крупнее, сразу в чат и заказ, город, доставка или самовывоз»)
 function custHTML(p){const o=p.oinfo;if(!o||!p.order)return "";if(o.chat)ORD_CHAT[p.order]=o.chat;
+  if(o.shelf)return `<div class="cust"><span class="cnm">🛍 Витрина</span><span class="cship">${o.shelf>1?"сборка №"+o.shelf+" · ":""}без клиента</span><span class="cbt"><button onclick="goOrder('${esc(p.order)}')">📦 Заказ</button></span></div>`;
   const ship=o.ship||"",ic=/Самовывоз/.test(ship)?"🏠":"🚚";
   return `<div class="cust"><span class="cnm">${esc(o.client||"Клиент")}</span><span class="cship">${ic} ${esc(ship)}${o.when?" · "+esc(o.when):""}</span>${o.rest?`<span class="crest">остаток ${Number(o.rest).toLocaleString("ru-RU")} ₸</span>`:""}
   <span class="cbt">${o.chat?`<button onclick="goChat('${esc(o.chat)}','${esc(p.order)}')">💬 Чат</button>`:""}<button onclick="goOrder('${esc(p.order)}')">📦 Заказ</button></span>${o.addr?`<div class="caddr">📍 ${esc(o.addr)}</div>`:""}</div>`}
