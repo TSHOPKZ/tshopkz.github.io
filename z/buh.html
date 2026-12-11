@@ -25,6 +25,12 @@ button{cursor:pointer;background:var(--green);color:#fff;border-color:var(--gree
 table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
 td{padding:4px 6px;border-top:1px solid var(--line);vertical-align:top}
 td:first-child{color:var(--muted);width:150px}
+table.wo td:first-child{width:110px}
+table.wo th{font-size:11px;color:var(--muted);font-weight:600;text-align:left;padding:4px 6px}
+table.wo td.n{text-align:center;white-space:nowrap;font-weight:600}
+.sn{font-family:ui-monospace,Consolas,monospace;font-size:12px;word-break:break-all}
+.pn{color:var(--muted);font-size:12px}
+.nop{color:#b26a00}
 .h{margin:10px 0 0;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
 .empty{color:var(--muted);text-align:center;padding:40px}
 .rc{font-size:13px;margin-top:4px}.rc a{color:#1a62c9}
@@ -39,11 +45,12 @@ td:first-child{color:var(--muted);width:150px}
     <div class="tools">
       <select id="m"></select>
       <input id="q" placeholder="Код заказа или деталь" oninput="draw()">
-      <button onclick="csv()">⬇ Скачать Excel</button>
+      <button onclick="csv1c()">⬇ Excel для 1С (модели, S/N)</button>
+      <button onclick="csv()" style="background:#fff;color:var(--text);border-color:var(--line)">⬇ Excel по заказам</button>
     </div>
   </div>
   <div id="app"><div class="empty">Загружаю…</div></div>
-  <div class="note">Код заказа (например GQ46) — тот же, что в описании платежа в выписке Kaspi. «Состав» — как в заказе; «Фактически установлено» — модели, считанные с самого компьютера при установке Windows, и серийники со склада.</div>
+  <div class="note">Код заказа (например GQ46) — тот же, что в описании платежа в выписке Kaspi. «Состав» — как в заказе; «Фактически установлено» — модели, считанные с самого компьютера при установке Windows. «Для списания в 1С» — что Алмаз пикнул на терминале: модель и артикул со склада, наименование из ЭСФ поставщика, количество и серийники; строки «не пикали» — по заказу.</div>
 </div>
 <script>
 const $=s=>document.querySelector(s);
@@ -82,10 +89,24 @@ function draw(){
     ${(o.receipt||o.files.length)?`<div class="h">Чек оплаты</div>${(o.pays||[]).length?`<div class="rc">${o.pays.map((x,i)=>`${i+1}) ${esc(x.kind)} ${money(x.sum)}${x.when?" "+esc(x.when):""}${x.check?" · чек "+esc(x.check):""}`).join("<br>")}</div>`:""}<div class="rc">${o.receipt&&!(o.pays||[]).length?`${esc(o.receipt.method||"")} ${o.receipt.sum?money(o.receipt.sum):""} ${esc(o.receipt.when||"")}${o.receipt.check?" · чек "+esc(o.receipt.check):""}`:""}
       ${o.receipt&&o.receipt.url?` · <a href="${esc(o.receipt.url)}" target="_blank" rel="noopener">чек на сайте Kaspi</a>`:""}
       ${o.files.map((f,i)=>` · <a href="${BASE}/api/buhfile?k=${encodeURIComponent(K)}&f=${encodeURIComponent(f)}" target="_blank" rel="noopener">📎 файл чека${o.files.length>1?" "+(i+1):""}</a>`).join("")}</div>`:""}
-    ${o.sn.length?`<div class="h">Со склада (серийники)</div><table>${o.sn.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.sn)}</td></tr>`).join("")}</table>`:""}
+    ${(o.wo||[]).length?`<div class="h">Для списания в 1С — что пикнуто${o.qty>1?` (на все ${o.qty} ПК)`:""}</div><table class="wo"><tr><th>Позиция</th><th>Точная модель · артикул · как в ЭСФ</th><th>Кол-во</th><th>S/N</th></tr>${o.wo.map(w=>`<tr><td>${esc(w.pos)}</td><td>${esc(w.model)}${w.pn?`<div class="pn">артикул ${esc(w.pn)}</div>`:""}${w.esf&&w.esf!==w.model?`<div class="pn">в ЭСФ: ${esc(w.esf)}</div>`:""}${w.src?`<div class="pn${w.src.startsWith("не пикали")?" nop":""}">${esc(w.src)}</div>`:""}</td><td class="n">${w.qty}</td><td class="sn">${w.sn.map(esc).join("<br>")||"—"}</td></tr>`).join("")}</table>`
+      :o.sn.length?`<div class="h">Со склада (серийники)</div><table>${o.sn.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.sn)}</td></tr>`).join("")}</table>`:""}
     </div>`;
   }
   $("#app").innerHTML=h;
+}
+function save(rows,name){
+  const c=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const b=new Blob(["\ufeff"+rows.map(r=>r.map(c).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();
+}
+function csv1c(){
+  if(!D)return;
+  const out=[["Код заказа","Дата оплаты","Покупатель","Сумма продажи","Позиция","Модель","Артикул","Наименование в ЭСФ поставщика","Откуда (ЭСФ)","Кол-во","S/N"]];
+  for(const o of rowsOf()){
+    (o.wo||[]).forEach((w,i)=>out.push([o.id,o.date,o.client,i?"":o.amount,w.pos,w.model,w.pn,w.esf,w.src,w.qty,w.sn.join(", ")]));
+  }
+  save(out,"TSHOP_списание_1С_"+D.month+".csv");
 }
 function csv(){
   if(!D)return;
