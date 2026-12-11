@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSHOP — оценка компьютера для трейд-ина</title>
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TSHOP.KZ">
+<meta property="og:title" content="TSHOP — оценим ваш компьютер за 3 минуты">
+<meta property="og:description" content="Программа сама посмотрит железо и пришлёт нам — оценка трейд-ина точнее. Ничего не меняет.">
+<meta property="og:image" content="https://tshopkz.kz/img/og.jpg">
+<style>
+/* 11.12.2026: короткий адрес tshopkz.kz/pc + код из 4 цифр (Алмаз); на телефоне код не вводится. Сервер: GET /pc/code (tradein_remote.http_code) */
+/* 11.12.2026: оценка ПК для трейд-ина / выкупа — тот же файл, что /help; код ?c= помечен на сервере как «оценка» (tradein_remote.py) */
+/* страница помощи (23.11.2026): файл диагностики TSHOP_Diagnostika.bat — сервер pc_diag.py, адрес из z/api.json */
+:root{--bg:#f3f3f1;--surface:#fff;--ink:#18191c;--muted:#686b72;--line:#e2e2de;--red:#d6202b;--ok:#1d7a46;--ok-bg:#e3f3e9;--wait-bg:#fbefd5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:22px 18px 48px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px;margin-bottom:18px}
+.logo b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--red);color:#fff;font-size:20px}
+h1{font-size:27px;line-height:1.2;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step+.step{margin-top:16px}
+.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
+.btn{display:block;text-align:center;background:var(--red);color:#fff;font-weight:800;text-decoration:none;padding:16px;border-radius:14px;font-size:18px;margin:10px 0 4px}
+.btn.wa{background:#25d366;color:#06240f}
+small,.muted{color:var(--muted);font-size:14px}
+.hint{background:var(--wait-bg);border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px}
+.mob{display:none;background:var(--surface);border:2px solid var(--red);border-radius:18px;padding:22px 18px;margin-bottom:14px;text-align:center}
+.mob .big{font-size:24px;font-weight:800;line-height:1.25;margin:6px 0 12px}
+.mob .addr{display:inline-block;font-size:28px;font-weight:800;background:#f1f1ee;border-radius:12px;padding:8px 16px;margin:4px 0 12px;letter-spacing:.3px}
+.codebox{display:flex;gap:10px;align-items:center;margin:10px 0 4px}
+.codebox input{width:170px;font:800 34px/1 ui-monospace,Consolas,monospace;letter-spacing:10px;text-align:center;padding:10px 8px;border:2px solid var(--line);border-radius:14px;outline:none}
+.codebox input:focus{border-color:var(--red)}
+.codebox button{background:var(--ink);color:#fff;border:0;border-radius:14px;padding:16px 20px;font-weight:800;font-size:17px;cursor:pointer}
+.cerr{color:var(--red);font-size:15px;min-height:20px}
+.cok{color:var(--ok);font-weight:700;font-size:15px}
+.off{opacity:.35;pointer-events:none}
+h2{font-size:19px;margin:0 0 10px}
+ul{margin:0;padding-left:20px}
+li+li{margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.yes{background:var(--ok-bg)}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+code{background:#eee;border-radius:6px;padding:1px 6px}
+</style>
+</head>
+<body>
+<main>
+<div class="logo"><b>T</b>TSHOP.KZ</div>
+<h1>Оценим ваш компьютер точнее</h1>
+<p class="lead">Маленькая программа за минуту сама посмотрит, что стоит в компьютере, и пришлёт нам. Ответ с оценкой придёт вам в WhatsApp.</p>
+
+<div class="mob" id="mob">
+  <div style="font-size:44px">💻</div>
+  <div class="big">Откройте этот адрес на компьютере, который хотите сдать</div>
+  <div class="addr">tshopkz.kz/pc</div>
+  <div class="muted">Программа читает железо того компьютера, на котором её запустили. С телефона оценить компьютер нельзя.<br>Наберите адрес в браузере компьютера и введите там код из WhatsApp.</div>
+</div>
+<div id="desk">
+
+
+<div class="card">
+  <div class="step"><div class="n">1</div><div>
+    <b>Введите код из WhatsApp</b>
+    <div class="codebox"><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000"><button id="go">Дальше</button></div>
+    <div class="cerr" id="cerr"></div>
+  </div></div>
+  <div class="step off" id="s2"><div class="n">2</div><div>
+    <b>Скачайте программу</b> — на этом компьютере
+    <a class="btn" id="dl" href="#" download="TSHOP_Diagnostika.bat">⬇️ Скачать проверку</a>
+    <small>20 КБ, для Windows 10 и 11. Браузер может спросить «Сохранить?» — нажмите «Сохранить», потом откройте файл.</small>
+  </div></div>
+  <div class="step off" id="s3"><div class="n">3</div><div>
+    <b>Откройте файл</b> двойным нажатием. Windows спросит «Разрешить этому приложению вносить изменения?» — <b>Да</b> (так программа видит здоровье дисков; она только читает).
+    <div class="hint">Если появится синее окно «Windows защитила ваш компьютер» — нажмите <b>«Подробнее»</b> → <b>«Выполнить в любом случае»</b>. Так Windows встречает любой файл из интернета.</div>
+  </div></div>
+  <div class="step off" id="s4"><div class="n">4</div><div>
+    Откроется окно <b>TSHOP</b> со списком деталей. Проверьте и нажмите <b>«Отправить отчёт на оценку»</b>. Готово — ответ придёт в WhatsApp.
+  </div></div>
+</div>
+
+<div class="card" id="bw" style="display:none"><h2>👀 Что видно прямо из браузера</h2><div id="bwt"></div>
+  <small>Браузер видит только это, и то примерно. Точную модель, память, плату и здоровье дисков покажет программа ниже.</small></div>
+
+<div class="two">
+  <div class="card yes"><h2>✅ Что смотрит</h2><ul>
+    <li>процессор и видеокарту</li><li>память и материнскую плату</li><li>диски: объём, износ, ошибки</li><li>серийные номера деталей</li><li>версию Windows</li></ul></div>
+  <div class="card"><h2>🔒 Что НЕ делает</h2><ul>
+    <li>ничего не меняет и не ставит</li><li>не даёт доступ к компьютеру</li><li>не читает личные файлы и фото</li><li>не видит переписки, браузеры, пароли</li></ul></div>
+</div>
+
+<div class="card">
+  <h2>Что дальше</h2>
+  <ul>
+    <li>Мы напишем в WhatsApp предварительную оценку: сколько в зачёт новой сборки и сколько деньгами.</li>
+    <li>Окончательная сумма — после проверки в магазине (Астана, Петрова 18/1): блок питания и внешний вид смотрим на месте.</li>
+    <li>Хотите оставить себе диск (SSD/HDD) — просто скажите, посчитаем без него.</li>
+  </ul>
+</div>
+
+</div>
+<a class="btn wa" href="https://wa.me/77008998343">💬 Написать в WhatsApp</a>
+<p class="muted" style="text-align:center">TSHOP · игровые компьютеры с 2018 · Астана</p>
+</main>
+<script>
+var UA=navigator.userAgent||"",MOB=/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1)||(Math.min(screen.width,screen.height)<600&&navigator.maxTouchPoints>0);
+var WIN=/Windows NT/.test(UA);
+if(MOB){document.getElementById("mob").style.display="block";document.getElementById("desk").style.display="none"}
+else if(!WIN){document.getElementById("cerr").textContent="Программа работает только на Windows. Откройте tshopkz.kz/pc на компьютере с Windows, который сдаёте."}
+// что видно без файла — только на экран, никуда не шлём
+try{if(!MOB){var L=[],g="";
+  try{var c=document.createElement("canvas").getContext("webgl");var x=c&&c.getExtension("WEBGL_debug_renderer_info");g=x?c.getParameter(x.UNMASKED_RENDERER_WEBGL):"";
+    var m=/ANGLE \([^,]*,\s*([^,]+?)(?:\s*\(0x[0-9a-f]+\))?\s*(?:Direct3D|,|\))/i.exec(g);if(m)g=m[1];g=g.replace(/NVIDIA |AMD |\(R\)|\(TM\)/g,"").trim()}catch(e){}
+  if(g&&!/swiftshader|llvmpipe|microsoft basic/i.test(g))L.push("Видеокарта: <b>"+g.replace(/[<>&]/g,"")+"</b>");
+  if(navigator.hardwareConcurrency)L.push("Процессор: <b>"+navigator.hardwareConcurrency+" потоков</b>");
+  if(navigator.deviceMemory)L.push("Память: <b>"+(navigator.deviceMemory>=8?"8 ГБ или больше":"около "+navigator.deviceMemory+" ГБ")+"</b>");
+  if(L.length){document.getElementById("bwt").innerHTML=L.map(function(t){return"<div>"+t+"</div>"}).join("");document.getElementById("bw").style.display="block"}}}catch(e){}
+// код (4 цифры из WhatsApp или ?c= из ссылки) уходит в файл — отчёт сам привяжется к переписке (сервер: diag_auto.link_for_chat kind=tradein)
+var API="https://api.tshopkz.kz",CODE="";
+fetch("/z/api.json?t="+Date.now()).then(function(r){return r.json()}).then(function(j){var b=(j.direct||j.base||"").replace(/\/$/,"");if(b){API=b;if(CODE)setDl()}}).catch(function(){});
+function setDl(){document.getElementById("dl").href=/^\d{4}$/.test(CODE)?API+"/pc/file?c="+CODE:API+"/diag.bat?c="+CODE;document.getElementById("dl").setAttribute("download",/^\d{4}$/.test(CODE)?"TSHOP_Ocenka.bat":"TSHOP_Diagnostika.bat")}
+var inp=document.getElementById("code"),err=document.getElementById("cerr");
+function unlock(){["s2","s3","s4"].forEach(function(i){document.getElementById(i).classList.remove("off")});setDl();
+  err.className="cok";err.textContent="✅ Код подошёл — скачайте программу ниже";inp.disabled=true;document.getElementById("go").style.display="none"}
+function check(){var c=(inp.value||"").replace(/\D/g,"");inp.value=c;err.className="cerr";
+  if(c.length<4){err.textContent="Введите 4 цифры из WhatsApp";return}
+  if(!WIN){err.textContent="Программа работает только на Windows.";return}
+  err.textContent="Проверяем…";
+  fetch(API+"/pc/code?c="+c).then(function(r){return r.json()}).then(function(j){
+    if(j.ok){CODE=c;unlock()}else{err.textContent=j.why=="many"?"Слишком много попыток. Попробуйте через час или напишите нам.":"Такого кода нет. Проверьте цифры в WhatsApp или попросите новый код."}
+  }).catch(function(){CODE=c;unlock()})}
+document.getElementById("go").onclick=check;
+inp.addEventListener("input",function(){inp.value=inp.value.replace(/\D/g,"").slice(0,4);if(inp.value.length==4)check()});
+inp.addEventListener("keydown",function(e){if(e.key=="Enter")check()});
+var Q=(new URLSearchParams(location.search).get("c")||"").replace(/[^a-z0-9]/gi,"").toLowerCase().slice(0,12);
+if(Q&&!MOB){if(/^\d{4}$/.test(Q)){inp.value=Q;check()}else{CODE=Q;unlock();inp.value="✓"}}
+</script>
+</body>
+</html>
