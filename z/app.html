@@ -446,6 +446,7 @@ select.f{background:var(--card2);border:1px solid var(--line);border-radius:8px;
 .xp b small{display:block;font-size:11px;font-weight:400;color:#8696a0;text-decoration:line-through}
 .sitec{display:flex;align-items:center;gap:10px;margin:4px 0 8px;padding:6px;border-radius:10px;background:rgba(255,255,255,.04);color:#53bdeb;text-decoration:none;font-size:13px}
 .rfs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:flex-start}.rfs .btn{flex:1 1 auto}.rimg{max-width:120px;max-height:160px;border-radius:8px;cursor:zoom-in;border:1px solid rgba(255,255,255,.12)}
+.sitel{display:block;margin:-4px 0 8px;padding:2px 6px;color:#53bdeb;text-decoration:none;font-size:12px}
 .sitec:hover{background:rgba(255,255,255,.08)}
 .sitec img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
 .xsub{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#8696a0;margin:10px 0 4px;padding-top:8px;border-top:1px solid #2a3942}
@@ -1335,7 +1336,7 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
   }
   { // 🧩 Состав
     const miss=o.parts.filter(p=>p.miss).length,n=o.parts.length;
-    const det=mini?`<div class="blk">${siteHTML(o)}${parts||'<div class="hint">Состав не указан.</div>'}${extra}<button class="xbtn" data-openorder="${o.id}">📝 Изменить — весь заказ</button></div>`:`<div class="blk">${o.qty>1?`<div class="hint" style="color:#ffc107;margin-bottom:6px">📦 ${o.qty} одинаковых компьютера(ов) — состав на 1 шт, деталей закупать ×${o.qty}</div>`:""}${o.used?siteHTML(o):""}${PE[o.id]?"":(parts||'<div class="empty">Состав не указан — нажми «📝 Изменить состав».</div>')}
+    const det=mini?`<div class="blk">${siteHTML(o)}${parts||'<div class="hint">Состав не указан.</div>'}${extra}<button class="xbtn" data-openorder="${o.id}">📝 Изменить — весь заказ</button></div>`:`<div class="blk">${o.qty>1?`<div class="hint" style="color:#ffc107;margin-bottom:6px">📦 ${o.qty} одинаковых компьютера(ов) — состав на 1 шт, деталей закупать ×${o.qty}</div>`:""}${siteHTML(o)}${PE[o.id]?"":(parts||'<div class="empty">Состав не указан — нажми «📝 Изменить состав».</div>')}
       ${!PE[o.id]&&o.parts.length?`<div class="hint">Нажми на деталь, чтобы отметить «нет на складе» — заказ сам уйдёт в «Ждут железо».</div>`:""}
       ${peHTML(o)}${extra?`<div style="margin-top:8px">${extra}</div>`:""}</div>`;
     tiles.push(["parts","🧩",`Состав${o.qty>1?" × "+o.qty:""}`,miss?`нет ${miss} из ${n}`:n?`${n} деталей${o.stage!=="pay"?" ✓":""}`:"не указан",
@@ -1748,7 +1749,9 @@ function rcptHTML(o,mini){const r=o&&o.rcpt;if(!r||!(r.paid||r.files&&r.files.le
 function siteHTML(o){const u=o&&o.used;         // 10.12, 7EWQ: б/у с витрины — номер, фото, ссылка (каким ПК отдавать)
   if(u&&u.no)return `<a class="sitec" href="${esc(u.link||"")}" target="_blank" rel="noopener">${u.img?`<img src="${API}/api/usedimg/${u.id}/${esc(u.img)}?d=${encodeURIComponent(DEV)}" loading="lazy" alt="" onerror="this.remove()">`:""}<span>♻️ Витрина <b>${esc(u.no)}</b> · ${esc(u.title||"")} ↗</span></a>`;
   const s=o&&o.site;if(!s||!s.num)return "";        // фото сборки и ссылка на сайт с заменами клиента
-  return `<a class="sitec" href="${esc(s.url)}" target="_blank" rel="noopener"><img src="${esc(s.photo)}" loading="lazy" alt="" onerror="this.remove()"><span>№${s.num} на сайте${s.changed?" · с заменами клиента":""} ↗</span></a>`}
+  const orig=s.orig||("https://tshopkz.kz/"+s.num);      // 12.12, Алмаз: исходная сборка — какой корпус/кулер, когда в составе «Стандартный»
+  if(s.base)return `<a class="sitec" href="${esc(orig)}" target="_blank" rel="noopener"><img src="${esc(s.photo)}" loading="lazy" alt="" onerror="this.remove()"><span>На базе №${s.num} — сборка на сайте ↗</span></a>`;
+  return `<a class="sitec" href="${esc(s.changed?s.url:orig)}" target="_blank" rel="noopener"><img src="${esc(s.photo)}" loading="lazy" alt="" onerror="this.remove()"><span>№${s.num} на сайте${s.changed?" · с заменами клиента":""} ↗</span></a>${s.changed?`<a class="sitel" href="${esc(orig)}" target="_blank" rel="noopener">📄 №${s.num} как на сайте, без замен ↗</a>`:""}`}
 // 30.11 (Алмаз: «видео и акт — в чат с клиентом и в заказ, чтобы по кнопке»): правая колонка «Чатов» на компьютере
 function asideDocs(o){const L=(o.bench||[]).filter(b=>b.has),b=L.find(x=>x.pend)||L[L.length-1],a=o.act||{};let h="";
   if(b)h+=`<div class="xw"${b.pend?' style="color:#ffc107;font-weight:700"':""}>🎬 Видео теста: ${b.pend?"ждёт тебя":b.sent?"клиенту отправлено":b.skip?"не отправляли":"есть"}<br><button class="qbtn" data-bvopen="${esc(o.id)}|${esc(b.id)}" style="margin-top:6px">▶️ Смотреть${b.pend?" и отправить":""}</button></div>`;
@@ -2658,7 +2661,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="779ab4fc18";
+const APPV="1e619fa18b";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
