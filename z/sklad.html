@@ -151,7 +151,8 @@ function render(){
     const list=INIT.orders.filter(o=>m==="up"?o.up:!o.up),o=ORDER&&ORDER.id===S.order?ORDER:null;
     if(o&&!S.pickOrd){
       ctx=`<div class="ohead"><span><b>${esc(o.id)}</b> · ${esc(o.client)} <small>· ${esc(o.stage)}${o.free&&!o.rows.length?" · пикай детали по одной":o.miss&&o.miss.length?" · осталось "+o.miss.length:o.free?" · пикнуто "+o.rows.length+" дет.":" · всё пикнуто ✅"}</small></span><button class="link" data-a="chord" style="margin-left:auto">сменить</button></div>`+(o.qty>1?`<div class="muted" style="margin-top:6px">📦 ${o.qty} одинаковых ПК. Нажми номер ПК, который собираешь, и пикай его детали:</div><div class="chips" style="margin-top:4px">${(o.units||[]).map(u=>`<button class="chip${UNIT===u.n?" on":""}" data-unit="${u.n}">${u.done?"✅":""}ПК ${u.n} · ${u.got}/${u.need}</button>`).join("")}</div>`:"")+(o.term&&o.rows.length?`<div class="row" style="margin-top:6px"><button class="btn" data-a="finbuild" style="flex:1">${o.printed?"🖨 Напечатать лист ещё раз":"✅ Готово — напечатать лист"}</button></div>`:"");
-      CHK=`<div class="chk">${o.rows.map(r=>{const n=r.got.length+(r.boxed||0),ns=r.nosn&&n<r.need,ok=r.done!==undefined?(r.done&&!ns):(n>=r.need||r.box==="ok"),bx=!ok&&!ns&&r.box==="ok";
+      CHK=`<div class="chk">${o.rows.map(r0=>{let r=r0;if(o.qty>1&&UNIT){const per=Math.floor(r0.need/o.qty)||r0.need,g=r0.got.filter(s=>(o.usn||{})[s]===UNIT);r=Object.assign({},r0,{got:g,need:per,boxed:0,done:g.length>=per||r0.nosn||(r0.opt&&r0.done)})}   // 12.12: оптовый заказ — строки по выбранному ПК
+        const n=r.got.length+(r.boxed||0),ns=r.nosn&&n<r.need,ok=r.done!==undefined?(r.done&&!ns):(n>=r.need||r.box==="ok"),bx=!ok&&!ns&&r.box==="ok";
         return `<div class="cr${ok?" done":ns?(r.bind?" nsr":" nsy"):""}${SLOT===r.k?" cur":""}" data-slot="${r.k}"><span class="ic">${ok?"✅":ns?(r.bind?"🔴":"🟡"):bx?"📦":r.opt?"▫️":"⬜"}</span><span class="nm">${esc(r.name)}</span><span class="vl">${esc(r.val)}</span>`
           +(r.need>1?`<span class="cnt">${n}/${r.need}</span>`:"")
           +`<span class="sns">${r.got.map(sn=>`<span class="sn">${o.qty>1&&o.usn&&o.usn[sn]?`<b>ПК ${o.usn[sn]}</b> `:""}${esc(sn)}<button class="del" data-del="${esc(r.k)}|${esc(sn)}">✕</button></span>`).join("")}${r.boxed?`<span class="sn">📦 без S/N ×${r.boxed}<button class="del" data-boxundo="${esc(r.k)}">✕</button></span>`:""}`
@@ -724,7 +725,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 // со старой страницей и терминал так на ней и оставался; теперь к метке дописывается время.
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="8fb4f3290e";
+const APPV="4d114b1757";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
