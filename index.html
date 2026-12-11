@@ -2938,11 +2938,16 @@ function uW(d){d=+d||30;return d>=365?"1 год":d>=60&&d%30===0?(d/30)+(d/30<5?
 // 11.12: б/у партией (used.json → qty, opts, badge): несколько одинаковых ПК, варианты памяти, своя плашка. Брони нет —
 // одинаковых несколько; продан заказом — qty уменьшает сервер (used_pcs.sold_sweep), на нуле снимает с сайта
 const uMulti=u=>u&&u.qty!=null;
-const uOpts=u=>Array.isArray(u&&u.opts)&&u.opts.length?u.opts:null;
+// 11.12: used.json → cfg — что клиент может поменять (память, диск, блок питания) из наших запчастей:
+// [{name, ch:[{label, val, add}]}], первый вариант — как в базовой цене cash; add — доплата/скидка к cash
+const uCfg=u=>Array.isArray(u&&u.cfg)&&u.cfg.length?u.cfg:null;
 let UOPT={};
-const uOpt=u=>{const o=uOpts(u);return o?(o[UOPT[u.id]]||o[0]):null};
-const uCash=u=>{const o=uOpt(u);return o?o.cash:u.cash};
-const uInst=u=>{const o=uOpt(u);return o?(o.inst||o.cash):(u.inst||u.cash)};
+const uSel=u=>{const c=uCfg(u);if(!c)return [];const s=UOPT[u.id]||(UOPT[u.id]=c.map(()=>0));return c.map((g,i)=>g.ch[s[i]]||g.ch[0])};
+const uCash=u=>u.cash+uSel(u).reduce((a,o)=>a+(+o.add||0),0);
+const uInst=u=>{if(!uCfg(u))return u.inst||u.cash;const c=uCash(u);return Math.ceil(c*1.1792/1000)*1000};
+const uMin=u=>uCfg(u)?u.cash+uCfg(u).reduce((a,g)=>a+Math.min(...g.ch.map(o=>+o.add||0)),0):u.cash;
+const uSpec=(u,k,v)=>{const c=uCfg(u);if(!c)return v;const i=c.findIndex(g=>g.name===k);return i<0?v:(uSel(u)[i].val||v)};
+const uPick=u=>uCfg(u)?uSel(u).map((o,i)=>uCfg(u)[i].name+" "+o.label).join(", "):"";
 const uBadge=u=>u&&u.badge?`<span class="u-pbadge">${esc(u.badge)}</span>`:"";
 const uQty=u=>uMulti(u)?(u.qty>0?`В наличии ${u.qty} шт`:"Под заказ"):"";
 let U=[],U_OK=false,UGONE=false,CURU=null;const UF={kind:"all",price:"all"};
@@ -2969,7 +2974,7 @@ function uHold(u){return u&&u.hold&&u.hold*1000>Date.now()?u.hold*1000:0}
 function uHm(ms){const o={timeZone:"Asia/Almaty"},d=new Date(ms),n=new Date(),dd=d.toLocaleDateString("ru",o),nd=n.toLocaleDateString("ru",o);
   return (dd===nd?"":dd===new Date(n.getTime()+864e5).toLocaleDateString("ru",o)?"завтра ":dd.slice(0,5)+" ")+d.toLocaleTimeString("ru",{...o,hour:"2-digit",minute:"2-digit"})}
 function uTile(u){const det=uDet(u);
-  return `<a class="v-tile" href="#u${u.id}"><div class="v-timg"><span class="v-tnum">${uLab(u)}</span>${uPhoto(u)}</div><div class="v-tt"><span class="u-badge">Б/у · проверено</span>${uHold(u)?`<span class="u-pbadge u-hold">Бронь до ${uHm(uHold(u))}</span>`:""}${u.test?`<span class="u-pbadge">Паспорт теста</span>`:""}${u.video?`<span class="u-pbadge">Видео</span>`:""}${uBadge(u)}<div class="v-tn">${esc(u.title)}</div>${det?`<div class="v-td">${det}</div>`:""}<div class="u-cond">${uMulti(u)?esc(uQty(u)):"Состояние: "+esc(u.cond||"хорошее")}</div><div class="v-tp">${uOpts(u)?"от ":""}${fmt(u.cash)}</div><div class="v-tm">Гарантия ${uW(u.warranty)}</div></div></a>`}
+  return `<a class="v-tile" href="#u${u.id}"><div class="v-timg"><span class="v-tnum">${uLab(u)}</span>${uPhoto(u)}</div><div class="v-tt"><span class="u-badge">Б/у · проверено</span>${uHold(u)?`<span class="u-pbadge u-hold">Бронь до ${uHm(uHold(u))}</span>`:""}${u.test?`<span class="u-pbadge">Паспорт теста</span>`:""}${u.video?`<span class="u-pbadge">Видео</span>`:""}${uBadge(u)}<div class="v-tn">${esc(u.title)}</div>${det?`<div class="v-td">${det}</div>`:""}<div class="u-cond">${uMulti(u)?esc(uQty(u)):"Состояние: "+esc(u.cond||"хорошее")}</div><div class="v-tp">${uMin(u)<u.cash||uCfg(u)?"от ":""}${fmt(uMin(u))}</div><div class="v-tm">Гарантия ${uW(u.warranty)}</div></div></a>`}
 const UPR=[["all","Любая цена",()=>true],["lo","до 50 тыс.",v=>v<50000],["mid","50–150 тыс.",v=>v>=50000&&v<=150000],["hi","от 150 тыс.",v=>v>150000]];
 function renderUsed(){
   const box=document.getElementById("utiles");if(!box)return;
@@ -2991,10 +2996,10 @@ document.getElementById("usedsec").addEventListener("click",e=>{const k=e.target
   if(p){UF.price=p.dataset.upr;renderUsed();ev("bu-cena-"+UF.price,"Б/у: цена "+UF.price)}});
 const CHK_SVG=`<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>`;
 function uCardHTML(u){const w=u.warranty||30,nb=u.kind==="nb",fr=new Set(u.fresh||[]);
-  const rows=(u.specs||[]).map(([k,v])=>`<div class="v-row"><span>${esc(k)}</span><b>${esc(v)}${fr.has(k)?` <span class="u-new">· новый</span>`:""}</b></div>`).join("");
+  const rows=(u.specs||[]).map(([k,v])=>`<div class="v-row"><span>${esc(k)}</span><b>${esc(uSpec(u,k,v))}${fr.has(k)?` <span class="u-new">· новый</span>`:""}</b></div>`).join("");
   const chk=(nb?["Тест под нагрузкой — работает стабильно","Температуры в норме","Экран, клавиатура и порты"]:["Тест под нагрузкой — работает стабильно","Температуры процессора и видеокарты в норме","Диск, память и порты"]).map(t=>`<div class="u-chk">${CHK_SVG}<span>${t}</span></div>`).join("");
-  const op=uOpt(u),wa=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(`Здравствуйте! Интересует б/у ${uKind(u)} ${uLab(u)} (${u.title}${op?", "+op.label:""}) за ${fmt(uCash(u))} — tshopkz.kz/#u${u.id}`)}`;
-  const ops=uOpts(u)?`<div class="v-upd" style="margin:2px 0 8px">${esc(u.opt_name||"Вариант")}:</div><div class="chips" style="margin-bottom:10px">${uOpts(u).map((o,i)=>`<button class="chip" type="button" data-uopt="${i}" aria-pressed="${o===op}">${esc(o.label)} · ${fmt(o.cash)}</button>`).join("")}</div>`:"";
+  const wa=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(`Здравствуйте! Интересует б/у ${uKind(u)} ${uLab(u)} (${u.title}${uCfg(u)?", "+uPick(u):""}) за ${fmt(uCash(u))} — tshopkz.kz/#u${u.id}`)}`;
+  const ops=uCfg(u)?`<div class="v-upd" style="margin:2px 0 6px">Можно поменять — наши новые запчасти:</div>`+uCfg(u).map((g,gi)=>`<div class="v-upd" style="margin:6px 0 4px"><b>${esc(g.name)}</b></div><div class="chips" style="margin-bottom:4px;flex-wrap:wrap;overflow:visible">${g.ch.map((o,i)=>`<button class="chip" type="button" data-uopt="${gi}:${i}" aria-pressed="${(UOPT[u.id]||[])[gi]===i}">${esc(o.label)}${+o.add?` · ${o.add>0?"+":"−"}${fmt(Math.abs(o.add))}`:""}</button>`).join("")}</div>`).join("")+`<div style="height:8px"></div>`:"";
   return `<article class="v-card">
     <div class="v-photo"><button class="v-back" type="button" data-back aria-label="Назад">‹</button>${uGallery(u)}</div>
     <div class="v-ttl"><div><h2>Б/у ${uKind(u)} ${uLab(u)}</h2><small>${esc(u.title)}</small></div>${uHold(u)?`<span class="v-st ord">Забронирован до ${uHm(uHold(u))}</span>`:uMulti(u)&&!(u.qty>0)?`<span class="v-st ord">Под заказ</span>`:`<span class="v-st in">${uMulti(u)?esc(uQty(u))+" · ":"В наличии · "}Астана</span>`}</div>
@@ -3026,12 +3031,12 @@ function openUsed(u){if(TIP_NOW)TIP_NOW.hide();svHit("u"+u.id);CUR=null;CURU=u;H
   const pd=VIEW.querySelector("[data-upass]");if(pd)pd.addEventListener("toggle",()=>{if(pd.open)ev("bu-pasport","Б/у: открыли все проверки")});
   const uv=VIEW.querySelector("[data-uvid]");if(uv)uv.addEventListener("play",()=>ev("bu-video","Б/у: смотрели видео"),{once:true});
   document.title=`TSHOP — Б/у ${uKind(u)} ${uLab(u)}`;ev("bu-otkryli-"+u.id,"Б/у: открыли "+uLab(u))}
-function orderUsed(u){const fr=new Set(u.fresh||[]),op=uOpt(u);
-  orderSheet(null,{title:`Б/у ${uKind(u)} ${uLab(u)} · ${u.title}${op?" · "+op.label:""}`,used:true,multi:uMulti(u),hold:uHold(u),warranty:u.warranty||30,changes:[],cash:uCash(u),inst:uInst(u),
-    lines:(u.specs||[]).map(([k,v])=>`${k}: ${op&&op.spec&&k===op.spec[0]?op.spec[1]:v}${fr.has(k)?" (новый)":""}`).concat([`Состояние: ${u.cond||"хорошее"}`,`Б/у · проверено TSHOP · гарантия ${uW(u.warranty)}`],u.test?[`Паспорт теста ${u.test.date}: ${u.test.passed}/${u.test.total}`]:[],[`Ссылка: tshopkz.kz/#u${u.id}`])});
+function orderUsed(u){const fr=new Set(u.fresh||[]);
+  orderSheet(null,{title:`Б/у ${uKind(u)} ${uLab(u)} · ${u.title}${uCfg(u)?" · "+uSel(u).map(o=>o.label).join(" · "):""}`,used:true,multi:uMulti(u),hold:uHold(u),warranty:u.warranty||30,changes:[],cash:uCash(u),inst:uInst(u),
+    lines:(u.specs||[]).map(([k,v])=>`${k}: ${uSpec(u,k,v)}${fr.has(k)?" (новый)":""}`).concat([`Состояние: ${u.cond||"хорошее"}`,`Б/у · проверено TSHOP · гарантия ${uW(u.warranty)}`],u.test?[`Паспорт теста ${u.test.date}: ${u.test.passed}/${u.test.total}`]:[],[`Ссылка: tshopkz.kz/#u${u.id}`])});
   ev("bu-zakaz-"+u.id,"Б/у: открыли заказ "+uLab(u))}
 VIEW.addEventListener("click",e=>{const o=e.target.closest("[data-uorder]");if(o){const u=uFind(o.dataset.uorder);if(u)orderUsed(u);return}
-  const uo=e.target.closest("[data-uopt]");if(uo&&CURU){UOPT[CURU.id]=+uo.dataset.uopt;const y=window.scrollY;openUsed(CURU);window.scrollTo(0,y);return}
+  const uo=e.target.closest("[data-uopt]");if(uo&&CURU){const [gi,ci]=uo.dataset.uopt.split(":").map(Number);uSel(CURU);UOPT[CURU.id][gi]=ci;ev("bu-vybor","Б/у: поменяли деталь");const y=window.scrollY;openUsed(CURU);window.scrollTo(0,y);return}
   if(e.target.closest("[data-uall]")){UGONE=false;setTab("used");if(location.hash)location.hash="";else{closeBuild();renderHome()}window.scrollTo(0,0)}});
 // Переход из дешёвой сборки и ноутбука: «Нужно дешевле? Есть б/у с проверкой» — только если такой б/у реально есть и он дешевле
 function uHint(b){if(!U.length||!b)return "";const nb=b.type==="laptop";if(!nb&&b.cash>320000)return "";
