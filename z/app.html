@@ -463,6 +463,40 @@ button,a,.ci,.card{-webkit-tap-highlight-color:transparent;touch-action:manipula
 .ask button{flex:1;border-radius:12px;padding:13px;font:inherit;font-weight:700;border:1px solid #2c2f39;background:#252831;color:#ecedf0;cursor:pointer}
 .ask button.ok{background:#e53946;border-color:#e53946;color:#fff}
 button.busy{opacity:.45;pointer-events:none}
+/* 11.12: карточка заказа плитками, докупки после листа, экран выдачи */
+.who2{font-size:16px;font-weight:700;margin:0 0 10px}.who2 .phone{color:var(--green);text-decoration:none}
+.latebar{background:rgba(229,57,70,.16);border:1px solid var(--red);color:#ff8a93;border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:14px;cursor:pointer}.latebar b{color:#fff}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 26px 10px 11px;color:var(--text);font:inherit;cursor:pointer;text-decoration:none;min-height:92px;min-width:0}
+.tile .ti{font-size:20px;line-height:1.1}.tile .tt{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:700;margin-top:3px}
+.tile .tm{font-size:15px;font-weight:800;line-height:1.2;max-width:100%;overflow-wrap:anywhere}.tile .ts{font-size:11.5px;color:var(--muted);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .tch{position:absolute;right:9px;top:10px;color:var(--dim);font-style:normal;font-size:16px}
+.tile.c-r{border-color:var(--red);background:rgba(229,57,70,.10)}.tile.c-r .tm{color:var(--red2)}
+.tile.c-y{border-color:var(--yellow);background:rgba(242,179,61,.09)}.tile.c-y .tm{color:var(--yellow)}
+.tile.c-g{border-color:var(--green);background:rgba(47,191,113,.08)}.tile.c-g .tm{color:var(--green)}
+.tile.on{outline:2px solid var(--blue);outline-offset:1px}.tile.on .tch{transform:rotate(90deg);color:var(--blue)}
+.topen{border:1.5px solid var(--blue);border-radius:12px;padding:10px;margin-bottom:10px}.topen .toh{display:flex;align-items:center;font-weight:800;margin-bottom:8px}.topen .toh .tcl{margin-left:auto;background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer}
+.topen .blk:last-child{margin-bottom:0}.topen>.blk{border:0;padding:4px 2px;background:none}
+.lt{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.lt:last-of-type{border-bottom:0}.lt .ltm{flex:1;min-width:0}.lt .ltm small{display:block;color:var(--muted);font-size:12px}
+.lt .btn{flex:none}.lt.ok .ltm b{color:var(--green)}.lt.ok .btn{color:var(--green);border-color:var(--green);background:none}
+.ev{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.ev .evt{color:var(--muted);font-size:13px;min-width:42px}.ev small{display:block;color:var(--muted);font-size:12px}
+.tg{font-style:normal;font-size:10.5px;font-weight:800;text-transform:uppercase;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}.tg.r{background:var(--red);color:#fff}.tg.y{background:var(--yellow);color:#111}
+.cp{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:9px;padding:9px 10px;margin-bottom:6px;cursor:pointer}.cp .k{color:var(--muted);font-size:12.5px;min-width:84px}.cp b{flex:1;overflow-wrap:anywhere}.cp.red{background:rgba(229,57,70,.16)}.cp.red b{color:var(--red2)}
+.cp:active{background:#2f3442}
+details.more{margin:4px 0 10px}details.more>summary{cursor:pointer;color:var(--muted);font-size:13px;text-align:center;padding:8px;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more[open]>summary{color:var(--text)}
+#handw .box{max-width:460px;max-height:92vh;overflow-y:auto}
+#handw .hh{display:flex;align-items:center;font-size:18px;font-weight:800}#handw .hh .hx{margin-left:auto;flex:none;background:none;border:0;color:var(--muted);font-size:18px;padding:4px 8px}
+#handw .hd{color:var(--muted);font-size:13px;margin:4px 0 12px}
+#handw .hrest{display:flex;align-items:center;gap:10px;background:var(--red);color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer}#handw .hrest b{font-size:17px}#handw .hrest small{display:block;font-size:12px;opacity:.9}#handw .hrest div{flex:1}
+#handw .hs{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:800;margin:12px 0 4px}
+#handw .hi{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer}#handw .hi small{display:block;color:var(--muted);font-size:12px}
+#handw .hc{flex:none;width:26px;height:26px;border:2px solid #5b6070;border-radius:7px;display:flex;align-items:center;justify-content:center;font-style:normal}
+#handw .hrest .hc{border-color:#fff}
+#handw .hi.ok .hc{background:var(--green);border-color:var(--green)}#handw .hi.ok .hc::after{content:"✓";color:#fff;font-weight:900}
+#handw .hgo{display:block;width:100%;margin-top:16px;background:#2c2f39;border:0;color:#6b7080;flex:none}#handw .hgo.on{background:var(--green);color:#fff}
+#handw .hforce{position:relative;overflow:hidden;display:block;width:100%;margin-top:8px;background:none;border:0;color:var(--muted);text-decoration:underline;font-weight:500;user-select:none;-webkit-user-select:none;touch-action:none}
+#handw .hforce i{position:absolute;left:0;top:0;bottom:0;width:0;background:#ffffff22}#handw .hforce span{position:relative}#handw .hforce.ing i{width:100%;transition:width 2s linear}
+.b.late{background:var(--red);color:#fff;border-color:var(--red)}
 .pchk{font-size:11px;color:#8696a0;font-style:italic;margin-top:2px}
 [hidden]{display:none!important}   /* 23.11: display:flex перебивал hidden — кнопки камеры налезали друг на друга */
 .cam{position:fixed;inset:0;background:#000;z-index:200;display:flex;align-items:center;justify-content:center}
@@ -990,7 +1024,7 @@ function match(o,q){
 }
 // следующий шаг заказа одной кнопкой прямо на карточке
 function quickAct(o){if(o.stage==="pay")return["paid","✅ Оплачено"];if(o.stage==="parts")return["arrived","📦 Железо пришло"];
-  if(o.next)return["next",o.next.replace(/^✅\s*/,"")];return null}
+  if(o.next)return["next",nextLbl(o).replace(/^✅\s*/,"")];return null}
 // 02.12 (Алмаз): на «Выдать» две кнопки рядом — «✅ Выдан» (статус «Выдан») и «🖨 Распечатать» (акт + наклейки).
 // Сам ПК стал «Выдать» — акт и наклейки печатаются сами; не напечаталось — кнопка «Распечатать» подсвечена
 function canPrt(o){return o.stage==="ready"&&o.prep&&o.prep.txt!==undefined}
@@ -1012,7 +1046,7 @@ function chatStatus(c){            // третья строка в списке 
     p=o?`🛒 ждёт оплаты · ${o.id}${o.cash?" · "+money(o.cash):""}${o.payCheck?' · <b class="cw">⚠️ проверить оплату</b>':""}`:"🛒 оформляет заказ"}
   else if(s==="work"||s==="paid"){const on=x=>ACTIVE.includes(x.stage)&&x.stage!=="pay";
     const o=os.find(x=>on(x)&&(s==="work")===BUILDING.includes(x.stage))||os.find(on)||os[0];
-    p=!o?"🔧 оплатил":`${o.emoji||"🔧"} ${o.rest?`${esc(o.stageName)} · <b class="rr">остаток ${money(o.rest)}</b>`:`${s==="paid"?"оплатил · ":""}${esc(o.stageName)} · ${o.id}`}${o.payCheck?' · <b class="cw">⚠️ проверить оплату</b>':""}${o.miss?` · <b class="cw">нет деталей: ${o.miss}</b>`:""}`}
+    p=!o?"🔧 оплатил":`${o.late&&o.late.length?`<b class="rr">🛒 доложить: ${esc(o.late.join(", "))}</b> · `:""}${o.emoji||"🔧"} ${o.rest?`${esc(o.stageName)} · <b class="rr">остаток ${money(o.rest)}</b>`:`${s==="paid"?"оплатил · ":""}${esc(o.stageName)} · ${o.id}`}${o.payCheck?' · <b class="cw">⚠️ проверить оплату</b>':""}${o.miss?` · <b class="cw">нет деталей: ${o.miss}</b>`:""}`}
   else if(s==="client"){const w=c.wr,o=os.find(x=>x.stage==="done");
     p=w?`✅ купил ${esc(String(w.from).slice(0,5))} · ${w.active?"гарантия до "+esc(String(w.until).replace(/\.20(\d\d)$/,".$1")):"гарантия истекла"}`:`✅ купил${o?" · "+o.id:""}`}
   else p=`💬 ${c.brief?esc(c.brief):"просто пишет"}`;
@@ -1039,6 +1073,7 @@ function cardHTML(o){
   if(o.gift&&o.stage!=="done"&&o.stage!=="cancel")b.push(`<span class="b yel">🎁 ${esc(o.gift)}</span>`);
   if(o.tiWait&&o.stage!=="cancel")b.push(`<span class="b yel">♻️ трейд-ин — впиши зачёт</span>`);   // 06.12
   else if(o.ti&&o.ti.over)b.push(`<span class="b red">↩️ вернуть ${money(o.ti.over)}</span>`);
+  {const ln=((o.late||{}).items||[]).filter(x=>!x.ok);if(ln.length&&ACTIVE.includes(o.stage))b.push(`<span class="b late">🛒 доложить: ${esc(ln.map(x=>x.val).join(", ").slice(0,60))}</span>`)}   // 11.12
   if(o.miss)b.push(`<span class="b red">нет: ${o.miss}</span>`);
   if((o.bench||[]).some(x=>x.pend))b.push(`<span class="b yel">🎬 видео ждёт тебя</span>`);   // 30.11: посмотреть и отправить клиенту
   if(o.hwBad&&o.hwBad.length&&ACTIVE.includes(o.stage))b.push(`<span class="b red">🚨 железо ≠ заказ</span>`);
@@ -1106,7 +1141,18 @@ function render(){
     const typing=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#side input");
     if(!o)closeSide();else if(!typing)side(o)}
 }
-let SIDE_HTML="",SIDE_ID="";
+let SIDE_HTML="",SIDE_ID="";const TOPEN={},MORE={},HAND={};
+// 11.12: на «Выдать» главная кнопка открывает экран выдачи (остаток, докупки, что в коробку)
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.more){MORE[d.dataset.more]=d.open;SIDE_HTML=""}},true);
+async function packItem(id,key,on,btn){if(btn)btn.disabled=true;
+  try{const r=await fetch(await apiBase()+"/api/act",{method:"POST",headers:H({"Content-Type":"text/plain"}),body:JSON.stringify({id,act:"packed",key,on})});
+    const j=await r.json();if(!r.ok){toast("⚠️ "+(j.error||"ошибка"));return false}
+    const i=D.orders.findIndex(o=>o.id===j.order.id);if(i>=0)D.orders[i]=j.order;
+    if(SEL===id)side(j.order);if(!CHAT_OPEN)render();else if(CHAT)refreshChat();
+    const hw=$("#handw");if(hw&&hw.dataset.id===id)handRender(j.order);
+    toast(on?"✅ Положил":"Снял отметку");return true}
+  catch(e){toast("⚠️ нет связи")}finally{if(btn)btn.disabled=false}}
+function nextLbl(o){return o.stage==="ready"&&o.src!=="stock"?"📦 Выдать → экран выдачи":o.next}
 function side(o){
   if(SEL!==o.id&&!$("#side").classList.contains("open"))navPush("order");
   SEL=o.id;
@@ -1124,16 +1170,14 @@ function side(o){
   if(o.payCheck){acts.push(`<div class="hint">⚠️ Оплачено по квитанции ${esc(o.payCheck.bank||"")} ${money(o.payCheck.sum)} · ${esc(o.payCheck.when||"")} — сверь поступление в Kaspi Pay</div>`);
     acts.push(`<button class="btn main" data-act="paychk">✅ Поступление есть</button>`,`<button class="btn ghost" data-act="unpaid">↩️ Не пришло</button>`)}
   if(o.stage==="pay")acts.push(`<button class="btn main" data-act="paid">✅ Оплачено — в работу</button>`,`<button class="btn ghost" data-act="depform">💰 Пришёл аванс (часть)</button>`);
-  if(o.rest)acts.push(`<button class="btn main" data-act="restpaid">💰 Остаток ${money(o.rest)} получен</button>`);
+  if(o.rest&&o.stage!=="ready")acts.push(`<button class="btn main" data-act="restpaid">💰 Остаток ${money(o.rest)} получен</button>`);
   if(o.stage==="parts")acts.push(`<button class="btn main" data-act="arrived">📦 Железо пришло — собирать</button>`);
   // 02.12 (Алмаз): на «Выдать» две кнопки рядом — «✅ Выдан» и «🖨 Распечатать»; акт и наклейки печатаются сами
   if(o.prep&&o.prep.txt)acts.push(`<div class="hint">🖨 ${esc(o.prep.txt)}</div>`);
-  if(o.next&&canPrt(o))acts.push(`<div class="prow"><button class="btn main" data-act="next">${esc(o.next)}</button><button class="btn${o.prep.done?"":" prt"}" data-act="prep">🖨 ${o.prep.done?"Ещё раз":"Распечатать"}</button></div>`);
-  else if(o.next)acts.push(`<button class="btn main" data-act="next">${esc(o.next)}</button>`);
+  if(o.next&&canPrt(o))acts.push(`<div class="prow"><button class="btn main" data-act="next">${esc(nextLbl(o))}</button><button class="btn${o.prep.done?"":" prt"}" data-act="prep">🖨 ${o.prep.done?"Ещё раз":"Распечатать"}</button></div>`);
+  else if(o.next)acts.push(`<button class="btn main" data-act="next">${esc(nextLbl(o))}</button>`);
   if(o.stage==="shelf")acts.push(`<button class="btn main" data-act="sellform">🛒 Продан клиенту</button>`);
   if(!o.ti&&!o.tradein&&o.client&&o.stage!=="cancel"&&o.stage!=="done")acts.push(`<button class="btn" data-act="tiform">♻️ Трейд-ин в зачёт</button>`);
-  if(o.chat)acts.push(`<button class="btn" data-openchat="${o.chat}">💬 Открыть чат с клиентом</button>`);
-  if(o.wa)acts.push(`<a class="btn wa" href="${o.wa}" target="_blank" rel="noopener">💬 WhatsApp</a>`);
   if(o.payRemind)acts.push(`<a class="btn" href="${o.payRemind}" target="_blank" rel="noopener">🔔 Напомнить</a>`);
   // 30.11: «📄 Акт» — своим блоком в карточке (открыть / печать / клиенту), см. actHTML
   if(["parts","build","win","test"].includes(o.stage))acts.push(`<button class="btn" data-act="sheet">🖨 Лист сборщику</button>`);
@@ -1143,42 +1187,111 @@ function side(o){
   if(ACTIVE.includes(o.stage))acts.push(`<button class="btn ghost" data-act="cancel">❌ ${o.stage==="pay"?"Отказ":"Отменить"}</button>`);
   if(o.stage==="done"||o.stage==="cancel")acts.push(`<button class="btn" data-act="reopen">♻️ Вернуть в работу</button>`);
   if(o.stage==="cancel")acts.push(`<button class="btn ghost" data-act="delete">🗑 Удалить насовсем</button>`);
-  const acts1=acts.filter(a=>/class="btn main"|class="hint"/.test(a)),acts2=acts.filter(a=>!acts1.includes(a));
-  const html=`<div class="sh"><span class="id">${o.id}</span><span class="stage">${o.emoji} ${esc(o.stageName)}</span>${o.chat?`<button class="btn" data-openchat="${o.chat}" style="margin-left:auto;margin-right:8px;padding:6px 12px">💬 Чат</button>`:""}<button class="x" id="x"${o.chat?' style="margin-left:0"':""}>✕</button></div>
-  <div class="sb">
-    <div class="blk"><h4>Клиент</h4>
-      <div class="row"><span>${esc(o.client||(o.src==="stock"?"Сборка на витрину":"—"))}</span>${o.phone?`<a class="phone" href="${o.wa||("tel:"+o.phone.replace(/\s/g,""))}" target="_blank" rel="noopener" title="Написать в WhatsApp">💬 ${esc(o.phone)}</a>`:""}</div>
-      ${o.dlv&&o.dlv.text?"":`<div class="row"><span class="k">Доставка</span><span>${esc(o.ship)}</span></div>`}
-      ${o.pay&&!(o.rcpt&&(o.rcpt.paid||o.rcpt.files&&o.rcpt.files.length))&&!(o.rcpt&&o.rcpt.kind&&/уточнить/i.test(o.pay))?`<div class="row"><span class="k">Оплата</span><span>${esc(o.pay)}</span></div>`:""}
-      ${o.cash&&o.qty>1?`<div class="row"><span class="k">Сумма</span><span><b>${money(o.cash)}</b> за ${o.qty} шт${o.disc?` · скидка ${o.disc}%`:""}<br><small style="color:var(--dim)">${money(Math.floor(o.cash/o.qty))} за 1 шт</small></span></div>`
+  // 11.12 (Алмаз, макет одобрен 15:52): карточка заказа плитками — цвет = что делать (красный — действие,
+  // жёлтый — поменялось, зелёный — порядок), нажал плитку — раскрылась подробно; снизу одна главная кнопка этапа,
+  // остальное — в «⋯ Ещё». Убрано: фото сборки с сайта, второй «Открыть чат», «💬 WhatsApp», длинная ссылка для клиента
+  const acts1=acts.filter(a=>/class="btn main"|class="hint"|class="prow"/.test(a)),acts2=acts.filter(a=>!acts1.includes(a));
+  const L=o.late||{},LI=L.items||[],LN=LI.filter(x=>!x.ok),T=TOPEN[o.id]||"";
+  const dt=t=>t?new Date(t*1000).toLocaleString("ru-RU",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit",timeZone:"Asia/Almaty"}).replace(","," "):"";
+  const hm=t=>t?new Date(t*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Almaty"}):"";
+  const before=o.stage==="pay"||o.stage==="new";
+  // плитки: [ключ, иконка, заголовок, главное, мелко, цвет, подробно]
+  const tiles=[];
+  { // 💰 Оплата
+    let main,sub,c;
+    if(o.payCheck){main="Сверь поступление";sub=`${esc(o.payCheck.bank||"")} ${money(o.payCheck.sum)}`;c="r"}
+    else if(before){main=o.cash?`Ждёт ${money(o.cash)}`:"Ждёт оплаты";sub=o.inst?`рассрочка ${money(o.inst)}`:esc(o.pay||"способ не выбран");c="y"}
+    else if(o.rest){main=`Остаток ${money(o.rest)}`;sub=o.ti&&o.ti.sum?`зачёт ${money(o.ti.sum)}${o.prepaid?" + аванс "+money(o.prepaid):""}`:`аванс ${money(o.prepaid)} получен`;c="r"}
+    else if(o.stage==="cancel"){main="Отменён";sub=o.cash?money(o.cash):"";c=""}
+    else{main=o.cash?`Оплачено ${money(o.cash)}`:"Оплачено";sub=o.rcpt&&o.rcpt.kind?esc(o.rcpt.kind):esc(o.pay||"");c="g"}
+    if(o.tiWait&&c!=="r")c="y";
+    const det=`<div class="blk">
+      ${o.cash&&o.qty>1?`<div class="row"><span class="k">Сумма</span><span><b>${money(o.cash)}</b> за ${o.qty} шт${o.disc?` · скидка ${o.disc}%`:""} · ${money(Math.floor(o.cash/o.qty))} за 1 шт</span></div>`
         :o.cash?`<div class="row"><span class="k">Сумма</span><span><b>${money(o.cash)}</b>${o.rest&&o.restI?` · остаток ${money(o.rest)}, в рассрочку ${money(o.restI)}`:o.inst?` · рассрочка ${money(o.inst)}`:""}</span></div>`:""}
+      ${o.rest?`<div class="row"><span class="k">Аванс</span><span>${money(o.prepaid)}</span></div><div class="row"><span class="k">Взять</span><span style="color:#ff6b6b;font-weight:800">${money(o.rest)}</span></div>`:""}
+      ${o.pay&&!(o.rcpt&&(o.rcpt.paid||o.rcpt.files&&o.rcpt.files.length))&&!(o.rcpt&&o.rcpt.kind&&/уточнить/i.test(o.pay))?`<div class="row"><span class="k">Способ</span><span>${esc(o.pay)}</span></div>`:""}
       ${o.shipFee?`<div class="row"><span class="k">${o.shipHow==="taxi"?"🚕 InDrive":"🚆 Поезд"}</span><span style="color:#ffc107;font-weight:700">${money(o.shipFee)} — клиент оплатил нам, ${o.shipHow==="taxi"?"водителю":"проводнику"} платишь ты</span></div>`:""}
-      ${o.gift?`<div class="row"><span class="k">🎁 Подарок</span><span><b>${esc(o.gift)}</b> — не забыть положить</span></div>`:""}
-    </div>
-    ${benchTop?benchHTML(o):""}
-    ${rcptHTML(o)}
-    ${tiHTML(o)}
-    ${dlvHTML(o)}
-    <div class="blk"><h4>${esc(o.title)}${o.qty>1?` · <span style="color:#ffc107">× ${o.qty} шт</span>`:""}</h4>${o.qty>1?`<div class="hint" style="color:#ffc107;margin-bottom:6px">📦 ${o.qty} одинаковых компьютера(ов) — состав ниже на 1 шт, деталей закупать ×${o.qty}</div>`:""}${siteHTML(o)}${PE[o.id]?"":(parts||'<div class="empty">Состав не указан — нажми «📝 Изменить состав».</div>')}
+      ${o.payCheck?`<div class="hint">⚠️ Оплачено по квитанции ${esc(o.payCheck.bank||"")} ${money(o.payCheck.sum)} · ${esc(o.payCheck.when||"")} — сверь поступление в Kaspi Pay</div>`:""}
+      ${o.rest?`<button class="btn main" style="margin-top:8px;width:100%" data-act="restpaid">💰 Остаток ${money(o.rest)} получен</button>`:""}</div>
+      ${rcptHTML(o)}${tiHTML(o)}${shelfHTML(o)}`;
+    tiles.push(["pay","💰","Оплата",main,sub,c,det]);
+  }
+  if(!before&&o.src!=="stock"){ // 🛒 Докупки после листа
+    const un=o.addons&&o.addons.some(x=>!x.paid);
+    const main=LN.length?`${LN.length} не положено`:LI.length?"Всё положено ✓":"Нет";
+    const sub=LN.length?esc(LN.map(x=>x.val).join(", ")):LI.length?esc(LI.map(x=>x.val).join(", ")):"после листа ничего не добавляли";
+    const det=`<div class="blk">${LI.length?LI.map(x=>`<div class="lt${x.ok?" ok":""}"><div class="ltm"><b>${x.was?"Замена: ":"+ "}${esc(x.val)}</b>
+        <small>${esc(x.name)}${x.was?` · было ${esc(x.was)}`:""}${x.src?" · "+esc(x.src):""}${x.t?" · "+dt(x.t):""}${x.price?" · +"+money(x.price):""}</small></div>
+        <button class="btn${x.ok?"":" main"}" data-pack="${esc(x.key)}" data-on="${x.ok?0:1}">${x.ok?"✅ Положил":x.periph||!x.was?"Положил":"Поставил"}</button></div>`).join("")
+      :`<div class="hint">После печати листа в заказ ничего не добавляли — класть всё по листу.</div>`}
+      ${o.gift?`<div class="row" style="margin-top:6px"><span class="k">🎁 Подарок</span><span><b>${esc(o.gift)}</b> — положить</span></div>`:""}
+      ${L.old&&LI.length?`<div class="hint">Заказ оплачен до 11.12 — здесь только то, что добавили после оплаты через бота и кабинет.</div>`:""}
+      ${un?`<button class="btn main" style="margin-top:8px;width:100%" data-act="addpaid">✅ Доплата за добавленное получена</button>`:""}</div>`;
+    tiles.push(["late","🛒","Докупки",main,sub,LN.length?"r":LI.length?"g":"",det]);
+    // 🔁 Изменения после оплаты — лентой
+    const ev=LI.map(x=>({t:x.t,h:`${x.was?"Замена":"+"} ${esc(x.val)} <i class="tg r">положить</i>`,s:`${x.src||"после листа"}${x.was?" · было "+esc(x.was):""}${x.price?" · +"+money(x.price):""}`}))
+      .concat((L.removed||[]).map(x=>({t:0,h:`− ${esc(x.val)} <i class="tg y">убрали</i>`,s:`${esc(x.name)} — не класть`})))
+      .concat(L.dlv?[{t:0,h:`Адрес доставки <i class="tg y">новый</i>`,s:"было: "+esc(L.dlv.was||"самовывоз / не указан")}]:[]);
+    ev.sort((a,b)=>(a.t||9e9)-(b.t||9e9));
+    const last=Math.max(0,...ev.map(x=>x.t||0));
+    const det2=`<div class="blk">${ev.length?ev.map(x=>`<div class="ev"><span class="evt">${x.t?hm(x.t):"—"}</span><div><div>${x.h}</div><small>${x.s}</small></div></div>`).join(""):`<div class="hint">После оплаты заказ не меняли.</div>`}
+      ${L.cash?`<div class="hint" style="margin-top:6px">Сумма: ${money(L.cash[0])} → <b>${money(L.cash[1])}</b></div>`:""}
+      <div class="hint">Лист напечатан ${dt(L.t)}.</div></div>`;
+    tiles.push(["chg","🔁","Изменения",ev.length?`${ev.length} после оплаты`:"Не было",ev.length?(last?"последнее "+hm(last):"после листа"):"всё как на листе",ev.length?"y":"",det2]);
+  }
+  { // 🚚 Доставка
+    const d=o.dlv||{};let main,sub,det;
+    if(d.text){main=esc([o.city||"",d.when||""].filter(Boolean).join(", ")||d.method||"Доставка");sub=esc((d.addr||"").slice(0,40))+" · нажми — копировать";
+      const cp=(k,v,red)=>v?`<div class="cp${red?" red":""}" data-copy="${esc(String(v))}"><span class="k">${k}</span><b>${esc(String(v))}</b><span>📋</span></div>`:"";
+      det=`<div class="blk dlv">${d.paid?`<div class="hint" style="color:#ffc107;font-weight:700">💳 Доставку ${money(d.paid)} клиент оплатил нам — ${d.paid_how==="train"?"проводнику":"водителю"} платишь ты</div>`:""}
+        ${cp("Адрес",d.addr)}${cp("Получатель",d.who)}${cp("Телефон",d.phone)}${cp("Когда",d.when)}${d.take?cp("Взять",money(d.take),1):""}${d.driver?cp("Водителю",money(d.driver)):""}
+        <button class="btn main" style="margin-top:8px;width:100%" data-dlvcopy="${esc(o.id)}">📋 Скопировать всё для водителя</button></div>`}
+    else{main=esc(o.ship||"—");sub=o.city?esc(o.city):"";det=`<div class="blk"><div class="row"><span class="k">Получение</span><span>${esc(o.ship||"—")}</span></div>${o.shipFee?`<div class="row"><span class="k">${o.shipHow==="taxi"?"🚕 InDrive":"🚆 Поезд"}</span><span>${money(o.shipFee)} — оплачено нам</span></div>`:""}</div>`}
+    tiles.push(["dlv","🚚","Доставка",main,sub,L.dlv?"y":"",det]);
+  }
+  { // 🧩 Состав
+    const miss=o.parts.filter(p=>p.miss).length,n=o.parts.length;
+    const det=`<div class="blk">${o.qty>1?`<div class="hint" style="color:#ffc107;margin-bottom:6px">📦 ${o.qty} одинаковых компьютера(ов) — состав на 1 шт, деталей закупать ×${o.qty}</div>`:""}${o.used?siteHTML(o):""}${PE[o.id]?"":(parts||'<div class="empty">Состав не указан — нажми «📝 Изменить состав».</div>')}
       ${!PE[o.id]&&o.parts.length?`<div class="hint">Нажми на деталь, чтобы отметить «нет на складе» — заказ сам уйдёт в «Ждут железо».</div>`:""}
-      ${peHTML(o)}</div>
-    ${shelfHTML(o)}${costHTML(o)}
-    ${repriceHTML(o)}
-    ${extra?`<div class="blk"><h4>Пожелания</h4>${extra}</div>`:""}
-    ${o.addons&&o.addons.length?`<div class="blk"><h4>Клиент добавил к заказу</h4>${o.addons.map(x=>`<div class="row"><span>${esc(x.name)}</span><span>${money(x.price)} · ${x.paid?"✅ оплачено":"⏳ ждёт доплаты"}</span></div>`).join("")}
-      ${o.addons.some(x=>!x.paid)?`<button class="btn main" style="margin-top:8px;width:100%" data-act="addpaid">✅ Доплата получена</button>`:""}</div>`:""}
-    ${o.clink?`<div class="blk"><h4>Страница для клиента</h4><div class="row"><a href="${o.clink}" target="_blank" rel="noopener" style="word-break:break-all">${esc(o.clink)}</a></div><div class="hint">Клиент видит этапы, ход подготовки и тест — без закупа и внутренних заметок.</div></div>`:""}
-    ${o.passport?`<div class="blk"><h4>Паспорт компьютера</h4><a class="btn" href="${pdfUrl(o.id)}" target="_blank" rel="noopener">📄 Открыть паспорт (PDF)</a>
-      <div class="hint">${o.hot?"🔥 Перегрев — клиенту этот паспорт НЕ показывается и в WhatsApp не уходит, пока не допроверишь.":o.passOverall==="OK"?"✅ Чистый — клиент видит его в кабинете, когда ПК «Готов к выдаче».":"⚠️ Тест с замечаниями — клиенту этот паспорт НЕ показывается. Исправь и прогони тест заново — новый паспорт заменит этот."}</div></div>`:""}
-    ${actHTML(o)}
-    ${hotHTML(o)}${benchTop?"":benchHTML(o)}
-    ${reviewHTML(o)}${wipeHTML(o)}
-    ${flashHTML(o)}
-    ${hwHTML(o)}
-    ${sn}
-    <div class="blk"><h4>История</h4>${o.hist.map(h=>`<div class="row"><span>${esc(h[0])}</span><span class="k">${esc(h[1])}</span></div>`).join("")}
-      <div class="hint">Создан ${esc(o.createdText)} · ${o.src==="site"?"с сайта":o.src==="stock"?"на витрину":o.src==="stock_sold"?"с витрины":"вручную"}</div></div>
-    ${acts2.length?`<div class="blk acts2">${acts2.join("")}</div>`:""}
+      ${peHTML(o)}${extra?`<div style="margin-top:8px">${extra}</div>`:""}</div>`;
+    tiles.push(["parts","🧩",`Состав${o.qty>1?" × "+o.qty:""}`,miss?`нет ${miss} из ${n}`:n?`${n} деталей${o.stage!=="pay"?" ✓":""}`:"не указан",
+      esc(o.title)+(o.serials.length?` · S/N ${o.serials.length}`:""),miss?"r":n&&!before?"g":"",det]);
+  }
+  { // 🖥 ПК и тест
+    const f=o.flash,pend=(o.bench||[]).some(b=>b.pend);let main="—",sub="",c="";
+    if(o.hot){main="🔥 Перегрев";sub=esc(o.hot);c="r"}
+    else if(o.hwBad&&o.hwBad.length&&ACTIVE.includes(o.stage)){main="Железо ≠ заказ";sub="проверь";c="r"}
+    else if(o.review&&o.review.st==="fail"){main="Рецензия не прошла";sub="Claude нашёл замечания";c="r"}
+    else if(o.wiped){main="Почищен";sub="можно отдавать";c="g"}
+    else if(o.testOk||["ready","shelf","done"].includes(o.stage)){main="Тест пройден";sub=pend?"🎬 видео ждёт тебя":(o.bench||[]).some(b=>b.sent)?"видео отправлено":"";c=pend?"y":"g"}
+    else if(f&&!flashStale(o)){main=f.fin?"Подготовка готова":`Идёт ${f.pct||0}%`;sub=f.eta?"~"+esc(f.eta):"";c=""}
+    else if(["build","parts"].includes(o.stage)){main="Ещё не включали";sub=""}
+    const det=`${benchHTML(o)}${hotHTML(o)}${reviewHTML(o)}${wipeHTML(o)}${flashHTML(o)}${hwHTML(o)}${sn}`;
+    tiles.push(["pc","🖥","ПК и тест",main,sub,c,det||'<div class="blk"><div class="hint">ПК ещё не выходил на связь.</div></div>']);
+  }
+  { // 📄 Документы
+    const a=o.act||{};
+    const det=`${actHTML(o)}${o.passport?`<div class="blk"><h4>Паспорт компьютера</h4><a class="btn" href="${pdfUrl(o.id)}" target="_blank" rel="noopener">📄 Открыть паспорт (PDF)</a>
+      <div class="hint">${o.hot?"🔥 Перегрев — клиенту этот паспорт НЕ показывается, пока не допроверишь.":o.passOverall==="OK"?"✅ Чистый — клиент видит его в кабинете.":"⚠️ Тест с замечаниями — клиенту этот паспорт НЕ показывается."}</div></div>`:""}`;
+    tiles.push(["docs","📄","Документы",[a.url?"Акт":"",o.passport?"паспорт":""].filter(Boolean).join(" · ")||"Пока нет",a.can?"печать, клиенту":"появятся после теста","",det||'<div class="blk"><div class="hint">Акт и паспорт появятся после теста.</div></div>']);
+  }
+  const tileH=t=>`<button class="tile c-${t[5]||"n"}${T===t[0]?" on":""}" data-tile="${t[0]}"><span class="ti">${t[1]}</span><span class="tt">${t[2]}</span><b class="tm">${t[3]}</b><small class="ts">${t[4]||"&nbsp;"}</small><i class="tch">›</i></button>`;
+  const chatT=o.chat?`<button class="tile c-n" data-openchat="${o.chat}"><span class="ti">💬</span><span class="tt">Чат</span><b class="tm">Переписка</b><small class="ts">открыть</small><i class="tch">›</i></button>`
+    :o.wa?`<a class="tile c-n" href="${o.wa}" target="_blank" rel="noopener"><span class="ti">💬</span><span class="tt">Чат</span><b class="tm">WhatsApp</b><small class="ts">${esc(o.phone)}</small><i class="tch">›</i></a>`:"";
+  const open=tiles.find(t=>t[0]===T);
+  const html=`<div class="sh"><span class="id">${o.id}</span><span class="stage">${o.emoji} ${esc(o.stageName)}</span><button class="x" id="x">✕</button></div>
+  <div class="sb">
+    <div class="who2">${esc(o.client||(o.src==="stock"?"Сборка на витрину":"—"))}${o.phone?` · <a class="phone" href="${o.wa||("tel:"+o.phone.replace(/\s/g,""))}" target="_blank" rel="noopener">${esc(o.phone)}</a>`:""}</div>
+    ${LN.length?`<div class="latebar" data-tile="late">🛒 ДОЛОЖИТЬ: <b>${esc(LN.map(x=>x.val).join(", "))}</b></div>`:""}
+    <div class="tiles">${tiles.map(tileH).join("")}${chatT}</div>
+    ${open?`<div class="topen"><div class="toh">${open[1]} ${open[2]}<button class="tcl" data-tile="${open[0]}">свернуть ✕</button></div>${open[6]}</div>`:""}
+    <details class="more"${MORE[o.id]?" open":""} data-more="${o.id}"><summary>⋯ Ещё: шаг назад, отменить, трейд-ин, себестоимость, лист, наклейка, ссылка клиенту</summary>
+      ${acts2.length?`<div class="blk acts2">${acts2.join("")}</div>`:""}
+      ${costHTML(o)}${repriceHTML(o)}
+      ${o.clink?`<div class="blk"><h4>Страница для клиента</h4><div class="row"><a href="${o.clink}" target="_blank" rel="noopener" style="word-break:break-all">${esc(o.clink)}</a></div></div>`:""}
+      <div class="blk"><h4>История</h4>${o.hist.map(h=>`<div class="row"><span>${esc(h[0])}</span><span class="k">${esc(h[1])}</span></div>`).join("")}
+        <div class="hint">Создан ${esc(o.createdText)} · ${o.src==="site"?"с сайта":o.src==="stock"?"на витрину":o.src==="stock_sold"?"с витрины":"вручную"}</div></div>
+    </details>
     <div id="sell"></div>
   </div>
   ${acts1.length?`<div class="actions">${acts1.join("")}</div>`:""}`;
@@ -1314,8 +1427,45 @@ function askHold(q,d,ok){return new Promise(res=>{const w=document.createElement
   hb.addEventListener("contextmenu",e=>e.preventDefault());
   w.addEventListener("click",e=>{if(e.target.closest("[data-n]")||e.target===w)done(false)});
   document.body.appendChild(w)})}
+// 11.12 (Алмаз, макет одобрен): экран выдачи — свежий список «что отдать», не со старого листа. «Выдан» серый,
+// пока всё не отмечено; «Выдать всё равно» — зажать 2 с. Перед «✅ Тест пройден» — только если есть неположенные докупки.
+let HANDRES=null;
+function handBox(o){const late=new Set(((o.late||{}).items||[]).map(x=>x.key));
+  const L=o.parts.filter(p=>p.periph&&!late.has(p.k+"|"+p.val)).map(p=>["p"+p.n,`${esc(p.name)}: ${esc(p.val)}`]);
+  if(o.gift)L.push(["gift",`🎁 Подарок: ${esc(o.gift)}`]);
+  if(o.src!=="stock")L.push(["act","📄 Акт и гарантия"]);
+  return L}
+function handRender(o){const w=$("#handw");if(!w)return;const mode=w.dataset.mode,LI=((o.late||{}).items||[]),H0=HAND[o.id]||(HAND[o.id]={});
+  const items=mode==="test"?LI.filter(x=>!x.ok||H0["L"+x.key]):LI,box=mode==="test"?[]:handBox(o);
+  const left=(mode==="ready"&&o.rest?1:0)+items.filter(x=>!x.ok).length+box.filter(b=>!H0[b[0]]).length;
+  const dt=t=>t?new Date(t*1000).toLocaleString("ru-RU",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit",timeZone:"Asia/Almaty"}).replace(","," "):"";
+  w.querySelector(".hb").innerHTML=`<div class="hh">📦 ${mode==="test"?"Перед «Тест пройден»":"Выдача"} · ${o.id}${o.client?" · "+esc(o.client):""}<button class="hx" data-hand="x">✕</button></div>
+    <div class="hd">${mode==="test"?"После листа в заказ добавили — положи или поставь, потом тест.":"Всё свежее из заказа, не со старого листа."}</div>
+    ${mode==="ready"&&o.rest?`<div class="hrest" data-hand="rest"><div><b>💰 ВЗЯТЬ ОСТАТОК: ${money(o.rest)}</b><small>аванс ${money(o.prepaid)} получен${o.restI?` · в рассрочку ${money(o.restI)}`:""} · нажми, когда взял</small></div><i class="hc"></i></div>`:""}
+    ${items.length?`<div class="hs">Докупил после листа</div>`+items.map(x=>`<div class="hi${x.ok?" ok":""}" data-pack="${esc(x.key)}" data-oid="${o.id}" data-on="${x.ok?0:1}"><i class="hc"></i><div><b>${x.was?"Замена: ":""}${esc(x.val)}</b> <em class="tg r">новое</em><small>${esc(x.name)}${x.was?" · было "+esc(x.was):""}${x.src?" · "+esc(x.src):""}${x.t?" "+dt(x.t):""}</small></div></div>`).join(""):""}
+    ${box.length?`<div class="hs">В коробку</div>`+box.map(b=>`<div class="hi${H0[b[0]]?" ok":""}" data-hbox="${b[0]}"><i class="hc"></i><div><b>${b[1]}</b></div></div>`).join(""):""}
+    ${mode==="ready"&&!items.length&&!box.length&&!o.rest?`<div class="hd">Отдать нечего, кроме компьютера.</div>`:""}
+    <button class="hgo${left?"":" on"}" data-hand="go">${mode==="test"?"✅ Дальше — тест пройден":"✅ Выдан"}${left?` — отметь всё выше (осталось ${left})`:""}</button>
+    ${left?`<button class="hforce" data-hand="force"><i></i><span>${mode==="ready"&&o.rest?"Без остатка «Выдан» не ставится":(mode==="test"?"Дальше всё равно (зажать 2 сек)":"Выдать всё равно (зажать 2 сек)")}</span></button>`:""}`;
+  w.dataset.left=left}
+function openHand(o,mode){return new Promise(res=>{const old=$("#handw");if(old)old.remove();
+  const w=document.createElement("div");w.id="handw";w.className="ask";w.dataset.id=o.id;w.dataset.mode=mode;w.innerHTML='<div class="box hb"></div>';
+  document.body.appendChild(w);HANDRES=v=>{w.remove();HANDRES=null;res(v)};handRender(o);
+  let tm=0;const fb=()=>w.querySelector('[data-hand="force"]');
+  w.addEventListener("pointerdown",e=>{const f=e.target.closest('[data-hand="force"]');if(!f)return;const ob=D.orders.find(x=>x.id===o.id)||o;
+    if(mode==="ready"&&ob.rest){toast("⛔ Сначала остаток — сервер не поставит «Выдан» с долгом");return}
+    f.classList.add("ing");tm=setTimeout(()=>HANDRES&&HANDRES(true),2000)});
+  ["pointerup","pointerleave","pointercancel"].forEach(t=>w.addEventListener(t,()=>{clearTimeout(tm);const f=fb();if(f)f.classList.remove("ing")}));
+  w.addEventListener("click",async e=>{const ob=()=>D.orders.find(x=>x.id===o.id)||o;
+    if(e.target===w||e.target.closest('[data-hand="x"]')){HANDRES(false);return}
+    const hb=e.target.closest("[data-hbox]");if(hb){const H0=HAND[o.id]||(HAND[o.id]={});H0[hb.dataset.hbox]=!H0[hb.dataset.hbox];handRender(ob());return}
+    if(e.target.closest('[data-hand="rest"]')){await doAct({id:o.id,act:"restpaid"});handRender(ob());return}
+    if(e.target.closest('[data-hand="go"]')){if(+w.dataset.left){toast("Отметь всё в списке — или зажми «Выдать всё равно»");return}HANDRES(true)}})})}
 async function doAct(body,confirmText){
-  const o=D.orders.find(x=>x.id===body.id);
+  let o=D.orders.find(x=>x.id===body.id);
+  if(body.act==="next"&&o&&!body.handed){
+    if(o.stage==="ready"&&o.src!=="stock"){if(!(await openHand(o,"ready")))return;body.handed=1;body.noask=1;o=D.orders.find(x=>x.id===body.id)||o}
+    else if(o.stage==="test"&&((o.late||{}).items||[]).some(x=>!x.ok)){if(!(await openHand(o,"test")))return;body.handed=1}}
   if(body.act==="miss"&&o){const p=o.parts.find(x=>x.n===body.n);
     if(p&&!(await ask(p.miss?"Деталь есть на складе?":"Нет на складе?",`${esc(p.name)}: ${esc(p.val)}`,p.miss?"Да, есть":"Да, нет")))return}
   else if(body.act==="next"&&o&&o.rest&&o.stage==="ready"){   // 01.12: с долгом «Выдан» не ставится (сервер тоже не даст)
@@ -1465,6 +1615,8 @@ function asideHTML(c){
       ${o.payCheck?`<div class="cw">⚠️ Квитанция ${esc(o.payCheck.bank||"")} ${money(o.payCheck.sum)} — сверь поступление</div>`:""}
       ${o.rest?`<div class="cw">${o.ti&&o.ti.sum?`♻️ Зачёт ${money(o.ti.sum)}${o.prepaid?` + аванс ${money(o.prepaid)}`:""}`:`💰 Аванс ${money(o.prepaid)}`} · остаток <b>${money(o.rest)}</b> — взять при выдаче / до отправки</div>`:""}
       ${o.gift&&o.stage!=="done"?`<div class="cw">🎁 Подарок: <b>${esc(o.gift)}</b> — положить</div>`:""}
+      ${(()=>{const it=((o.late||{}).items||[]);if(!it.length||!ACTIVE.includes(o.stage))return "";      // 11.12: докупки после листа
+        return `<div class="${it.some(x=>!x.ok)?"cw":"xw"}">🛒 После листа:<br>${it.map(x=>`<span${x.ok?' style="color:#2fbf71"':""}>${x.ok?"✅":"⛔"} ${esc(x.val)}</span>${x.ok?"":` <button class="qbtn" data-pack="${esc(x.key)}" data-oid="${o.id}" data-on="1" style="padding:3px 9px;margin:2px 0">Положил</button>`}`).join("<br>")}</div>`})()}
       <div class="xr"><span>Сумма</span><b class="xsum">${o.cash?money(o.cash):"—"}${o.qty>1?` за ${o.qty} шт`:""}</b></div>
       ${o.rest&&o.restI?`<div class="xr"><span>Остаток в рассрочку</span><b>${money(o.restI)}</b></div>`:o.inst?`<div class="xr"><span>В рассрочку</span><b>${money(o.inst)}</b></div>`:""}
       ${o.rcpt&&(o.rcpt.paid||o.rcpt.files&&o.rcpt.files.length)?"":`<div class="xr"><span>Оплата</span><b>${o.rcpt&&o.rcpt.kind?"✅ "+esc(o.rcpt.kind):o.rcpt&&o.rcpt.paid?"✅ оплачено":o.pay&&!/уточнить/i.test(o.pay)?esc(o.pay):'<i>не выбрана</i>'}</b></div>`}
@@ -1647,7 +1799,7 @@ function drawChat(id,keep,j){
       ${ph?`<a class="hic" href="tel:${ph}" title="Позвонить">${IC.phone}</a>`:""}</div>
       <div class="ch-info">
       ${(c.orders||[]).filter((o,i)=>ACTIVE.includes(o.stage)||i===0).slice(0,2).map(o=>{const w=[o.payCheck?"⚠️ проверить оплату":"",o.miss?"нет деталей: "+o.miss:""].filter(Boolean).join(" · ");
-        return `<button class="ch-ord ${stageCls(o.stage)}" data-openorder="${o.id}"><span class="oi">${o.emoji} <b>${o.id}</b> · ${esc(o.stageName)}${o.cash&&o.stage!=="done"?" · "+money(o.cash):""}${o.pay?" · "+esc(o.pay):""}</span><span class="ot">${esc(o.title)}</span>${w?`<span class="cw">${esc(w)}</span>`:""}${o.rest&&o.stage!=="pay"?`<span class="cw" style="color:#ff6b6b">💰 Остаток ${money(o.rest)} не оплачен — взять при выдаче</span>`:""}${o.gift&&o.stage!=="done"&&o.stage!=="cancel"?`<span class="cw">🎁 Подарок: ${esc(o.gift)}</span>`:""}${((D.orders||[]).find(x=>x.id===o.id)||o).bench&&((D.orders||[]).find(x=>x.id===o.id)||o).bench.some(b=>b.pend)?`<span class="cw" style="color:#ffc107">🎬 Видео теста ждёт — нажми, посмотри и отправь</span>`:""}</button>`}).join("")}
+        return `<button class="ch-ord ${stageCls(o.stage)}" data-openorder="${o.id}"><span class="oi">${o.emoji} <b>${o.id}</b> · ${esc(o.stageName)}${o.cash&&o.stage!=="done"?" · "+money(o.cash):""}${o.pay?" · "+esc(o.pay):""}</span><span class="ot">${esc(o.title)}</span>${w?`<span class="cw">${esc(w)}</span>`:""}${o.rest&&o.stage!=="pay"?`<span class="cw" style="color:#ff6b6b">💰 Остаток ${money(o.rest)} не оплачен — взять при выдаче</span>`:""}${o.late&&o.late.length&&o.stage!=="done"?`<span class="cw" style="color:#ff6b6b">🛒 Доложить: ${esc(o.late.join(", "))}</span>`:""}${o.gift&&o.stage!=="done"&&o.stage!=="cancel"?`<span class="cw">🎁 Подарок: ${esc(o.gift)}</span>`:""}${((D.orders||[]).find(x=>x.id===o.id)||o).bench&&((D.orders||[]).find(x=>x.id===o.id)||o).bench.some(b=>b.pend)?`<span class="cw" style="color:#ffc107">🎬 Видео теста ждёт — нажми, посмотри и отправь</span>`:""}</button>`}).join("")}
       ${c.dossier?`<div class="ch-brief">${esc((dossierLite(c.dossier).split(/(?<=[.!?])\s|\n/)[0]||"").slice(0,140))}</div>`:""}
       ${AISUM[c.id]?`<div class="ai-card">${esc(AISUM[c.id])}<button class="x2" data-ch="sumx">✕</button></div>`:""}</div>
       <details class="ch-dz" id="cdz"${DZ_OPEN?" open":""}><summary>📋 Досье клиента${c.note?" · 📝":""}</summary>
@@ -2119,6 +2271,10 @@ document.addEventListener("click",async e=>{
     if(tb.dataset.nav==="chats"){const l=document.querySelector("#chl .ch-list");if(l)l.scrollTop=0}   // повторное нажатие — наверх, к «Новым» (29.11)
     refreshAll();return}closeAll();if(tb.dataset.nav==="chats"){if(!CHAT_OPEN)navPush("chats");CHAT_OPEN=true;document.body.classList.add("chatson");$("#chats").classList.add("open");renderChats();loadChats()}else closeChats();return}
   if(e.target.closest("#chatsBtn")){if(!CHAT_OPEN)navPush("chats");CHAT_OPEN=true;document.body.classList.add("chatson");$("#chats").classList.add("open");renderChats();loadChats();return}
+  const tl=e.target.closest("#side [data-tile]");if(tl&&SEL){const k=tl.dataset.tile;TOPEN[SEL]=TOPEN[SEL]===k?"":k;const o=D.orders.find(x=>x.id===SEL);if(o){side(o);
+      if(TOPEN[SEL]){const t=$("#side .topen");if(t)t.scrollIntoView({block:"nearest",behavior:"smooth"})}}return}
+  const pk=e.target.closest("[data-pack]");if(pk){e.stopPropagation();const id=pk.dataset.oid||SEL;if(id)packItem(id,pk.dataset.pack,pk.dataset.on!=="0",pk);return}
+  const cpy=e.target.closest("[data-copy]");if(cpy){const v=cpy.dataset.copy;navigator.clipboard.writeText(v).then(()=>toast("📋 Скопировано: "+v.slice(0,40)),()=>prompt("Скопируй:",v));return}
   const dc=e.target.closest("[data-dlvcopy]");if(dc){const o=(D.orders||[]).find(x=>x.id===dc.dataset.dlvcopy);
     if(o&&o.dlv&&o.dlv.text)navigator.clipboard.writeText(o.dlv.text).then(()=>toast("📋 Скопировано — вставь водителю"),()=>prompt("Скопируй:",o.dlv.text));return}
   const ci=e.target.closest("[data-chat]");if(ci){openChat(ci.dataset.chat);return}
@@ -2255,7 +2411,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="862f9f452b";
+const APPV="f47848667f";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
