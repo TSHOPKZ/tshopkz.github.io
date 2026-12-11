@@ -75,7 +75,7 @@ function diskRows(s){return (s.disks||[]).map((d,i)=>{const w=(d.info||[]).map(x
   const b=(d.bad||[]).map(x=>`<span class="pill r">⚠️ ${esc(x)}</span>`).join("");
   return `<div class="row"><span class="k">Диск ${i+1} · ${esc(d.kind)}</span><span class="v">${esc(d.label.replace(/^(SSD|HDD)\s*/,""))}${w}${b}</span></div>`}).join("")||`<div class="row"><span class="k">Диски</span><span class="v">не видно</span></div>`}
 function card(x){const s=x.s||{},e=x.est||{},nw=!x.ans&&!x.auto;
-  const tag=x.ans?`<span class="tag ok">✅ ${x.ans.z||x.ans.c?"ответил "+[x.ans.z?rub(x.ans.z)+" в зачёт":"",x.ans.c?rub(x.ans.c)+" деньгами":""].filter(Boolean).join(" · "):"ответил в WhatsApp"}</span>`
+  const tag=x.ans?`<span class="tag ok">✅ ${x.ans.z||x.ans.c?"ответил "+[x.ans.z?rub(x.ans.z)+" в зачёт":"",x.ans.c?rub(x.ans.c)+" деньгами":""].filter(Boolean).join(" · "):"ответил"}</span>`
     :x.auto?`<span class="tag au">🤖 бот назвал вилку по таблице</span>`:`<span class="tag">НОВАЯ</span>`;
   const rows=[["Процессор",s.cpu],["Видеокарта",s.gpu],["Память",s.ram],[s.laptop?"Модель":"Плата",s.board]].filter(r=>r[1])
     .map(r=>`<div class="row"><span class="k">${r[0]}</span><span class="v">${esc(r[1])}</span></div>`).join("")+diskRows(s)
@@ -94,10 +94,11 @@ function card(x){const s=x.s||{},e=x.est||{},nw=!x.ans&&!x.auto;
     <div class="my"><label>Пометка для бота (необязательно)<input class="nt" data-f="n" data-id="${esc(x.id)}" value="${esc(dz.n||"")}" placeholder="например: SSD забирает, в цену не входит"></label></div>
     <div class="btns"><button class="p" data-send="${esc(x.id)}">📤 Отправить клиенту</button>${x.chat?`<button data-chat="${esc(x.chat)}">💬 Чат</button>`:""}</div>`
     :`<div class="btns">${x.chat?`<button data-chat="${esc(x.chat)}">💬 Открыть чат</button>`:""}</div>`;
-  const inner=`<div class="sec"><h3>Что внутри</h3>${rows}</div>
+  const what=x.card?`<div class="row" style="display:block;white-space:pre-wrap">${esc(x.card)}</div>${x.q?`<div class="mut" style="margin-top:6px">Вопрос бота: ${esc(x.q)}</div>`:""}`:rows;
+  const inner=`<div class="sec"><h3>Что внутри</h3>${what}</div>
     ${ctx||ph?`<div class="sec"><h3>Из переписки</h3><div class="ctx">${ctx||'<div class="mut">Клиент ничего не писал</div>'}${ph?`<div class="ph">${ph}</div>`:""}</div></div>`:""}
-    <div class="sec">${est}</div>${x.ans&&x.ans.note?`<div class="ans">Пометка: ${esc(x.ans.note)}</div>`:""}${x.ans&&x.ans.text?`<div class="ans">Ответ в WhatsApp: ${esc(x.ans.text)}</div>`:""}${form}`;
-  const head=`<div class="hd"><span class="nm">${esc(x.name)}</span>${tag}<span class="tm">${esc(when(x.at))} · ${esc(s.cpu||"")}${s.gpu?" · "+esc(s.gpu):""}</span></div>`;
+    ${x.card||x.src&&x.src.indexOf("программа")<0?"":`<div class="sec">${est}</div>`}${x.ans&&x.ans.note?`<div class="ans">Пометка: ${esc(x.ans.note)}</div>`:""}${x.ans&&x.ans.text?`<div class="ans">Твой ответ: ${esc(x.ans.text)}</div>`:""}${form}`;
+  const head=`<div class="hd"><span class="nm">${esc(x.name)}</span>${tag}${x.src?`<span class="tag ok" style="background:#1d2633;color:#9fc4ff">${esc(x.src)}</span>`:""}<span class="tm">${esc(when(x.at))} · ${esc(s.cpu||"")}${s.gpu?" · "+esc(s.gpu):""}</span></div>`;
   if(nw||x.id===FOC)return `<div class="c${nw?" new":""}${x.id===FOC?" foc":""}" id="c_${esc(x.id)}">${head}${inner}</div>`;
   return `<div class="c" id="c_${esc(x.id)}"><details class="old"><summary>${head}</summary>${inner}</details></div>`}
 function render(){const it=D.items||[];document.getElementById("sum").textContent=D.n?`ждут твоей цены: ${D.n}`:(it.length?"все отвечены ✅":"");
