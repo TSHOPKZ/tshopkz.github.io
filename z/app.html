@@ -415,7 +415,7 @@ select.f{background:var(--card2);border:1px solid var(--line);border-radius:8px;
   .toptabs .btN{color:#f3c35c}
   body.ov .toptabs{z-index:95}
   body.ov:not(.chatson) .toptabs .t-or,body.ov.chatson .toptabs .t-ch{background:none;color:#8696a0}
-  body.ov-pcs .toptabs .t-pc,body.ov-bot .toptabs .t-bt,body.ov-content .toptabs .t-cn,body.ov-buy .toptabs .t-by,body.ov-proofs .toptabs .t-pf,body.ov-site .toptabs .t-st{background:#2a3942;color:#e9edef}
+  body.ov-pcs .toptabs .t-pc,body.ov-bot .toptabs .t-bt,body.ov-content .toptabs .t-cn,body.ov-buy .toptabs .t-by,body.ov-proofs .toptabs .t-pf,body.ov-ti .toptabs .t-ti,body.ov-site .toptabs .t-st{background:#2a3942;color:#e9edef}
   @media (max-width:1250px){header .hbtn .t{display:none}.toptabs button{padding:6px 7px;font-size:12px}header{gap:8px}}
   header{flex-wrap:wrap;row-gap:8px}
   .toptabs .cnN{color:#ffb4a8}.toptabs .byN{color:#8fe0a4}.toptabs .pfN{color:#ff9d9a}
@@ -585,7 +585,7 @@ button,a,[data-chat],.mg{touch-action:manipulation}
 </style>
 </head>
 <body>
-<div class="toptabs" id="gtabs"><button data-nav="orders" class="t-or">📦 Заказы</button><button data-nav="chats" class="t-ch">💬 Чаты<span class="ttN"></span></button><button class="t-pc" onclick="openPcs()">🖥 ПК в работе<span class="pcN"></span></button><button class="t-bt" onclick="openBot()">🧠 Бот<span class="btN"></span></button><button class="t-cn" onclick="openTab('content')">🎨 Контент<span class="cnN"></span></button><button class="t-by" onclick="openTab('buy')">🛒 Закупщик<span class="byN"></span></button><button class="t-pf" onclick="openTab('proofs')">📸 Пруфы<span class="pfN"></span></button><button class="t-st" onclick="openSite()">🌐 Сайт</button></div>
+<div class="toptabs" id="gtabs"><button data-nav="orders" class="t-or">📦 Заказы</button><button data-nav="chats" class="t-ch">💬 Чаты<span class="ttN"></span></button><button class="t-pc" onclick="openPcs()">🖥 ПК в работе<span class="pcN"></span></button><button class="t-ti" onclick="openTab('ti')">💻 Оценки<span class="tiN"></span></button><button class="t-bt" onclick="openBot()">🧠 Бот<span class="btN"></span></button><button class="t-cn" onclick="openTab('content')">🎨 Контент<span class="cnN"></span></button><button class="t-by" onclick="openTab('buy')">🛒 Закупщик<span class="byN"></span></button><button class="t-pf" onclick="openTab('proofs')">📸 Пруфы<span class="pfN"></span></button><button class="t-st" onclick="openSite()">🌐 Сайт</button></div>
 <script>
 // отступ шапки = ширина верхней панели вкладок (10.12: панель выросла до 7 вкладок и закрыла поиск)
 (function(){const g=document.getElementById("gtabs");if(!g)return;
@@ -973,7 +973,7 @@ async function load(){
     // 10.12 (Алмаз: «ПК в работе» → «Чат» показывал доску вместо чата и заказа): ошибка в отрисовке больше не мешает
     // открыть заказ/чат по ссылке и не выдаёт себя за «нет связи» — текст ошибки виден и уходит в журнал сервера (jsErr)
     try{if(!CHAT_OPEN)render();else NEED_RENDER=true}catch(e){jsErr(e,"render")}      // под открытыми «Чатами» доску не перерисовываем — иначе экран подпрыгивает
-    if(first){await pc;try{hashChat()}catch(e){jsErr(e,"hashChat")}botCount();if(location.hash==="#bot")openBot();else if(["#pcs","#content","#buy","#proofs","#site"].includes(location.hash))goNav(location.hash.slice(1));else if(location.hash==="#chats"&&!CHAT_OPEN)goNav("chats")}
+    if(first){await pc;try{hashChat()}catch(e){jsErr(e,"hashChat")}botCount();if(location.hash==="#bot")openBot();else if(["#pcs","#content","#buy","#proofs","#site","#ti"].includes(location.hash))goNav(location.hash.slice(1));else if(location.hash.startsWith("#ti:")){try{localStorage.setItem("tshop_ti_focus",location.hash.slice(4))}catch(_){}goNav("ti")}else if(location.hash==="#chats"&&!CHAT_OPEN)goNav("chats")}
     try{hashOrder()}catch(e){jsErr(e,"hashOrder")}   // ссылка из Telegram-темы (#order:КОД) и пуш (#КОД, master_push)
     snapSave();
     $("#upd").textContent="обновлено "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
@@ -1707,9 +1707,9 @@ function ovOpen(id,cls,src,name){closeAll(name);if($("#"+id)){ovReload($("#"+id)
   w.style.cssText="position:fixed;top:0;left:0;right:0;bottom:"+bot+"px;box-sizing:border-box;padding-top:"+top+"px;z-index:90;background:#0f1115";
   w.innerHTML='<iframe allow="web-share; clipboard-write" src="'+src+'?in=1'+(top||bot?'&bar=1':'')+'&t='+Math.floor(Date.now()/60000)+'" style="border:0;width:100%;height:100%"></iframe>';
   document.body.appendChild(w);document.body.classList.add("ov","ov-"+name);try{history.pushState({v:name},"",location.pathname+location.search+"#"+name)}catch(_){navPush(name)}}   // 10.12: вкладка в адресе — F5 оставляет на ней
-const OV_HASH=["#pcs","#bot","#content","#buy","#proofs","#site"];
+const OV_HASH=["#pcs","#bot","#content","#buy","#proofs","#site","#ti"];
 function ovClass(){const on=[...document.querySelectorAll(".ovw")];document.body.classList.toggle("ov",on.length>0);if(!on.length&&OV_HASH.includes(location.hash))try{history.replaceState(history.state,"",location.pathname+location.search)}catch(_){}
-  ["pcs","bot","content","buy","proofs","site"].forEach(n=>document.body.classList.toggle("ov-"+n,!!document.querySelector(".ovw[data-n='"+n+"'],#"+({pcs:"pcsw",bot:"botw",content:"tabw_content",buy:"tabw_buy",proofs:"tabw_proofs",site:"tabw_site"})[n])))}
+  ["pcs","bot","content","buy","proofs","site","ti"].forEach(n=>document.body.classList.toggle("ov-"+n,!!document.querySelector(".ovw[data-n='"+n+"'],#"+({pcs:"pcsw",bot:"botw",content:"tabw_content",buy:"tabw_buy",proofs:"tabw_proofs",site:"tabw_site",ti:"tabw_ti"})[n])))}
 function openPcs(){ovOpen("pcsw","","/z/pcs.html","pcs")}
 function closePcs(){const w=$("#pcsw");if(w)w.remove();ovClass()}
 // 25.11 (Алмаз: «в Телеграме пачками — могу не увидеть»): вкладка «🧠 Бот» — уроки надзора, «чего бот не знал», споры правил
@@ -1721,9 +1721,9 @@ function openTab(t){ovOpen("tabw_"+t,"tabw","/z/"+t+".html",t)}
 function openSite(){ovOpen("tabw_site","tabw","/",'site')}
 function closeTabs(keep){document.querySelectorAll(".tabw").forEach(w=>{if(w.id!=="tabw_"+keep)w.remove()});ovClass();tabCounts()}
 function closeAll(keep){if(keep!=="pcs")closePcs();if(keep!=="bot"&&$("#botw"))closeBot();closeTabs(keep)}
-function goNav(v){closeAll();if(v==="pcs")return openPcs();if(v==="bot")return openBot();if(v==="content"||v==="buy"||v==="proofs")return openTab(v);if(v==="site")return openSite();
+function goNav(v){closeAll();if(v==="pcs")return openPcs();if(v==="bot")return openBot();if(v==="content"||v==="buy"||v==="proofs"||v==="ti")return openTab(v);if(v==="site")return openSite();
   const b=document.querySelector('#gtabs [data-nav="'+(v==="chats"?"chats":"orders")+'"]');if(b)b.click()}
-async function tabCounts(){if(!DEV)return;for(const [t,c] of [["content",".cnN"],["buy",".byN"],["proofs",".pfN"]]){try{
+async function tabCounts(){if(!DEV)return;for(const [t,c] of [["content",".cnN"],["buy",".byN"],["proofs",".pfN"],["ti",".tiN"]]){try{
   const j=await (await fetch(await apiBase()+"/api/"+t+"?n=1",{cache:"no-store",headers:H()})).json();
   document.querySelectorAll(c).forEach(x=>x.textContent=j.n?" "+j.n:"")}catch(_){}}}
 setInterval(tabCounts,60000);setTimeout(tabCounts,2500);
@@ -1739,6 +1739,8 @@ setInterval(pcsCount,30000);setTimeout(pcsCount,1500);
 window.addEventListener("message",e=>{if(e.origin!==location.origin||!e.data)return;
   if(e.data.nav){goNav(String(e.data.nav));return}
   if(e.data.tab==="close"){closeTabs();return}
+  if(e.data.ti==="n"){tabCounts();return}
+  if(e.data.ti==="chat"){closeTabs();location.hash="#chat:"+e.data.id;if(typeof hashChat==="function")hashChat();return}
   if(e.data.pcs==="close"){closePcs();pcsCount();return}
   if(e.data.pcs==="n"){pcsShow(e.data.n||0,e.data.bad||0);return}
   if(e.data.bot==="close"){closeBot();return}
@@ -2253,7 +2255,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="3b07b47622";
+const APPV="862f9f452b";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
