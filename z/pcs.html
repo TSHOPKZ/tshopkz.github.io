@@ -112,6 +112,7 @@ body.agbon main{padding-bottom:76px}.ag.flash,.c.flash{animation:agf 1.8s}@keyfr
 .tn{background:#0f141b;border:1px solid var(--line);border-radius:10px;padding:7px 10px 6px}.tn .w{font-size:13px;color:#8fbcf0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tn.bad .w{color:#ff8c8a}.tn.done .w{color:#6fd68a}
 .tn .br{height:6px;background:#2a2f37;border-radius:4px;overflow:hidden;margin:5px 0 3px}.tn .br i{display:block;height:100%;background:var(--blue)}.tn.bad .br i{background:#e5534b}.tn.done .br i{background:#3fb950}
 .tn .e{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut)}
+.pes{font-size:13px;padding:2px 2px}.pes.ok{color:#6fd68a}.pes.ru{color:#8fbcf0}.pes.pl{color:var(--mut)}details.pe{margin:6px 0}
 .tg{display:grid;grid-template-columns:1fr 1fr;gap:3px 5px}@media(max-width:330px){.tg{grid-template-columns:1fr}}
 .ti{position:relative;display:flex;align-items:center;gap:5px;padding:4px 7px;border-radius:7px;font-size:12.5px;background:#1d2129;border:1px solid transparent;white-space:nowrap;overflow:hidden;cursor:default}
 .ti .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#d9d4cc}.ti .s{flex:none;margin-left:auto;font-size:11.5px;color:var(--mut)}
@@ -367,6 +368,24 @@ function bindCard(p){const ch=p.chosen,hw=[p.cpu,p.gpu,p.ram,p.mb].filter(Boolea
     :`<div class="nx"><b>👉 Что дальше</b><div>🔗 <span>Windows установилась. Серийники с пиком не совпали — выбери, какой это заказ. Не выберешь за ~3 мин — установка пойдёт дальше без заказа (привязать можно и потом, здесь же)</span><button data-act="bind" data-pc="${esc(p.pc)}">🔗 Привязать</button></div></div>`;
   return `<div class="c${ch?"":" warn"}"><div class="top"><span class="ord">🖥 Включился по сети</span><span class="pc">${esc(p.pc)}</span>${badge}</div>
   ${hw?`<div class="hw">${hw}</div>`:""}${body}</div>`}
+// 11.12 (Алмаз: «идёт установка Windows — чтобы он в системе отобразился и я мог сразу привязку сделать, а когда Windows
+// включится — автоматически подвяжется»): kind=pe — то, что прислал WinPE (pc_pe.py); меню на самом ПК нет
+const PEK=["start","disk","apply","boot"];
+function peCard(p){const st=p.stage,ci=PEK.indexOf(st),ch=p.chosen,hit=p.hit;
+  const hw=[p.cpu,p.gpu,p.ram,p.mb].filter(Boolean).map(esc).join(" · ")+(p.disk?" · "+esc(p.disk):"");
+  const bad=st==="fail"||p.late;
+  const badge=st==="fail"?`<span class="badge r">установка не прошла</span>`:p.late?`<span class="badge r">долго — проверь ПК</span>`:st==="ui"?`<span class="badge y">ждёт выбора диска</span>`:`<span class="badge y">ставится ${Math.max(1,Math.round((SNOW-(p.since||p.t))/60))} мин</span>`;
+  const steps=(p.stages||[]).map((x,i)=>{const s=ci<0?"pl":i<ci?"ok":i===ci?"ru":"pl";
+    const r=s==="ru"&&x.k==="apply"&&p.apct!=null?" — "+p.apct+"%":s==="pl"?` · ~${x.m} мин`:"";
+    return `<div class="pes ${s}">${s==="ok"?"✅":s==="ru"?"▶":"○"} ${esc(x.n)}${r}</div>`}).join("")+`<div class="pes pl">○ Дальше: драйверы, программы, тест — здесь же, обычной карточкой</div>`;
+  const head=ci<0?`<div class="tn${bad?" bad":""}"><div class="w">${st==="fail"?"⛔":"⏸"} ${esc(p.stl)}</div></div>`
+    :`<div class="tn${p.late?" bad":""}"><div class="w">▶ Сейчас: ${esc(p.stl)}${p.apct!=null&&st==="apply"?" — "+p.apct+"%":""}</div><div class="br"><i style="width:${p.pct||0}%"></i></div><div class="e"><span>Установка Windows ${p.pct||0}%</span><span>${p.late?"Windows не запустилась за 40 мин — посмотри экран ПК":esc(p.left||"")}</span></div></div>`;
+  const lab=c=>BSN[c]||(/^s\d+$/.test(c)?"🆕 витрина, сборка №"+c.slice(1):"заказ "+esc(c));
+  const bind=hit&&!ch?`<div class="now">✅ Узнан по серийнику платы: заказ <b>${esc(hit)}</b> — привяжется сам, когда запустится Windows</div>`
+    :ch?`<div class="now">✅ Выбрано заранее: ${lab(ch)} — когда запустится Windows, привяжется сам <button class="cp" data-act="bind" data-pc="${esc(p.pc)}">🔁 Сменить</button></div>`
+    :`<div class="nx"><b>👉 Можно привязать уже сейчас</b><div>🔗 <span>Выбери заказ — Windows запустится и ПК подхватит его сам, без вопроса «какой заказ?».</span><button data-act="bind" data-pc="${esc(p.pc)}">🔗 Привязать заранее</button></div></div>`;
+  return `<div class="c${bad?" warn":""}"><div class="top"><span class="ord">🪟 Ставится Windows</span><span class="pc">${esc(p.pc)}</span>${badge}</div>
+  ${hw?`<div class="hw">${hw}</div>`:""}${head}<details class="dx pe"><summary>Этапы установки</summary>${steps}</details>${bind}</div>`}
 // 28.11 (Алмаз: «файл запускаю на компе — гарантия, трейд-ин, апгрейд; выбираю у себя на мониторе, что гонять; можно подключить Claude»):
 // сервисное меню TEST\SERVIS.ps1 (проект «Виндовс») — kind=check с полем srv; выбор — в листе (карточка перерисовывается раз в 10 с)
 const SRVM={warranty:"🛡 Гарантия",tradein:"🔄 Трейд-ин",upgrade:"⬆ Апгрейд: было / стало",sale:"🏷 Продажа: всё",custom:"☑ Свой выбор",office:"💻 Продажа: офисный ноутбук"};
@@ -708,7 +727,7 @@ function cardPulse(p,wst,wq,rb,now){
   const ri=now?runInfo(now,p.cur0,0,now):null;
   if(ri&&ri.slow&&!/стресс|тест/i.test(now))return puHTML("you","Дольше обычного: "+esc(now),ri.txt+" — если так стоит больше часа, глянь на экран ПК",btns);
   return puHTML("go","Идёт сам: "+esc(now||"работает"),`${p.pct||0}%${p.eta?` · готов примерно к ${esc(p.eta)}`:""} · ничего не делать${agDone(p)}`,btns)}
-function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?servisCard(p):checkCard(p);if(p.kind==="bind")return bindCard(p);
+function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?servisCard(p):checkCard(p);if(p.kind==="bind")return bindCard(p);if(p.kind==="pe")return peCard(p);
   const fail=(p.st||[]).some(s=>s[1]==="failed"||s[1]==="crashed")||(p.problems||[]).some(x=>x.s==="FAIL");
   const warn=(p.problems||[]).some(x=>x.s==="WARN");
   const W=p.wipe||{},rushRun=(p.cmds||[]).some(c=>c.act==="rush"&&(c.st==="ok"||c.st==="run")&&Date.now()/1000-c.t<1800);
