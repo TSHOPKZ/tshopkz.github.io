@@ -1,5 +1,5 @@
 {
- "updated": "11.12.2026 15:31",
+ "updated": "11.12.2026 15:47",
  "builds": [
   {
    "number": 1046,
@@ -6481,6 +6481,14 @@
        "sub": "горячий: нужен кулер-башня"
       },
       {
+       "label": "Ryzen 5 9600X",
+       "delta": 30000,
+       "need": {
+        "cool": 1
+       },
+       "sub": "горячий: нужен кулер-башня"
+      },
+      {
        "label": "Ryzen 7 7700",
        "delta": 31000,
        "need": {
@@ -8220,6 +8228,10 @@
       {
        "label": "Ryzen 7 8700F",
        "delta": 9000
+      },
+      {
+       "label": "Ryzen 5 9600X",
+       "delta": 30000
       },
       {
        "label": "Ryzen 7 7700",
@@ -10876,12 +10888,8 @@
        "delta": -112000
       },
       {
-       "label": "i5-13400F",
-       "delta": -93000
-      },
-      {
        "label": "i5-14400F",
-       "delta": -92000
+       "delta": -93000
       },
       {
        "label": "i5-12600KF",
@@ -14012,6 +14020,10 @@
        "delta": 9000
       },
       {
+       "label": "Ryzen 5 9600X",
+       "delta": 30000
+      },
+      {
        "label": "Ryzen 7 7700",
        "delta": 31000
       },
@@ -16212,6 +16224,14 @@
       {
        "label": "Ryzen 7 8700F",
        "delta": 9000,
+       "need": {
+        "cool": 1
+       },
+       "sub": "горячий: нужен кулер-башня"
+      },
+      {
+       "label": "Ryzen 5 9600X",
+       "delta": 30000,
        "need": {
         "cool": 1
        },
@@ -18642,6 +18662,10 @@
       {
        "label": "Ryzen 7 8700F",
        "delta": 9000
+      },
+      {
+       "label": "Ryzen 5 9600X",
+       "delta": 30000
       },
       {
        "label": "Ryzen 7 7700",
@@ -21658,6 +21682,14 @@
       {
        "label": "Ryzen 7 8700F",
        "delta": 9000,
+       "need": {
+        "cool": 1
+       },
+       "sub": "горячий: нужен кулер-башня"
+      },
+      {
+       "label": "Ryzen 5 9600X",
+       "delta": 30000,
        "need": {
         "cool": 1
        },
@@ -25230,19 +25262,23 @@
       },
       {
        "label": "Ryzen 5 7500F",
-       "delta": -26000
+       "delta": -25000
       },
       {
        "label": "Ryzen 7 8700F",
-       "delta": -19000
+       "delta": -18000
+      },
+      {
+       "label": "Ryzen 7 7700",
+       "delta": 5000
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 58000
+       "delta": 59000
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 129000
+       "delta": 130000
       }
      ]
     },
@@ -27287,6 +27323,10 @@
       {
        "label": "Ryzen 7 8700F",
        "delta": 9000
+      },
+      {
+       "label": "Ryzen 5 9600X",
+       "delta": 30000
       },
       {
        "label": "Ryzen 7 7700",
@@ -31962,6 +32002,10 @@
        "delta": 9000
       },
       {
+       "label": "Ryzen 5 9600X",
+       "delta": 30000
+      },
+      {
        "label": "Ryzen 7 7700",
        "delta": 31000
       },
@@ -32376,6 +32420,10 @@
       {
        "label": "Ryzen 7 8700F",
        "delta": 9000
+      },
+      {
+       "label": "Ryzen 5 9600X",
+       "delta": 30000
       },
       {
        "label": "Ryzen 7 7700",
