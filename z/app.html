@@ -522,6 +522,11 @@ button.busy{opacity:.45;pointer-events:none}
 /* 11.12: карточка заказа плитками, докупки после листа, экран выдачи */
 .who2{font-size:16px;font-weight:700;margin:0 0 10px}.who2 .phone{color:var(--green);text-decoration:none}
 .latebar{background:rgba(229,57,70,.16);border:1px solid var(--red);color:#ff8a93;border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:14px;cursor:pointer}.latebar b{color:#fff}
+.mc{display:flex;flex-direction:column;gap:6px}.mcl{max-height:45vh;overflow-y:auto;display:flex;flex-direction:column;gap:5px;padding:4px 2px}
+.mm{max-width:85%;padding:6px 9px 4px;border-radius:9px;font-size:14px;line-height:1.35;word-wrap:break-word}.mm small{display:block;text-align:right;font-size:11px;opacity:.6}
+.mm.mi{align-self:flex-start;background:#202c33}.mm.mo{align-self:flex-end;background:#005c4b}.mm.mn{align-self:center;background:transparent;color:var(--muted,#8696a0);font-size:12px;text-align:center}
+.mcf{display:flex;gap:6px;align-items:flex-end}.mcf textarea{flex:1;resize:vertical;min-height:40px;max-height:140px;background:#202c33;color:inherit;border:1px solid var(--line);border-radius:10px;padding:9px;font:inherit;font-size:15px}
+.mcs{background:#00a884;color:#0b141a;border:0;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer}.mcw{border:1px solid #e5a03a;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:5px}.mcw .cb{display:flex;gap:6px;flex-wrap:wrap}.mcw .qbtn{width:auto;margin:0;padding:7px 12px;font-size:13px}
 .crow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:4px 0}.crow .cb{display:flex;gap:6px;flex-wrap:wrap}.crow .qbtn{margin:0;width:auto;display:inline-block;padding:7px 12px;font-size:13px;background:transparent;border:1px solid #1f6b57;color:#25d366;cursor:pointer}.crow .qbtn.main{background:#00a884;color:#0b141a;border-color:#00a884}
 details.rv{padding:3px 0;border-top:1px solid var(--line)}details.rv summary{cursor:pointer;list-style:none}details.rv summary::-webkit-details-marker{display:none}details.rv .hint{margin:4px 0 4px 22px}div.rv{padding:3px 0;border-top:1px solid var(--line)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
@@ -1410,7 +1415,8 @@ function side(o){
   const acts1=acts.filter(a=>/class="btn main"|class="hint"|class="prow"/.test(a)),acts2=acts.filter(a=>!acts1.includes(a));
   const {tiles,LN,T}=orderTiles(o);
   const tileH=t=>`<button class="tile c-${t[5]||"n"}${T===t[0]?" on":""}" data-tile="${t[0]}"><span class="ti">${t[1]}</span><span class="tt">${t[2]}</span><b class="tm">${t[3]}</b><small class="ts">${t[4]||"&nbsp;"}</small><i class="tch">›</i></button>`;
-  const chatT=o.chat?`<button class="tile c-n" data-openchat="${o.chat}"><span class="ti">💬</span><span class="tt">Чат</span><b class="tm">Переписка</b><small class="ts">открыть</small><i class="tch">›</i></button>`
+  // 12.12 (Алмаз: «переписка открывается на всю страницу — неудобно»): чат раскрывается прямо в плитке, ⛶ — на весь экран
+  const chatT=o.chat?`<button class="tile c-n${T==="chat"?" on":""}" data-tile="chat"><span class="ti">💬</span><span class="tt">Чат</span><b class="tm">Переписка</b><small class="ts">последние сообщения</small><i class="tch">›</i></button>`
     :o.wa?`<a class="tile c-n" href="${o.wa}" target="_blank" rel="noopener"><span class="ti">💬</span><span class="tt">Чат</span><b class="tm">WhatsApp</b><small class="ts">${esc(o.phone)}</small><i class="tch">›</i></a>`:"";
   const open=tiles.find(t=>t[0]===T);
   const html=`<div class="sh"><span class="id">${o.id}</span><span class="stage">${o.emoji} ${esc(o.stageName)}</span><button class="x" id="x">✕</button></div>
@@ -1418,6 +1424,8 @@ function side(o){
     <div class="who2">${esc(o.client||(o.src==="stock"?"Сборка на витрину":"—"))}${o.phone?` · <a class="phone" href="${o.wa||("tel:"+o.phone.replace(/\s/g,""))}" target="_blank" rel="noopener">${esc(o.phone)}</a>`:""}</div>
     <div class="tiles">${tiles.map(tileH).join("")}${chatT}</div>
     ${open?`<div class="topen"><div class="toh">${open[1]} ${open[2]}<button class="tcl" data-tile="${open[0]}">свернуть ✕</button></div>${open[6]}</div>`:""}
+    ${T==="chat"&&o.chat?`<div class="topen"><div class="toh">💬 Переписка<span style="margin-left:auto;display:flex;gap:10px"><button class="tcl" data-openchat="${o.chat}">⛶ весь экран</button><button class="tcl" data-tile="chat">✕</button></span></div>
+      <div class="mc" data-mc="${esc(o.chat)}"><div class="mcl"><div class="hint">загружаю…</div></div><div class="mcp"></div><div class="mcf"><textarea rows="1" placeholder="Написать клиенту…"></textarea><button class="mcs" title="Отправить">➤</button></div></div></div>`:""}
     <details class="more"${MORE[o.id]?" open":""} data-more="${o.id}"><summary>⋯ Ещё: шаг назад, отменить, трейд-ин, лист, ссылка клиенту</summary>
       ${acts2.length?`<div class="blk acts2">${acts2.join("")}</div>`:""}
       ${repriceHTML(o)}
@@ -1431,7 +1439,7 @@ function side(o){
   // автообновление раз в 10 с: если в карточке ничего не поменялось — не перерисовываем (не сбиваем прокрутку и картинку);
   // поменялось — перерисовываем, но остаёмся на том же месте прокрутки
   const same=SIDE_ID===o.id&&SIDE_HTML===html, sbOld=$("#side .sb"), keep=SIDE_ID===o.id&&sbOld?sbOld.scrollTop:0, keep2=SIDE_ID===o.id?$("#side").scrollTop:0;
-  if(!same){$("#side").innerHTML=html;SIDE_HTML=html;SIDE_ID=o.id;const sb=$("#side .sb");if(sb&&keep)sb.scrollTop=keep;if(keep2)$("#side").scrollTop=keep2}
+  if(!same){$("#side").innerHTML=html;SIDE_HTML=html;SIDE_ID=o.id;const sb=$("#side .sb");if(sb&&keep)sb.scrollTop=keep;if(keep2)$("#side").scrollTop=keep2;mcLoad()}
   $("#side").classList.add("open");document.body.classList.add("sideopen");
   if(innerWidth<760)$("#shade").classList.add("open");
   document.querySelectorAll(".card").forEach(c=>c.classList.toggle("sel",c.dataset.id===o.id));
@@ -1491,6 +1499,31 @@ function hwHTML(o){
     ${(h.ram||[]).map((m,i)=>r("Память "+(i+1),`${m.gb} ГБ ${m.mhz?m.mhz+" МГц ":""}${m.model||""}`,m.sn)).join("")}
     ${(h.disks||[]).map(d=>r("Диск",`${d.model} · ${d.gb>=900?(d.gb/1000).toFixed(1)+" ТБ":d.gb+" ГБ"}`,d.sn)).join("")}
     <div class="hint">Серийники записаны в заказ — найдутся по поиску при гарантии.</div></details>`}
+// ---- мини-чат в плитке заказа (12.12): последние сообщения, ответ с той же проверкой текста, что в «Чатах»
+const MCD={};
+function mcMsg(m){if(m.w==="sys")return"";const t=new Date(m.t*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Almaty"});
+  let b=m.img?"📷 фото"+(m.cap||m.x?"<br>":""):m.aud?"🎤 голосовое"+(m.x?"<br>":""):m.doc?"📎 "+esc(m.dn||"файл")+(m.x?"<br>":""):"";
+  b+=esc((m.cap||m.x||"").slice(0,700)).replace(/\n/g,"<br>");
+  const who=m.w==="in"?"":m.w==="bot"?"🤖 ":m.w==="me"?"":m.w==="note"?"🔒 ":"";
+  return `<div class="mm ${m.w==="in"?"mi":m.w==="note"?"mn":"mo"}">${who}${b}<small>${t}</small></div>`}
+function mcDraw(box,j){const L=box.querySelector(".mcl");if(!L||!j||!j.msgs)return;const far=L.scrollHeight-L.scrollTop-L.clientHeight>60&&L.dataset.ok;
+  const h=j.msgs.slice(-40).map(mcMsg).join("")||'<div class="hint">Сообщений пока нет</div>';
+  if(L.dataset.h!==h){L.innerHTML=h;L.dataset.h=h;if(!far)L.scrollTop=L.scrollHeight}L.dataset.ok=1}
+async function mcLoad(){const box=document.querySelector("#side [data-mc]");if(!box)return;const id=box.dataset.mc;
+  const ta=box.querySelector("textarea");if(ta&&!ta.dataset.b){ta.dataset.b=1;ta.value=MCD[id]||"";ta.addEventListener("input",()=>{MCD[id]=ta.value});
+    ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&WIDE()){e.preventDefault();mcSend(box)}})}
+  if(CCACHE[id])mcDraw(box,CCACHE[id].j);
+  try{const r=await fetch(await apiBase()+"/api/chat/"+id+"?peek=1",{cache:"no-store",headers:H()});if(r.ok){const j=await r.json();CCACHE[id]={j,lt:(CCACHE[id]||{}).lt||0};mcDraw(box,j)}}catch(_){}}
+async function mcSend(box,force){const id=box.dataset.mc,ta=box.querySelector("textarea"),P=box.querySelector(".mcp");const v=(force!=null?force:ta.value).trim();if(!v)return;
+  const btn=box.querySelector(".mcs");btn.disabled=true;
+  try{if(force==null){P.innerHTML='<div class="hint">🧠 проверяю…</div>';const res=await preGate(id,v);
+      if(res&&res.bad&&res.text){P.innerHTML=`<div class="mcw"><b>⚠️ ${esc(res.why||"Лучше написать иначе")}</b><div class="hint">Лучше так:</div><div>${esc(res.text)}</div>
+        <div class="cb"><button class="qbtn main" data-mcb="1">✅ Отправить как лучше</button><button class="qbtn" data-mco="1">Отправить своё</button></div></div>`;
+        P.querySelector("[data-mcb]").onclick=()=>mcSend(box,res.text);P.querySelector("[data-mco]").onclick=()=>mcSend(box,v);return}}
+    if(await chatPost({chat:id,act:"send",text:v})){ta.value="";MCD[id]="";P.innerHTML="";toast("✅ Отправлено");setTimeout(mcLoad,1200)}else P.innerHTML=""}
+  finally{btn.disabled=false}}
+document.addEventListener("click",e=>{const b=e.target.closest("#side .mcs");if(b){e.preventDefault();mcSend(b.closest("[data-mc]"))}});
+setInterval(()=>{if(document.querySelector("#side [data-mc]")&&!document.hidden)mcLoad()},8000);
 function closeSide(){SEL=null;SIDE_ID="";document.body.classList.remove("sideopen");$("#side").classList.remove("open");$("#shade").classList.remove("open");document.querySelectorAll(".card.sel").forEach(c=>c.classList.remove("sel"))}
 // Подтверждение действия: защита от случайного нажатия
 function ask(q,d,ok){return new Promise(res=>{const w=document.createElement("div");w.className="ask";
@@ -2691,7 +2724,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="14d5ca61f5";
+const APPV="e4608e5344";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
