@@ -158,9 +158,17 @@ code{font-size:12px;color:var(--muted);word-break:break-all}
 .pht{position:relative;display:flex;align-items:center;justify-content:space-between;padding:16px 16px 0}
 .onl{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;color:#7DFFB0;background:rgba(0,0,0,.55);border:1px solid rgba(125,255,176,.35)}.onl i{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:onp 2s infinite}@keyframes onp{70%{box-shadow:0 0 0 7px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
 /* 11.12 (демо, одобрено «делай»): живой экран подготовки ПК — круг %, «сейчас», этапы рядом с видео ПК, комплектующие */
-.dx{margin-top:12px;border-top:1px solid #1d2027;padding-top:10px;position:relative}.dx summary,.dx2 summary{cursor:pointer;list-style:none;font-weight:600;font-size:14px;color:#c9ccd3;display:flex;justify-content:space-between;align-items:center}
-.dx summary::-webkit-details-marker,.dx2 summary::-webkit-details-marker{display:none}.dx summary:after,.dx2 summary:after{content:"▾";color:#8b8f97;transition:.2s}.dx[open] summary:after,.dx2[open] summary:after{transform:rotate(180deg)}
+.bell{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(10,11,15,.55);backdrop-filter:blur(8px);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.bell b{position:absolute;top:7px;right:8px;width:9px;height:9px;border-radius:50%;background:#e5232b;box-shadow:0 0 0 2px #0f1013;animation:bp 1.6s infinite}.bell.on i{position:absolute;right:-2px;bottom:-2px;font-style:normal;font-size:10px;background:#25d366;color:#04210f;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-weight:900}.bell.off{opacity:.7}
+@keyframes bp{50%{transform:scale(1.35);opacity:.6}}
+.bsh{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}.bsb{background:#15171c;border:1px solid #262a31;border-radius:20px 20px 0 0;padding:20px 20px 28px;width:100%;max-width:520px;font-size:15px;line-height:1.5}.bsb h3{margin:0 0 8px}.bsb ol{margin:8px 0 0;padding-left:20px}.bsb p{margin:0;color:#c9ccd3}
+.dx{margin-top:12px;border-top:1px solid #1d2027;padding-top:10px;position:relative}
+.dx summary,.dx2 summary,.dx3 summary{cursor:pointer;list-style:none;font-weight:600;font-size:14px;color:#e6e7ea;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px}
+.dx summary::-webkit-details-marker,.dx2 summary::-webkit-details-marker,.dx3 summary::-webkit-details-marker{display:none}
+.dx summary:after,.dx2 summary:after,.dx3 summary:after{content:"Показать ▾";flex:none;font-size:13px;font-weight:700;color:#fff;background:#262a31;border:1px solid #343944;border-radius:99px;padding:7px 13px;letter-spacing:0;text-transform:none}
+.dx[open] summary:after,.dx2[open] summary:after,.dx3[open] summary:after{content:"Скрыть ▴"}
 .dx .stp2{margin-top:10px}.dx2 summary{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#9a9eab}.dx2[open] summary{margin-bottom:10px}
+.dx3{margin-top:10px;border-top:1px solid #23262d;padding-top:10px}.dx3[open] summary{margin-bottom:6px}.dx3 .mdl{display:block}
 .pm{position:relative;overflow:hidden;border-radius:18px;background:#090b10;border:1px solid #23262d;padding:16px;margin-bottom:14px}
 .pm .glow{position:absolute;inset:-100px;background:radial-gradient(260px 200px at 20% 20%,rgba(255,77,87,.16),transparent 70%),radial-gradient(300px 240px at 80% 90%,rgba(37,211,102,.12),transparent 70%);animation:pmg 14s ease-in-out infinite alternate;pointer-events:none}
 .pm.test .glow{background:radial-gradient(260px 200px at 20% 20%,rgba(245,165,36,.18),transparent 70%),radial-gradient(300px 240px at 80% 90%,rgba(63,169,255,.14),transparent 70%)}
@@ -241,17 +249,24 @@ function addonsHTML(d){
 const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent), STANDALONE=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 const PUSH_OK="serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
 function pushOn(){try{return localStorage.getItem("tshop_push_"+T)==="1"&&Notification.permission==="granted"}catch(e){return false}}
-function pushHTML(d){
-  if(!d.vapid||d.stage==="cancel")return "";
-  const after=d.stage==="done";
-  if(pushOn())return after?"":`<div class="card"><div class="row"><span>🔔 Уведомления о статусе включены</span><span class="ok">✓</span></div><p class="hint" style="margin:4px 0 0">Сообщим, когда ПК соберут, пройдёт тест и он будет готов — даже если страница закрыта.</p></div>`;
-  if(IOS&&!STANDALONE)return `<div class="card"><h3>🔔 Уведомления о статусе</h3><p class="sub" style="margin:0;font-size:14px">На iPhone: нажмите «Поделиться» <b>⬆︎</b> внизу Safari → «На экран „Домой“», откройте TSHOP с экрана и нажмите здесь «Включить уведомления».</p></div>`;
+// 12.12 (Алмаз: «плашка занимает столько места — сделай иконкой»): колокольчик в шапке рядом с номером заказа.
+// Выкл — красная точка; нажал — включаем (iPhone в Safari — подсказка листом). После выдачи не показываем (чистку через год не предлагаем).
+function pushBell(d){
+  if(!d.vapid||["cancel","done"].includes(d.stage))return "";
+  if(pushOn())return `<button class="bell on" data-bell="on" aria-label="Уведомления включены">🔔<i>✓</i></button>`;
+  if(IOS&&!STANDALONE)return `<button class="bell" data-bell="ios" aria-label="Включить уведомления">🔔<b></b></button>`;
   if(!PUSH_OK)return "";
-  if(Notification.permission==="denied")return `<div class="card"><p class="hint" style="margin:0">🔕 Уведомления запрещены в настройках браузера — разрешите их для tshopkz.kz, чтобы получать статус заказа.</p></div>`;
-  return `<button class="btn" id="pushBtn" style="display:block;width:100%;margin:0 0 12px;border-color:#3a1f27">${after?"🔔 Напомнить о чистке через год":"🔔 Сообщать о статусе заказа"}</button>`;
+  if(Notification.permission==="denied")return `<button class="bell off" data-bell="denied" aria-label="Уведомления запрещены">🔕</button>`;
+  return `<button class="bell" id="pushBtn" data-bell="ask" aria-label="Включить уведомления">🔔<b></b></button>`;
 }
+function bellSheet(kind){
+  const T_={ios:`<h3>🔔 Сообщать о статусе заказа</h3><p>На iPhone уведомления работают с экрана «Домой»:</p><ol><li>Нажмите «Поделиться» <b>⬆︎</b> внизу Safari</li><li>«На экран „Домой“»</li><li>Откройте TSHOP с экрана и нажмите 🔔 вверху</li></ol>`,
+    on:`<h3>🔔 Уведомления включены</h3><p>Сообщим, когда компьютер соберут, пройдёт тест и он будет готов — даже если страница закрыта.</p>`,
+    denied:`<h3>🔕 Уведомления запрещены</h3><p>Разрешите уведомления для tshopkz.kz в настройках браузера — и нажмите 🔔 ещё раз.</p>`}[kind];
+  if(!T_)return;const w=document.createElement("div");w.className="bsh";w.innerHTML=`<div class="bsb">${T_}<button class="btn" style="display:block;width:100%;margin-top:14px">Понятно</button></div>`;
+  w.addEventListener("click",e=>{if(e.target===w||e.target.tagName==="BUTTON")w.remove()});document.body.appendChild(w)}
 async function enablePush(){
-  const b=$("#pushBtn"); if(b){b.disabled=true;b.textContent="Подключаю…"}
+  const b=$("#pushBtn"); if(b){b.disabled=true;b.textContent="⏳"}
   try{
     const perm=await Notification.requestPermission();
     if(perm!=="granted"){toast("Уведомления не разрешены");render(D);return}
@@ -528,7 +543,7 @@ document.addEventListener("click",e=>{
   const a=e.target.closest("[data-add]");if(a){const n=a.dataset.add;ED.add=ED.add.includes(n)?ED.add.filter(x=>x!==n):[...ED.add,n];render(D);return}
   const gm=e.target.closest("[data-game]");if(gm){const n=gm.dataset.game,cur=GS||[...D.gamesEdit.sel];GS=cur.includes(n)?cur.filter(x=>x!==n):[...cur,n];render(D);return}
   if(e.target.id==="saveGames")saveGames();
-  if(e.target.id==="pushBtn")enablePush();
+  const bl=e.target.closest&&e.target.closest("[data-bell]");if(bl){if(bl.dataset.bell==="ask")enablePush();else bellSheet(bl.dataset.bell)}
   if(e.target.id==="issOpen"){ISSUE=true;render(D);setTimeout(()=>{const x=$("#issTxt");if(x)x.focus()},50)}
   if(e.target.id==="issSend")sendIssue();
   if(e.target.id==="upOpen"){UP=true;render(D);return}
@@ -581,7 +596,7 @@ function phHero(d,title,sub){const n=d.stepN||1,pic=d.photo?own(d.photo,"photo.j
     :pic?`<img src="${esc(pic)}" alt="" onerror="this.parentNode.classList.add('np');this.remove()">`:"";
   const onl=d.live&&["win","test"].includes(d.stage)?`<span class="onl"><i></i>Онлайн</span>`:"";
   return `<div class="ph${media?"":" np"}">${media}<div class="phs"></div>
-    <div class="pht"><div style="display:flex;align-items:center"><div class="logo"><b>T</b>SHOP</div>${onl}</div><div class="code">Заказ <b>${esc(d.id)}</b></div></div>
+    <div class="pht"><div style="display:flex;align-items:center"><div class="logo"><b>T</b>SHOP</div>${onl}</div><div style="display:flex;align-items:center;gap:8px">${pushBell(d)}<div class="code">Заказ <b>${esc(d.id)}</b></div></div></div>
     <div class="phb"><div class="stp">Шаг ${n} из 7</div><h1>${title}</h1><p class="sub">${sub}</p></div></div>
     <div class="seg">${STG.map((s,i)=>`<div class="${i<n-1||n===7?"d":i===n-1?"n":""}"><i></i><span>${s}</span></div>`).join("")}</div>`}
 // 11.12 (демо «Экран ПК», Алмаз «делай»): живой экран подготовки — только настоящие данные с ПК (d.live), без придуманных температур
@@ -635,7 +650,8 @@ function render(d){
     ${d.passport&&!d.act?`<a class="btn" style="display:block;margin-top:12px" href="${BASE}/c/${encodeURIComponent(T)}/passport.pdf" target="_blank" rel="noopener">📄 Скачать паспорт компьютера (PDF)</a>
       <p class="hint" style="margin:6px 0 0">Результаты тестов, температуры, серийные номера и гарантия — сохраните.</p>`:""}</div>`:"";
   const SNP=d.parts.some(p=>p.sn&&p.sn.length);
-  const parts=d.parts.length?(d.edit&&d.edit.mode==="full"?buildEditHTML(d):`<div class="card"><h3>${SNP?"Что внутри · серийные номера":esc(d.title)+(d.cash?" · "+money(d.cash):"")}</h3>${d.parts.map(p=>`<div class="part"><span class="k">${esc(p.name)}</span><span>${esc(p.val)}${p.model?`<br><small class="mdl">✓ ${esc(p.model)}</small>`:""}${(p.sn||[]).map(x=>`<code class="sn">S/N ${esc(x)}</code>`).join("")}</span></div>`).join("")}
+  const parts=d.parts.length?(d.edit&&d.edit.mode==="full"?buildEditHTML(d):`<div class="card"><h3>${SNP?"Что внутри":esc(d.title)+(d.cash?" · "+money(d.cash):"")}</h3>${d.parts.map(p=>`<div class="part"><span class="k">${esc(p.name)}</span><span>${esc(p.val)}</span></div>`).join("")}
+    ${d.parts.some(p=>p.model||(p.sn&&p.sn.length))?`<details class="dx3"${OPEN.sn?" open":""} data-o="sn"><summary>Точные модели и серийные номера</summary>${d.parts.filter(p=>p.model||(p.sn&&p.sn.length)).map(p=>`<div class="part"><span class="k">${esc(p.name)}</span><span>${p.model?`<small class="mdl">✓ ${esc(p.model)}</small>`:""}${(p.sn||[]).map(x=>`<code class="sn">S/N ${esc(x)}</code>`).join("")}</span></div>`).join("")}</details>`:""}
     ${d.games.length&&!d.gamesEdit?`<div class="part"><span class="k">Игры</span><span>${esc(d.games.join(", "))}</span></div>`:""}</div>`):"";
   const h=SNP?null:d.hw, r=(k,v,sn)=>v?`<div class="part"><span class="k">${k}</span><span>${esc(v)}${sn?`<br><code>S/N ${esc(sn)}</code>`:""}</span></div>`:"";
   const hw=h?`<div class="card"><h3>Серийные номера (для гарантии)</h3>${r("Процессор",h.cpu)}${r("Видеокарта",h.gpu,h.gpu_sn)}${r("Плата",h.mb,h.mb_sn)}
@@ -650,7 +666,7 @@ function render(d){
     ${d.shop&&d.shop.closed?`<div class="card" style="border-color:#6b4a12;background:#241c0e">📅 ${esc(d.shop.closed)}</div>`:""}
     <div class="cols"><div>
     ${repriceCard(d)}
-    ${done?"":liveScreen(d)}${pushHTML(d)}${minePC(d)}${done?workHTML(d):flowHTML(d)}${svcHTML(d.service)}
+    ${done?"":liveScreen(d)}${minePC(d)}${done?workHTML(d):flowHTML(d)}${svcHTML(d.service)}
     ${done?"":test}${pick}${payHTML(d)}${hw}
     <div class="dk">${ask_}</div>
     </div><div>
