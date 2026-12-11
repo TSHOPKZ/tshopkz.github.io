@@ -74,36 +74,48 @@ function when(t){const d=new Date(t*1000),n=new Date();const hm=d.toLocaleTimeSt
 function diskRows(s){return (s.disks||[]).map((d,i)=>{const w=(d.info||[]).map(x=>`<span class="pill${/износ (\d+)/.test(x)&&+x.match(/износ (\d+)/)[1]>=50?" y":""}">${esc(x)}</span>`).join("");
   const b=(d.bad||[]).map(x=>`<span class="pill r">⚠️ ${esc(x)}</span>`).join("");
   return `<div class="row"><span class="k">Диск ${i+1} · ${esc(d.kind)}</span><span class="v">${esc(d.label.replace(/^(SSD|HDD)\s*/,""))}${w}${b}</span></div>`}).join("")||`<div class="row"><span class="k">Диски</span><span class="v">не видно</span></div>`}
-function card(x){const s=x.s||{},e=x.est||{},nw=!x.ans&&!x.auto;
-  const tag=x.ans?`<span class="tag ok">✅ ${x.ans.z||x.ans.c?"ответил "+[x.ans.z?rub(x.ans.z)+" в зачёт":"",x.ans.c?rub(x.ans.c)+" деньгами":""].filter(Boolean).join(" · "):"ответил"}</span>`
-    :x.auto?`<span class="tag au">🤖 бот назвал вилку по таблице</span>`:`<span class="tag">НОВАЯ</span>`;
-  const rows=[["Процессор",s.cpu],["Видеокарта",s.gpu],["Память",s.ram],[s.laptop?"Модель":"Плата",s.board]].filter(r=>r[1])
-    .map(r=>`<div class="row"><span class="k">${r[0]}</span><span class="v">${esc(r[1])}</span></div>`).join("")+diskRows(s)
-    +(s.os?`<div class="row"><span class="k">Windows</span><span class="v">${esc(s.os)}</span></div>`:"")
-    +`<div class="row"><span class="k">Блок питания</span><span class="v mut">программа не видит — смотрим в магазине</span></div>`;
-  const ctx=(x.ctx||[]).map(q=>`<div class="q${q.disk?" d":""}"><small>${esc(when(q.t))}</small>${q.disk?"💾 ":""}${esc(q.x)}</div>`).join("");
+function card(x){const s=x.s||{},e=x.est||{},g=x.gist||{},nw=!x.arch,prog=!!(s.cpu||s.gpu||s.board||(s.disks||[]).length);
+  const tag=x.ans?`<span class="tag ok">✅ ${x.ans.z||x.ans.c?"ответил "+[x.ans.z?rub(x.ans.z)+" в зачёт":"",x.ans.c?rub(x.ans.c)+" деньгами":""].filter(Boolean).join(" · "):"ответил"+(x.ans.text&&x.ans.text!=="ответил"?": "+esc(x.ans.text):"")}</span>`
+    :x.auto?`<span class="tag au">🤖 бот назвал вилку по таблице</span>`:`<span class="tag">ЖДЁТ ЦЕНЫ</span>`;
+  const R=(k,v,m)=>`<div class="row"><span class="k">${k}</span><span class="v${m?" mut":""}">${esc(v)}</span></div>`;
+  let rows;
+  if(prog){rows=[["Процессор",s.cpu],["Видеокарта",s.gpu],["Память",s.ram],[s.laptop?"Модель":"Плата",s.board]].filter(r=>r[1]).map(r=>R(r[0],r[1])).join("")+diskRows(s)
+    +(s.os?R("Windows",s.os):"")+R("Блок питания","программа не видит — смотрим в магазине",1)}
+  else{const gr=[["Процессор",g.cpu],["Видеокарта",g.gpu],["Память",g.ram],["Диск",g.disk],["Плата",g.board],["Ещё",g.other]].filter(r=>r[1]);
+    rows=gr.length?gr.map(r=>R(r[0],r[1])).join("")+`<div class="mut" style="font-size:12.5px;margin-top:4px">со слов клиента и по его скриншотам — точнее программой</div>`
+      :`<div class="est" style="background:#2b2410;border-color:#4a3c16">Характеристики не известны.</div>`;
+    if(x.chat)rows+=`<div class="btns"><button data-askscan="${esc(x.id)}">📤 Попросить запустить программу (tshopkz.kz/pc)</button></div>`}
   const ph=(x.photos||[]).map(p=>`<img loading="lazy" data-big="${esc(API+"/api/chatmedia/"+p+"?d="+encodeURIComponent(DEV))}" src="${esc(API+"/api/chatmedia/"+p+"?d="+encodeURIComponent(DEV))}">`).join("");
   const est=e.laptop?`<div class="est">Ноутбук — по таблице не считаем. Впиши свою цену.</div>`
     :e.lo?`<div class="est">По таблице: <span class="big">${tk(e.lo)}–${tk(e.hi)}</span> в зачёт${e.clo?` · <b>${tk(e.clo)}–${tk(e.chi)}</b> деньгами`:""}
       <details><summary>по деталям</summary>${(e.parts||[]).map(p=>`<div class="row"><span class="v" style="font-weight:400">${esc(p[0])}</span><span class="p">${tk(p[1])}–${tk(p[2])}</span></div>`).join("")}
       ${(e.miss||[]).length?`<div class="mut">Нет в таблице: ${esc(e.miss.join(", "))}</div>`:""}</details></div>`
-    :`<div class="est">По таблице не посчиталось${(e.miss||[]).length?" — нет: "+esc(e.miss.join(", ")):""}. Впиши свою цену.</div>`;
+    :prog?`<div class="est">По таблице не посчиталось${(e.miss||[]).length?" — нет: "+esc(e.miss.join(", ")):""}. Впиши свою цену.</div>`:"";
   const dz=DRAFT[x.id]||{z:e.lo?Math.round((e.lo+e.hi)/2000)*1000:"",c:e.clo?Math.round((e.clo+e.chi)/2000)*1000:"",n:""};
   const form=x.chat&&!x.ans?`<div class="my"><label>Твоя цена в зачёт<input inputmode="numeric" data-f="z" data-id="${esc(x.id)}" value="${dz.z?rub(dz.z):""}"></label>
       <label>Деньгами<input inputmode="numeric" data-f="c" data-id="${esc(x.id)}" value="${dz.c?rub(dz.c):""}"></label></div>
     <div class="my"><label>Пометка для бота (необязательно)<input class="nt" data-f="n" data-id="${esc(x.id)}" value="${esc(dz.n||"")}" placeholder="например: SSD забирает, в цену не входит"></label></div>
-    <div class="btns"><button class="p" data-send="${esc(x.id)}">📤 Отправить клиенту</button>${x.chat?`<button data-chat="${esc(x.chat)}">💬 Чат</button>`:""}</div>`
-    :`<div class="btns">${x.chat?`<button data-chat="${esc(x.chat)}">💬 Открыть чат</button>`:""}</div>`;
-  const what=x.card?`<div class="row" style="display:block;white-space:pre-wrap">${esc(x.card)}</div>${x.q?`<div class="mut" style="margin-top:6px">Вопрос бота: ${esc(x.q)}</div>`:""}`:rows;
-  const inner=`<div class="sec"><h3>Что внутри</h3>${what}</div>
-    ${ctx||ph?`<div class="sec"><h3>Из переписки</h3><div class="ctx">${ctx||'<div class="mut">Клиент ничего не писал</div>'}${ph?`<div class="ph">${ph}</div>`:""}</div></div>`:""}
-    ${x.card||x.src&&x.src.indexOf("программа")<0?"":`<div class="sec">${est}</div>`}${x.ans&&x.ans.note?`<div class="ans">Пометка: ${esc(x.ans.note)}</div>`:""}${x.ans&&x.ans.text?`<div class="ans">Твой ответ: ${esc(x.ans.text)}</div>`:""}${form}`;
-  const head=`<div class="hd"><span class="nm">${esc(x.name)}</span>${tag}${x.src?`<span class="tag ok" style="background:#1d2633;color:#9fc4ff">${esc(x.src)}</span>`:""}<span class="tm">${esc(when(x.at))} · ${esc(s.cpu||"")}${s.gpu?" · "+esc(s.gpu):""}</span></div>`;
-  if(nw||x.id===FOC)return `<div class="c${nw?" new":""}${x.id===FOC?" foc":""}" id="c_${esc(x.id)}">${head}${inner}</div>`;
-  return `<div class="c" id="c_${esc(x.id)}"><details class="old"><summary>${head}</summary>${inner}</details></div>`}
-function render(){const it=D.items||[];document.getElementById("sum").textContent=D.n?`ждут твоей цены: ${D.n}`:(it.length?"все отвечены ✅":"");
-  document.getElementById("m").innerHTML=it.length?it.map(card).join(""):`<div class="empty">Пока нет отчётов. Когда клиент запустит программу с tshopkz.kz/pc, карточка появится здесь, и тебе придёт сообщение в WhatsApp.</div>`;
+    <div class="btns"><button class="p" data-send="${esc(x.id)}">📤 Отправить клиенту</button><button data-arch="${esc(x.id)}">🗄 В архив</button></div>`
+    :`<div class="btns"><button data-arch="${esc(x.id)}">🗄 В архив</button></div>`;
+  const want=g.want?`<div class="sec"><h3>Что хочет</h3><div class="ans" style="margin-top:0;background:#1d2633;color:#cfe0ff">${esc(g.want)}</div></div>`
+    :(x.chat&&!prog?`<div class="sec mut" style="font-size:13px">Суть разговора готовится…</div>`:"");
+  const inner=`${want}<div class="sec"><h3>Что внутри</h3>${rows}</div>${ph?`<div class="sec"><h3>Фото клиента</h3><div class="ph">${ph}</div></div>`:""}
+    ${est?`<div class="sec">${est}</div>`:""}${x.ans&&x.ans.note?`<div class="ans">Пометка: ${esc(x.ans.note)}</div>`:""}${form}`;
+  const chatBtn=x.chat?`<button class="p" data-chat="${esc(x.chat)}" style="margin-left:auto;padding:5px 12px;font-size:13.5px">💬 Чат</button>`:"";
+  const head=`<div class="hd" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><span class="nm">${esc(x.name)}</span>${tag}${x.src?`<span class="tag" style="background:#1d2633;color:#9fc4ff">${esc(x.src)}</span>`:""}<span class="tm">${esc(when(x.at))}</span>${chatBtn}</div>`;
+  return `<div class="c${nw?" new":""}${x.id===FOC?" foc":""}" id="c_${esc(x.id)}">${head}${inner}</div>`}
+function archRow(x){const a=x.ans,g=x.gist||{};
+  const what=a?(a.z||a.c?[a.z?rub(a.z)+" в зачёт":"",a.c?rub(a.c)+" деньгами":""].filter(Boolean).join(" · "):(a.text||"ответил")):x.auto?"бот назвал вилку":"без ответа";
+  return `<div class="row" style="align-items:center;gap:8px"><span class="v" style="font-weight:600">${esc(x.name)}</span><span class="mut" style="font-size:12.5px">${esc(when(x.at))} · ${esc(what)}${g.want?" · "+esc(g.want.slice(0,80)):""}</span>
+    <span style="margin-left:auto;display:flex;gap:6px">${x.chat?`<button data-chat="${esc(x.chat)}">💬</button>`:""}<button data-unarch="${esc(x.id)}">↩ Вернуть</button></span></div>`}
+function render(){const it=D.items||[],top=it.filter(x=>!x.arch),ar=it.filter(x=>x.arch);
+  document.getElementById("sum").textContent=D.n?`ждут твоей цены: ${D.n}`:(it.length?"все отвечены ✅":"");
+  const op=document.getElementById("archd");const wasOpen=op&&op.open;
+  document.getElementById("m").innerHTML=(top.length?top.map(card).join(""):(it.length?`<div class="empty">Всё оценено ✅</div>`:`<div class="empty">Пока нет заявок. Как только клиент попросит оценить компьютер, заявка появится здесь, и тебе придёт сообщение в WhatsApp.</div>`))
+    +(ar.length?`<details class="c" id="archd"${wasOpen?" open":""}><summary style="cursor:pointer;font-weight:700">🗄 Архив — уже оценил (${ar.length})</summary>${ar.map(archRow).join("")}</details>`:"");
   if(FOC){const e=document.getElementById("c_"+FOC);if(e)e.scrollIntoView({block:"start"});LS.del("tshop_ti_focus");FOC_DONE=FOC}}
+async function post(body){const b=await apiBase();const r=await fetch(b+"/api/ti",{method:"POST",headers:{"X-Dev":DEV,"Content-Type":"text/plain"},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));toast(j.msg||(r.ok?"Готово":"Не вышло"));if(r.ok){await load();if(IN)window.parent.postMessage({ti:"n"},location.origin)}return r.ok}
 let FOC_DONE="";
 async function load(){try{const b=await apiBase();const r=await fetch(b+"/api/ti",{cache:"no-store",headers:{"X-Dev":DEV}});
   if(r.status===403){document.getElementById("m").innerHTML='<div class="empty">Нет доступа — открой из приложения «TSHOP Заказы».</div>';return}
@@ -112,7 +124,9 @@ document.addEventListener("input",e=>{const t=e.target;if(!t.dataset||!t.dataset
   if(t.dataset.f==="n")d.n=t.value;else{const v=t.value.replace(/\D/g,"");d[t.dataset.f]=v?+v:"";t.value=v?rub(+v):""}});
 document.addEventListener("click",async e=>{const t=e.target;
   if(t.dataset&&t.dataset.big){document.getElementById("bigi").src=t.dataset.big;document.getElementById("big").style.display="flex";return}
-  const ch=t.closest&&t.closest("[data-chat]");if(ch){goChat(ch.dataset.chat);return}
+  const ch=t.closest&&t.closest("[data-chat]");if(ch){e.preventDefault();goChat(ch.dataset.chat);return}
+  const ar=t.closest&&t.closest("[data-arch],[data-unarch]");if(ar){ar.disabled=true;try{await post({act:ar.dataset.arch?"arch":"unarch",id:ar.dataset.arch||ar.dataset.unarch})}catch(_){toast("Нет связи")}ar.disabled=false;return}
+  const as=t.closest&&t.closest("[data-askscan]");if(as){if(!confirm("Бот отправит клиенту код для tshopkz.kz/pc. Отправить?"))return;as.disabled=true;try{await post({act:"askscan",id:as.dataset.askscan})}catch(_){toast("Нет связи")}as.disabled=false;return}
   const sb=t.closest&&t.closest("[data-send]");if(!sb)return;const id=sb.dataset.send;
   const g=f=>{const i=document.querySelector(`input[data-f="${f}"][data-id="${CSS.escape(id)}"]`);return i?i.value:""};
   const z=g("z").replace(/\D/g,""),c=g("c").replace(/\D/g,""),n=g("n");
