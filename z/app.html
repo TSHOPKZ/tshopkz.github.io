@@ -1387,7 +1387,7 @@ function side(o){
   if(o.payRemind)acts.push(`<a class="btn" href="${o.payRemind}" target="_blank" rel="noopener">🔔 Напомнить</a>`);
   // 30.11: «📄 Акт» — своим блоком в карточке (открыть / печать / клиенту), см. actHTML
   if(["parts","build","win","test"].includes(o.stage))acts.push(`<button class="btn" data-act="sheet">🖨 Лист сборщику</button>`);
-  if(o.stage!=="pay")acts.push(`<button class="btn" data-act="label">🏷 Наклейка-паспорт</button>`);
+  if(o.stage!=="pay")acts.push(`<button class="btn" data-act="label">🏷 Наклейка на корпус</button>`);
   if(o.client&&o.stage!=="cancel")acts.push(o.cwa?`<a class="btn" href="${o.cwa}" target="_blank" rel="noopener">📤 Ссылка клиенту</a>`:`<button class="btn" data-act="clink">📤 Ссылка клиенту</button>`);
   if(o.mute)acts.push(`<div class="hint">🔕 Клиенту по этапам не пишем — включить: «⋯ Ещё»</div>`);
   if(o.client&&o.stage!=="cancel")acts.push(`<button class="btn ghost" data-act="mute">${o.mute?"🔔 Снова писать клиенту":"🔕 Не писать клиенту"}</button>`);
@@ -1502,16 +1502,19 @@ function actHTML(o){const a=o.act;if(!a||!a.can)return"";
   if(a.pend)st.push("⏳ готовлю — 10–20 секунд");else if(a.fail)st.push("⚠️ не получился: "+esc(a.fail));else if(a.at)st.push("сделан "+esc(a.at));else st.push("ещё не сделан");
   if(a.print)st.push(a.print.ok?"🖨 на принтере "+esc(a.print.at):"⚠️ принтер: "+esc(a.print.err));
   if(a.sent)st.push(a.sent.ok?"📤 клиенту "+esc(a.sent.at)+(a.sent.msg&&a.sent.msg!=="отправлено"?" · "+esc(a.sent.msg):""):"⚠️ клиенту не ушло: "+esc(a.sent.msg));
-  return `<div class="blk"><h4>📄 Акт и гарантийный талон</h4>
+  return `<div class="blk"><h4>🖨 Печать: наклейки и акт</h4>
     <div class="hint">${a.pickup?"Самовывоз — печатается 2 листа: один клиенту, второй с его подписью тебе.":"Доставка — 1 лист в коробку, подпись клиента не нужна."}</div>
     <div class="hint" style="margin-top:4px">${st.join(" · ")}</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-      ${a.url?`<a class="btn" href="${actUrl(a.url)}" target="_blank" rel="noopener">👁 Открыть</a>`:""}
-      <button class="btn" data-act="actprint">🖨 Печать</button>
-      <button class="btn" data-act="shiplabel">🏷 Наклейки на коробки</button>
-      ${a.client?`<button class="btn" data-act="actsend">📤 Клиенту</button>`:""}
-      <button class="btn ghost" data-act="actdoc">${a.url?"🔄 Обновить":"📄 Сделать акт"}</button></div>
-    <div class="hint" style="margin-top:6px">«🖨 Печать» — на принтер мастерской. «📤 Клиенту» — электронная копия с печатью и подписью в его WhatsApp${a.eurl?` (<a href="${actUrl(a.eurl)}" target="_blank" rel="noopener">какая она</a>)`:""}.${a.miss?` В копии пока нет: ${esc(a.miss)} — пришли фото на белом листе в личный бот с подписью «${esc(a.miss.split(" и ")[0])}».`:""}</div></div>`}
+      <button class="btn" data-act="label">🏷 Наклейка на корпус</button>
+      <button class="btn" data-act="shiplabel">📦 Наклейки на коробки</button>
+      <button class="btn" data-act="actprint">📄 Акт</button></div>
+    <div class="hint" style="margin-top:4px">↑ все три — сразу на принтер мастерской</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+      ${a.url?`<a class="btn ghost" style="font-size:12px;padding:5px 10px" href="${actUrl(a.url)}" target="_blank" rel="noopener">👁 Открыть акт</a>`:""}
+      ${a.client?`<button class="btn ghost" style="font-size:12px;padding:5px 10px" data-act="actsend">📤 Акт клиенту</button>`:""}
+      <button class="btn ghost" style="font-size:12px;padding:5px 10px" data-act="actdoc">${a.url?"🔄 Обновить акт":"📄 Сделать акт"}</button></div>
+    <div class="hint" style="margin-top:6px">«📤 Акт клиенту» — электронная копия с печатью и подписью в его WhatsApp${a.eurl?` (<a href="${actUrl(a.eurl)}" target="_blank" rel="noopener">какая она</a>)`:""}.${a.miss?` В копии пока нет: ${esc(a.miss)} — пришли фото на белом листе в личный бот с подписью «${esc(a.miss.split(" и ")[0])}».`:""}</div></div>`}
 // Плеер ролика поверх всего (не внутри карточки — та перерисовывается при обновлении и сбивала бы видео)
 function benchSrc(bid){return API+"/api/bench/"+encodeURIComponent(bid)+".mp4?d="+encodeURIComponent(DEV)}
 function closeBench(){const w=$("#bvw");if(!w)return;const v=w.querySelector("video");if(v)try{v.pause();v.removeAttribute("src");v.load()}catch(_){}w.remove()}
@@ -1625,7 +1628,7 @@ async function doAct(body,confirmText){
     if(CHAT_OPEN)NEED_RENDER=true;else render();if(SEL===j.order.id)side(j.order);   // сразу перекладываем карточку в новую колонку
     if(CHAT_OPEN){try{loadChats()}catch(_){}}
     if(CHAT_OPEN&&CHAT)refreshChat();             // открыт чат — плашка заказа и правая колонка меняются сразу (23.11)
-    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?"📤 Видео уходит клиенту":body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🏷 Наклейка-паспорт — на принтер, если этот ПК уже прошёл тест":body.act==="shelfprice"?"💰 Цена витрины сохранена":body.act==="sheet"?"🖨 Лист сборщику уйдёт на принтер через ~10 секунд":body.act==="shiplabel"?"🏷 Наклейки на коробки уходят на принтер этикеток":body.act==="prep"?"🖨 Акт и наклейки уходят на принтер — через 20–30 секунд здесь появится ✅":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
+    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?"📤 Видео уходит клиенту":body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🏷 Наклейка на корпус — на принтер, если этот ПК уже прошёл тест":body.act==="shelfprice"?"💰 Цена витрины сохранена":body.act==="sheet"?"🖨 Лист сборщику уйдёт на принтер через ~10 секунд":body.act==="shiplabel"?"🏷 Наклейки на коробки уходят на принтер этикеток":body.act==="prep"?"🖨 Акт и наклейки уходят на принтер — через 20–30 секунд здесь появится ✅":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
     return true
   }catch(e){toast("⚠️ нет связи")}
   finally{BUSY=false;if(btn)btn.classList.remove("busy");await load()}
@@ -1769,7 +1772,7 @@ function siteHTML(o){const u=o&&o.used;         // 10.12, 7EWQ: б/у с вит�
 // 30.11 (Алмаз: «видео и акт — в чат с клиентом и в заказ, чтобы по кнопке»): правая колонка «Чатов» на компьютере
 function asideDocs(o){const L=(o.bench||[]).filter(b=>b.has),b=L.find(x=>x.pend)||L[L.length-1],a=o.act||{};let h="";
   if(b)h+=`<div class="xw"${b.pend?' style="color:#ffc107;font-weight:700"':""}>🎬 Видео теста: ${b.pend?"ждёт тебя":b.sent?"клиенту отправлено":b.skip?"не отправляли":"есть"}<br><button class="qbtn" data-bvopen="${esc(o.id)}|${esc(b.id)}" style="margin-top:6px">▶️ Смотреть${b.pend?" и отправить":""}</button></div>`;
-  if(a.can)h+=`<div class="xbs">${a.url?`<a class="xbtn" href="${actUrl(a.url)}" target="_blank" rel="noopener">📄 Акт</a>`:""}<button class="xbtn" data-act="actprint">🖨 Печать акта</button><button class="xbtn" data-act="shiplabel">🏷 Наклейки на коробки</button>${a.client?`<button class="xbtn" data-act="actsend">📤 Акт клиенту</button>`:""}</div>${o.prep&&o.prep.txt?`<div class="xw">📦 ${esc(o.prep.txt)}</div>`:""}${a.pend?'<div class="xw">⏳ акт готовлю…</div>':a.sent&&a.sent.ok?`<div class="xw">📤 акт клиенту ${esc(a.sent.at)}</div>`:""}`;
+  if(a.can)h+=`<div class="xbs">${a.url?`<a class="xbtn" href="${actUrl(a.url)}" target="_blank" rel="noopener">📄 Акт</a>`:""}<button class="xbtn" data-act="label">🏷 Наклейка на корпус</button><button class="xbtn" data-act="shiplabel">📦 Наклейки на коробки</button><button class="xbtn" data-act="actprint">📄 Акт</button>${a.client?`<button class="xbtn" data-act="actsend">📤 Акт клиенту</button>`:""}</div>${o.prep&&o.prep.txt?`<div class="xw">📦 ${esc(o.prep.txt)}</div>`:""}${a.pend?'<div class="xw">⏳ акт готовлю…</div>':a.sent&&a.sent.ok?`<div class="xw">📤 акт клиенту ${esc(a.sent.at)}</div>`:""}`;
   return h}
 function asideHTML(c){XC=c;
   const os=(c.orders||[]).map(x=>D.orders.find(o=>o.id===x.id)||x).filter((o,i)=>ACTIVE.includes(o.stage)||i===0).slice(0,2);
@@ -2676,7 +2679,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="25d42163c1";
+const APPV="b05a774f87";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
