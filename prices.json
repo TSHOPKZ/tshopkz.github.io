@@ -1,5 +1,5 @@
 {
- "updated": "11.12.2026 11:01",
+ "updated": "11.12.2026 11:31",
  "builds": [
   {
    "number": 1046,
@@ -33836,16 +33836,6 @@
   },
   {
    "cat": "Мониторы",
-   "name": "PHILIPS 27M2N6501L",
-   "spec": "27″ · 2K QHD 2560×1440 · QD-OLED · 240 Гц",
-   "price": 247000,
-   "installment": 285000,
-   "monthly": 11900,
-   "order": true,
-   "img": "img/dev/a14fd3da6eda0f.jpg"
-  },
-  {
-   "cat": "Мониторы",
    "name": "AOC Q27G41ZDF",
    "spec": "27″ · 2K QHD 2560×1440 · QD-OLED · 240 Гц",
    "price": 256000,
@@ -33853,16 +33843,6 @@
    "monthly": 12300,
    "order": true,
    "img": "img/dev/4967eb270748fe.jpg"
-  },
-  {
-   "cat": "Мониторы",
-   "name": "PHILIPS 27M2N8500",
-   "spec": "27″ · 2K QHD 2560×1440 · OLED · 360 Гц",
-   "price": 370000,
-   "installment": 426000,
-   "monthly": 17800,
-   "order": true,
-   "img": "img/dev/d8e6414a92cac4.jpg"
   },
   {
    "cat": "Мониторы",
@@ -35415,6 +35395,20 @@
    "img": "img/dev/765b3c668cd21b.jpg"
   },
   {
+   "title": "ASUS Zenbook S 14 UX5406SA-QJ463W",
+   "cpu": "Core Ultra 7 258V",
+   "gpu": "Встроенная графика",
+   "ram": "32GB",
+   "ssd": "512GB",
+   "screen": "14″ 60 Гц",
+   "no_os": false,
+   "gaming": false,
+   "cash": 810000,
+   "installment": 956000,
+   "monthly": 39900,
+   "img": "img/dev/20a8c634f05a67.jpg"
+  },
+  {
    "title": "MSI Cyborg 15 C2WE-060XKZ",
    "cpu": "Core 7 240H",
    "gpu": "RTX 5050",
@@ -35887,20 +35881,6 @@
    "installment": 1457000,
    "monthly": 60800,
    "img": "img/dev/90a83f886330e0.jpg"
-  },
-  {
-   "title": "ASUS ROG Strix G18 G815JMR-TT257W",
-   "cpu": "Core i9 14900HX",
-   "gpu": "RTX 5060",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "18″ 300 Гц",
-   "no_os": false,
-   "gaming": true,
-   "cash": 1275000,
-   "installment": 1504000,
-   "monthly": 62700,
-   "img": "img/dev/99d27a0eb8ab90.jpg"
   },
   {
    "title": "ASUS Zenbook S 16 UM5606GA-SS022W",
