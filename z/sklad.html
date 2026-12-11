@@ -158,7 +158,8 @@ function render(){
           +`<span class="sns">${r.got.map(sn=>`<span class="sn">${o.qty>1&&o.usn&&o.usn[sn]?`<b>ПК ${o.usn[sn]}</b> `:""}${esc(sn)}<button class="del" data-del="${esc(r.k)}|${esc(sn)}">✕</button></span>`).join("")}${r.boxed?`<span class="sn">📦 без S/N ×${r.boxed}<button class="del" data-boxundo="${esc(r.k)}">✕</button></span>`:""}`
           +(r.model?`<span class="sn">✏️ ${esc(r.model)}</span>`:"")+(!r.got.length&&!r.boxed?`<button class="nsb" data-model="${esc(r.k)}">✏️ ${r.model?"модель":"вписать модель"}</button>`:"")
           +(ns?`<button class="nsb on" data-nosn="${esc(r.k)}">без S/N ✕</button>`:(!ok&&!ns&&!r.opt&&!n?`<button class="nsb${r.bind?" red":""}" data-nosn="${esc(r.k)}">без S/N</button>`:""))+`</span></div>`}).join("")}</div>`
-      if((o.late||[]).length)CHK+=`<h4>🛒 Докупка после листа</h4><div class="chk">${o.late.map(x=>`<div class="cr${x.ok?" done":""}"><span class="ic">${x.ok?"✅":"⬜"}</span><span class="nm">${esc(x.name)}</span><span class="vl">${esc(x.val)}</span><span class="sns">${x.sn&&!x.ok?`<span class="sn">пикни коробку и S/N</span>`:""}<button class="nsb${x.ok?" on":""}" data-lpack="${esc(x.key)}">${x.ok?"Положил ✕":"Положил"}</button></span></div>`).join("")}</div>`;
+      if((o.late||[]).length)CHK+=`<h4>🛒 Докупка после листа</h4><div class="chk">${o.late.map(x=>`<div class="cr${x.ok?" done":""}"><span class="ic">${x.ok?"✅":"⬜"}</span><span class="nm">${esc(x.name)}</span><span class="vl">${esc(x.val)}</span><span class="sns">${x.sn&&!x.ok?`<span class="sn">пикни коробку и S/N</span>`:""}${x.bi?"":`<button class="nsb${x.ok?" on":""}" data-lpack="${esc(x.key)}">${x.ok?"Положил ✕":"Положил"}</button>`}</span></div>`).join("")}</div>`;
+      if(o.wifi_mb)CHK+=`<div class="cr done"><span class="ic">📶</span><span class="nm">Wi-Fi</span><span class="vl">встроен в плату ✓ — адаптер не пикать</span></div>`;
     }else{
       ctx=(m==="out"?`<div class="row" style="gap:6px;margin-bottom:8px"><button class="btn" data-a="newfree" style="flex:1">➕ Новая сборка</button><button class="btn" data-a="newnum" style="flex:1">➕ По № с сайта</button></div>`:"")+`<h4>Пикни штрихкод заказа на листе (вверху справа) или выбери:</h4>${list.length?list.map(x=>`<button class="ord${x.id===S.order?" on":""}" data-ord="${esc(x.id)}"><b>${esc(x.id)}</b> · ${esc(x.client)}<br><small>${esc(x.title)} · ${esc(x.stage)}</small></button>`).join(""):`<div class="muted">${m==="up"?"Апгрейдов в работе нет":"Заказов в работе нет"}</div>`}`;
     }
@@ -727,7 +728,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 // со старой страницей и терминал так на ней и оставался; теперь к метке дописывается время.
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="27b41cd638";
+const APPV="32916995e5";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
