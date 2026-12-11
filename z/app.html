@@ -1038,7 +1038,7 @@ let API="",KEY="",DEV="";
 const LS={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
 // 01.12: приложение внутри окна «ПК в работе» (панель «Чат / Заказ» справа) — без своих вкладок
 const SOLO=new URLSearchParams(location.search).has("solo");if(SOLO){document.documentElement.classList.add("solo");
-  const st=document.createElement("style");st.textContent=".solo #gtabs,.solo .tabbar{display:none!important}.solo .side{width:100vw!important;border-left:0}";document.head.appendChild(st)}
+  const st=document.createElement("style");st.textContent=".solo #gtabs,.solo .tabbar{display:none!important}.solo .side{width:100vw!important;border-left:0}.solo #board,.solo #tabs{visibility:hidden}.solo body:not(.sideopen):not(.chatson)::after{content:'⏳ Открываю…';position:fixed;top:40%;left:0;right:0;text-align:center;color:#8696a0;font-size:15px}";document.head.appendChild(st)}
 {const k=new URLSearchParams(location.search).get("k");if(k){LS.set("tshop_pk",k);history.replaceState(null,"",location.pathname)}}
 KEY=LS.get("tshop_pk");DEV=LS.get("tshop_dev");
 // 06.12 (Алмаз: «зашёл — сообщение через 2 секунды пролетает»): адрес сервера помним в телефоне и берём сразу,
@@ -1681,7 +1681,7 @@ const phoneOf=n=>(String(n||"").match(/WhatsApp (\+\d+)/)||[])[1]||"";
 // 12.12 (Алмаз: «клиент что-то напишет — чтобы я тут видел»): непрочитанное от клиента — на карточке заказа и всплывашкой
 function newMsg(o){if(!o||!o.chat)return null;const c=CHATS.find(x=>String(x.id)===String(o.chat));return c&&c.unread&&c.lw==="in"?c:null}
 let WSEEN=null,WSIG="";
-function wpopShow(c){let box=$("#wpop");if(!box){box=document.createElement("div");box.id="wpop";document.body.appendChild(box)}
+function wpopShow(c){if(SOLO)return;let box=$("#wpop");if(!box){box=document.createElement("div");box.id="wpop";document.body.appendChild(box)}
   const old=box.querySelector(`[data-wp="${CSS.escape(String(c.id))}"]`);if(old)old.remove();
   const ord=(c.orders||[])[0],nm=cleanName(c.name)||"Клиент";
   const d=document.createElement("div");d.className="wp";d.dataset.wp=c.id;
@@ -2644,12 +2644,20 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if($("#bvw"))
     if(history.state&&history.state.v==="chat")history.back();else backToList();return}
   closeSide()});   // Esc: сначала окно/меню/фото, потом заказ
 $("#q").addEventListener("input",render);
-snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
+snapLoad();
+// 12.12 (Алмаз: из «ПК в работе» чат открывался с подвисанием — сначала доска, потом чат): в окне solo чат/заказ
+// открываются сразу из памяти (снимок), не дожидаясь загрузки всех заказов; свежее догружается следом
+if(SOLO){try{if(/^#chat:/.test(location.hash))hashChat();else hashOrder()}catch(_){}}
+// окно «ПК в работе» держит это окно открытым и шлёт сюда, что показать — без перезагрузки страницы
+window.addEventListener("message",e=>{if(!SOLO||e.origin!==location.origin||!e.data||typeof e.data.solo!=="string")return;const h=e.data.solo;
+  try{if(h.startsWith("#chat:")){history.replaceState(null,"",location.pathname+location.search+h);openChat(h.slice(6))}
+    else{history.replaceState(null,"",location.pathname+location.search+h);window.__ho="";closeSide();hashOrder()}}catch(_){}});
+load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // новая версия панели на сайте — подхватываем сами (iPhone держит старую копию до 10 мин):
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="c40c002786";
+const APPV="96a445df73";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
