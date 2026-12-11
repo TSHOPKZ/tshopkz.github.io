@@ -488,6 +488,17 @@ document.addEventListener("keydown",e=>{
   else if(e.target.id==="rname"&&e.key==="Enter"){e.preventDefault();doAct("rename")}
   else if(e.target.id==="model"&&e.key==="Enter"){e.preventDefault();doAct("find")}
   else if(e.target.id==="rmaq"&&e.key==="Enter"){e.preventDefault();doAct("rmafind")}});
+// 11.12 (Алмаз: «когда пикаю, надо другие поля закрывать?»): пик, пока открыто поле модели / поиска ЭСФ, — тоже пик, а не текст в поле.
+// Сканер вставляет код целиком (6+ знаков без пробелов, с цифрой) — убираем его из поля и отдаём в главный ввод.
+const TXTF="#model,#esfq,#rmaq,#rname";
+document.addEventListener("input",e=>{const t=e.target;if(!t.matches||!t.matches(TXTF))return;
+  const v=t.value,prev=t.dataset.pv||"";t.dataset.pv=v;if(v.length-prev.length<6||!v.startsWith(prev))return;
+  const add=v.slice(prev.length).trim();if(!/\d/.test(add)||/\s/.test(add))return;
+  t.value=prev;t.dataset.pv=prev;t.blur();onScan(add)},true);
+document.addEventListener("keydown",e=>{const t=e.target;if(!t.matches||!t.matches(TXTF))return;const now=Date.now();
+  if(e.key&&e.key.length===1){if(now-(+t.dataset.kt||0)>60){t.dataset.k0=t.value.length}t.dataset.kt=now;return}
+  if(e.key==="Enter"&&now-(+t.dataset.kt||0)<60){const k0=+t.dataset.k0||0,add=t.value.slice(k0);
+    if(add.length>=6&&!/\s/.test(add)&&/\d/.test(add)){e.preventDefault();e.stopImmediatePropagation();t.value=t.value.slice(0,k0);t.dataset.pv=t.value;t.blur();onScan(add)}}},true);
 // клавиши сканера мимо поля (фокус ушёл) — собираем сами, Enter = пик
 let KB="",KBT=0;document.addEventListener("keydown",e=>{
   if(e.target&&e.target.matches&&e.target.matches("input,textarea"))return;
@@ -703,7 +714,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 // со старой страницей и терминал так на ней и оставался; теперь к метке дописывается время.
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="470db34911";
+const APPV="133e75d0d8";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
