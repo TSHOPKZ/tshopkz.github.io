@@ -240,17 +240,25 @@ const IN=window.top!==window;
 // две половины — заказ и чат клиента; на телефоне — одна, сверху переключатель «📦 Заказ / 💬 Чат».
 const ORD_CHAT={};let SD={o:"",c:"",f:"o"};
 const SDW=()=>window.matchMedia("(min-width:1460px)").matches;   // 02.12: карточке ПК остаётся ≥560 px, иначе заказ и чат — вкладками
-function sdFrame(k,hash){const f=document.querySelector(`#sdw iframe[data-k="${k}"]`);if(!f)return;const u=hash?"/z/app.html?solo=1"+hash:"";
-  if(f.dataset.u!==u){f.dataset.u=u;f.src=u||"about:blank"}}
+// 12.12 (Алмаз: «нажимаю Чат — выходит не сразу, с подвисанием»): окна заказа и чата загружаются заранее и не
+// перезагружаются — при нажатии им только говорим, что показать (postMessage {solo}); первый раз — по адресу
+function sdFrame(k,hash){const f=document.querySelector(`#sdw iframe[data-k="${k}"]`);if(!f||!hash)return;
+  if(f.dataset.ok==="1"){f.dataset.h=hash;try{f.contentWindow.postMessage({solo:hash},location.origin);return}catch(_){}}
+  f.dataset.h=hash;f.onload=()=>{f.dataset.ok="1"};f.src="/z/app.html?solo=1"+hash}
+function sdPre(){if(document.getElementById("sdw")||!window.matchMedia("(min-width:1000px)").matches)return;sdBuild();
+  document.querySelectorAll("#sdw iframe").forEach(f=>{f.onload=()=>{f.dataset.ok="1"};f.dataset.h="";f.src="/z/app.html?solo=1"})}
+setTimeout(sdPre,2500);
 function sdLay(){const d=document.getElementById("sdw");if(!d)return;const two=SDW()&&SD.o&&SD.c;
   d.classList.toggle("two",!!two);d.querySelectorAll("[data-sdt]").forEach(b=>{const k=b.dataset.sdt;b.hidden=!SD[k];b.classList.toggle("on",!!(two||SD.f===k))});
   d.querySelectorAll("iframe").forEach(f=>f.hidden=!SD[f.dataset.k]||(!two&&SD.f!==f.dataset.k));
   document.body.classList.toggle("sdtwo",!!two)}
-function sideOpen(oid,chat,focus){let d=document.getElementById("sdw");
+function sdBuild(){let d=document.getElementById("sdw");
   if(!d){d=document.createElement("div");d.id="sdw";
     d.innerHTML=`<div class="sdh"><button data-sdt="o">📦 Заказ</button><button data-sdt="c">💬 Чат</button><span style="flex:1"></span><button class="x" title="Закрыть (Esc)">✕</button></div><div class="sdb"><iframe data-k="o"></iframe><iframe data-k="c"></iframe></div>`;
     document.body.appendChild(d);d.querySelector(".x").onclick=sideClose;
     d.querySelectorAll("[data-sdt]").forEach(b=>b.onclick=()=>{SD.f=b.dataset.sdt;sdLay()});window.addEventListener("resize",sdLay)}
+  return d}
+function sideOpen(oid,chat,focus){const d=sdBuild();
   SD={o:oid||"",c:chat||"",f:focus||(oid?"o":"c")};
   d.querySelector('[data-sdt="o"]').textContent="📦 Заказ "+(oid||"");
   sdFrame("o",oid?"#order:"+oid:"");sdFrame("c",chat?"#chat:"+chat:"");
