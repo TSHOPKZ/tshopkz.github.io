@@ -58,6 +58,18 @@ header{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;
 .card .qbtn:hover{background:rgba(37,211,102,.08)}.card .qbtn.ghost{border-color:var(--line);color:var(--muted);font-weight:500}
 .card .qbtn.prti{flex:0 0 auto;width:auto;padding:7px 12px}.card .qbtn.prt-ok{background:transparent;color:var(--muted);border-color:var(--line)}
 .card .cbtn{font-size:15px;min-width:40px;padding:4px 8px}
+/* 12.12 (Алмаз): клиент написал — видно прямо на доске заказов */
+.card .cbtn{position:relative}.card .cbtn.cnew{border-color:#25d366;background:rgba(37,211,102,.14)}
+.card .cbtn .cnb{position:absolute;top:-7px;right:-7px;background:#25d366;color:#0b141a;border-radius:9px;min-width:18px;height:18px;font:700 11px/18px system-ui;padding:0 4px}
+.card.cnew{box-shadow:0 0 0 1px rgba(37,211,102,.55)}
+.card .cmsg{display:block;width:100%;text-align:left;margin-top:7px;background:rgba(37,211,102,.09);border:1px solid rgba(37,211,102,.35);border-radius:8px;color:var(--text);padding:6px 8px;font-size:12.5px;line-height:1.35;cursor:pointer;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.card .cmsg b{color:#25d366;font-weight:600}
+#wpop{position:fixed;top:64px;right:14px;z-index:60;display:flex;flex-direction:column;gap:8px;width:340px;max-width:calc(100vw - 20px)}
+#wpop .wp{background:#1f2c33;border:1px solid #25d366;border-radius:12px;padding:10px 32px 10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;position:relative;animation:wpin .25s ease-out}
+#wpop .wp .wn{font-weight:700;color:#25d366;font-size:13px;margin-bottom:3px}#wpop .wp .wt{font-size:14px;line-height:1.35;color:#e9edef;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+#wpop .wp .wo{font-size:11.5px;color:var(--muted);margin-top:4px}#wpop .wp .wx{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--muted);font-size:16px;cursor:pointer}
+@keyframes wpin{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:999px){#wpop{top:10px;right:10px;left:10px;width:auto}}
 .useg{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}.useg>summary{cursor:pointer;color:var(--dim);font-size:12px;padding:4px 2px;list-style:none}.useg>summary::-webkit-details-marker{display:none}
 .useg>summary b{color:var(--yellow);font-weight:500}.ucard .qbtn{padding:5px 8px;font-size:12px}
 /* живая полоска подготовки в карточке (Windows / Тест) */
@@ -1164,15 +1176,16 @@ function cardHTML(o){
   if(!live&&o.flash&&ACTIVE.includes(o.stage)&&!(flashStale(o)&&!["win","test"].includes(o.stage))){const f=o.flash;const fail=(f.st||[]).some(x=>x[1]==="failed"||x[1]==="crashed");
     if(flashStale(o))b.push(`<span class="b nb">💿 нет связи</span>`);else b.push(f.fin?`<span class="b ${fail?"red":"nb"}">💿 флешка: готово</span>`:`<span class="b ${fail?"red":"nb"}">💿 ${f.pct||0}%${f.eta?" · ~"+esc(f.eta):""}</span>`)}
   if(o.city&&o.city.toLowerCase()!=="астана")b.push(`<span class="b nb">🚚 ${esc(o.city)}</span>`);
-  return `<div class="card ${stageCls(o.stage)}${SEL===o.id?" sel":""}" data-id="${o.id}">
+  return `<div class="card ${stageCls(o.stage)}${SEL===o.id?" sel":""}${newMsg(o)?" cnew":""}" data-id="${o.id}">
     <div class="top"><span class="id">${o.id}</span><span class="who">${esc(o.client||(o.src==="stock"?"":"—"))}</span>${o.cash?`<span class="sum">${money(o.cash)}</span>`:""}</div>
     <div class="what">${esc(o.title)}</div>
-    ${b.length?`<div class="badges">${b.join("")}</div>`:""}${live}
+    ${b.length?`<div class="badges">${b.join("")}</div>`:""}${live}${(()=>{const c=newMsg(o);return c?`<button class="cmsg" data-openchat="${c.id}" title="Открыть чат">💬 <b>${fmtT(c.lt)}</b> ${esc(String(c.last||"").slice(0,160))}</button>`:""})()}
     ${(()=>{const q=quickAct(o);   // 11.12: «Оплачено» у неоплаченных — серая, «Выдать» короче, печать — значком
       const ql=q&&(q[0]==="paid"?"💰 Пришла оплата":q[0]==="next"&&o.stage==="ready"&&o.src!=="stock"?"📦 Выдать":q[1]);
       const qb=(q?`<button class="qbtn${q[0]==="paid"?" ghost":""}" data-qact="${q[0]}" data-id="${o.id}">${esc(ql)}</button>`:"")+(canPrt(o)?prtBtn(o,"qbtn prti",1):"");
       // 24.11 17:40, Алмаз: кнопка чата прямо на карточке, рядом с главной кнопкой
-      const cb=o.chat?`<button class="cbtn" data-openchat="${o.chat}" title="Чат с клиентом">💬</button>`:"";
+      const cn=newMsg(o);   // 12.12 (Алмаз): клиент написал — зелёная цифра на 💬
+      const cb=o.chat?`<button class="cbtn${cn?" cnew":""}" data-openchat="${o.chat}" title="${cn?"Клиент написал — открыть чат":"Чат с клиентом"}">💬${cn?`<span class="cnb">${cn.un||1}</span>`:""}</button>`:"";
       return qb||cb?`<div class="qrow">${qb}${cb}</div>`:""})()}
   </div>`;
 }
@@ -1665,9 +1678,29 @@ const fmtT=t=>{const d=new Date(t*1000),n=new Date();return d.toDateString()===n
 const initial=n=>(String(n||"?").replace(/[^\p{L}\p{N}]/gu,"")[0]||"?").toUpperCase();
 const cleanName=n=>String(n||"").replace(/\s*\(WhatsApp[^)]*\)/,"");
 const phoneOf=n=>(String(n||"").match(/WhatsApp (\+\d+)/)||[])[1]||"";
+// 12.12 (Алмаз: «клиент что-то напишет — чтобы я тут видел»): непрочитанное от клиента — на карточке заказа и всплывашкой
+function newMsg(o){if(!o||!o.chat)return null;const c=CHATS.find(x=>String(x.id)===String(o.chat));return c&&c.unread&&c.lw==="in"?c:null}
+let WSEEN=null,WSIG="";
+function wpopShow(c){let box=$("#wpop");if(!box){box=document.createElement("div");box.id="wpop";document.body.appendChild(box)}
+  const old=box.querySelector(`[data-wp="${CSS.escape(String(c.id))}"]`);if(old)old.remove();
+  const ord=(c.orders||[])[0],nm=cleanName(c.name)||"Клиент";
+  const d=document.createElement("div");d.className="wp";d.dataset.wp=c.id;
+  d.innerHTML=`<button class="wx" title="Закрыть">✕</button><div class="wn">💬 ${esc(nm)}</div><div class="wt">${esc(String(c.last||"").slice(0,300))}</div>${ord?`<div class="wo">заказ ${esc(ord.id)}${ord.title?" · "+esc(ord.title):""}</div>`:""}`;
+  d.onclick=e=>{d.remove();if(e.target.closest(".wx"))return;try{closeSide()}catch(_){}openChat(String(c.id))};
+  box.prepend(d);while(box.children.length>4)box.lastChild.remove();
+  let tm=setTimeout(()=>d.remove(),12000);d.onmouseenter=()=>clearTimeout(tm);d.onmouseleave=()=>{tm=setTimeout(()=>d.remove(),5000)}}
+function wpopCheck(){const now={};CHATS.forEach(c=>{if(c.lw==="in")now[c.id]=c.lt||0});
+  if(WSEEN){CHATS.forEach(c=>{if(c.lw!=="in"||!c.unread||!(c.lt>(WSEEN[c.id]||0)))return;
+      if(CHAT_OPEN&&String(CHAT)===String(c.id)&&!document.hidden)return;   // этот чат и так открыт
+      if(Date.now()/1000-(c.lt||0)>600)return;
+      wpopShow(c)})}
+  WSEEN=now;
+  // доска заказов: перерисовать, если у заказов появилось/ушло «новое от клиента»
+  const sig=CHATS.filter(c=>c.unread&&c.lw==="in").map(c=>c.id+":"+c.lt).join(",");
+  if(sig!==WSIG){WSIG=sig;if(D&&D.orders&&!(CHAT_OPEN&&!WIDE())){try{render()}catch(_){}}}}
 async function loadChats(){
   try{const r=await fetch(await apiBase()+"/api/chats",{cache:"no-store",headers:H()});if(!r.ok)return;
-    const jj=await r.json();CHATS=jj.chats||[];BOTMODE=jj.botmode||BOTMODE;const n=unN();$("#chatsN").innerHTML=n?`<span class="cn">${n}</span>`:"";const tn=$("#tabN");if(tn)tn.innerHTML=n?`<span class="cn">${n}</span>`:"";document.querySelectorAll(".ttN").forEach(x=>x.textContent=n?" "+n:"");
+    const jj=await r.json();CHATS=jj.chats||[];try{wpopCheck()}catch(_){}BOTMODE=jj.botmode||BOTMODE;const n=unN();$("#chatsN").innerHTML=n?`<span class="cn">${n}</span>`:"";const tn=$("#tabN");if(tn)tn.innerHTML=n?`<span class="cn">${n}</span>`:"";document.querySelectorAll(".ttN").forEach(x=>x.textContent=n?" "+n:"");
     if(CHAT_OPEN&&(WIDE()||!CHAT)&&!(document.activeElement&&document.activeElement.id==="cq"&&CQ))renderChats();prefetchTop();snapSave()}catch(e){}
 }
 const CGRP=[["all","Активные"],["unread","🟢 Новые"],["need","🙋 Нужен ты"],["lead","💬 Просто пишут"],["buy","🛒 Ждут оплаты"],["paid","💰 Оплатил"],["work","🔧 На сборке"],["client","✅ После продажи"],["arch","🗄 Архив"]];
@@ -2616,7 +2649,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="04c760d3d0";
+const APPV="c40c002786";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
