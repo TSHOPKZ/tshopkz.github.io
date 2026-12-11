@@ -816,7 +816,10 @@ let PCS=[],APPS={},DG=[];
 // 25.11 19:28 (Алмаз: «раздел про стресс-тест пусть показывает этапы — где сломалось и на чём»): этапы теста с ПК (p.test.rows)
 const TSI={OK:["✅","ok"],WARN:["⚠️","wa"],FAIL:["❌","fa"],SKIP:["⏭","pl"],RUN:["▶","ru"],WAIT:["⏳","pl"],STOP:["⛔","fa"]};
 const TSW={SKIP:"пропущен",WAIT:"впереди",STOP:"оборвался"};
-function testRows(p){return ((p.test||{}).rows||[])}
+// 11.12 (36NK, Алмаз: «в мастерской ошибки, а на компе всё штатно»): ПК старше 2026-12-11.6 через 20 мин длинного этапа
+// (memtest 30 мин) слал невыполненные этапы как «обрыв» (STOP) — пока ПК на связи и подготовка идёт, это «идёт» / «ждёт»
+function testRows(p){const r=((p.test||{}).rows||[]);if(p.fin||p.off||!r.some(x=>x.s==="STOP"&&!x.n))return r;
+  let run=r.some(x=>x.s==="RUN");return r.map(x=>{if(x.s!=="STOP"||x.n)return x;const s=run?"WAIT":"RUN";run=true;return Object.assign({},x,{s})})}
 // 28.11 (Алмаз): «каждый этап можно допроверить отдельно, не гоняя весь тест» — область TEST.bat по названию строки (игровые строки — своя кнопка «Игровой тест»)
 const RTS=[[/блок питания/i,"psu"],[/видеокарт|видеопамят|furmark|heaven|vram/i,"gpu"],[/процессор|per.?core|ядр|y-cruncher/i,"cpu"],[/памят/i,"ram"],[/диск|ssd|nvme|disk/i,"disk"]];
 const RTN={cpu:"процессор",ram:"память",gpu:"видеокарта",psu:"блок питания",disk:"диски"},RTM={cpu:20,ram:20,gpu:20,psu:20,disk:15};
