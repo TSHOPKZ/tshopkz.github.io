@@ -43,7 +43,7 @@ ul.st li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--m
 details{margin-top:8px}summary{cursor:pointer;color:var(--mut);font-size:13px}pre{white-space:pre-wrap;font:12.5px/1.45 ui-monospace,Consolas,monospace;color:#cfcac0;margin:6px 0 0}
 ul.it{list-style:none;padding:0;margin:8px 0;font-size:13.5px}ul.it li{display:flex;gap:7px;align-items:flex-start;padding:2px 0}
 ul.it li .ic{width:18px;text-align:center;flex:none}ul.it li.ok{color:#8fd6a0}ul.it li.pl{color:#77756f}ul.it li.ru{color:#7fb6ff;font-weight:700}
-ul.it li.fa{color:#ff8c8a;font-weight:700}ul.it li.wa{color:#f3c35c}ul.it li small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+ul.it li.fa{color:#ff8c8a;font-weight:700}ul.it li.hwblink .ic{animation:pud 1s infinite}ul.hwl small{display:block;font-weight:400;font-size:12px}ul.hwl li.pl{color:#8a8a8a}ul.it li.wa{color:#f3c35c}ul.it li small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
 ul.ts{list-style:none;padding:4px 0 2px 4px;margin:4px 0 0;border-left:2px solid #2a2f39;font-size:13px;font-weight:400}ul.ts li{padding:2px 0 2px 6px}ul.ts li.ok{color:#8fd6a0}ul.ts li.fa{color:#ff8c8a;font-weight:700}ul.ts li.wa{color:#f3c35c}ul.ts li.ru{color:#7fb6ff;font-weight:700}ul.ts li.pl{color:#77756f}ul.ts li small{color:var(--mut);font-weight:400}
 details.tsd{margin-top:2px}details.tsd summary{font-size:12.5px}
 .ws{margin-top:8px;padding:10px 12px;border-radius:10px;background:#16263d;color:#9cc8ff;font-size:14px}.ws.late{background:#2a2312;color:#f3c35c}.ws.done{background:#173222;color:#8fd6a0}
@@ -466,6 +466,33 @@ function srvLive(o){const dx=(Date.now()-o.at)/1000,sd=(Date.now()-FETCHED)/1000
 function srvTick(){if(document.hidden)return;document.querySelectorAll("[data-live]").forEach(el=>{try{const v=srvLive(JSON.parse(el.dataset.live));
   if(!el.classList.contains(v.c))el.className="srvl "+v.c;const t=el.querySelector(".lvt");if(t&&t.innerHTML!==v.h)t.innerHTML=v.h}catch(e){}})}
 setInterval(srvTick,1000);
+// 11.12 (Алмаз: «проц, мать, озу — всё списком; проверил — галочка, проверяет — мигает, не проверил — серое»):
+// железо сервисной карточки — по детали на строку, у каждой статус своего этапа проверки (hw → плата и Windows, disk → диски …)
+function srvStat(p){const s=p.srv||{},its=s.items||[],sel=s.sel||[],r={};
+  if(p.fin||!s.busy){(p.items||[]).forEach(x=>{if(!x.k||r[x.k])return;r[x.k]={st:x.s==="FAIL"?"fa":x.s==="WARN"?"wa":"ok",n:String(x.t||"").replace(/^[^:]*:\s*/,"")}});return r}
+  const stg=String(p.stg||"").toLowerCase(),cur=k=>{const t=String((its.find(i=>i.k===k)||{}).t||k).toLowerCase();return !!stg&&(t.startsWith(stg)||stg.startsWith(t.split(/[ ,/—]/)[0]))};
+  const mins=sel.map(k=>{const i=its.find(x=>x.k===k);return i?srvMin(i,s.mult||"n"):0});let ci=sel.findIndex(cur);
+  if(ci<0){const tot=mins.reduce((a,b)=>a+b+1,0),gone=tot*(p.pct||0)/100;let acc=0;ci=sel.length-1;for(let j=0;j<sel.length;j++){acc+=mins[j]+1;if(acc>gone){ci=j;break}}}
+  const m=String(p.now||"").match(/(\d+)\s*из\s*~?\s*(\d+)\s*мин/);
+  sel.forEach((k,j)=>r[k]=j<ci?{st:"ok",n:"проверено"}:j===ci?{st:"run",n:m?`проверяю · ${m[1]} из ~${m[2]} мин`:"проверяю"}:{st:"wait",n:mins[j]?`впереди · ~${mins[j]} мин`:"впереди"});
+  return r}
+const SRV_IC={ok:"✅",wa:"⚠️",fa:"❌",run:"▶",wait:"⏳"};
+function srvHw(p){const s=p.srv||{},its=s.items||[],st=srvStat(p),used=new Set();
+  const row=(ic,name,k,extra)=>{const x=k&&st[k];if(k)used.add(k);
+    const c=!x?"":x.st==="ok"?"ok":x.st==="fa"?"fa":x.st==="wa"?"wa":x.st==="run"?"ru hwblink":"pl";
+    return `<li class="${c}"><span class="ic">${x?SRV_IC[x.st]:ic}</span><span>${x?ic+" ":""}${name}${x?`<small>${esc(x.n)}</small>`:""}${extra||""}</span></li>`};
+  const L=[];
+  if(p.cpu)L.push(row("⚙️",esc(p.cpu),"cpu"));
+  if(p.mb)L.push(row("🔲",esc(p.mb),"hw"));
+  if(p.ram)L.push(row("🧩",esc(p.ram),"ram"));
+  if(p.gpu)L.push(row("🎮",esc(p.gpu),"gpu"));
+  const dk=p.disk?String(p.disk).split(" + "):[];
+  dk.forEach((d,i)=>{const bad=/🔴/.test(d),yel=/🟡/.test(d);
+    L.push(row("💽",`<span${bad?' style="color:#ff8c8a;font-weight:600"':yel?' style="color:#f3c35c;font-weight:600"':""}>${esc(d).replace(/(ошибок \d+)/,'<b style="color:#ff8c8a">⚠ $1</b>')}</span>`,"disk"))});
+  if(st.psu)L.push(row("⚡","Блок питания","psu"));
+  if(p.os)L.push(row("🪟",esc(p.os)+" · ошибки Windows","hw"));
+  Object.keys(st).filter(k=>!used.has(k)).forEach(k=>L.push(row("🎯",esc((its.find(i=>i.k===k)||{}).t||k),k)));
+  return L.length?`<ul class="it hwl">${L.join("")}</ul>`:""}
 function srvLiveHTML(p){const s=p.srv||{},its=s.items||[],sel=s.sel||[];
   const tot=sel.reduce((n,k)=>{const i=its.find(x=>x.k===k);return n+(i?srvMin(i,s.mult||"n")+1:0)},0);
   const o={at:FETCHED||Date.now(),ago:p.ago||0,sn:SNOW||Date.now()/1000,sv0:p.sv0||0,svp0:p.svp0||0,mv:p.mv||0,stg:p.stg||"",pct:p.pct||0,tot};
@@ -474,7 +501,7 @@ function srvLiveHTML(p){const s=p.srv||{},its=s.items||[],sel=s.sel||[];
   return `<div class="srvl ${v.c}" data-live="${esc(JSON.stringify(o))}"><div class="lvt">${v.h}</div>
     <div class="bar"><i style="width:${Math.max(2,Math.min(100,p.pct||0))}%"></i></div><div class="eta">вся проверка: ${p.pct||0}%</div>
     ${p.now?`<div class="sgn">▶ ${esc(p.now)}</div>`:""}${m&&+m[2]?`<div class="bar sm"><i style="width:${Math.max(2,Math.min(100,Math.round(100*m[1]/m[2])))}%"></i></div>`:""}
-    ${srvSteps(p,sel,its,cur,m)}</div>`}
+    </div>`}
 // 11.12 (Алмаз: «как у новых компов — пройденные этапы галочками»): этапы проверки списком — ✅ пройдено · ▶ идёт · ⏳ впереди
 function srvSteps(p,sel,its,cur,m){if(!sel.length)return"";const s=p.srv||{},mu=s.mult||"n",mins=sel.map(k=>{const i=its.find(x=>x.k===k);return i?srvMin(i,mu):0});
   let ci=sel.findIndex(cur);
@@ -505,7 +532,7 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,lost=s.busy&&p.off,
   const agBox=!ag||agLive||(SIDE()&&agShown(p.pc))?agBody:`<details class="agpw" data-agpw="${esc(p.pc)}"${AGPOPEN.has(p.pc)?" open":""}><summary>🤖 Дать задачу Claude на этом ПК${ag.acc&&ag.acc.alive?" · доступ открыт":""}${(ag.old||[]).length||agt?" · прошлые задачи":""}</summary>${agBody}</details>`;
   const acts=p.off?"":`<div class="acts">${busy?`<button data-srvstop="${esc(p.pc)}" class="dn">⏹ Остановить проверку</button>`:""}${s.claude||(p.agent&&p.agent.acc&&p.agent.acc.alive)?"":`<button data-srvc="${esc(p.pc)}">🆘 Позвать Claude</button>`}<button data-srvx="${esc(p.pc)}" class="dn">✖ Закрыть сеанс на ПК</button></div>`;
   return `<div class="c ${cls}"><div class="top"><span class="ord">🛠 Сервис${s.mode?" · "+(SRVM[s.mode]||""):""}</span><span class="pc">${esc(p.pc)}</span>${st}${accBadge(p)}</div>
-  ${hwList(p)}
+  ${srvHw(p)}
   ${pu}
   ${s.warn?`<div class="need" style="background:#3a1d1d;color:#ffb3b0">${esc(s.warn)}</div>`:""}
   ${runing}${pick}${cl}
