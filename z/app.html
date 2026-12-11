@@ -578,7 +578,7 @@ details.more{margin:4px 0 10px}details.more>summary{cursor:pointer;color:var(--m
 .bnd{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:rgba(233,162,59,.16);font-size:11px;margin-right:6px;vertical-align:1px;cursor:help}
 .bnd.me{background:rgba(83,189,235,.16)}
 .bm{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:5px;font-size:12.5px;min-width:0}
-.bm .boc{flex:none;font:700 11.5px/1.5 "JetBrains Mono",ui-monospace,monospace;color:#e9edef;background:#2a3942;border-radius:5px;padding:0 6px;letter-spacing:.3px}
+.bm .boc{flex:none;font:800 15px/1.45 "JetBrains Mono",ui-monospace,monospace;color:#0b141a;background:#53bdeb;border-radius:6px;padding:1px 8px;letter-spacing:.4px}.brd .bcol.d3 .bm .boc{font-size:14px}
 .bm .bg{color:#8696a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
 .bu{font-weight:600;border-radius:8px;padding:1px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .bu.r{background:rgba(241,92,109,.15);color:#ff8a96}.bu.y{background:rgba(242,179,61,.13);color:#f2b33d}
@@ -2582,7 +2582,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="46867903c7";
+const APPV="8eb20dc6fd";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
