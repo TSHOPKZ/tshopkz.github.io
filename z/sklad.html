@@ -84,6 +84,7 @@ const supName=s=>s==="@esf"?"📄 сам по ЭСФ":s.startsWith(WAITS)?"⏳ �
 let CARD=null,REPLAY=null;
 // 01.12 продажа в магазине: корзина, трейд-ин, способ оплаты, итог (можно поправить), чек Kaspi по QR (shop_sale.py)
 let CART=[],TIN=[],PAY="cash",STOTAL=null,SALEDONE=null,TINF=false;
+let UNIT=0;   // 12.12: оптовый заказ — какой ПК собираю (кнопка «ПК N» / лист TS-КОД-N)
 let INIT={suppliers:[],orders:[],recent:[],count:null},ORDER=null,CUR=null,SLOT="",SLOTNAME="",SALEITEM=null,FOUND=null,LOG=[],UNKNOWN="",REPORT=null;
 const save=()=>LS.set("tshop_sklad",JSON.stringify({mode:S.mode,supplier:S.supplier||"",order:S.order||"",nokb:S.kb?0:1,esfv:1,who:S.who||""}));
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -149,7 +150,7 @@ function render(){
   }else if(m==="out"||m==="up"){
     const list=INIT.orders.filter(o=>m==="up"?o.up:!o.up),o=ORDER&&ORDER.id===S.order?ORDER:null;
     if(o&&!S.pickOrd){
-      ctx=`<div class="ohead"><span><b>${esc(o.id)}</b> · ${esc(o.client)} <small>· ${esc(o.stage)}${o.free&&!o.rows.length?" · пикай детали по одной":o.miss&&o.miss.length?" · осталось "+o.miss.length:o.free?" · пикнуто "+o.rows.length+" дет.":" · всё пикнуто ✅"}</small></span><button class="link" data-a="chord" style="margin-left:auto">сменить</button></div>`+(o.qty>1?`<div class="muted" style="margin-top:6px">📦 ${o.qty} одинаковых ПК — пикай по одному ПК целиком: сначала все детали ПК 1, потом ПК 2… Номер ПК пишется у каждого серийника.</div>`:"")+(o.term&&o.rows.length?`<div class="row" style="margin-top:6px"><button class="btn" data-a="finbuild" style="flex:1">${o.printed?"🖨 Напечатать лист ещё раз":"✅ Готово — напечатать лист"}</button></div>`:"");
+      ctx=`<div class="ohead"><span><b>${esc(o.id)}</b> · ${esc(o.client)} <small>· ${esc(o.stage)}${o.free&&!o.rows.length?" · пикай детали по одной":o.miss&&o.miss.length?" · осталось "+o.miss.length:o.free?" · пикнуто "+o.rows.length+" дет.":" · всё пикнуто ✅"}</small></span><button class="link" data-a="chord" style="margin-left:auto">сменить</button></div>`+(o.qty>1?`<div class="muted" style="margin-top:6px">📦 ${o.qty} одинаковых ПК. Нажми номер ПК, который собираешь, и пикай его детали:</div><div class="chips" style="margin-top:4px">${(o.units||[]).map(u=>`<button class="chip${UNIT===u.n?" on":""}" data-unit="${u.n}">${u.done?"✅":""}ПК ${u.n} · ${u.got}/${u.need}</button>`).join("")}</div>`:"")+(o.term&&o.rows.length?`<div class="row" style="margin-top:6px"><button class="btn" data-a="finbuild" style="flex:1">${o.printed?"🖨 Напечатать лист ещё раз":"✅ Готово — напечатать лист"}</button></div>`:"");
       CHK=`<div class="chk">${o.rows.map(r=>{const n=r.got.length+(r.boxed||0),ns=r.nosn&&n<r.need,ok=r.done!==undefined?(r.done&&!ns):(n>=r.need||r.box==="ok"),bx=!ok&&!ns&&r.box==="ok";
         return `<div class="cr${ok?" done":ns?(r.bind?" nsr":" nsy"):""}${SLOT===r.k?" cur":""}" data-slot="${r.k}"><span class="ic">${ok?"✅":ns?(r.bind?"🔴":"🟡"):bx?"📦":r.opt?"▫️":"⬜"}</span><span class="nm">${esc(r.name)}</span><span class="vl">${esc(r.val)}</span>`
           +(r.need>1?`<span class="cnt">${n}/${r.need}</span>`:"")
@@ -382,16 +383,16 @@ async function onScan(code){
   show("info","⏳ "+code,"Проверяю…");BUSY_SCAN=true;try{await onScan2(code)}finally{BUSY_SCAN=false}}
 // 29.11: Multicode в «Сборке» — серийник|EAN|P/N одним пиком: коробка сверяется, серийник ложится в её строку
 async function onWhat(j){
-  if(j.t==="order"){const o=j.order;CARD=null;S.mode=o.up?"up":"out";S.order=o.id;S.pickOrd=0;SLOT=j.slot||"";SLOTNAME=j.slot_name||"";ORDER=o;save();render();beep(true);show("info","📋 Заказ "+o.id+(o.client?" · "+o.client:""),j.msg);return}
+  if(j.t==="order"){const o=j.order;CARD=null;S.mode=o.up?"up":"out";S.order=o.id;S.pickOrd=0;if(o.id!==(ORDER&&ORDER.id))UNIT=0;if(j.unit)UNIT=j.unit;SLOT=j.slot||"";SLOTNAME=j.slot_name||"";ORDER=o;save();render();beep(true);show("info","📋 Заказ "+o.id+(o.client?" · "+o.client:""),j.msg);return}
   if(j.t==="card"){CARD=j;beep(true);render();show("info","",j.kind==="item"?"Деталь в базе":j.kind==="product"?"Коробка":"Новый код");return}
   beep(false);show("bad","⛔ "+(j.msg||"Ошибка"),"")}
 async function onMultiOut(codes){
   const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+codes.join(" | ");
   if(!S.order){beep(false);return show("bad","Сначала выбери заказ","Пикни штрихкод заказа на листе")}
   show("info","⏳ "+codes.length+" кода с наклейки","Разбираю…");
-  const j=await call({act:"multi",mode:S.mode,codes,order:S.order,slot:SLOT});
+  const j=await call({act:"multi",mode:S.mode,codes,order:S.order,slot:SLOT,u:UNIT});
   if(j.order&&j.order.id)ORDER=j.order;
-  if(j.t==="order"){const o=j.order;S.mode=o.up?"up":"out";S.order=o.id;S.pickOrd=0;SLOT=j.slot||"";SLOTNAME=j.slot_name||"";CUR=null;save();render();beep(true);show("info","📋 Заказ "+o.id+(o.client?" · "+o.client:""),j.msg);return}
+  if(j.t==="order"){const o=j.order;S.mode=o.up?"up":"out";S.order=o.id;S.pickOrd=0;if(o.id!==(ORDER&&ORDER.id))UNIT=0;if(j.unit)UNIT=j.unit;SLOT=j.slot||"";SLOTNAME=j.slot_name||"";CUR=null;save();render();beep(true);show("info","📋 Заказ "+o.id+(o.client?" · "+o.client:""),j.msg);return}
   if(j.t==="ask")return askRows(j);
   if(j.t==="box"){const ok=j.verdict==="ok"||j.verdict==="unsure";SLOT="";SLOTNAME="";beep(ok);render();show(ok?"ok":"bad",j.title,j.msg);focusScan();return}   // QR с коробки
   if(j.t!=="multi_out"){beep(false);render();show("bad","⛔ "+(j.msg||"Ошибка"),"");focusScan();return}
@@ -454,14 +455,14 @@ async function onScan2(code){
   if(S.mode==="rma"){const j=await call({act:"scan",mode:"rma",code,pend:RMA&&!RMA.pkey&&!RMA.iid?RMA.sn:"",cur:RMA&&RMA.pkey&&!RMA.sn&&!RMA.iid?RMA.pkey:""});return onRma(j,code)}
   if(S.mode==="in"&&!S.supplier){beep(false);return show("bad","Сначала выбери, от кого пришло","")}
 
-  const j=await call(Object.assign({act:"scan",mode:S.mode,code,supplier:S.supplier,order:S.order,cur:CUR&&CUR.pkey,cost:CUR&&CUR.cost,slot:SLOT,as_sn:ASN,sale:SALEDONE&&!SALEDONE.paid?SALEDONE.id:""},S.mode==="in"?curEsf():{}));
+  const j=await call(Object.assign({act:"scan",mode:S.mode,code,supplier:S.supplier,order:S.order,cur:CUR&&CUR.pkey,cost:CUR&&CUR.cost,slot:SLOT,u:UNIT,as_sn:ASN,sale:SALEDONE&&!SALEDONE.paid?SALEDONE.id:""},S.mode==="in"?curEsf():{}));
   if(S.mode==="count"&&REPORT){REPORT=null}
   if(S.mode==="count"&&j.t==="added"){beep(true);show("ok","✅ "+(j.sn||"без серийника"),j.name+"\n"+j.msg);logAdd("📋",(j.sn||"без S/N")+" · "+j.name,{count:1,iid:j.iid,nw:j.new?1:0});if(CUR&&j.stock)CUR.stock=j.stock;cntBump(1,j.new?1:0);drawExtra();focusScan();return}
   if(S.mode==="count"&&j.t==="warn"){sound("ask");show("warn",(j.sn||"")+" · "+(j.name||""),j.msg);logAdd("⚠️",j.sn+" · "+j.name+" — проверь",{count:1,iid:j.iid,fl:1});cntBump(0,0,1);focusScan();return}
   UNKNOWN="";FOUND=null;if(j.t==="product"||j.t==="added")ESFLIST=null;
   if(S.mode==="auto"&&j.t!=="order")return onWhat(j);
   if(j.order&&j.order.id){ORDER=j.order}
-  if(j.t==="order"){const o=j.order;S.mode=o.up?"up":"out";S.order=o.id;S.pickOrd=0;SLOT=j.slot||"";SLOTNAME=j.slot_name||"";CUR=null;SALEITEM=null;save();render();beep(true);
+  if(j.t==="order"){const o=j.order;S.mode=o.up?"up":"out";S.order=o.id;S.pickOrd=0;if(o.id!==(ORDER&&ORDER.id))UNIT=0;if(j.unit)UNIT=j.unit;SLOT=j.slot||"";SLOTNAME=j.slot_name||"";CUR=null;SALEITEM=null;save();render();beep(true);
     show("info","📋 Заказ "+o.id+(o.client?" · "+o.client:""),j.msg);if(REPLAY)setTimeout(replay,300);return}
   if(j.t==="err"&&j.need_box&&(S.mode==="in"||S.mode==="count")){if(!PEND.includes(code))PEND.push(code);beep(true);show("info","🔖 "+code,j.msg+(PEND.length>1?"\nЖдут коробку: "+PEND.length:""));drawExtra();focusScan();return}
   if(j.t==="err"&&j.need_src&&S.mode==="in"){if(!PEND.includes(code))PEND.push(code);sound("ask","выбери строку");show("warn","🔖 "+code,j.msg+(PEND.length>1?"\nЖдут: "+PEND.length:""));drawExtra();focusScan();return}
@@ -596,6 +597,7 @@ async function doAct(a,el){
     else{beep(false);show("bad",j.msg,"")}focusScan();return}}
 document.addEventListener("click",async e=>{
   const b=e.target.closest("button,[data-slot]");
+  if(b&&b.dataset.unit){UNIT=+b.dataset.unit;render();show("info","🔧 ПК "+UNIT,"Пикай детали этого ПК");return}
   if(!b){setTimeout(focusScan,50);return}
   if(b.dataset.snsdel){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="удалить?";setTimeout(()=>{b.classList.remove("sure");b.textContent="🗑"},3000);return}
     const j=await call({act:"undo",iid:+b.dataset.snsdel});beep(j.t!=="err");const wasDup=DUPS.some(x=>String(x.iid)===b.dataset.snsdel);DUPS=DUPS.filter(x=>String(x.iid)!==b.dataset.snsdel);
@@ -722,7 +724,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 // со старой страницей и терминал так на ней и оставался; теперь к метке дописывается время.
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="474646c3d1";
+const APPV="8fb4f3290e";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
