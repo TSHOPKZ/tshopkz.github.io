@@ -1196,25 +1196,27 @@ async function usedLabel(n,btn){if(btn)btn.disabled=true;
 function openUsed(n){LS.set("tshop_usv",String(n));const w=$("#pcsw");if(w)w.remove();openPcs()}
 function render(){
   const q=$("#q").value.trim();
-  const keys=ACTIVE.concat(SHOW_DONE?["done","cancel"]:[]);
+  // 12.12 (Алмаз: «Windows и тесты — объедини»): одна колонка «Windows и тест», шаг видно на шкале в карточке
+  const CK=st=>st==="test"?"win":st,SN=(k,s)=>k==="win"?"Windows и тест":(s.name||k);
+  const keys=ACTIVE.filter(k=>k!=="test").concat(SHOW_DONE?["done","cancel"]:[]);
   const os=D.orders.filter(o=>match(o,q)&&(ACTIVE.includes(o.stage)||SHOW_DONE||q))
     .sort((a,b)=>ACTIVE.includes(a.stage)?a.created-b.created:b.doneAt-a.doneAt);
   if(q&&!SHOW_DONE&&os.some(o=>!ACTIVE.includes(o.stage))&&!keys.includes("done"))keys.push("done","cancel");
   if(TAB!=="all"&&!keys.includes(TAB))TAB="all";
   // поиск на телефоне: если во вкладке ничего не нашлось — сами переходим во вкладку, где найдено (в т.ч. «Выданные»)
-  if(q&&TAB!=="all"){const hit=keys.find(k=>os.some(o=>o.stage===k));if(hit&&!os.some(o=>o.stage===TAB))TAB=hit}
+  if(q&&TAB!=="all"){const hit=keys.find(k=>os.some(o=>CK(o.stage)===k));if(hit&&!os.some(o=>CK(o.stage)===TAB))TAB=hit}
   document.body.classList.toggle("allv",TAB==="all");
-  $("#tabs").innerHTML=`<button class="all${TAB==="all"?" on":""}" data-tab="all">Все · ${os.filter(o=>keys.includes(o.stage)).length}</button>`+
-    keys.map(k=>{const s=D.stages.find(x=>x.key===k)||{};const n=os.filter(o=>o.stage===k).length+(k==="shelf"?usedList(q).length:0);
-    return `<button class="${TAB===k?"on":""}${n?"":" z"}" data-tab="${k}">${s.emoji||""} ${esc(s.name||k)}<span class="c">${n}</span></button>`}).join("")+
+  $("#tabs").innerHTML=`<button class="all${TAB==="all"?" on":""}" data-tab="all">Все · ${os.filter(o=>keys.includes(CK(o.stage))).length}</button>`+
+    keys.map(k=>{const s=D.stages.find(x=>x.key===k)||{};const n=os.filter(o=>CK(o.stage)===k).length+(k==="shelf"?usedList(q).length:0);
+    return `<button class="${TAB===k?"on":""}${n?"":" z"}" data-tab="${k}">${s.emoji||""} ${esc(SN(k,s))}<span class="c">${n}</span></button>`}).join("")+
     `<button class="xchip" data-x="need">🛒 Дозаказать${D.need.length?" · "+D.need.length:""}</button><button class="xchip${SHOW_DONE?" on":""}" data-x="done">✅ Выданные</button>`;
   $("#board").innerHTML=keys.map(k=>{
-    const s=D.stages.find(x=>x.key===k)||{};let list=os.filter(o=>o.stage===k);
+    const s=D.stages.find(x=>x.key===k)||{};let list=os.filter(o=>CK(o.stage)===k);
     const more=(!ACTIVE.includes(k)&&!q&&list.length>60)?list.length-60:0; if(more)list=list.slice(0,60);
     const ul=k==="shelf"?usedList(q):[];   // 07.12 15:06: б/у на витрине — в той же колонке, после новых
     // 11.12: пустая колонка — узкая полоска; >6 карточек — плотнее (без серых меток); витрина — узкая, б/у свёрнуты
     const cnt=list.length+ul.length,cc=(cnt?"":" z")+(cnt>6?" d2":"")+(k==="shelf"?" shelf":"");
-    return `<section class="col${cc}${TAB===k||(TAB==="all"&&(list.length||ul.length))?" on":""}"><h3><span>${s.emoji||""} ${esc(s.name||k)}</span><span class="n">${list.length+ul.length}</span></h3>
+    return `<section class="col${cc}${TAB===k||(TAB==="all"&&(list.length||ul.length))?" on":""}"><h3><span>${s.emoji||""} ${esc(SN(k,s))}</span><span class="n">${list.length+ul.length}</span></h3>
       ${list.map(cardHTML).join("")}${ul.length?(()=>{const w=ul.filter(u=>u.st!=="site").length;return `<details class="useg"${q||!list.length?" open":""}><summary>♻️ Б/у на витрине · ${ul.length}${w?` · <b>${w} ждут фото и цену</b>`:""} ▾</summary>`+ul.map(usedCardHTML).join("")+`</details>`})():""}${list.length||ul.length?"":'<div class="empty">пусто</div>'}${more?`<div class="empty">ещё ${more} — найдите через поиск</div>`:""}</section>`}).join("");
   $("#doneBtn").classList.toggle("on",SHOW_DONE);
   $("#needN").textContent=D.need.length?` ${D.need.length}`:"";
@@ -2601,7 +2603,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="bee15926ff";
+const APPV="cf5da84a69";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
