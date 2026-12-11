@@ -150,6 +150,24 @@ code{font-size:12px;color:var(--muted);word-break:break-all}
   h1{font-size:28px}.hero .now{font-size:24px}.logo{font-size:28px}
 }
 .mdl{color:#3ba55d;font-size:12px}
+/* 11.12 (макет Алмаза): шапка — фото сборки, «шаг N из 7» и полоска из 7 шагов, как карточки в WhatsApp */
+.ph{position:relative;margin:-16px -16px 0;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#0b0c0f}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.ph .phs{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,16,19,.6),rgba(15,16,19,0) 25%,rgba(15,16,19,0) 30%,rgba(15,16,19,.75) 62%,var(--bg) 97%)}
+.ph.np{min-height:0}.ph.np .phs{display:none}
+.pht{position:relative;display:flex;align-items:center;justify-content:space-between;padding:16px 16px 0}
+.pht .code{background:rgba(0,0,0,.55);border-color:rgba(255,255,255,.2);backdrop-filter:blur(6px)}
+.phb{position:relative;padding:120px 16px 0;text-shadow:0 1px 8px rgba(0,0,0,.7)}.ph.np .phb{padding-top:22px}
+.phb .stp{color:var(--red2);font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.phb h1{font-size:28px;line-height:1.12;font-weight:900;margin:6px 0 6px}.phb .sub{color:#b4b7bd;margin:0}
+.seg{display:flex;gap:4px;margin:14px 0 16px}.seg div{flex:1;min-width:0}.seg i{display:block;height:6px;border-radius:3px;background:#2c2e34}
+.seg .d i{background:var(--green)}.seg .n i{background:linear-gradient(90deg,var(--green),#f5a524)}
+.seg span{display:block;font-size:10px;color:var(--dim);margin-top:5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.seg .d span{color:var(--muted)}.seg .n span{color:#fff;font-weight:700}
+.steps .sd{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:1px}
+.steps li.lv{display:block;padding:2px 0 8px 36px}.steps li.lv::after{display:none}.steps li.lv .bar{margin:4px 0 4px}.steps li.lv .pg{margin-top:6px}
+.steps li.now:has(+li.lv)::after{background:#f5a52455}
+.part code.sn{display:block;margin-top:2px}
+@media (min-width:980px){.ph{margin:-28px -32px 0;min-height:420px;border-radius:0 0 18px 18px}.phb{padding:160px 32px 0}.pht{padding:24px 32px 0}.phb h1{font-size:40px}.seg{margin:18px 0 22px}.seg span{font-size:12px}}
 </style>
 </head>
 <body>
@@ -181,7 +199,7 @@ async function load(retry){
     if(!BUSY&&!pending&&!(document.activeElement&&document.activeElement.tagName==="SELECT"))render(j);
   }catch(e){
     if(!retry){BASE="";return load(true)}
-    if(!$(".hero"))fail("Статус сейчас обновляется — загляните через пару минут или напишите нам.");
+    if(!$(".ph")&&!$(".hero"))fail("Статус сейчас обновляется — загляните через пару минут или напишите нам.");
   }
 }
 function addonsHTML(d){
@@ -523,26 +541,46 @@ let PG_OPEN=null;
 function progHTML(p){if(!p||!p.length)return "";
   return `<ul class="pg">${p.map(x=>x.sub&&x.sub.length?`<li><details id="pgt"${(PG_OPEN==null?x.st==="run":PG_OPEN)?" open":""}><summary>${pgRow(x)}</summary><ul class="sub">${x.sub.map(y=>`<li>${pgRow(y)}</li>`).join("")}</ul></details></li>`:`<li>${pgRow(x)}</li>`).join("")}</ul>`}
 document.addEventListener("toggle",e=>{if(e.target&&e.target.id==="pgt")PG_OPEN=e.target.open},true);
+// 11.12 (макет Алмаза): шапка с фото и «шаг N из 7» + один список «Ход работы» вместо трёх (полоска, «Этапы», «Что сделано»)
+const STG=["Заказ","Оплата","Сборка","Windows","Тест","Готов","Выдан"];
+function phHero(d,title,sub){const n=d.stepN||1;
+  return `<div class="ph${d.photo?"":" np"}">${d.photo?`<img src="${esc(d.photo)}" alt="" onerror="this.parentNode.classList.add('np');this.remove()">`:""}<div class="phs"></div>
+    <div class="pht"><div class="logo"><b>T</b>SHOP</div><div class="code">Заказ <b>${esc(d.id)}</b></div></div>
+    <div class="phb"><div class="stp">Шаг ${n} из 7</div><h1>${title}</h1><p class="sub">${sub}</p></div></div>
+    <div class="seg">${STG.map((s,i)=>`<div class="${i<n-1||n===7?"d":i===n-1?"n":""}"><i></i><span>${s}</span></div>`).join("")}</div>`}
+function flowHTML(d){
+  const W=(d.work&&d.work.steps)||[],wd=n=>{const x=W.find(s=>s[1]===n&&s[0]==="done");return x&&x[2]?x[2]:""};
+  const det={paid:d.stage!=="pay"&&d.cash?money(d.cash)+(d.pay?" · "+d.pay:""):"",build:wd("Сборка"),
+    win:[wd("Драйверы и программы"),wd("Игры")].filter(Boolean).join(" · "),test:wd("Стресс-тест")};
+  const li=d.steps.map(s=>{
+    const live=s.state==="now"&&d.live?`<li class="lv"><div class="bar"><i style="width:${d.live.pct}%"></i></div><div class="row" style="padding:0;font-size:13px"><span class="k">${d.live.pct}%</span><span class="k">${d.live.eta?"готов примерно в "+esc(d.live.eta):""}</span></div>${progHTML((d.live.prog||[]).filter(x=>!/^Готов/.test(x.t)))}</li>`:"";
+    const dt=s.state==="done"?det[s.k]:"";
+    return `<li class="${s.state}"><span class="dot">${s.state==="done"?"✓":""}</span><span class="t"><b>${esc(s.name)}</b>${dt?`<small class="sd">${esc(dt)}</small>`:""}</span><span class="at">${esc(s.at)}</span></li>${live}`}).join("");
+  const w=d.work,nums=w&&w.nums&&w.nums.length?`<div class="wn">${w.nums.map(n=>`<div><b style="color:${esc(n[3]||"inherit")}">${esc(n[0])}</b><span>${esc(n[1])}</span>${n[2]?`<small>${esc(n[2])}</small>`:""}</div>`).join("")}</div>`:"";
+  return `<div class="card"><h3>Ход работы</h3><ul class="steps">${li}</ul>${nums}</div>`}
 function render(d){
   if(d.svcOnly){renderSvc(d);return}
   D=d;
   if(d.cancel){fail(d.byClient?`Вы отменили заказ <b>${esc(d.id)}</b>. Передумаете — оформите заново на <a href="/" style="color:#ff5562">tshopkz.kz</a> или напишите нам.`:`Заказ <b>${esc(d.id)}</b> отменён. Если это ошибка — напишите нам.`);return}
   const now=d.steps.find(s=>s.state==="now");
   const done=d.stage==="done", ready=d.stage==="ready"||d.stage==="shelf";
-  let hero="";
-  if(done)hero=`<div class="now">🎮 Ваш компьютер TSHOP</div><p class="sub" style="margin:6px 0 0">Выдан ${esc(d.doneAt||"")}. Спасибо, что выбрали нас! Гарантия, документы и серийные номера — здесь.</p>`;
-  else if(ready)hero=`<div class="now">📦 Готов к выдаче!</div><div class="bar ok"><i style="width:100%"></i></div><p class="sub" style="margin:0">${d.pickup?"Можно забирать: "+esc(d.shop.addr)+" · "+esc(d.shop.hours):"Скоро свяжемся по доставке: "+esc(d.ship)}</p>`;
-  else if(d.live)hero=`<div class="now">${esc(now?now.name:"Подготовка")}</div>${d.live.now&&(!now||d.live.now!==now.name)?`<p class="sub" style="margin:4px 0 0">${esc(d.live.now)}</p>`:""}<div class="bar"><i style="width:${d.live.pct}%"></i></div><div class="row"><span>${d.live.pct}%</span><span class="k">${d.live.eta?"будет готов примерно в "+esc(d.live.eta):""}</span></div>${progHTML(d.live.prog)}`;
-  else hero=`<div class="now">${esc(now?now.name:"Заказ принят")}</div><p class="sub" style="margin:6px 0 0">${
-    d.stage==="pay"?"Ждём оплату — после неё сразу начнём.":d.stage==="parts"?"Собираем для вас комплектующие.":d.stage==="build"?"Мастер собирает ваш компьютер.":"Работаем над вашим заказом."}</p>`;
+  const nm=d.name?esc(d.name)+", ":"";
+  let ht,hs;
+  if(done){ht="Ваш компьютер TSHOP";hs=`Выдан ${esc(d.doneAt||"")}. Спасибо, что выбрали нас! Гарантия, документы и серийные номера — здесь.`}
+  else if(ready){ht="Компьютер готов";hs=nm+(d.pickup?"можно забирать: "+esc(d.shop.addr)+", "+esc(d.shop.hours)+".":"скоро свяжемся по доставке: "+esc(d.ship)+".")}
+  else{ht={pay:"Ждём оплату",parts:"Ждём комплектующие",build:"Собираем компьютер",win:"Windows и программы",test:"Идёт стресс-тест"}[d.stage]||esc(now?now.name:"Заказ принят");
+    hs=nm+({pay:"после оплаты сразу начнём.",parts:"собираем для вас комплектующие.",build:"мастер собирает ваш компьютер.",win:"ставим Windows, драйверы, программы и игры.",test:"проверяем компьютер под полной нагрузкой."}[d.stage]||"работаем над вашим заказом.");
+    if(d.live&&d.live.eta)hs+=` Будет готов примерно в ${esc(d.live.eta)}.`}
+  hs=hs.charAt(0).toUpperCase()+hs.slice(1)+`<br><span style="font-size:13px;color:var(--dim)">${esc(d.title)} · от ${esc(d.created)}</span>`;
   const steps=d.steps.map((s,i)=>`<li class="${s.state}"><span class="dot">${s.state==="done"?"✓":""}</span><span class="t"><b>${esc(s.name)}</b></span><span class="at">${esc(s.at)}</span></li>`).join("");
   const test=d.test?`<div class="card"><h3>Проверка</h3><div class="${d.test.ok?"ok":""}">${d.test.ok?"✅ ":"🔧 "}${esc(d.test.text)}</div>
     <p class="sub" style="margin:8px 0 0;font-size:13px">Перед выдачей каждый ПК проходит стресс-тест процессора, памяти, видеокарты и диска.</p>
     ${d.passport&&!d.act?`<a class="btn" style="display:block;margin-top:12px" href="${BASE}/c/${encodeURIComponent(T)}/passport.pdf" target="_blank" rel="noopener">📄 Скачать паспорт компьютера (PDF)</a>
       <p class="hint" style="margin:6px 0 0">Результаты тестов, температуры, серийные номера и гарантия — сохраните.</p>`:""}</div>`:"";
-  const parts=d.parts.length?(d.edit&&d.edit.mode==="full"?buildEditHTML(d):`<div class="card"><h3>${esc(d.title)}${d.cash?" · "+money(d.cash):""}</h3>${d.parts.map(p=>`<div class="part"><span class="k">${esc(p.name)}</span><span>${esc(p.val)}${p.model?`<br><small class="mdl">✓ ${esc(p.model)}</small>`:""}</span></div>`).join("")}
+  const SNP=d.parts.some(p=>p.sn&&p.sn.length);
+  const parts=d.parts.length?(d.edit&&d.edit.mode==="full"?buildEditHTML(d):`<div class="card"><h3>${SNP?"Что внутри · серийные номера":esc(d.title)+(d.cash?" · "+money(d.cash):"")}</h3>${d.parts.map(p=>`<div class="part"><span class="k">${esc(p.name)}</span><span>${esc(p.val)}${p.model?`<br><small class="mdl">✓ ${esc(p.model)}</small>`:""}${(p.sn||[]).map(x=>`<code class="sn">S/N ${esc(x)}</code>`).join("")}</span></div>`).join("")}
     ${d.games.length&&!d.gamesEdit?`<div class="part"><span class="k">Игры</span><span>${esc(d.games.join(", "))}</span></div>`:""}</div>`):"";
-  const h=d.hw, r=(k,v,sn)=>v?`<div class="part"><span class="k">${k}</span><span>${esc(v)}${sn?`<br><code>S/N ${esc(sn)}</code>`:""}</span></div>`:"";
+  const h=SNP?null:d.hw, r=(k,v,sn)=>v?`<div class="part"><span class="k">${k}</span><span>${esc(v)}${sn?`<br><code>S/N ${esc(sn)}</code>`:""}</span></div>`:"";
   const hw=h?`<div class="card"><h3>Серийные номера (для гарантии)</h3>${r("Процессор",h.cpu)}${r("Видеокарта",h.gpu,h.gpu_sn)}${r("Плата",h.mb,h.mb_sn)}
     ${(h.ram||[]).map((m,i)=>r("Память "+(i+1),`${m.gb} ГБ ${m.model||""}`,m.sn)).join("")}${(h.disks||[]).map(x=>r(x.kind==="hdd"?"Жёсткий диск":"SSD",`${x.model}`,x.sn)).join("")}
     ${(d.sn||[]).map(x=>`<div class="part"><span class="k">${esc(x.k)}</span><span><code>S/N ${esc(x.sn)}</code></span></div>`).join("")}</div>`
@@ -550,15 +588,12 @@ function render(d){
   const pick=ready&&d.pickup?`<div class="card"><h3>Самовывоз</h3><div>${esc(d.shop.addr)}</div><div class="k">${esc(d.shop.hours)}</div>
     <div class="btns"><a class="btn" href="https://2gis.kz/astana/search/${encodeURIComponent("Петрова 18/1")}" target="_blank" rel="noopener">📍 Открыть в 2ГИС</a></div></div>`:"";
   const ask_=`<div class="card"><h3>Вопросы?</h3><div class="row"><span class="k">Телефон</span><a href="tel:${(d.shop.phone||"").replace(/\s/g,"")}" style="color:inherit">${esc(d.shop.phone)}</a></div>${contacts(d.shop)}</div>`;
-  $("#app").innerHTML=`<div class="top"><div class="logo"><b>T</b>SHOP</div><div class="code">Заказ <b>${esc(d.id)}</b></div></div>
-    <h1>${d.name?esc(d.name)+", в":"В"}аш компьютер</h1><p class="sub">${esc(d.title)} · заказ <b>${esc(d.id)}</b> от ${esc(d.created)}</p>
+  $("#app").innerHTML=`${phHero(d,ht,hs)}
     ${d.shop&&d.shop.closed?`<div class="card" style="border-color:#6b4a12;background:#241c0e">📅 ${esc(d.shop.closed)}</div>`:""}
     <div class="cols"><div>
     ${repriceCard(d)}
-    <div class="card hero">${hero}</div>
     ${pushHTML(d)}${minePC(d)}
-    ${done?"":`<div class="card"><h3>Этапы</h3><ul class="steps">${steps}</ul></div>`}
-    ${workHTML(d)}${svcHTML(d.service)}
+    ${done?workHTML(d):flowHTML(d)}${svcHTML(d.service)}
     ${done?"":test}${pick}${payHTML(d)}${hw}
     <div class="dk">${ask_}</div>
     </div><div>
