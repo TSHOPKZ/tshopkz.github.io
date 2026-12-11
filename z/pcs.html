@@ -294,7 +294,7 @@ function wsHTML(p){const w=p.ws;if(!w)return "";const pc=esc(p.pc);
   const sug=w.lo?`<button data-wso="${pc}|${w.lo}" style="border-color:#2f6f45;color:#8fd6a0">✅ Предложить ${money(w.lo)}</button>`:"";
   return `<div class="wkb nx"><b>🧰 ${esc(WSG[w.goal]||w.gl)} · ${esc(w.name||"клиент")}${w.oid?` · заказ ${esc(w.oid)}`:""}</b>
   <div>${esc(w.what)}</div><div class="now">${S[w.st]||""}</div>
-  ${can&&w.st!=="test"?`${w.lo?`<div class="eta">По таблице ${w.goal==="ti"?"в зачёт":"деньгами"}: ${money(w.lo)}–${money(w.hi)}</div>`:""}
+  ${can&&w.st!=="test"&&!p.ti?`${w.lo?`<div class="eta">По таблице ${w.goal==="ti"?"в зачёт":"деньгами"}: ${money(w.lo)}–${money(w.hi)}</div>`:""}
   <div class="acts">${sug}<input data-wsn="${pc}" inputmode="numeric" placeholder="своя сумма" style="width:120px"><button data-wsn2="${pc}">Предложить</button></div>`:""}
   ${w.est?`<details><summary>💰 Оценка по таблице</summary><pre>${esc(w.est)}</pre></details>`:""}
   <div class="acts">${p.fin?`<button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button>`:""}<button class="dn" data-wsx="${pc}">✂️ Отвязать клиента</button></div></div>`}
@@ -477,7 +477,18 @@ function tiHTML(p){const t=p.ti;if(!t||!t.rows)return"";const f=n=>Number(n||0).
   <div style="font-size:15px;margin-top:4px">В зачёт: <b>${f(t.lo)}–${f(t.hi)} ₸</b></div>
   ${t.c_hi?`<div style="font-size:15px">Выкуп деньгами: <b>${f(t.c_lo)}–${f(t.c_hi)} ₸</b> <small style="color:var(--mut)">(на ${t.less}% меньше)</small></div>`:""}
   ${(t.notes||[]).map(n=>`<div class="eta">${esc(n)}</div>`).join("")}
-  <div class="eta">Цены — таблица трейд-ина (твои цены и OLX). Клиенту ничего не уходит — сумму называешь ты.</div></div>`}
+  ${tiSend(p,t)}
+  <div class="eta">Подсказка — таблица трейд-ина (твои цены и OLX). Клиенту уходит только твоя сумма и только по кнопке.</div></div>`}
+// 11.12 (Алмаз: «поле, чтобы я оценку писал и клиенту приходило уведомление»): своя сумма → клиенту в WhatsApp (workshop.offer)
+function tiSend(p,t){const w=p.ws,pc=esc(p.pc);
+  if(!w||!w.bound)return `<div class="eta" style="color:#f3c35c">Чтобы отправить оценку клиенту — выбери ниже, чей это ПК (🧰 «Чьё это и зачем?»: выкуп или trade-in)</div>`;
+  if(w.goal!=="ti"&&w.goal!=="buy")return "";
+  if(w.st==="yes")return `<div class="now">✅ Клиент согласился на ${money(w.sum)}</div>`;
+  const sg=w.goal==="buy"?t.c_lo:t.lo;
+  return `${w.st==="offer"?`<div class="now">📨 Клиенту предложено ${money(w.sum)} — ждём ответа</div>`:w.st==="no"?`<div class="now">✖ Не согласен на ${money(w.sum)} — можно другую сумму</div>`:""}
+  <div class="acts" style="margin-top:6px"><input data-wsn="${pc}" inputmode="numeric" placeholder="твоя оценка, ₸" style="width:140px;font-size:15px"><button data-wsn2="${pc}" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">📤 Отправить клиенту</button>
+  ${sg?`<button data-wso="${pc}|${sg}">Предложить ${money(sg)}</button>`:""}</div>
+  <div class="eta">${w.goal==="buy"?"Выкуп деньгами":"В зачёт заказа"} · ${esc(w.name||"клиент")} в WhatsApp получит: «проверили ✅, ${w.goal==="buy"?"можем дать N ₸ деньгами":"оценка в зачёт N ₸"}, устраивает?»${w.st==="test"||p.srv&&p.srv.busy?" · проверка ещё идёт — можно и после неё":""}</div>`}
 function srvStat(p){const s=p.srv||{},its=s.items||[],sel=s.sel||[],r={};
   if(p.fin||!s.busy){(p.items||[]).forEach(x=>{if(!x.k||r[x.k])return;r[x.k]={st:x.s==="FAIL"?"fa":x.s==="WARN"?"wa":"ok",n:String(x.t||"").replace(/^[^:]*:\s*/,"")}});return r}
   const stg=String(p.stg||"").toLowerCase(),cur=k=>{const t=String((its.find(i=>i.k===k)||{}).t||k).toLowerCase();return !!stg&&(t.startsWith(stg)||stg.startsWith(t.split(/[ ,/—]/)[0]))};
