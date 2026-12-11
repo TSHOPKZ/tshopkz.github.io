@@ -1362,7 +1362,8 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
   }
   { // 📄 Документы
     const a=o.act||{};
-    const det=`${actHTML(o)}${o.passport?`<div class="blk"><h4>Паспорт компьютера</h4><a class="btn" href="${pdfUrl(o.id)}" target="_blank" rel="noopener">📄 Открыть паспорт (PDF)</a>
+    const qn=(o.qty||1)>1?`<div class="blk"><h4>🏷 Наклейки на корпуса · ${o.qty} шт.</h4><button class="btn" data-act="unitlabels">🖨 Напечатать ${o.id}-1 … ${o.id}-${o.qty}</button><div class="hint">По одной на каждый ПК: крупно номер ${o.id}-N, клиент, телефон, штрихкод TS-${o.id}-N — пикнешь его, и терминал откроет этот ПК.</div></div>`:"";
+    const det=`${qn}${actHTML(o)}${o.passport?`<div class="blk"><h4>Паспорт компьютера</h4><a class="btn" href="${pdfUrl(o.id)}" target="_blank" rel="noopener">📄 Открыть паспорт (PDF)</a>
       <div class="hint">${o.hot?"🔥 Перегрев — клиенту этот паспорт НЕ показывается, пока не допроверишь.":o.passOverall==="OK"?"✅ Чистый — клиент видит его в кабинете.":"⚠️ Тест с замечаниями — клиенту этот паспорт НЕ показывается."}</div></div>`:""}`;
     tiles.push(["docs","📄","Документы",[a.url?"Акт":"",o.passport?"паспорт":""].filter(Boolean).join(" · ")||"Пока нет",a.can?"печать, клиенту":"появятся после теста","",det||'<div class="blk"><div class="hint">Акт и паспорт появятся после теста.</div></div>']);
   }
@@ -1629,7 +1630,7 @@ async function doAct(body,confirmText){
     if(CHAT_OPEN)NEED_RENDER=true;else render();if(SEL===j.order.id)side(j.order);   // сразу перекладываем карточку в новую колонку
     if(CHAT_OPEN){try{loadChats()}catch(_){}}
     if(CHAT_OPEN&&CHAT)refreshChat();             // открыт чат — плашка заказа и правая колонка меняются сразу (23.11)
-    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?"📤 Видео уходит клиенту":body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🏷 Наклейка на корпус — на принтер, если этот ПК уже прошёл тест":body.act==="shelfprice"?"💰 Цена витрины сохранена":body.act==="sheet"?"🖨 Лист сборщику уйдёт на принтер через ~10 секунд":body.act==="shiplabel"?"🏷 Наклейки на коробки уходят на принтер этикеток":body.act==="prep"?"🖨 Акт и наклейки уходят на принтер — через 20–30 секунд здесь появится ✅":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
+    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?"📤 Видео уходит клиенту":body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🏷 Наклейка на корпус — на принтер, если этот ПК уже прошёл тест":body.act==="shelfprice"?"💰 Цена витрины сохранена":body.act==="sheet"?"🖨 Лист сборщику уйдёт на принтер через ~10 секунд":body.act==="shiplabel"?"🏷 Наклейки на коробки уходят на принтер этикеток":body.act==="unitlabels"?"🏷 Наклейки на корпуса уходят на принтер этикеток — через ~10 секунд":body.act==="prep"?"🖨 Акт и наклейки уходят на принтер — через 20–30 секунд здесь появится ✅":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
     return true
   }catch(e){toast("⚠️ нет связи")}
   finally{BUSY=false;if(btn)btn.classList.remove("busy");await load()}
@@ -2680,7 +2681,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="6d1f5714ae";
+const APPV="d74ec177d9";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
