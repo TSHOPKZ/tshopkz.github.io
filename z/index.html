@@ -539,7 +539,7 @@ function pgRow(x){const ic=x.st==="done"?"✅":x.st==="run"?"▶":"⏳";
   return `<div class="r ${x.st}"><span>${ic}</span><span class="n">${esc(x.t)}</span><span class="x">${rt}</span><span class="b"><i style="width:${x.st==="done"?100:x.st==="run"?Math.max(3,x.pct||0):0}%"></i></span></div>${x.note?`<span class="note">${esc(x.note)}</span>`:""}`}
 let PG_OPEN=null;
 function progHTML(p){if(!p||!p.length)return "";
-  return `<ul class="pg">${p.map(x=>x.sub&&x.sub.length?`<li><details id="pgt"${(PG_OPEN==null?x.st==="run":PG_OPEN)?" open":""}><summary>${pgRow(x)}</summary><ul class="sub">${x.sub.map(y=>`<li>${pgRow(y)}</li>`).join("")}</ul></details></li>`:`<li>${pgRow(x)}</li>`).join("")}</ul>`}
+  return `<ul class="pg">${p.map(x=>x.sub&&x.sub.length?`<li><details id="pgt"${(PG_OPEN==null?x.st==="run"&&!x.c:PG_OPEN)?" open":""}><summary>${pgRow(x)}</summary><ul class="sub">${x.sub.map(y=>`<li>${pgRow(y)}</li>`).join("")}</ul></details></li>`:`<li>${pgRow(x)}</li>`).join("")}</ul>`}
 document.addEventListener("toggle",e=>{if(e.target&&e.target.id==="pgt")PG_OPEN=e.target.open},true);
 // 11.12 (макет Алмаза): шапка с фото и «шаг N из 7» + один список «Ход работы» вместо трёх (полоска, «Этапы», «Что сделано»)
 const STG=["Заказ","Оплата","Сборка","Windows","Тест","Готов","Выдан"];
