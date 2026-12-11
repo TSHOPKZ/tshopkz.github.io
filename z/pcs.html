@@ -296,7 +296,7 @@ function wsHTML(p){const w=p.ws;if(!w)return "";const pc=esc(p.pc);
   <div>${esc(w.what)}</div><div class="now">${S[w.st]||""}</div>
   ${can&&w.st!=="test"&&!p.ti?`${w.lo?`<div class="eta">По таблице ${w.goal==="ti"?"в зачёт":"деньгами"}: ${money(w.lo)}–${money(w.hi)}</div>`:""}
   <div class="acts">${sug}<input data-wsn="${pc}" inputmode="numeric" placeholder="своя сумма" style="width:120px"><button data-wsn2="${pc}">Предложить</button></div>`:""}
-  ${w.est?`<details><summary>💰 Оценка по таблице</summary><pre>${esc(w.est)}</pre></details>`:""}
+  ${w.est&&!p.ti?`<details><summary>💰 Оценка по таблице</summary><pre>${esc(w.est)}</pre></details>`:""}
   <div class="acts">${w.chat?`<button onclick="goChat('${esc(w.chat)}','${esc(w.oid||"")}')" style="border-color:#4a9eff;color:#cfe3ff;font-weight:700">💬 Открыть чат</button>`:""}${p.fin?`<button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button>`:""}<button class="dn" data-wsx="${pc}">✂️ Отвязать клиента</button></div></div>`}
 // 11.12 (Алмаз: «как клиенту показать, что с компом реально всё нормально?»): превью картинки по паспорту → «📤 Отправить клиенту»
 function wsRepShow(pc,j){let o=document.getElementById("wsrep");if(o)o.remove();o=document.createElement("div");o.id="wsrep";
@@ -566,6 +566,7 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,lost=s.busy&&p.off,
   ${p.text&&p.fin?`<details><summary>Подробно</summary><pre>${esc(p.text)}</pre></details>`:""}
   ${s.report&&p.fin?`<div class="eta">Отчёт и ролики: ${esc(s.report)}</div>`:""}
   ${usedCheckBtn(p)}
+  ${!busy&&!p.off&&(p.fin||(s.runs||0)>0)?`<div class="acts"><button data-srvx="${esc(p.pc)}" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700;font-size:15px">✅ Завершить — закрыть сеанс на ПК</button></div>`:""}
   ${agBox}${dxBox(p.pc,"sa","Кнопки: остановить, позвать Claude, закрыть сеанс"+((p.cmds||[]).length?" · история команд":""),cmdsHTML(p)+acts)}</div>`}
 // 29.11 19:08 (Алмаз, EZHUB-SRV: «много написал, но не дал решения — думал, будет кнопка: стресс или переустановку предложит
 // и сам сделает, или скажет заменить деталь, или что спросить клиента»): вывод Claude = диагноз одной строкой + шаги-кнопки.
