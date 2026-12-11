@@ -541,10 +541,10 @@ let PG_OPEN=null;
 function progHTML(p){if(!p||!p.length)return "";
   return `<ul class="pg">${p.map(x=>x.sub&&x.sub.length?`<li><details id="pgt"${(PG_OPEN==null?x.st==="run"&&!x.c:PG_OPEN)?" open":""}><summary>${pgRow(x)}</summary><ul class="sub">${x.sub.map(y=>`<li>${pgRow(y)}</li>`).join("")}</ul></details></li>`:`<li>${pgRow(x)}</li>`).join("")}</ul>`}
 document.addEventListener("toggle",e=>{if(e.target&&e.target.id==="pgt")PG_OPEN=e.target.open},true);
-// 11.12 (макет Алмаза): шапка с фото и «шаг N из 7» + один список «Ход работы» вместо трёх (полоска, «Этапы», «Что сделано»)
+// 11.12 (макет Алмаза): шапка с фото (только настоящее фото этого ПК — «@»; нет — без фото) и «шаг N из 7» + один список «Ход работы» вместо трёх (полоска, «Этапы», «Что сделано»)
 const STG=["Заказ","Оплата","Сборка","Windows","Тест","Готов","Выдан"];
 function phHero(d,title,sub){const n=d.stepN||1;
-  return `<div class="ph${d.photo?"":" np"}">${d.photo?`<img src="${esc(d.photo)}" alt="" onerror="this.parentNode.classList.add('np');this.remove()">`:""}<div class="phs"></div>
+  return `<div class="ph${d.photo?"":" np"}">${d.photo?`<img src="${esc(String(d.photo).startsWith("@")?`${BASE}/c/${encodeURIComponent(T)}/photo.jpg?v=${String(d.photo).slice(1)}`:d.photo)}" alt="" onerror="this.parentNode.classList.add('np');this.remove()">`:""}<div class="phs"></div>
     <div class="pht"><div class="logo"><b>T</b>SHOP</div><div class="code">Заказ <b>${esc(d.id)}</b></div></div>
     <div class="phb"><div class="stp">Шаг ${n} из 7</div><h1>${title}</h1><p class="sub">${sub}</p></div></div>
     <div class="seg">${STG.map((s,i)=>`<div class="${i<n-1||n===7?"d":i===n-1?"n":""}"><i></i><span>${s}</span></div>`).join("")}</div>`}
