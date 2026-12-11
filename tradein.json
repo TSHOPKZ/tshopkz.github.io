@@ -1,5 +1,5 @@
 {
- "updated": "11.12.2026 04:22",
+ "updated": "12.12.2026 00:43",
  "coef": 0.7,
  "spread": 0.05,
  "min_samples": 3,
@@ -77,23 +77,23 @@
   {
    "kind": "gpu",
    "name": "GTX 1050 Ti",
-   "count": 72,
-   "median": 40000,
-   "lo": 25000,
-   "hi": 30000
+   "count": 21,
+   "median": 35000,
+   "lo": 22000,
+   "hi": 26000
   },
   {
    "kind": "gpu",
    "name": "GTX 1060",
-   "count": 73,
-   "median": 50000,
-   "lo": 32000,
-   "hi": 37000
+   "count": 20,
+   "median": 41000,
+   "lo": 26000,
+   "hi": 30000
   },
   {
    "kind": "gpu",
    "name": "GTX 1070",
-   "count": 30,
+   "count": 12,
    "median": 69000,
    "lo": 44000,
    "hi": 51000
@@ -101,18 +101,18 @@
   {
    "kind": "gpu",
    "name": "GTX 1080",
-   "count": 19,
-   "median": 90000,
-   "lo": 58000,
-   "hi": 67000
+   "count": 9,
+   "median": 89000,
+   "lo": 57000,
+   "hi": 66000
   },
   {
    "kind": "gpu",
    "name": "GTX 1650",
-   "count": 42,
-   "median": 50000,
-   "lo": 32000,
-   "hi": 37000
+   "count": 11,
+   "median": 55000,
+   "lo": 35000,
+   "hi": 41000
   },
   {
    "kind": "gpu",
@@ -125,31 +125,31 @@
   {
    "kind": "gpu",
    "name": "GTX 1660",
-   "count": 17,
-   "median": 75000,
-   "lo": 48000,
-   "hi": 56000
+   "count": 6,
+   "median": 77500,
+   "lo": 50000,
+   "hi": 58000
   },
   {
    "kind": "gpu",
    "name": "GTX 1660 Super",
-   "count": 64,
-   "median": 75000,
-   "lo": 48000,
-   "hi": 56000
+   "count": 34,
+   "median": 77000,
+   "lo": 50000,
+   "hi": 57000
   },
   {
    "kind": "gpu",
    "name": "GTX 1660 Ti",
    "count": 20,
-   "median": 82500,
-   "lo": 53000,
-   "hi": 61000
+   "median": 80000,
+   "lo": 51000,
+   "hi": 60000
   },
   {
    "kind": "gpu",
    "name": "RTX 2060",
-   "count": 21,
+   "count": 18,
    "median": 90000,
    "lo": 58000,
    "hi": 67000
@@ -157,7 +157,7 @@
   {
    "kind": "gpu",
    "name": "RTX 2060 Super",
-   "count": 19,
+   "count": 17,
    "median": 120000,
    "lo": 77000,
    "hi": 90000
@@ -220,39 +220,39 @@
   {
    "kind": "gpu",
    "name": "RTX 3050",
-   "count": 28,
-   "median": 118250,
-   "lo": 76000,
-   "hi": 88000
+   "count": 20,
+   "median": 107500,
+   "lo": 69000,
+   "hi": 80000
   },
   {
    "kind": "gpu",
    "name": "RTX 3060",
-   "count": 37,
+   "count": 23,
+   "median": 165000,
+   "lo": 107000,
+   "hi": 123000
+  },
+  {
+   "kind": "gpu",
+   "name": "RTX 3060 Ti",
+   "count": 17,
    "median": 180000,
    "lo": 116000,
    "hi": 135000
   },
   {
    "kind": "gpu",
-   "name": "RTX 3060 Ti",
-   "count": 28,
-   "median": 185000,
-   "lo": 120000,
-   "hi": 138000
-  },
-  {
-   "kind": "gpu",
    "name": "RTX 3070",
-   "count": 28,
-   "median": 195000,
-   "lo": 126000,
-   "hi": 146000
+   "count": 16,
+   "median": 200000,
+   "lo": 129000,
+   "hi": 150000
   },
   {
    "kind": "gpu",
    "name": "RTX 3070 Ti",
-   "count": 26,
+   "count": 23,
    "median": 220000,
    "lo": 142000,
    "hi": 165000
@@ -260,7 +260,7 @@
   {
    "kind": "gpu",
    "name": "RTX 3080",
-   "count": 36,
+   "count": 18,
    "median": 255000,
    "lo": 165000,
    "hi": 191000
@@ -268,15 +268,15 @@
   {
    "kind": "gpu",
    "name": "RTX 4060",
-   "count": 15,
-   "median": 210000,
-   "lo": 136000,
-   "hi": 157000
+   "count": 5,
+   "median": 200000,
+   "lo": 129000,
+   "hi": 150000
   },
   {
    "kind": "gpu",
    "name": "RTX 4060 Ti",
-   "count": 10,
+   "count": 11,
    "median": 250000,
    "lo": 162000,
    "hi": 187000
@@ -292,18 +292,18 @@
   {
    "kind": "gpu",
    "name": "RTX 4070 Super",
-   "count": 5,
-   "median": 410000,
-   "lo": 266000,
-   "hi": 307000
+   "count": 4,
+   "median": 420000,
+   "lo": 272000,
+   "hi": 315000
   },
   {
    "kind": "gpu",
    "name": "RTX 5060",
-   "count": 12,
-   "median": 262500,
-   "lo": 170000,
-   "hi": 196000
+   "count": 3,
+   "median": 250000,
+   "lo": 162000,
+   "hi": 187000
   },
   {
    "kind": "gpu",
@@ -316,42 +316,42 @@
   {
    "kind": "gpu",
    "name": "RX 580",
-   "count": 80,
-   "median": 43000,
+   "count": 19,
+   "median": 42000,
    "lo": 14000,
    "hi": 15000,
    "olx_lo": 27000,
-   "olx_hi": 32000,
+   "olx_hi": 31000,
    "own": 1
   },
   {
    "kind": "gpu",
    "name": "RX 6600",
-   "count": 5,
-   "median": 120000,
-   "lo": 77000,
-   "hi": 90000
+   "count": 6,
+   "median": 105000,
+   "lo": 68000,
+   "hi": 78000
   },
   {
    "kind": "gpu",
    "name": "RX 6700 XT",
-   "count": 7,
-   "median": 160000,
-   "lo": 103000,
-   "hi": 120000
+   "count": 8,
+   "median": 165000,
+   "lo": 107000,
+   "hi": 123000
   },
   {
    "kind": "gpu",
    "name": "RX 7600",
    "count": 4,
-   "median": 140000,
-   "lo": 90000,
-   "hi": 105000
+   "median": 150000,
+   "lo": 97000,
+   "hi": 112000
   },
   {
    "kind": "gpu",
    "name": "RTX 5050",
-   "count": 2,
+   "count": 1,
    "median": null,
    "lo": 147000,
    "hi": 171000,
@@ -376,7 +376,7 @@
   {
    "kind": "gpu",
    "name": "RTX 5070 Ti",
-   "count": 5,
+   "count": 3,
    "median": 700000,
    "lo": 454000,
    "hi": 525000
@@ -414,31 +414,31 @@
   {
    "kind": "gpu",
    "name": "RX 9070 XT",
-   "count": 4,
-   "median": 485000,
-   "lo": 315000,
-   "hi": 363000
+   "count": 3,
+   "median": 490000,
+   "lo": 318000,
+   "hi": 367000
   },
   {
    "kind": "cpu",
    "name": "Core i3-9100F",
-   "count": 33,
-   "median": 12000,
-   "lo": 7000,
-   "hi": 9000
+   "count": 20,
+   "median": 10500,
+   "lo": 6000,
+   "hi": 7000
   },
   {
    "kind": "cpu",
    "name": "Core i5-9400F",
-   "count": 18,
-   "median": 25000,
-   "lo": 16000,
-   "hi": 18000
+   "count": 11,
+   "median": 27000,
+   "lo": 17000,
+   "hi": 20000
   },
   {
    "kind": "cpu",
    "name": "Core i5-10400F",
-   "count": 32,
+   "count": 18,
    "median": 40000,
    "lo": 25000,
    "hi": 30000
@@ -446,7 +446,7 @@
   {
    "kind": "cpu",
    "name": "Core i5-11400F",
-   "count": 6,
+   "count": 7,
    "median": 45000,
    "lo": 29000,
    "hi": 33000
@@ -454,7 +454,7 @@
   {
    "kind": "cpu",
    "name": "Core i5-12400F",
-   "count": 16,
+   "count": 8,
    "median": 55000,
    "lo": 35000,
    "hi": 41000
@@ -487,17 +487,17 @@
    "kind": "cpu",
    "name": "Core i7-11700",
    "count": 3,
-   "median": 78000,
-   "lo": 50000,
-   "hi": 58000
+   "median": 75000,
+   "lo": 48000,
+   "hi": 56000
   },
   {
    "kind": "cpu",
    "name": "Core i7-12700",
-   "count": 6,
-   "median": 92500,
-   "lo": 60000,
-   "hi": 69000
+   "count": 7,
+   "median": 95000,
+   "lo": 61000,
+   "hi": 71000
   },
   {
    "kind": "cpu",
@@ -510,7 +510,7 @@
   {
    "kind": "cpu",
    "name": "Ryzen 5 2600",
-   "count": 42,
+   "count": 24,
    "median": 22000,
    "lo": 14000,
    "hi": 16000
@@ -518,7 +518,7 @@
   {
    "kind": "cpu",
    "name": "Ryzen 5 3600",
-   "count": 21,
+   "count": 23,
    "median": 32000,
    "lo": 20000,
    "hi": 24000
@@ -578,9 +578,9 @@
    "kind": "cpu",
    "name": "Core i3-12100F",
    "count": 21,
-   "median": 33000,
-   "lo": 21000,
-   "hi": 24000
+   "median": 35000,
+   "lo": 22000,
+   "hi": 26000
   },
   {
    "kind": "cpu",
@@ -589,7 +589,7 @@
    "median": null,
    "lo": 26000,
    "hi": 30000,
-   "source": "дистрибьютор 43870 × 0.65"
+   "source": "дистрибьютор 43892 × 0.65"
   },
   {
    "kind": "cpu",
@@ -609,7 +609,7 @@
    "median": null,
    "lo": 48000,
    "hi": 50000,
-   "source": "дистрибьютор 63486 × 0.65",
+   "source": "дистрибьютор 63387 × 0.65",
    "olx_lo": 38000,
    "olx_hi": 44000,
    "own": 1
@@ -629,7 +629,7 @@
    "median": null,
    "lo": 66000,
    "hi": 70000,
-   "source": "дистрибьютор 90986 × 0.65",
+   "source": "дистрибьютор 91340 × 0.65",
    "olx_lo": 54000,
    "olx_hi": 63000,
    "own": 1
@@ -639,9 +639,9 @@
    "name": "Core i5-14600KF",
    "count": 2,
    "median": null,
-   "lo": 57000,
+   "lo": 56000,
    "hi": 66000,
-   "source": "дистрибьютор 95676 × 0.65"
+   "source": "дистрибьютор 94326 × 0.65"
   },
   {
    "kind": "cpu",
@@ -674,12 +674,12 @@
    "median": null,
    "lo": 34000,
    "hi": 40000,
-   "source": "дистрибьютор 57558 × 0.65"
+   "source": "дистрибьютор 57184 × 0.65"
   },
   {
    "kind": "cpu",
    "name": "Ryzen 5 7500F",
-   "count": 35,
+   "count": 26,
    "median": 50000,
    "lo": 32000,
    "hi": 37000
@@ -687,10 +687,10 @@
   {
    "kind": "cpu",
    "name": "Ryzen 5 7600 / 7600X",
-   "count": 10,
-   "median": 71000,
+   "count": 9,
+   "median": 72000,
    "lo": 46000,
-   "hi": 53000
+   "hi": 54000
   },
   {
    "kind": "cpu",
@@ -723,7 +723,7 @@
    "median": null,
    "lo": 81000,
    "hi": 95000,
-   "source": "дистрибьютор 136010 × 0.65"
+   "source": "дистрибьютор 135988 × 0.65"
   },
   {
    "kind": "cpu",
@@ -732,114 +732,114 @@
    "median": null,
    "lo": 118000,
    "hi": 138000,
-   "source": "дистрибьютор 197918 × 0.65"
+   "source": "дистрибьютор 198132 × 0.65"
   },
   {
    "kind": "ram",
    "name": "DDR4 8GB",
-   "count": 14,
-   "median": 21000,
-   "lo": 13000,
-   "hi": 15000
+   "count": 7,
+   "median": 18000,
+   "lo": 11000,
+   "hi": 13000
   },
   {
    "kind": "ram",
    "name": "DDR4 16GB",
-   "count": 20,
-   "median": 50000,
-   "lo": 32000,
-   "hi": 37000
+   "count": 8,
+   "median": 52500,
+   "lo": 34000,
+   "hi": 39000
   },
   {
    "kind": "ram",
    "name": "DDR4 32GB",
-   "count": 22,
-   "median": 100000,
-   "lo": 64000,
-   "hi": 75000
+   "count": 6,
+   "median": 75000,
+   "lo": 48000,
+   "hi": 56000
   },
   {
    "kind": "ram",
    "name": "DDR5 8GB",
-   "count": 4,
-   "median": 42500,
+   "count": 2,
+   "median": null,
    "lo": 35000,
-   "hi": 40000,
-   "source": "дистрибьютор 54404 × 0.7"
+   "hi": 41000,
+   "source": "дистрибьютор 54984 × 0.7"
   },
   {
    "kind": "ram",
    "name": "DDR5 16GB",
-   "count": 8,
-   "median": 125000,
+   "count": 1,
+   "median": null,
    "lo": 65000,
    "hi": 75000,
-   "source": "дистрибьютор 100938 × 0.7"
+   "source": "дистрибьютор 100282 × 0.7"
   },
   {
    "kind": "ram",
    "name": "DDR5 32GB",
-   "count": 10,
-   "median": 244500,
-   "lo": 131000,
-   "hi": 151000,
-   "source": "дистрибьютор 201876 × 0.7"
+   "count": 3,
+   "median": 220000,
+   "lo": 130000,
+   "hi": 150000,
+   "source": "дистрибьютор 200564 × 0.7"
   },
   {
    "kind": "ssd",
    "name": "SSD 240–256GB",
-   "count": 47,
-   "median": 15000,
+   "count": 10,
+   "median": 14000,
    "lo": 6000,
-   "hi": 8000
+   "hi": 7000
   },
   {
    "kind": "ssd",
    "name": "SSD 480–512GB",
-   "count": 41,
-   "median": 30000,
-   "lo": 13000,
-   "hi": 16000
+   "count": 10,
+   "median": 23000,
+   "lo": 10000,
+   "hi": 12000
   },
   {
    "kind": "ssd",
    "name": "SSD 1TB",
-   "count": 22,
-   "median": 50000,
+   "count": 6,
+   "median": 49995,
    "lo": 22000,
    "hi": 27000
   },
   {
    "kind": "ssd",
    "name": "SSD 2TB",
-   "count": 9,
-   "median": 100000,
-   "lo": 45000,
-   "hi": 55000
+   "count": 5,
+   "median": 120000,
+   "lo": 54000,
+   "hi": 66000
   },
   {
    "kind": "hdd",
    "name": "HDD 500GB",
-   "count": 25,
-   "median": 6000,
+   "count": 8,
+   "median": 5500,
    "lo": 2000,
    "hi": 3000
   },
   {
    "kind": "hdd",
    "name": "HDD 1TB",
-   "count": 36,
-   "median": 15000,
+   "count": 8,
+   "median": 13400,
    "lo": 6000,
-   "hi": 8000
+   "hi": 7000
   },
   {
    "kind": "hdd",
    "name": "HDD 2TB",
-   "count": 17,
-   "median": 20000,
-   "lo": 9000,
-   "hi": 11000
+   "count": 1,
+   "median": null,
+   "lo": null,
+   "hi": null
   },
   {
    "kind": "cpu",
