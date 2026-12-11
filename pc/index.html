@@ -13,7 +13,7 @@
 <style>
 /* 11.12.2026: короткий адрес tshopkz.kz/pc + код из 4 цифр (Алмаз); на телефоне код не вводится. Сервер: GET /pc/code (tradein_remote.http_code) */
 /* 11.12.2026: оценка ПК для трейд-ина / выкупа — тот же файл, что /help; код ?c= помечен на сервере как «оценка» (tradein_remote.py) */
-/* страница помощи (23.11.2026): файл диагностики TSHOP_Diagnostika.bat — сервер pc_diag.py, адрес из z/api.json */
+/* оценка ПК для трейд-ина / выкупа: ТОЛЬКО программа оценки TSHOP_Ocenka.bat (/pc/file, tradein_remote.py). Файл помощи tshopkz.kz/help (TSHOP_Diagnostika.bat) — отдельно, сюда не подставлять (Алмаз 11.12) */
 :root{--bg:#f3f3f1;--surface:#fff;--ink:#18191c;--muted:#686b72;--line:#e2e2de;--red:#d6202b;--ok:#1d7a46;--ok-bg:#e3f3e9;--wait-bg:#fbefd5}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -72,7 +72,7 @@ code{background:#eee;border-radius:6px;padding:1px 6px}
   </div></div>
   <div class="step off" id="s2"><div class="n">2</div><div>
     <b>Скачайте программу</b> — на этом компьютере
-    <a class="btn" id="dl" href="#" download="TSHOP_Diagnostika.bat">⬇️ Скачать проверку</a>
+    <a class="btn" id="dl" href="#" download="TSHOP_Ocenka.bat">⬇️ Скачать программу оценки</a>
     <small>20 КБ, для Windows 10 и 11. Браузер может спросить «Сохранить?» — нажмите «Сохранить», потом откройте файл.</small>
   </div></div>
   <div class="step off" id="s3"><div class="n">3</div><div>
@@ -123,7 +123,7 @@ try{if(!MOB){var L=[],g="";
 // код (4 цифры из WhatsApp или ?c= из ссылки) уходит в файл — отчёт сам привяжется к переписке (сервер: diag_auto.link_for_chat kind=tradein)
 var API="https://api.tshopkz.kz",CODE="";
 fetch("/z/api.json?t="+Date.now()).then(function(r){return r.json()}).then(function(j){var b=(j.direct||j.base||"").replace(/\/$/,"");if(b){API=b;if(CODE)setDl()}}).catch(function(){});
-function setDl(){document.getElementById("dl").href=/^\d{4}$/.test(CODE)?API+"/pc/file?c="+CODE:API+"/diag.bat?c="+CODE;document.getElementById("dl").setAttribute("download",/^\d{4}$/.test(CODE)?"TSHOP_Ocenka.bat":"TSHOP_Diagnostika.bat")}
+function setDl(){document.getElementById("dl").href=API+"/pc/file?c="+CODE;document.getElementById("dl").setAttribute("download","TSHOP_Ocenka.bat")}
 var inp=document.getElementById("code"),err=document.getElementById("cerr");
 function unlock(){["s2","s3","s4"].forEach(function(i){document.getElementById(i).classList.remove("off")});setDl();
   err.className="cok";err.textContent="✅ Код подошёл — скачайте программу ниже";inp.disabled=true;document.getElementById("go").style.display="none"}
@@ -138,7 +138,7 @@ document.getElementById("go").onclick=check;
 inp.addEventListener("input",function(){inp.value=inp.value.replace(/\D/g,"").slice(0,4);if(inp.value.length==4)check()});
 inp.addEventListener("keydown",function(e){if(e.key=="Enter")check()});
 var Q=(new URLSearchParams(location.search).get("c")||"").replace(/[^a-z0-9]/gi,"").toLowerCase().slice(0,12);
-if(Q&&!MOB){if(/^\d{4}$/.test(Q)){inp.value=Q;check()}else{CODE=Q;unlock();inp.value="✓"}}
+if(Q&&!MOB){if(/^\d{4}$/.test(Q)){inp.value=Q;check()}else{err.textContent="Эта ссылка устарела. Введите 4 цифры из WhatsApp или напишите нам — пришлём код."}}
 </script>
 </body>
 </html>
