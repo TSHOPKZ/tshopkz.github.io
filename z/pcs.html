@@ -297,7 +297,7 @@ function wsHTML(p){const w=p.ws;if(!w)return "";const pc=esc(p.pc);
   ${can&&w.st!=="test"&&!p.ti?`${w.lo?`<div class="eta">По таблице ${w.goal==="ti"?"в зачёт":"деньгами"}: ${money(w.lo)}–${money(w.hi)}</div>`:""}
   <div class="acts">${sug}<input data-wsn="${pc}" inputmode="numeric" placeholder="своя сумма" style="width:120px"><button data-wsn2="${pc}">Предложить</button></div>`:""}
   ${w.est?`<details><summary>💰 Оценка по таблице</summary><pre>${esc(w.est)}</pre></details>`:""}
-  <div class="acts">${p.fin?`<button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button>`:""}<button class="dn" data-wsx="${pc}">✂️ Отвязать клиента</button></div></div>`}
+  <div class="acts">${w.chat?`<button onclick="goChat('${esc(w.chat)}','${esc(w.oid||"")}')" style="border-color:#4a9eff;color:#cfe3ff;font-weight:700">💬 Открыть чат</button>`:""}${p.fin?`<button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button>`:""}<button class="dn" data-wsx="${pc}">✂️ Отвязать клиента</button></div></div>`}
 // 11.12 (Алмаз: «как клиенту показать, что с компом реально всё нормально?»): превью картинки по паспорту → «📤 Отправить клиенту»
 function wsRepShow(pc,j){let o=document.getElementById("wsrep");if(o)o.remove();o=document.createElement("div");o.id="wsrep";
   o.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);overflow:auto;padding:14px;text-align:center";
@@ -486,7 +486,7 @@ function tiSend(p,t){const w=p.ws,pc=esc(p.pc);
   if(w.st==="yes")return `<div class="now">✅ Клиент согласился на ${money(w.sum)}</div>`;
   const sg=w.goal==="buy"?t.c_lo:t.lo;
   return `${w.st==="offer"?`<div class="now">📨 Клиенту предложено ${money(w.sum)} — ждём ответа</div>`:w.st==="no"?`<div class="now">✖ Не согласен на ${money(w.sum)} — можно другую сумму</div>`:""}
-  <div class="acts" style="margin-top:6px"><input data-wsn="${pc}" inputmode="numeric" placeholder="твоя оценка, ₸" style="width:140px;font-size:15px"><button data-wsn2="${pc}" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">📤 Отправить клиенту</button>
+  <div class="acts" style="margin-top:6px"><input data-wsn="${pc}" inputmode="numeric" placeholder="твоя оценка, ₸" style="width:140px;font-size:15px"><button data-wsn2="${pc}" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">📤 Отправить клиенту</button>${w.chat?`<button onclick="goChat('${esc(w.chat)}','${esc(w.oid||"")}')">💬 Чат</button>`:""}
   ${sg?`<button data-wso="${pc}|${sg}">Предложить ${money(sg)}</button>`:""}</div>
   <div class="eta">${w.goal==="buy"?"Выкуп деньгами":"В зачёт заказа"} · ${esc(w.name||"клиент")} в WhatsApp получит: «проверили ✅, ${w.goal==="buy"?"можем дать N ₸ деньгами":"оценка в зачёт N ₸"}, устраивает?»${w.st==="test"||p.srv&&p.srv.busy?" · проверка ещё идёт — можно и после неё":""}</div>`}
 function srvStat(p){const s=p.srv||{},its=s.items||[],sel=s.sel||[],r={};
