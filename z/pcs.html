@@ -342,7 +342,7 @@ function checkCard(p){
   ${p.own?`<div class="now" style="font-weight:600">${esc(p.own)}</div>`:""}
   ${p.fin?`<ul class="it">${li(bad,"❌","fa")}${li(w,"⚠️","wa")}${li(ok,"✅","ok")}</ul>`:""}
   ${p.fin&&(p.mode==="warranty"||p.mode==="quick"||p.mode==="tradein")?(p.ai?`<details open><summary>${p.mode==="tradein"?"🧠 Подробный разбор и вердикт Claude":"🧠 Вывод: что было и гарантия ли это"}</summary><pre>${esc(p.ai)}</pre></details>`:`<div class="now">🧠 ${p.mode==="tradein"?"Claude разбирает проверку и готовит вердикт…":"ИИ разбирает, что было с компьютером…"}</div>`):""}
-  ${tiHTML(p)}${p.est?`<details${p.ti?"":" open"}><summary>💰 Оценка трейд-ина (текст для бота)</summary><pre>${esc(p.est)}</pre></details>`:""}
+  ${rtiHTML(p)}${tiHTML(p)}${p.est?`<details${p.ti?"":" open"}><summary>💰 Оценка трейд-ина (текст для бота)</summary><pre>${esc(p.est)}</pre></details>`:""}
   ${p.fin&&(p.ext||{}).progs&&p.ext.progs.length?`<details><summary>📦 Что ставили после установки Windows (${p.ext.progs.length})</summary><pre>${esc(p.ext.progs.join("\n"))}${(p.ext.drivers||[]).length?"\n\nДрайверы:\n"+esc(p.ext.drivers.join("\n")):""}</pre></details>`:""}
   ${p.text&&p.fin?`<details><summary>Подробно</summary><pre>${esc(p.text)}</pre></details>`:""}
   ${usedCheckBtn(p)}
@@ -470,7 +470,7 @@ setInterval(srvTick,1000);
 // железо сервисной карточки — по детали на строку, у каждой статус своего этапа проверки (hw → плата и Windows, disk → диски …)
 // 11.12 (Алмаз: «где-то тут писать оценку компа»): 💰 оценка по деталям (таблица / OLX) с вычетами по проверке — только тебе
 function tiHTML(p){const t=p.ti;if(!t||!t.rows)return"";const f=n=>Number(n||0).toLocaleString("ru-RU").replace(/,/g," ");
-  const r=t.rows.map(x=>`<li class="${x.cut>=1?"fa":x.cut?"wa":""}"><span>${esc(x.n)}</span><b style="margin-left:auto;white-space:nowrap">${x.cut>=1?`<s>${f(x.lo)}–${f(x.hi)}</s> 0`:x.cut?`${f(x.lo*(1-x.cut))}–${f(x.hi*(1-x.cut))}`:`${f(x.lo)}–${f(x.hi)}`}</b>${x.why?`<small style="flex-basis:100%">↳ ${esc(x.why)}</small>`:""}</li>`).join("");
+  const r=t.rows.map(x=>`<li class="${x.cut>=1?"fa":x.cut?"wa":""}"><span>${esc(x.n)}</span><b style="margin-left:auto;white-space:nowrap">${x.cut>=1?`<s>${f(x.lo)}–${f(x.hi)}</s> 0`:x.cut?`${f(x.lo*(1-x.cut))}–${f(x.hi*(1-x.cut))}`:`${f(x.lo)}–${f(x.hi)}`}</b>${x.why?`<small style="flex-basis:100%">↳ ${esc(x.why)}</small>`:""}${x.disk?`<button data-tikeep="${esc(p.pc)}|${encodeURIComponent(x.n)}|${x.keep?0:1}" style="flex-basis:100%;margin-top:4px;font-size:13px;padding:4px 8px">${x.keep?"↩️ Диск сдаёт — вернуть в оценку":"💾 Клиент забирает этот диск себе"}</button>`:""}</li>`).join("");
   return `<div class="nx" style="border:1px solid #2f6f45;border-radius:10px;padding:8px 10px;margin:8px 0;background:#15241a"><b>💰 Оценка компьютера${t.pre?" · предварительно, проверка идёт":""}</b>
   <ul class="it" style="margin:6px 0">${r.replace(/<li class="([^"]*)">/g,'<li class="$1" style="flex-wrap:wrap">')}</ul>
   ${t.minus?`<div style="color:#f3c35c">Вычеты по проверке: −${f(t.minus)} ₸</div>`:""}
@@ -479,6 +479,16 @@ function tiHTML(p){const t=p.ti;if(!t||!t.rows)return"";const f=n=>Number(n||0).
   ${(t.notes||[]).map(n=>`<div class="eta">${esc(n)}</div>`).join("")}
   ${tiSend(p,t)}
   <div class="eta">Подсказка — таблица трейд-ина (твои цены и OLX). Клиенту уходит только твоя сумма и только по кнопке.</div></div>`}
+// 11.12 (Алмаз: «клиенты часто накопители не сдают»): «💾 Клиент забирает» у диска — диск выпадает из суммы (tradein_remote.keep_disk)
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-tikeep]");if(!t)return;const [pc,n,on]=t.dataset.tikeep.split("|");
+  t.disabled=true;const j=await wsApi({pc,act:"keepdisk",disk:decodeURIComponent(n),on:on==="1"});if(j){toast(j.msg);load()}else t.disabled=false});
+// 11.12 (Алмаз: «отчёт сохраняется — придёт в офис, запущу, сразу видно, тот ли комп, если подмену сделает»): сверка с удалённой оценкой
+function rtiHTML(p){const r=p.rti;if(!r||!r.rows)return"";const bad=r.bad>0,gone=r.gone>0;
+  const col=bad?"#e5484d":gone?"#f3c35c":"#2f6f45",bg=bad?"#2a1416":gone?"#2a2212":"#15241a";
+  const d=r.at?new Date(r.at*1000).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
+  const li=r.rows.map(x=>`<li class="${x.st==="bad"?"fa":x.st==="gone"?"wa":""}" style="flex-wrap:wrap"><span>${x.st==="ok"?"✅":x.st==="gone"?"⚠️":"❌"} ${esc(x.n)}</span>${x.st==="ok"?`<small style="margin-left:auto">${esc(x.now)}</small>`:`<small style="flex-basis:100%">было: ${esc(x.then)}<br>сейчас: ${esc(x.now)}</small>`}</li>`).join("");
+  return `<div class="nx" style="border:1px solid ${col};border-radius:10px;padding:8px 10px;margin:8px 0;background:${bg}"><b>${bad?"❌ Не тот компьютер или подменили деталь":gone?"⚠️ Компьютер тот же, но не всё привезли":"✅ Тот же компьютер, что оценивали удалённо"}</b>
+  <div class="eta">Удалённая оценка ${esc(r.sid)}${d?" · "+d:""} · нашёл ${esc(r.how||"")}</div><ul class="it" style="margin:6px 0">${li}</ul></div>`}
 // 11.12 (Алмаз: «поле, чтобы я оценку писал и клиенту приходило уведомление»): своя сумма → клиенту в WhatsApp (workshop.offer)
 function tiSend(p,t){const w=p.ws,pc=esc(p.pc);
   if(!w||!w.bound)return `<div class="eta" style="color:#f3c35c">Чтобы отправить оценку клиенту — выбери ниже, чей это ПК (🧰 «Чьё это и зачем?»: выкуп или trade-in)</div>`;
@@ -553,7 +563,7 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,lost=s.busy&&p.off,
   const agBox=!ag||agLive||(SIDE()&&agShown(p.pc))?agBody:`<details class="agpw" data-agpw="${esc(p.pc)}"${AGPOPEN.has(p.pc)?" open":""}><summary>🤖 Дать задачу Claude на этом ПК${ag.acc&&ag.acc.alive?" · доступ открыт":""}${(ag.old||[]).length||agt?" · прошлые задачи":""}</summary>${agBody}</details>`;
   const acts=p.off?"":`<div class="acts">${busy?`<button data-srvstop="${esc(p.pc)}" class="dn">⏹ Остановить проверку</button>`:""}${s.claude||(p.agent&&p.agent.acc&&p.agent.acc.alive)?"":`<button data-srvc="${esc(p.pc)}">🆘 Позвать Claude</button>`}<button data-srvx="${esc(p.pc)}" class="dn">✖ Закрыть сеанс на ПК</button></div>`;
   return `<div class="c ${cls}"><div class="top"><span class="ord">🛠 Сервис${s.mode?" · "+(SRVM[s.mode]||""):""}</span><span class="pc">${esc(p.pc)}</span>${st}${accBadge(p)}</div>
-  ${srvHw(p)}${tiHTML(p)}
+  ${srvHw(p)}${rtiHTML(p)}${tiHTML(p)}
   ${pu}
   ${s.warn?`<div class="need" style="background:#3a1d1d;color:#ffb3b0">${esc(s.warn)}</div>`:""}
   ${runing}${pick}${cl}
