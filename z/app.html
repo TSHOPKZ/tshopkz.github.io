@@ -1235,6 +1235,21 @@ async function packItem(id,key,on,btn){if(btn)btn.disabled=true;
     toast(on?"✅ Положил":"Снял отметку");return true}
   catch(e){toast("⚠️ нет связи")}finally{if(btn)btn.disabled=false}}
 function nextLbl(o){return o.stage==="ready"&&o.src!=="stock"?"📦 Выдать → экран выдачи":o.next}
+// 11.12 (Алмаз): «📷 Снять» — настоящее фото/видео этого ПК. Клиент видит его в кабинете (видео без звука) и на карточках WhatsApp (фото).
+// Чужие фото с сайта клиенту не показываем — нет снятого и нет фото в чате клиента → карточка без фото.
+function shotHTML(o){const m=o.media;if(!m)return "";
+  return `<div class="blk"><h4>📷 Фото и видео для клиента</h4>
+    <div class="hint">${m.ph||m.vd?`Снято: ${m.ph?m.ph+" фото":""}${m.ph&&m.vd?", ":""}${m.vd?m.vd+" видео":""}. Клиент видит последнее в кабинете, фото — и на карточках WhatsApp.`
+      :"Сними ПК — клиент увидит его в кабинете (видео без звука) и на карточках этапов. Нет снимка — карточка уйдёт без фото."}</div>
+    <div class="btns" style="margin-top:8px"><label class="btn main">📷 Снять фото<input type="file" accept="image/*" capture="environment" data-shot="${esc(o.id)}" hidden></label>
+    <label class="btn">🎬 Снять видео<input type="file" accept="video/*" capture="environment" data-shot="${esc(o.id)}" hidden></label></div></div>`}
+document.addEventListener("change",async e=>{const t=e.target.closest("input[data-shot]");if(!t||!t.files||!t.files[0])return;
+  const f=t.files[0],id=t.dataset.shot,vid=/^video\//.test(f.type);t.value="";
+  toast(vid?"⏳ Загружаю видео…":"⏳ Загружаю фото…");
+  try{const b=vid?f:await shrink(f);
+    const r=await fetch(await apiBase()+"/api/ordermedia",{method:"POST",body:b,headers:H({"Content-Type":b.type||f.type||"application/octet-stream","X-Order":id,"X-Name":encodeURIComponent(f.name||"")})});
+    const j=await r.json().catch(()=>({}));toast(r.ok?"✅ "+(j.msg||"Сохранено"):"⚠️ "+(j.msg||"не сохранилось"));if(r.ok&&typeof load==="function")load()}
+  catch(_){toast("⚠️ нет связи — не сохранилось")}});
 function orderTiles(o,mini){     // 11.12: плитки заказа — карточка (side) и правая колонка «Чатов» (mini)
   const parts=o.parts.map(p=>`<div class="part${p.miss?" miss":""}" data-miss="${p.n}" title="Нажми, чтобы отметить: есть / нет">
       <span class="nm">${esc(p.name)}</span>
@@ -1322,7 +1337,7 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
     else if(o.testOk||["ready","shelf","done"].includes(o.stage)){main="Тест пройден";sub=pend?"🎬 видео ждёт тебя":(o.bench||[]).some(b=>b.sent)?"видео отправлено":"";c=pend?"y":"g"}
     else if(f&&!flashStale(o)){main=f.fin?"Подготовка готова":`Идёт ${f.pct||0}%`;sub=f.eta?"~"+esc(f.eta):"";c=""}
     else if(["build","parts"].includes(o.stage)){main="Ещё не включали";sub=""}
-    const det=`${benchHTML(o)}${hotHTML(o)}${reviewHTML(o)}${wipeHTML(o)}${flashHTML(o)}${hwHTML(o)}${sn}`;
+    const det=`${shotHTML(o)}${benchHTML(o)}${hotHTML(o)}${reviewHTML(o)}${wipeHTML(o)}${flashHTML(o)}${hwHTML(o)}${sn}`;
     tiles.push(["pc","🖥","ПК и тест",main,sub,c,det||'<div class="blk"><div class="hint">ПК ещё не выходил на связь.</div></div>']);
   }
   { // 📄 Документы
@@ -2601,7 +2616,7 @@ snapLoad();load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="35810e6cdd";
+const APPV="04c760d3d0";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
