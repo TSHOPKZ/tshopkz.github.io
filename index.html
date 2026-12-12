@@ -849,6 +849,12 @@ img.v-wb{object-fit:contain!important;object-position:center!important;backgroun
 .pvid-live{position:absolute;left:12px;bottom:36px;font:600 12px var(--f-body);color:#fff;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:20px;pointer-events:none}
 .pvid.lp:not(.on) .pvid-live{display:none}
 .v-thv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s;pointer-events:none}.v-thv.on{opacity:1}
+.v-test{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin:10px 0 0;padding:11px 14px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:#1b1d22;color:#fff;font:600 15px var(--f-body);text-align:left;cursor:pointer}
+.v-test small{font:400 12px var(--f-body);color:#9aa0aa}
+#vtw{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:12px}
+#vtw .vtb{position:relative;width:min(960px,100%)}#vtw video{display:block;width:100%;max-height:78vh;background:#000;border-radius:12px}
+#vtw .vtl{color:#cfd3da;font:13px var(--f-body);margin-top:8px;text-align:center}
+#vtw .vtx{position:absolute;top:-42px;right:0;width:36px;height:36px;border:0;border-radius:18px;background:#2a2d34;color:#fff;font-size:18px;cursor:pointer}
 .v-tvid{position:absolute;left:8px;bottom:8px;z-index:1;font:600 11px var(--f-body);color:#fff;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:14px;pointer-events:none}
 .pgal-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}
 .pgal-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .2s}
@@ -1974,8 +1980,19 @@ if(matchMedia("(hover:hover)").matches)document.addEventListener("mouseover",e=>
   t.addEventListener("mouseout",out)});
 function loopWatch(){if(!LOOP_IO)return;VIEW.querySelectorAll("[data-loop]").forEach(c=>LOOP_IO.observe(c))}
 let VID={};  // img/video.json: {номер: {"mp4":"v/1043.mp4","poster":"v/1043.jpg"}} — видео в карточке (2-й слайд)
+// 12.12 (Алмаз): одобренный ролик игрового теста витринного ПК этой сборки — отдельной кнопкой (не вместо цикла подсветки);
+// файл грузится только по нажатию (img/v/<номер>_test.mp4, ~720p со звуком; пишет site_export.bench_videos)
+function testBtn(b){const t=b.n&&VID[b.n]&&VID[b.n].test;if(!t)return"";const f=/средн\S*\s+(\d+)/i.exec(t.line||"");
+  return `<button type="button" class="v-test" data-test="${b.n}">🎮 Видео теста этой сборки${f?` · ${f[1]} FPS`:""}<small>${esc(t.line||"")}</small></button>`}
+function testOpen(n){const t=VID[n]&&VID[n].test;if(!t)return;testClose();const w=document.createElement("div");w.id="vtw";
+  w.innerHTML=`<div class="vtb"><button type="button" class="vtx" data-vtx aria-label="Закрыть">✕</button><video src="img/${esc(t.mp4)}" poster="img/${esc(t.poster)}" controls playsinline autoplay preload="auto"></video><div class="vtl">Настоящая запись теста ПК №${esc(n)} у нас в мастерской · ${esc(t.line||"")}</div></div>`;
+  document.body.appendChild(w)}
+function testClose(){const w=document.getElementById("vtw");if(!w)return;const v=w.querySelector("video");if(v)try{v.pause();v.removeAttribute("src");v.load()}catch(_){}w.remove()}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-test]");if(b){e.preventDefault();testOpen(b.dataset.test);return}
+  const w=document.getElementById("vtw");if(w&&(e.target===w||e.target.closest("[data-vtx]"))){e.preventDefault();testClose()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")testClose()});
 function gallery(b){
-  const g0=b.n&&GAL[b.n],v=b.n&&VID[b.n];
+  const g0=b.n&&GAL[b.n],v0=b.n&&VID[b.n],v=v0&&(v0.loop||v0.mp4)?v0:null;
   let g=Array.isArray(g0)&&g0.length?g0.slice():(v?[`${b.n}.jpg`]:null);
   // короткий цикл подсветки (v.loop, 5–6 с, без звука, ~0,7 МБ) — первым слайдом, крутится сам, пока виден
   if(v)g.splice(v.loop?0:1,0,{v});
@@ -2340,6 +2357,7 @@ function cardHTML(b){
   const sims=lap?[]:similar(b);
   return `<article class="v-card" ${b.n?`id="b${b.n}"`:""}>
     <div class="v-photo"><button class="v-back" type="button" data-back aria-label="Назад">‹</button>${gallery(b)}</div>
+    ${testBtn(b)}
     <div class="v-ttl"><div><h2>${bTitle(b)}</h2><small>${lap?esc(b.title):b.type==="kit"?"Полный комплект: блок + монитор + девайсы":"Системный блок"}</small>${b.n&&!lap?`<br><button class="v-cmpchip${CMP.includes(b.n)?" on":""}" type="button" data-cmp="${b.n}">${cmpLbl(b.n)}</button>`:""}</div><span class="v-st ${stockCls(b)}">${stockTxt(b)}</span></div>
     <div class="v-box v-price">
       <div class="v-pr"><span>Наличные / QR</span><b id="c${b.i}">${fmt(b.cash)}</b></div>
