@@ -324,7 +324,11 @@ async function wsApi(q){try{const b=await apiBase();const r=await fetch(b+"/api/
   const j=await r.json().catch(()=>({}));if(!(r.ok&&j.ok)){toast("❌ "+(j.error||"не вышло"));return null}return j}catch(e){toast("❌ нет связи с сервером");return null}}
 // 12.12 (Алмаз: «обновляет страницу — моя оценка обнуляется»): вписанная сумма живёт между перерисовками
 const WSNV={};document.addEventListener("input",e=>{const i=e.target;if(i&&i.dataset&&i.dataset.wsn!==undefined)WSNV[i.dataset.wsn]=i.value});
-document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-wsb],[data-wss],[data-wso],[data-wsn2],[data-wsx]");if(!t)return;
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-wsb],[data-wss],[data-wso],[data-wsn2],[data-wsx],[data-wsd]");if(!t)return;
+  if(t.dataset.wsd){const pc=t.dataset.wsd,sum=((document.querySelector(`[data-wsn="${CSS.escape(pc)}"]`)||{}).value||"").replace(/\D/g,"");
+    if(!sum||+sum<1000){toast("Впиши сумму, о которой договорились");return}
+    if(!confirm(`Договорились лично на ${money(+sum)}? Сразу запишу в заказ (зачёт) и техника пойдёт на витрину б/у. Клиенту — короткое «приняли».`))return;
+    const j=await wsApi({pc,act:"deal",sum});if(j){delete WSNV[pc];toast(j.msg);load()}return}
   if(t.dataset.wsb){const [pc,chat,oid,goal,name]=t.dataset.wsb.split("|");
     if(!confirm(`${WSG[goal]}: ${name}${oid?" · заказ "+oid:""}?\nКлиенту сразу уйдёт «начали проверку».`))return;
     const j=await wsApi({pc,act:"bind",chat,oid,goal,name});if(j){delete WSR[pc];toast(j.msg);load()}return}
@@ -526,7 +530,7 @@ function tiSend(p,t){const w=p.ws,pc=esc(p.pc);
   if(w.st==="yes")return `<div class="now">✅ Клиент согласился на ${money(w.sum)}</div>`;
   const sg=w.goal==="buy"?t.c_lo:t.lo;
   return `${w.st==="offer"?`<div class="now">📨 Клиенту предложено ${money(w.sum)} — ждём ответа</div>`:w.st==="no"?`<div class="now">✖ Не согласен на ${money(w.sum)} — можно другую сумму</div>`:""}
-  <div class="acts" style="margin-top:6px"><input data-wsn="${pc}" value="${esc(WSNV[pc]||"")}" inputmode="numeric" placeholder="твоя оценка, ₸" style="width:140px;font-size:15px"><button data-wsn2="${pc}" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">📤 Отправить клиенту</button>${w.chat?`<button onclick="goChat('${esc(w.chat)}','${esc(w.oid||"")}')">💬 Чат</button>`:""}
+  <div class="acts" style="margin-top:6px"><input data-wsn="${pc}" value="${esc(WSNV[pc]||"")}" inputmode="numeric" placeholder="твоя оценка, ₸" style="width:140px;font-size:15px"><button data-wsn2="${pc}" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">📤 Отправить клиенту</button><button data-wsd="${pc}" title="Договорились в магазине — записать сразу, без вопроса клиенту">🤝 Договорились лично</button>${w.chat?`<button onclick="goChat('${esc(w.chat)}','${esc(w.oid||"")}')">💬 Чат</button>`:""}
   ${sg?`<button data-wso="${pc}|${sg}">Предложить ${money(sg)}</button>`:""}</div>
   <div class="eta">${w.goal==="buy"?"Выкуп деньгами":"В зачёт заказа"} · ${esc(w.name||"клиент")} в WhatsApp получит: «проверили ✅, ${w.goal==="buy"?"можем дать N ₸ деньгами":"оценка в зачёт N ₸"}, устраивает?»${w.st==="test"||p.srv&&p.srv.busy?" · проверка ещё идёт — можно и после неё":""}</div>`}
 function srvStat(p){const s=p.srv||{},its=s.items||[],sel=s.sel||[],r={};
