@@ -180,10 +180,19 @@ code{font-size:12px;color:var(--muted);word-break:break-all}
 .dx3{margin-top:10px;border-top:1px solid #23262d;padding-top:10px}.dx3[open] summary{margin-bottom:6px}.dx3 .mdl{display:block}
 .vb .vbw{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/5}.vb video{width:100%;height:100%;object-fit:cover;display:block}.vb .vbl{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:20px}.vb .vbl i{width:7px;height:7px;border-radius:50%;background:#e5232b;animation:onp 2s infinite}
 .pm.hasbg{border-color:rgba(255,255,255,.12)}
+.pm.sq{aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 16px 14px}
+.pm .pbf{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;background:center/cover no-repeat;filter:blur(22px) brightness(.45) saturate(1.3);pointer-events:none}
+.pm .pfg{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);object-fit:contain;filter:brightness(.85) saturate(1.1);pointer-events:none}
+.pm.sq .psh{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 22%,rgba(0,0,0,.15) 45%,rgba(0,0,0,.85) 80%,rgba(0,0,0,.92))}
+.pm.sq .vbl{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);padding:5px 10px;border-radius:20px}.pm.sq .vbl i{width:7px;height:7px;border-radius:50%;background:#e5232b;animation:onp 2s infinite}
+.pm>.pbf,.pm>.pfg,.pm>.vbl{position:absolute}
+.pm.sq .vfs{position:absolute;right:12px;top:12px;border:0;font:700 13px inherit;font-family:inherit;color:#fff;background:rgba(229,35,43,.9);padding:7px 12px;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer}
+.vfo{position:fixed;inset:0;z-index:99;background:#000;display:flex;align-items:center;justify-content:center}.vfo video{max-width:100%;max-height:100%}.vfo button{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px}
+.pm.sq .rw{margin-top:0}.pm.sq .rg,.pm.sq .rg svg{width:112px;height:112px}
 .pm .pbg{position:absolute;inset:-6px;background:center/cover no-repeat;filter:blur(.6px) saturate(1.2) brightness(.72);animation:pbz 7s ease-in-out infinite alternate,pbh 10s ease-in-out infinite alternate;pointer-events:none}
 @keyframes pbz{to{transform:scale(1.1) translateX(-8px)}}@keyframes pbh{to{filter:blur(.6px) saturate(1.35) brightness(.8)}}
 .pm .psh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.1) 35%,rgba(0,0,0,.3) 60%,rgba(0,0,0,.8));pointer-events:none}
-.pm>*:not(.pbg):not(.psh):not(.glow){position:relative}
+.pm>*:not(.pbg):not(.psh):not(.glow):not(.pbf):not(.pfg):not(.vbl):not(.vfs){position:relative}
 .pm.hasbg .l{color:#d6d8dd}.pm.hasbg .et{color:#d6d8dd}.pm.hasbg .rg circle:first-of-type{stroke:rgba(255,255,255,.18)}
 .pm.hasbg h3,.pm.hasbg .rg b{text-shadow:0 2px 12px rgba(0,0,0,.7)}
 .pm.hasbg .stp2{background:rgba(10,12,16,.6);backdrop-filter:blur(6px)}
@@ -691,11 +700,16 @@ document.addEventListener("toggle",e=>{if(e.target&&e.target.id==="pgt")PG_OPEN=
 const STG=["Заказ","Оплата","Сборка","Windows","Тест","Готов","Выдан"];
 const own=(v,f)=>String(v).startsWith("@")?`${BASE}/c/${encodeURIComponent(T)}/${f}?v=${String(v).slice(1)}`:v;
 // 12.12 (Алмаз): «как вживую выглядит системный блок» — его видео отдельным блоком под экраном ПК; в шапке тогда фото (кадр)
-function vidBlock(d){if(!d.video)return "";const pic=d.photo?own(d.photo,"photo.jpg"):"";
+// 12.12 (демо для Алмаза): видео ПК на весь экран из квадрата
+function vfsOpen(u){const o=document.createElement("div");o.className="vfo";o.innerHTML=`<video src="${u}" autoplay loop playsinline controls muted></video><button aria-label="Закрыть">✕</button>`;
+  o.onclick=e=>{if(e.target.tagName!=="VIDEO")o.remove()};document.body.appendChild(o)}
+function vidBlock(d){if(!d.video||liveScreen(d))return "";const pic=d.photo?own(d.photo,"photo.jpg"):"";
   return `<div class="card vb"><h3>Ваш компьютер вживую</h3><div class="vbw"><video src="${esc(own(d.video,"video.mp4"))}"${pic?` poster="${esc(pic)}"`:""} autoplay muted loop playsinline preload="auto"></video><span class="vbl"><i></i>Снято в мастерской TSHOP</span></div><p class="hint" style="margin:8px 0 0">Это именно ваш системный блок, а не фото с сайта.</p></div>`}
 function phHero(d,title,sub){const n=d.stepN||1,pic=d.photo?own(d.photo,"photo.jpg"):"";
   // 11.12 (Алмаз): в кабинете — видео этого ПК без звука, по кругу; нет видео — его фото; нет ничего — без картинки
-  const media=d.video&&!(d.live&&["build","win","test"].includes(d.stage))?`<video src="${esc(own(d.video,"video.mp4"))}"${pic?` poster="${esc(pic)}"`:""} autoplay muted loop playsinline preload="auto"></video>`
+  const lv=d.live&&["build","win","test"].includes(d.stage);
+  // 12.12 (Алмаз: «две фотки дублируются») — пока идёт подготовка, ПК показывает один квадрат с ходом работы, шапка без фото
+  const media=lv?"":d.video?`<video src="${esc(own(d.video,"video.mp4"))}"${pic?` poster="${esc(pic)}"`:""} autoplay muted loop playsinline preload="auto"></video>`
     :pic?`<img src="${esc(pic)}" alt="" onerror="this.parentNode.classList.add('np');this.remove()">`:"";
   const onl=d.live&&["win","test"].includes(d.stage)?`<span class="onl"><i></i>Онлайн</span>`:"";
   return `<div class="ph${media?"":" np"}">${media}<div class="phs"></div>
@@ -720,7 +734,11 @@ function liveScreen(d){const L=d.live;if(!L||!["build","win","test"].includes(d.
   // температуры — только если ПК их прислал (L.temps {cpu,gpu,cpuLim,gpuLim}); выдуманных нет
   const TT=L.temps||{},tb=(n,v,lim)=>v?`<div><small>${n}</small><b>${Math.round(v)}°</b><div class="th"><i style="width:${Math.min(100,v/(lim||100)*100).toFixed(0)}%"></i></div><em>норма до ${lim||100}°</em></div>`:"";
   const temps=TT.cpu||TT.gpu?`<div class="tt">${tb("Процессор",TT.cpu,TT.cpuLim||95)}${tb("Видеокарта",TT.gpu,TT.gpuLim||85)}</div>`:"";
-  return `<div class="pm${test?" test":""}${pic?" hasbg":""}" id="live">${pic?`<div class="pbg" style="background-image:url('${esc(pic)}')"></div><div class="psh"></div>`:`<div class="glow"></div>`}
+  // 12.12 (Алмаз): один квадрат — системный блок во весь рост (видео, нет — фото), чуть размыт, поверх круг и «Сейчас»
+  const vid=d.video?own(d.video,"video.mp4"):"",sq=!!(vid||pic);
+  const fg=vid?`<video class="pfg" src="${esc(vid)}"${pic?` poster="${esc(pic)}"`:""} autoplay muted loop playsinline preload="auto"></video>`:pic?`<img class="pfg" src="${esc(pic)}" alt="">`:"";
+  const bf=pic?`<div class="pbf" style="background-image:url('${esc(pic)}')"></div>`:vid?`<video class="pbf" src="${esc(vid)}" autoplay muted loop playsinline></video>`:"";
+  return `<div class="pm${test?" test":""}${sq?" hasbg sq":""}" id="live">${sq?`${bf}${fg}<div class="psh"></div><span class="vbl"><i></i>Ваш компьютер · вживую</span>${vid?`<button class="vfs" onclick="vfsOpen('${esc(vid)}')">▶ Смотреть</button>`:""}`:`<div class="glow"></div>`}
   <div class="rw"><div class="rg"><svg viewBox="0 0 270 270"><circle cx="135" cy="135" r="118" fill="none" stroke="#1d2027" stroke-width="22"/><circle class="arc" cx="135" cy="135" r="118" fill="none" stroke="${test?"#f5a524":"#25d366"}" stroke-width="22" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${fo}" data-off="${off}"/><circle class="cmt" cx="135" cy="135" r="118" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 ${C}"/></svg><b><span class="pn" data-from="${from}" data-to="${pct}">${from}</span><small>%</small></b></div>
   <div style="flex:1;min-width:0"><div class="l"><span class="sp"></span>СЕЙЧАС</div><h3>${esc(title)}</h3>${sb?`<div class="sb2">${esc(sb)}</div>`:""}</div></div>
   ${L.eta?`<div class="et">Готов примерно <b>к ${esc(L.eta)}</b> · время уточняется само</div>`:""}
