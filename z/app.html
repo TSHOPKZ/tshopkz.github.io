@@ -1580,12 +1580,12 @@ function ask(q,d,ok){return new Promise(res=>{const w=document.createElement("di
 function hotHTML(o){if(!o.hot)return"";return `<div class="blk" style="border-color:#e53946;background:rgba(229,57,70,.12)"><h4 style="color:#ff5562">🔥 Перегрев под нагрузкой</h4><div class="row"><span>${esc(o.hot)}</span></div><div class="hint">В «Выдать» сам не ставлю, паспорт клиенту не показываю, ПК не чищу. Проверь кулер (плёнка, прижим, паста) и вентиляторы корпуса, потом «🔁 Допроверить» в «🖥 ПК в работе» — остынет, придёт «тесты пройдены», потом нажмёшь «✅ Тест пройден».</div></div>`}
 // 30.11 (Алмаз: «в Телеге смотреть неудобно, искать запаришься — открыл в заказе, посмотрел, нажал «Отправить клиенту»):
 // «▶️ Смотреть» — плеер поверх приложения (benchView), там же «📤 Отправить» / «🚫 Не отправлять»
-const benchSt=b=>b.sent?"✅ клиенту отправлено "+esc(b.sent):b.skip?"🚫 клиенту не отправляли":b.shelf?"ПК на витрине — ждёт твоего «Одобрить»":"⏳ ждёт тебя — клиенту ещё не отправлено";
+const benchSt=b=>b.sent?"✅ клиенту отправлено "+esc(b.sent):b.shelf&&b.ok?"✅ одобрено — на сайте у сборки и для бота; покупателю уйдёт при продаже":b.skip?"🚫 клиенту не отправляли":b.shelf?"ПК на витрине — ждёт твоего «Одобрить»":"⏳ ждёт тебя — клиенту ещё не отправлено";
 const benchSendTxt=b=>b.shelf?"✅ Одобрить":b.skip?"📤 Всё-таки отправить":"📤 Отправить клиенту";
 function benchHTML(o){const L=o.bench||[];if(!L.length)return"";const pend=L.some(b=>b.pend);     // 12.12: ролик — одной строкой
   const fps=b=>{const x=/средн\S*\s+(\d+)/i.exec(b.line||"")||/(\d+)\s*FPS/i.exec(b.line||"");return x?x[1]+" FPS":""};
   const nm=b=>/матч/i.test((b.scene||"")+(b.line||""))?"Матч":/бенчмарк/i.test((b.scene||"")+(b.line||""))?"Бенчмарк":"Тест";
-  return `<div class="blk${pend?" bpend":""}"><h4>🎬 Видео теста${pend?" — посмотри и отправь клиенту":""}</h4>${L.map(b=>`<div class="crow" title="${esc((b.scene||"")+" · "+(b.line||"")+" · "+(b.at||""))}"><span><b>${nm(b)} · ${esc(fps(b)||"—")}</b> <small class="hint" style="display:inline">${b.sent?"✅ отправлено":b.skip?"🚫 не отправляли":b.shelf?"ждёт «Одобрить»":"⏳ ждёт тебя"}</small></span><span class="cb">${b.has?`<button class="qbtn${b.pend?" main":""}" data-bvopen="${esc(o.id)}|${esc(b.id)}">▶️ Смотреть</button>`:`<small class="hint" style="display:inline">файл удалён</small>`}${b.has&&!b.sent?`<button class="qbtn" data-act="benchsend" data-bid="${esc(b.id)}">${benchSendTxt(b)}</button>`:""}</span></div>`).join("")}</div>`}
+  return `<div class="blk${pend?" bpend":""}"><h4>🎬 Видео теста${pend?(L.some(b=>b.shelf)?" — посмотри и одобри":" — посмотри и отправь клиенту"):""}</h4>${L.map(b=>`<div class="crow" title="${esc((b.scene||"")+" · "+(b.line||"")+" · "+(b.at||""))}"><span><b>${nm(b)} · ${esc(fps(b)||"—")}</b> <small class="hint" style="display:inline">${b.sent?"✅ отправлено":b.shelf&&b.ok?"✅ одобрено":b.skip?"🚫 не отправляли":b.shelf?"ждёт «Одобрить»":"⏳ ждёт тебя"}</small></span><span class="cb">${b.has?`<button class="qbtn${b.pend?" main":""}" data-bvopen="${esc(o.id)}|${esc(b.id)}">▶️ Смотреть</button>`:`<small class="hint" style="display:inline">файл удалён</small>`}${b.has&&!b.sent&&!(b.shelf&&b.ok)?`<button class="qbtn" data-act="benchsend" data-bid="${esc(b.id)}">${benchSendTxt(b)}</button>`:""}</span></div>`).join("")}</div>`}
 // 30.11 (Алмаз: «акт тоже в заказ, чтобы мог отправлять по кнопке или распечатывать»): PDF делает личный бот за 10–20 с
 function actUrl(u){return API+u+"?d="+encodeURIComponent(DEV)}
 function actHTML(o){const a=o.act;if(!a||!a.can)return"";
@@ -1614,7 +1614,7 @@ function benchView(oid,bid){const o=(D.orders||[]).find(x=>x.id===oid);const b=o
   w.innerHTML=`<div class="bvb"><div class="bvh"><b>🎬 ${esc(o.client||"Витрина")} · ${esc(o.id)}</b><button class="bvx" data-bv="x" title="Закрыть (Esc)">✕</button></div>
     <video src="${benchSrc(bid)}" controls playsinline autoplay preload="auto"></video>
     <div class="bvl">${esc(b.scene||"Игровой тест")} · ${esc(b.line)}</div><div class="bvl dim">${benchSt(b)}</div>
-    <div class="bva">${!b.sent?`<button class="btn main" data-bv="send">${benchSendTxt(b)}</button>`:""}${!b.sent&&!b.skip?`<button class="btn ghost" data-bv="skip">🚫 Не отправлять</button>`:""}<button class="btn ghost" data-bv="x">Закрыть</button></div></div>`;
+    <div class="bva">${!b.sent&&!(b.shelf&&b.ok)?`<button class="btn main" data-bv="send">${benchSendTxt(b)}</button>`:""}${!b.sent&&!b.skip?`<button class="btn ghost" data-bv="skip">🚫 Не отправлять</button>`:""}<button class="btn ghost" data-bv="x">Закрыть</button></div></div>`;
   document.body.appendChild(w);navPush("bench")}
 document.addEventListener("click",async e=>{
   const bo=e.target.closest&&e.target.closest("[data-bvopen]");
@@ -1632,7 +1632,7 @@ function benchBack(){if(history.state&&history.state.v==="bench")history.back();
 const ASK={
   benchskip:o=>["Не отправлять это видео?",`${esc(o.client||o.id)}: ни клиенту, ни в контент не уйдёт. Передумаешь — кнопка «📤 Всё-таки отправить» в заказе.`,"🚫 Не отправлять"],
   actsend:o=>["Отправить акт клиенту?",`${esc(o.client||o.id)}: PDF с печатью и подписью уйдёт ему в WhatsApp. Не писал больше суток — уйдёт, когда ответит.`,"📤 Отправить"],
-  benchsend:o=>["Отправить видео теста клиенту?",`${esc(o.client||o.id)}: ролик уйдёт клиенту в WhatsApp и контент-менеджеру (если такая связка ещё не выходила).`,"📤 Отправить"],
+  benchsend:o=>(o.bench||[]).some(b=>b.shelf)?["Одобрить видео теста?",`${esc(o.id)} на витрине — клиента пока нет, никому сейчас не уходит. После одобрения: на сайте у этой сборки кнопка «🎮 Видео теста», бот может показать его тем, кто интересуется, покупателю уйдёт само при продаже.`,"✅ Одобрить"]:["Отправить видео теста клиенту?",`${esc(o.client||o.id)}: ролик уйдёт клиенту в WhatsApp и контент-менеджеру (если такая связка ещё не выходила).`,"📤 Отправить"],
   next:o=>[`${esc(o.next)}?`,`Заказ ${o.id} перейдёт на следующий этап.`],
   restpaid:o=>["Остаток получен?",`${money(o.rest)} — заказ будет оплачен полностью.`,"Да, получил"],
   back:o=>["Вернуть на шаг назад?",`Заказ ${o.id}: этап «${esc(o.stageName)}» откатится назад.`],
@@ -1721,7 +1721,7 @@ async function doAct(body,confirmText){
     if(CHAT_OPEN)NEED_RENDER=true;else render();if(SEL===j.order.id)side(j.order);   // сразу перекладываем карточку в новую колонку
     if(CHAT_OPEN){try{loadChats()}catch(_){}}
     if(CHAT_OPEN&&CHAT)refreshChat();             // открыт чат — плашка заказа и правая колонка меняются сразу (23.11)
-    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?"📤 Видео уходит клиенту":body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🏷 Наклейка на корпус — на принтер, если этот ПК уже прошёл тест":body.act==="shelfprice"?"💰 Цена витрины сохранена":body.act==="sheet"?"🖨 Лист сборщику уйдёт на принтер через ~10 секунд":body.act==="shiplabel"?"🏷 Наклейки на коробки уходят на принтер этикеток":body.act==="unitlabels"?"🏷 Наклейки на корпуса уходят на принтер этикеток — через ~10 секунд":body.act==="prep"?"🖨 Акт и наклейки уходят на принтер — через 20–30 секунд здесь появится ✅":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
+    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?((D.orders||[]).some(x=>x.id===body.id&&(x.bench||[]).some(b=>b.shelf))?"✅ Видео теста одобрено":"📤 Видео уходит клиенту"):body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🏷 Наклейка на корпус — на принтер, если этот ПК уже прошёл тест":body.act==="shelfprice"?"💰 Цена витрины сохранена":body.act==="sheet"?"🖨 Лист сборщику уйдёт на принтер через ~10 секунд":body.act==="shiplabel"?"🏷 Наклейки на коробки уходят на принтер этикеток":body.act==="unitlabels"?"🏷 Наклейки на корпуса уходят на принтер этикеток — через ~10 секунд":body.act==="prep"?"🖨 Акт и наклейки уходят на принтер — через 20–30 секунд здесь появится ✅":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
     return true
   }catch(e){toast("⚠️ нет связи")}
   finally{BUSY=false;if(btn)btn.classList.remove("busy");await load()}
@@ -2779,7 +2779,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="a80bc61202";
+const APPV="41c3b07b3a";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
