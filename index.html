@@ -846,6 +846,9 @@ img.v-wb{object-fit:contain!important;object-position:center!important;backgroun
 .pgal .pvid video{width:100%;height:100%;object-fit:cover;object-position:50% 52%;display:block}
 .pvid-p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font:400 26px/68px var(--f-body);text-align:center;padding-left:5px;pointer-events:none;transition:opacity .2s}
 .pvid.on .pvid-p{opacity:0}
+.pvid-live{position:absolute;left:12px;bottom:36px;font:600 12px var(--f-body);color:#fff;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:20px;pointer-events:none}
+.pvid.lp:not(.on) .pvid-live{display:none}
+.v-tvid{position:absolute;left:8px;bottom:8px;z-index:1;font:600 11px var(--f-body);color:#fff;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:14px;pointer-events:none}
 .pgal-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}
 .pgal-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .2s}
 .pgal-dots i.on{background:#fff}
@@ -1955,13 +1958,22 @@ let UPDATED="",PROMO=null,SHOWN=PAGE,CUR=null,LIST=[],FOPEN=false;
 const BASE=/(github\.io|tshopkz\.kz)$/.test(location.hostname)||location.protocol==="file:"||/^(localhost|127\.)/.test(location.hostname)?"":"https://tshopkz.github.io/";
 const IMG=n=>`img/${n}.jpg`;
 let GAL={};  // img/gallery.json: {номер: ["1037.jpg","1037_2.jpg",...]} — несколько фото в карточке
+// Цикл подсветки сам не крутим при «экономии трафика» и «меньше движения» — там картинка и ▶
+const LOOP_OK=!((navigator.connection||{}).saveData)&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Видео в карточке играет, только пока его видно на экране и это текущий слайд
+const LOOP_IO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector("video"),c=e.target;
+  const s=c.parentNode,cur=s&&Math.round(s.scrollLeft/(s.clientWidth||1))===[...s.children].indexOf(c);
+  if(e.isIntersecting&&cur&&LOOP_OK){v.play().then(()=>c.classList.add("on")).catch(()=>{})}else{v.pause();c.classList.remove("on")}}),{threshold:.35}):null;
+function loopWatch(){if(!LOOP_IO)return;VIEW.querySelectorAll("[data-loop]").forEach(c=>LOOP_IO.observe(c))}
 let VID={};  // img/video.json: {номер: {"mp4":"v/1043.mp4","poster":"v/1043.jpg"}} — видео в карточке (2-й слайд)
 function gallery(b){
   const g0=b.n&&GAL[b.n],v=b.n&&VID[b.n];
   let g=Array.isArray(g0)&&g0.length?g0.slice():(v?[`${b.n}.jpg`]:null);
-  if(v)g.splice(1,0,{v});
+  // короткий цикл подсветки (v.loop, 5–6 с, без звука, ~0,7 МБ) — первым слайдом, крутится сам, пока виден
+  if(v)g.splice(v.loop?0:1,0,{v});
   if(!Array.isArray(g)||g.length<2)return photo(b,true);
-  const it=(f,k)=>f.v?`<div class="pvid" data-pvid><video src="img/${esc(f.v.mp4)}" poster="img/${esc(f.v.poster)}" muted loop playsinline preload="none"></video><span class="pvid-p" aria-hidden="true">▶</span></div>`
+  const it=(f,k)=>f.v?(f.v.loop?`<div class="pvid lp" data-pvid data-loop><video src="img/${esc(f.v.loop)}" poster="img/${esc(f.v.lposter||f.v.poster)}" muted loop playsinline preload="${LOOP_OK?"auto":"none"}"${LOOP_OK?" autoplay":""}></video><span class="pvid-p" aria-hidden="true">▶</span><span class="pvid-live">● Живое видео этой сборки</span></div>`
+      :`<div class="pvid" data-pvid><video src="img/${esc(f.v.mp4)}" poster="img/${esc(f.v.poster)}" muted loop playsinline preload="none"></video><span class="pvid-p" aria-hidden="true">▶</span></div>`)
     :`<img src="img/${esc(f)}" alt="" ${k?'loading="lazy"':""}>`;
   return `<div class="pgal" data-gal>${g.map(it).join("")}</div>`+
     `<button class="pgal-nav l" type="button" data-gnav="-1" aria-label="Предыдущее фото">‹</button><button class="pgal-nav r" type="button" data-gnav="1" aria-label="Следующее фото">›</button>`+
@@ -2024,7 +2036,7 @@ function kitBlockPrice(b){
 }
 function tile(b,sim){
   const det=tileDetails(b),kb=kitBlockPrice(b);
-  return `<a class="v-tile" href="#${bRoute(b)}"><div class="v-timg">${b.n?`<span class="v-tnum">${b.n}</span>`:""}${b.n&&b.type!=="laptop"?`<button type="button" class="v-tcmp${CMP.includes(b.n)?" on":""}" data-cmp="${b.n}" aria-label="Добавить №${b.n} к сравнению" title="Сравнить">${CMP.includes(b.n)?"✓":"⇄"}</button>`:""}${photo(b)}</div><div class="v-tt"><div class="v-tn">${esc(bName(b))}</div>${det?`<div class="v-td">${det}</div>`:""}<div class="v-tp">${fmt(b.cash)}</div><div class="v-tm">Kaspi от ${fmt(b.month)}/мес</div>${kb?`<div class="v-tkb">блок отдельно <b>${fmt(kb)}</b></div>`:""}${TIS.on&&tiDiscount()&&b.type!=="laptop"?`<div class="v-tkb ti">с зачётом ≈ <b>${fmt(Math.max(0,b.cash-tiDiscount()))}</b></div>`:""}<div class="v-st ${stockCls(b)}">${stockTxt(b)}</div></div></a>`;
+  return `<a class="v-tile" href="#${bRoute(b)}"><div class="v-timg">${b.n?`<span class="v-tnum">${b.n}</span>`:""}${b.n&&b.type!=="laptop"?`<button type="button" class="v-tcmp${CMP.includes(b.n)?" on":""}" data-cmp="${b.n}" aria-label="Добавить №${b.n} к сравнению" title="Сравнить">${CMP.includes(b.n)?"✓":"⇄"}</button>`:""}${photo(b)}${b.n&&VID[b.n]&&VID[b.n].loop?`<span class="v-tvid">▶ видео</span>`:""}</div><div class="v-tt"><div class="v-tn">${esc(bName(b))}</div>${det?`<div class="v-td">${det}</div>`:""}<div class="v-tp">${fmt(b.cash)}</div><div class="v-tm">Kaspi от ${fmt(b.month)}/мес</div>${kb?`<div class="v-tkb">блок отдельно <b>${fmt(kb)}</b></div>`:""}${TIS.on&&tiDiscount()&&b.type!=="laptop"?`<div class="v-tkb ti">с зачётом ≈ <b>${fmt(Math.max(0,b.cash-tiDiscount()))}</b></div>`:""}<div class="v-st ${stockCls(b)}">${stockTxt(b)}</div></div></a>`;
 }
 // ---- баннер акции: promo.json {text, sub, badge, until:"ГГГГ-ММ-ДД"} ----
 function drawPromo(){
@@ -2447,7 +2459,7 @@ function openBuild(b){
   if(TIP_NOW)TIP_NOW.hide();selLoad(b);CUR=b;HOME.hidden=true;VIEW.hidden=false;VIEW.innerHTML=cardHTML(b);
   if(b.type!=="laptop"&&(b.opts||[]).length){renderSpec(b);if(SEL[b.i]&&Object.values(SEL[b.i]).some(k=>k>=0))recalc(b);else{b.cur=null;afterRecalc(b)}}
   else drawBar(b);
-  window.scrollTo(0,0);setTimeout(()=>buildTips(b),300);
+  window.scrollTo(0,0);loopWatch();setTimeout(()=>buildTips(b),300);
   document.title=`TSHOP — ${T(bTitle(b))}${b.n?" · "+bName(b):""}`;
   ev("otkryli-"+(b.n||(b.type==="laptop"?"nb":"new")),"Открыли "+(b.n?"№"+b.n:bName(b)));
   svHit(svKey(b));
@@ -2455,7 +2467,7 @@ function openBuild(b){
 // Перерисовать открытую карточку без события статистики и прокрутки (например, после включения зачёта)
 function refreshCard(b){if(CUR!==b)return;const y=window.scrollY;VIEW.innerHTML=cardHTML(b);
   if(b.type!=="laptop"&&(b.opts||[]).length){renderSpec(b);if(SEL[b.i]&&Object.values(SEL[b.i]).some(k=>k>=0))recalc(b);else{b.cur=null;afterRecalc(b)}}else drawBar(b);
-  window.scrollTo(0,y)}
+  window.scrollTo(0,y);loopWatch()}
 function closeBuild(){CURU=null;if(TIP_NOW)TIP_NOW.hide();if(CUR&&CUR.n&&q.value.trim()===String(CUR.n))q.value="";CUR=null;VIEW.hidden=true;VIEW.innerHTML="";HOME.hidden=false;VBAR.hidden=true;document.body.classList.remove("hasvbar");document.title=LANG==="kz"?"TSHOP — ойын компьютерлерінің бағалары":"TSHOP — цены на игровые ПК";}
 // Ссылка на комплектацию: #998~mon.sanc-m2453fkg-120~x_kb.ajazz-ak820 (без ? и %, чтобы мессенджеры не ломали)
 const cfgSlug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -3226,7 +3238,7 @@ fetch(BASE+"tradein.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if
 fetch("promo.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(j=>{PROMO=j;drawPromo()}).catch(()=>{});
 
 fetch(BASE+"img/gallery.json?t="+Date.now()).then(r=>r.ok?r.json():{}).then(g=>{GAL=g||{}}).catch(()=>{});
-fetch(BASE+"img/video.json?t="+Date.now()).then(r=>r.ok?r.json():{}).then(g=>{VID=g||{}}).catch(()=>{})
+fetch(BASE+"img/video.json?t="+Date.now()).then(r=>r.ok?r.json():{}).then(g=>{VID=g||{};if(!HOME.hidden&&typeof renderHome==="function"&&D.length)renderHome();else if(CUR)refreshCard(CUR)}).catch(()=>{})
 .then(()=>fetch(BASE+"prices.json?t="+Date.now())).then(r=>r.json()).then(j=>{
   D=j.builds.map((b,i)=>({i,n:b.number,type:b.type,cpu:b.cpu,gpu:b.gpu,ram:b.ram,ssd:b.ssd,cash:b.cash,inst:b.installment,month:moOf(b.installment),stock:b.in_stock,left:b.left||0,ready:b.ready||0,post:b.post,postPrice:b.post_price||0,postDate:b.post_date||"",mb:b.mb||"",kit:b.kit||"",extra:b.extra||[],opts:(b.options||[]).map(g=>g.items&&g.items.some(x=>x.used)?{...g,items:g.items.filter(x=>!x.used)}:g).filter(g=>!g.items||g.items.length)}));   // 30.11: б/у со склада (used) — только бот, на сайте не показываем
   (j.laptops||[]).forEach(l=>D.push({i:D.length,n:null,type:"laptop",gaming:l.gaming,title:l.title,cpu:l.cpu,gpu:l.gpu,ram:l.ram,ssd:l.ssd,screen:l.screen,no_os:l.no_os,img:l.img||"",cash:l.cash,inst:l.installment,month:moOf(l.installment),kit:"",opts:[]}));
