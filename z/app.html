@@ -1271,7 +1271,7 @@ function nextLbl(o){return o.stage==="ready"&&o.src!=="stock"?"📦 Выдать
 function shotHTML(o){const m=o.media;if(!m)return "";     // 12.12 (Алмаз): одной строкой, только видео — кадр для карточек сервер берёт из него сам
   const got=m.ph||m.vd?`${m.vd?m.vd+" видео":""}${m.ph&&m.vd?", ":""}${m.ph?m.ph+" фото":""}`:"";
   return `<div class="blk crow"><span>🎬 ${got?"Снято: "+got:"<b style=\"color:#e5a03a\">Сними видео ПК для клиента</b>"}</span>
-    <span class="cb"><label class="qbtn${got?"":" main"}">🎬 ${got?"Ещё видео":"Снять видео"}<input type="file" accept="video/*" capture="environment" data-shot="${esc(o.id)}" hidden></label></span></div>`}
+    <span class="cb"><label class="qbtn${got?"":" main"}">🎬 ${got?"Ещё видео":"Снять видео"}<input type="file" accept="video/*" capture="environment" data-shot="${esc(o.id)}" hidden></label><label class="qbtn">📁 Из галереи<input type="file" accept="video/*,image/*" data-shot="${esc(o.id)}" hidden></label></span></div>`}
 document.addEventListener("change",async e=>{const t=e.target.closest("input[data-shot]");if(!t||!t.files||!t.files[0])return;
   const f=t.files[0],id=t.dataset.shot,vid=/^video\//.test(f.type);t.value="";
   toast(vid?"⏳ Загружаю видео…":"⏳ Загружаю фото…");
@@ -2726,7 +2726,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="a517127516";
+const APPV="5d5a57e497";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
