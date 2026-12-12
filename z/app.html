@@ -1275,7 +1275,16 @@ function shotHTML(o){const m=o.media;if(!m)return "";     // 12.12 (Алмаз):
 document.addEventListener("change",async e=>{const t=e.target.closest("input[data-shot]");if(!t||!t.files||!t.files[0])return;
   const f=t.files[0],id=t.dataset.shot,vid=/^video\//.test(f.type);t.value="";
   toast(vid?"⏳ Загружаю видео…":"⏳ Загружаю фото…");
-  try{const b=vid?f:await shrink(f);
+  try{if(vid&&f.size>8e6){      // 12.12: большое видео — частями по 8 МБ с повтором, видно сколько загрузилось
+      const up=Date.now().toString(36)+Math.random().toString(36).slice(2,8),CH=8e6,base=await apiBase();let off=0,j={};
+      while(off<f.size){let ok=false;
+        for(let k=0;k<4&&!ok;k++){try{const r=await fetch(base+"/api/ordermedia",{method:"POST",body:f.slice(off,off+CH),headers:H({"Content-Type":"application/octet-stream","X-Order":id,"X-Name":encodeURIComponent(f.name||"video.mov"),"X-Up":up,"X-Off":String(off),"X-Size":String(f.size)})});
+          j=await r.json().catch(()=>({}));if(r.ok||r.status===409){off=j.have||off;ok=true}else if(r.status===400){toast("⚠️ "+(j.msg||"не сохранилось"));return}}
+          catch(_){await new Promise(z=>setTimeout(z,1500*(k+1)))}}
+        if(!ok){toast("⚠️ связь пропала — загружено "+Math.round(off/f.size*100)+"%, попробуй ещё раз");return}
+        toast("⏳ Видео: "+Math.round(off/f.size*100)+"%")}
+      toast("✅ "+(j.msg||"Сохранено"));if(typeof load==="function")load();return}
+    const b=vid?f:await shrink(f);
     const r=await fetch(await apiBase()+"/api/ordermedia",{method:"POST",body:b,headers:H({"Content-Type":b.type||f.type||"application/octet-stream","X-Order":id,"X-Name":encodeURIComponent(f.name||"")})});
     const j=await r.json().catch(()=>({}));toast(r.ok?"✅ "+(j.msg||"Сохранено"):"⚠️ "+(j.msg||"не сохранилось"));if(r.ok&&typeof load==="function")load()}
   catch(_){toast("⚠️ нет связи — не сохранилось")}});
@@ -2726,7 +2735,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="5d5a57e497";
+const APPV="0db6f1889f";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
