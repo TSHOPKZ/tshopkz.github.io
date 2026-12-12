@@ -1255,8 +1255,16 @@ function storySheet(n,s,base,prev){if(prev&&!prev.isConnected)return prev;   // 
     +(s.photo?box(s.photo,`<img src="${u(s.photo)}" style="width:100%;border-radius:14px;display:block">`):"")
     +(s.video?box(s.video,`<video src="${u(s.video)}" controls playsinline loop style="width:100%;border-radius:14px;display:block;background:#111"></video>`)
       :s.vwait?`<div style="color:#aaa;text-align:center;width:min(92vw,380px)">⏳ Видео готовится — появится здесь само (до минуты)</div>`:"")
+    +(s.link?`<div style="width:min(92vw,380px);background:#1c1c1e;border-radius:14px;padding:12px;color:#ddd;font-size:14px;line-height:1.45">
+      <div style="color:#fff;font-weight:600;margin-bottom:6px">🔗 Ссылка «Заказать» на сторис</div>
+      <div style="display:flex;gap:6px;align-items:center;margin:6px 0"><code style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#9cf">${esc(s.link)}</code><button class="qbtn" data-scopy="${esc(s.link)}">📋 Ссылка</button></div>
+      <div style="display:flex;gap:6px;align-items:center;margin:6px 0"><b style="flex:1;color:#fff">${esc(s.cap)}</b><button class="qbtn" data-scopy="${esc(s.cap)}">📋 Подпись</button></div>
+      <div style="color:#aaa;margin-top:6px">В Instagram: выбери картинку → значок стикера ☺ → «Ссылка» → вставь ссылку → «Настроить текст стикера» → вставь подпись → «Готово» → поставь стикер на свободное место (над ценой или над головой). Клиент тапает — открывается этот товар на сайте.</div></div>`:"")
     +`<button class="qbtn ghost" data-sclose style="width:min(92vw,380px)">Закрыть</button>`;
   w.addEventListener("click",async e=>{if(e.target===w||e.target.closest("[data-sclose]")){w.remove();return}
+    const c=e.target.closest("[data-scopy]");if(c){const t=c.dataset.scopy;
+      try{await navigator.clipboard.writeText(t)}catch(_){const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy")}catch(_){}x.remove()}
+      toast("Скопировано: "+t);return}
     const b=e.target.closest("[data-sshare]");if(!b)return;const f=b.dataset.sshare;b.disabled=true;
     try{const bl=await (await fetch(u(f))).blob();const file=new File([bl],`tshop_story_${n}${f.endsWith(".mp4")?".mp4":".jpg"}`,{type:bl.type||(f.endsWith(".mp4")?"video/mp4":"image/jpeg")});
       if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]})}
@@ -2789,7 +2797,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="b6abe970cf";
+const APPV="4dcbcc9fc2";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
