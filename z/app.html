@@ -1706,8 +1706,13 @@ document.addEventListener("click",e=>{
   const a=e.target.closest("[data-act]");
   if(a&&SEL){
     const act=a.dataset.act;
-    if(act==="sellform"){$("#sell").innerHTML=`<div class="blk"><h4>Покупатель</h4><input class="f" id="sc" placeholder="Имя"><input class="f" id="sp" placeholder="Телефон 8 7xx xxx xx xx" inputmode="tel"><button class="btn main" style="margin-top:10px;width:100%" data-act="sell">Сохранить — ждёт оплату</button></div>`;$("#sc").focus();return}
+    if(act==="sellform"){const bu=((orders.find(x=>x.id===SEL)||{}).shelf||{}).buyers||[];
+      $("#sell").innerHTML=`<div class="blk"><h4>Покупатель</h4>${bu.length?`<div style="margin:2px 0 6px;font-size:12px;opacity:.75">Похоже, это он — нажми:</div>`+bu.map((b,i)=>`<button class="btn${b.paid||b.offered?" main":""}" style="width:100%;margin:0 0 6px;text-align:left;white-space:normal" data-act="sellpick" data-i="${i}">${b.paid?"✅":"🛒"} <b>${esc(b.client||"без имени")}</b> · ${esc(b.phone||"")}${b.kind==="order"?` · заказ ${esc(b.id)}${b.cash?" · "+money(b.cash):""}`:""}<br><span style="font-size:12px;opacity:.75">${esc(b.why||"")}</span></button>`).join("")+`<div style="margin:4px 0;font-size:12px;opacity:.75">или вручную:</div>`:""}<input class="f" id="sc" placeholder="Имя"><input class="f" id="sp" placeholder="Телефон 8 7xx xxx xx xx" inputmode="tel"><button class="btn main" style="margin-top:10px;width:100%" data-act="sell">Сохранить — ждёт оплату</button></div>`;$("#sc").focus();return}
     if(act==="sell"){doAct({id:SEL,act,client:$("#sc").value,phone:$("#sp").value});return}
+    if(act==="sellpick"){const b=(((orders.find(x=>x.id===SEL)||{}).shelf||{}).buyers||[])[+a.dataset.i];if(!b)return;
+      if(b.kind==="chat"){$("#sc").value=b.client||"";$("#sp").value=b.phone||"";$("#sp").focus();return}
+      if(!confirm(`Готовый ПК ${SEL} → ${b.client||""} ${b.phone||""}.\nЕго заказ ${b.id} переедет сюда (оплата, доставка, игры), ${b.id} отменится. Дальше всё по ${SEL}.`))return;
+      doAct({id:SEL,act:"sellto",from:b.id});return}
     if(act==="tiform"){      // 06.12: зачёт старого ПК — сумма, что сдал, серийник
       const o=D.orders.find(x=>x.id===SEL)||{},t=o.ti||{};
       let box=$("#tif");if(!box){box=$("#sell")}
@@ -2735,7 +2740,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="0db6f1889f";
+const APPV="a65a9a4e37";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
