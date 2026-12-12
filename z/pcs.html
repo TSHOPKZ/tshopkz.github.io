@@ -498,15 +498,15 @@ setInterval(srvTick,1000);
 // железо сервисной карточки — по детали на строку, у каждой статус своего этапа проверки (hw → плата и Windows, disk → диски …)
 // 11.12 (Алмаз: «где-то тут писать оценку компа»): 💰 оценка по деталям (таблица / OLX) с вычетами по проверке — только тебе
 function tiHTML(p){const t=p.ti;if(!t||!t.rows)return"";const f=n=>Number(n||0).toLocaleString("ru-RU").replace(/,/g," ");
-  const r=t.rows.map(x=>`<li class="${x.cut>=1?"fa":x.cut?"wa":""}"><span>${esc(x.n)}</span><b style="margin-left:auto;white-space:nowrap">${x.cut>=1?`<s>${f(x.lo)}–${f(x.hi)}</s> 0`:x.cut?`${f(x.lo*(1-x.cut))}–${f(x.hi*(1-x.cut))}`:`${f(x.lo)}–${f(x.hi)}`}</b>${x.why?`<small style="flex-basis:100%">↳ ${esc(x.why)}</small>`:""}${x.disk?`<button data-tikeep="${esc(p.pc)}|${encodeURIComponent(x.n)}|${x.keep?0:1}" style="flex-basis:100%;margin-top:4px;font-size:13px;padding:4px 8px">${x.keep?"↩️ Диск сдаёт — вернуть в оценку":"💾 Клиент забирает этот диск себе"}</button>`:""}</li>`).join("");
-  return `<div class="nx" style="border:1px solid #2f6f45;border-radius:10px;padding:8px 10px;margin:8px 0;background:#15241a"><b>💰 Оценка компьютера${t.pre?" · предварительно, проверка идёт":""}</b>
+  const r=t.rows.map(x=>`<li class="${x.cut>=1?"fa":x.cut?"wa":""}"><span>${esc(x.n)}</span><b style="margin-left:auto;white-space:nowrap">${x.cut>=1?`<s>${f(x.lo)}–${f(x.hi)}</s> 0`:x.cut?`${f(x.lo*(1-x.cut))}–${f(x.hi*(1-x.cut))}`:(x.lo||x.hi?`${f(x.lo)}–${f(x.hi)}`:"")}</b>${x.why?`<small style="flex-basis:100%">↳ ${esc(x.why)}</small>`:""}${x.disk?`<button data-tikeep="${esc(p.pc)}|${encodeURIComponent(x.n)}|${x.keep?0:1}" style="flex-basis:100%;margin-top:4px;font-size:13px;padding:4px 8px">${x.keep?"↩️ Диск сдаёт — вернуть в оценку":"💾 Клиент забирает этот диск себе"}</button>`:""}</li>`).join("");
+  return `<div class="nx" style="border:1px solid #2f6f45;border-radius:10px;padding:8px 10px;margin:8px 0;background:#15241a"><b>💰 Оценка ${t.laptop?"ноутбука целиком (OLX)":"компьютера"}${t.pre?" · предварительно, проверка идёт":""}</b>
   <ul class="it" style="margin:6px 0">${r.replace(/<li class="([^"]*)">/g,'<li class="$1" style="flex-wrap:wrap">')}</ul>
   ${t.minus?`<div style="color:#f3c35c">Вычеты по проверке: −${f(t.minus)} ₸</div>`:""}
   <div style="font-size:15px;margin-top:4px">В зачёт: <b>${f(t.lo)}–${f(t.hi)} ₸</b></div>
   ${t.c_hi?`<div style="font-size:15px">Выкуп деньгами: <b>${f(t.c_lo)}–${f(t.c_hi)} ₸</b> <small style="color:var(--mut)">(на ${t.less}% меньше)</small></div>`:""}
   ${(t.notes||[]).map(n=>`<div class="eta">${esc(n)}</div>`).join("")}
   ${tiSend(p,t)}
-  <div class="eta">Подсказка — таблица трейд-ина (твои цены и OLX). Клиенту уходит только твоя сумма и только по кнопке.</div></div>`}
+  <div class="eta">Подсказка — ${t.laptop?"объявления OLX по такому же ноутбуку":"таблица трейд-ина (твои цены и OLX)"}. Клиенту уходит только твоя сумма и только по кнопке.</div></div>`}
 // 11.12 (Алмаз: «клиенты часто накопители не сдают»): «💾 Клиент забирает» у диска — диск выпадает из суммы (tradein_remote.keep_disk)
 document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-tikeep]");if(!t)return;const [pc,n,on]=t.dataset.tikeep.split("|");
   t.disabled=true;const j=await wsApi({pc,act:"keepdisk",disk:decodeURIComponent(n),on:on==="1"});if(j){toast(j.msg);load()}else t.disabled=false});
