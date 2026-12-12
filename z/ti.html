@@ -75,7 +75,8 @@ function diskRows(s){return (s.disks||[]).map((d,i)=>{const w=(d.info||[]).map(x
   const b=(d.bad||[]).map(x=>`<span class="pill r">⚠️ ${esc(x)}</span>`).join("");
   return `<div class="row"><span class="k">Диск ${i+1} · ${esc(d.kind)}</span><span class="v">${esc(d.label.replace(/^(SSD|HDD)\s*/,""))}${w}${b}</span></div>`}).join("")||`<div class="row"><span class="k">Диски</span><span class="v">не видно</span></div>`}
 function card(x){const s=x.s||{},e=x.est||{},g=x.gist||{},nw=!x.arch,prog=!!(s.cpu||s.gpu||s.board||(s.disks||[]).length);
-  const tag=x.ans?`<span class="tag ok">✅ ${x.ans.z||x.ans.c?"ответил "+[x.ans.z?rub(x.ans.z)+" в зачёт":"",x.ans.c?rub(x.ans.c)+" деньгами":""].filter(Boolean).join(" · "):"ответил"+(x.ans.text&&x.ans.text!=="ответил"?": "+esc(x.ans.text):"")}</span>`
+  const tag=x.ans&&x.ans.by==="bot"?`<span class="tag au">🤖 бот оценил сам: ${[x.ans.z?rub(x.ans.z)+" в зачёт":"",x.ans.c?rub(x.ans.c)+" деньгами":""].filter(Boolean).join(" · ")} — можешь поправить</span>`
+    :x.ans?`<span class="tag ok">✅ ${x.ans.z||x.ans.c?"ответил "+[x.ans.z?rub(x.ans.z)+" в зачёт":"",x.ans.c?rub(x.ans.c)+" деньгами":""].filter(Boolean).join(" · "):"ответил"+(x.ans.text&&x.ans.text!=="ответил"?": "+esc(x.ans.text):"")}</span>`
     :x.auto?`<span class="tag au">🤖 бот назвал вилку по таблице</span>`:`<span class="tag">ЖДЁТ ЦЕНЫ</span>`;
   const R=(k,v,m)=>`<div class="row"><span class="k">${k}</span><span class="v${m?" mut":""}">${esc(v)}</span></div>`;
   let rows;
@@ -92,7 +93,7 @@ function card(x){const s=x.s||{},e=x.est||{},g=x.gist||{},nw=!x.arch,prog=!!(s.c
       ${(e.miss||[]).length?`<div class="mut">Нет в таблице: ${esc(e.miss.join(", "))}</div>`:""}</details></div>`
     :prog?`<div class="est">По таблице не посчиталось${(e.miss||[]).length?" — нет: "+esc(e.miss.join(", ")):""}. Впиши свою цену.</div>`:"";
   const dz=DRAFT[x.id]||{z:e.lo?Math.round((e.lo+e.hi)/2000)*1000:"",c:e.clo?Math.round((e.clo+e.chi)/2000)*1000:"",n:""};
-  const form=x.chat&&!x.ans?`<div class="my"><label>Твоя цена в зачёт<input inputmode="numeric" data-f="z" data-id="${esc(x.id)}" value="${dz.z?rub(dz.z):""}"></label>
+  const form=x.chat&&(!x.ans||x.ans.by==="bot")?`<div class="my"><label>Твоя цена в зачёт<input inputmode="numeric" data-f="z" data-id="${esc(x.id)}" value="${dz.z?rub(dz.z):""}"></label>
       <label>Деньгами<input inputmode="numeric" data-f="c" data-id="${esc(x.id)}" value="${dz.c?rub(dz.c):""}"></label></div>
     <div class="my"><label>Пометка для бота (необязательно)<input class="nt" data-f="n" data-id="${esc(x.id)}" value="${esc(dz.n||"")}" placeholder="например: SSD забирает, в цену не входит"></label></div>
     <div class="btns"><button class="p" data-send="${esc(x.id)}">📤 Отправить клиенту</button><button data-arch="${esc(x.id)}">🗄 В архив</button></div>`
@@ -105,7 +106,7 @@ function card(x){const s=x.s||{},e=x.est||{},g=x.gist||{},nw=!x.arch,prog=!!(s.c
   const head=`<div class="hd" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><span class="nm">${esc(x.name)}</span>${tag}${x.src?`<span class="tag" style="background:#1d2633;color:#9fc4ff">${esc(x.src)}</span>`:""}<span class="tm">${esc(when(x.at))}</span>${chatBtn}</div>`;
   return `<div class="c${nw?" new":""}${x.id===FOC?" foc":""}" id="c_${esc(x.id)}">${head}${inner}</div>`}
 function archRow(x){const a=x.ans,g=x.gist||{};
-  const what=a?(a.z||a.c?[a.z?rub(a.z)+" в зачёт":"",a.c?rub(a.c)+" деньгами":""].filter(Boolean).join(" · "):(a.text||"ответил")):x.auto?"бот назвал вилку":"без ответа";
+  const what=a?(a.z||a.c?(a.by==="bot"?"🤖 бот сам: ":"")+[a.z?rub(a.z)+" в зачёт":"",a.c?rub(a.c)+" деньгами":""].filter(Boolean).join(" · "):(a.text||"ответил")):x.auto?"бот назвал вилку":"без ответа";
   return `<div class="row" style="align-items:center;gap:8px"><span class="v" style="font-weight:600">${esc(x.name)}</span><span class="mut" style="font-size:12.5px">${esc(when(x.at))} · ${esc(what)}${g.want?" · "+esc(g.want.slice(0,80)):""}</span>
     <span style="margin-left:auto;display:flex;gap:6px">${x.chat?`<button data-chat="${esc(x.chat)}">💬</button>`:""}<button data-unarch="${esc(x.id)}">↩ Вернуть</button></span></div>`}
 function render(){const it=D.items||[],top=it.filter(x=>!x.arch),ar=it.filter(x=>x.arch);
