@@ -320,7 +320,7 @@ if(DEMO){
   document.addEventListener("click",e=>{
     const b=e.target.closest("[data-dst]");if(b){DST=b.dataset.dst;LASTPCT=null;demoRender();window.scrollTo({top:0,behavior:"smooth"});return}
     if(e.target.closest("[data-dplay]")){if(DPLAY){clearInterval(DPLAY);DPLAY=null}else{DPLAY=setInterval(()=>{const i=DSTG.findIndex(x=>x[0]===DST);DST=DSTG[(i+1)%DSTG.length][0];LASTPCT=null;demoRender()},7000)}demoRender();return}
-    const a=e.target.closest("a[href*='/c/']");if(a){e.preventDefault();e.stopPropagation();toast(/passport/.test(a.href)?"В вашем заказе здесь будет паспорт с настоящими цифрами теста":"В вашем заказе здесь будут гарантийный талон и акт с печатью")}
+    const a=e.target.closest("a[href*='/c/']");if(a){e.preventDefault();e.stopPropagation();if(/act\.pdf/.test(a.href)){window.open("/demo/talon.pdf","_blank","noopener");return}toast("В вашем заказе здесь будет паспорт с настоящими цифрами теста")}
     const s=e.target.closest("#issOpen,#issSend,#shareBuild,#upOpen,#upSend");if(s){e.preventDefault();e.stopImmediatePropagation();toast("Это пример — в вашем кабинете кнопка работает")}
   },true);
 }
