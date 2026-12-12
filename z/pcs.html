@@ -1495,6 +1495,7 @@ function usvRender(){const w=USVW;if(!w||!USV||!USV.it)return;const it=USV.it,d=
     </div>
     <div class="fb"><div class="in">${can?`<button data-ua="save">💾 Сохранить</button><button class="go" data-ua="pub">${onSite?"🔄 Обновить на сайте":"🚀 Выложить на сайт"}</button>`:""}
       ${it.st!=="sold"?`<button data-ua="label" title="${it.lbl?"Напечатана "+esc(new Date(it.lbl*1000).toLocaleString("ru",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Almaty"}))+" — ещё раз":"Номер, железо, тест и QR на сайт — на Xprinter"}">🏷 Наклейка${it.lbl?" ещё раз":""}</button>`:""}
+      ${it.st!=="sold"&&+(d.cash||0)&&((it.photos||[]).length||(it.site_photos||[]).length||(it.video||[]).some(v=>v.st==="ok")||it.site_video)?`<button data-ua="story" title="Картинка и видео 9:16 для Instagram Stories: фото/видео этого товара, характеристики, цена, гарантия 30 дней">📲 Сторис</button>`:""}
       ${onSite&&!it.busy?`<button class="so" data-ua="sold">💰 Продано</button>`:""}</div></div>
     <input type="file" id="usvp" accept="image/*" multiple hidden><input type="file" id="usvv" accept="video/*" hidden>`;
   if(onSite&&it.dirty&&!it.busy){const g=w.querySelector('[data-ua="pub"]');if(g)g.textContent="🔄 Обновить на сайте · есть изменения"}}
@@ -1518,6 +1519,9 @@ document.addEventListener("click",async e=>{if(!USV||!e.target.closest("#usv"))r
     if(USV.dirty){await usvApi("/api/used",{act:"save",n:USV.n,draft:d});USV.dirty=false}
     const j=await usvApi("/api/used",{act:del?"media_del":"media_main",n:USV.n,f});if(!j._ok)toast(j.msg||"Не вышло");await usvLoad();usvRender();return}
   const a=e.target.closest("[data-ua]");if(!a)return;const act=a.dataset.ua;
+  if(act==="story"){   // 12.12: сторис готовит и показывает приложение (web_panel.html usedStory), черновик — сперва сохранить
+    if(USV.dirty){await usvApi("/api/used",{act:"save",n:USV.n,draft:d});USV.dirty=false}
+    if(window.parent!==window)window.parent.postMessage({story:USV.n},location.origin);else toast("Открой в приложении «TSHOP Заказы»");return}
   if(act==="sold"&&!confirm(`${USV.it.l} продан? Снимаю с сайта.`))return;
   if(act==="reinfo"){const j=await usvApi("/api/used",{act:"reinfo",n:USV.n});toast(j.msg||"…");if(j._ok){await usvLoad();usvRender();USV.up++;setTimeout(()=>{if(USV)USV.up--},90000);usvPoll()}return}
   if(act==="drop"&&!confirm(`Не выставлять ${USV.it.l} на сайт? Карточка уберётся.`))return;
