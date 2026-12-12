@@ -227,6 +227,24 @@ code{font-size:12px;color:var(--muted);word-break:break-all}
 .steps li.now:has(+li.lv)::after{background:#f5a52455}
 .part code.sn{display:block;margin-top:2px}
 @media (min-width:980px){.ph{margin:-28px -32px 0;min-height:420px;border-radius:0 0 18px 18px}.phb{padding:160px 32px 0}.pht{padding:24px 32px 0}.phb h1{font-size:40px}.seg{margin:18px 0 22px}.seg span{font-size:12px}}
+/* 12.12 (Алмаз, SCHM ×8): заказ на N ПК — плитка на каждый компьютер, раскрывается */
+.pcs .sum{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}.pcs .sum span{font-size:12.5px;padding:4px 10px;border-radius:99px;background:#23262d;color:var(--muted)}
+.pcs .sum span.g{background:#12301f;color:#7fe0a6}
+.pc1{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#1b1d23;overflow:hidden}
+.pc1>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:11px 12px}
+.pc1>summary::-webkit-details-marker{display:none}
+.pc1 .nb{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:18px;background:#262a31;color:#fff}
+.pc1.u-ok .nb{background:#16402a;color:#8ff0b5}.pc1.u-run .nb{background:#3a1820;color:#ff8a94}
+.pc1 .tt b{display:block;font-size:15px}.pc1 .tt small{color:var(--muted);font-size:12.5px}
+.pc1 .ar{color:var(--muted);font-size:13px;white-space:nowrap}.pc1 .ar:after{content:" ▾"}.pc1[open] .ar:after{content:" ▴"}
+.pc1 .in{padding:2px 12px 12px;border-top:1px solid #262a31}
+.pc1 h5{margin:12px 0 4px;font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.6px}
+.pc1 .part code.sn{display:block;font-size:12.5px;color:#c9ccd4;background:none;padding:0}
+.pc1 .tm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.pc1 .tm div{background:#23262d;border-radius:9px;padding:7px 8px;font-size:12px;color:var(--muted)}
+.pc1 .tm b{display:block;font-size:16px;color:#fff}
+.pc1 .btn{display:block;margin-top:10px;text-align:center}
+.pcs .sum span.r{background:#3a2a10;color:#f5c26b}.pc1.u-run .nb{background:#3a2a10;color:#f5c26b}
+.pc1 .pb{display:block;height:4px;border-radius:3px;background:#2a2d34;margin-top:6px;overflow:hidden}.pc1 .pb i{display:block;height:100%;background:#f5a524;border-radius:3px}
 </style>
 </head>
 <body>
@@ -653,6 +671,14 @@ function flowHTML(d){
   const w=d.work,nums=w&&w.nums&&w.nums.length?`<div class="wn">${w.nums.map(n=>`<div><b style="color:${esc(n[3]||"inherit")}">${esc(n[0])}</b><span>${esc(n[1])}</span>${n[2]?`<small>${esc(n[2])}</small>`:""}</div>`).join("")}</div>`:"";
   if(liveScreen(d))return `<details class="card dx2"${OPEN.flow?" open":""} data-o="flow"><summary>История заказа · с датами</summary><ul class="steps">${li}</ul>${nums}</details>`;
   return `<div class="card" id="live"><h3>Ход работы</h3><ul class="steps">${li}</ul>${nums}</div>`}
+function pcsHTML(d){const U=d.units;if(!U||!U.length)return "";
+  const ok=U.filter(u=>u.st==="ok").length,run=U.filter(u=>u.st==="run").length,ST={ok:"✅ Готов",run:"🔄 В работе",build:"🔧 Собирается",wait:"⏳ В очереди"};
+  return `<div class="card pcs"><h3>Ваши компьютеры · ${U.length} шт.</h3><div class="sum"><span class="${ok===U.length?"g":""}">Готово ${ok} из ${U.length}</span>${run?`<span class="r">🔄 В работе ${run}</span>`:""}<span>Нажмите на компьютер — состав, серийные номера, тесты</span></div>
+  ${U.map(u=>`<details class="pc1 u-${u.st}" data-o="pc${u.n}"${OPEN["pc"+u.n]?" open":""}><summary><span class="nb">${u.n}</span><span class="tt"><b>${esc(u.code)}</b><small>${ST[u.st]||""}${u.st==="run"&&u.now?" · "+esc(u.now):""}${u.at?" · "+esc(u.at):""}</small>${u.st==="run"&&u.pct!=null?`<i class="pb"><i style="width:${Math.max(3,Math.min(100,u.pct))}%"></i></i>`:""}</span><span class="ar">${u.st==="run"&&u.pct!=null?u.pct+"%":u.sns?u.sns+" S/N":""}</span></summary><div class="in">
+    <h5>Что внутри</h5>${(u.parts||[]).map(p=>`<div class="part"><span class="k">${esc(p.name)}</span><span>${esc(p.model||p.val)}${(p.sn||[]).map(x=>`<code class="sn">S/N ${esc(x)}</code>`).join("")}</span></div>`).join("")}
+    ${u.test?`<h5>Проверка</h5><div class="${u.test.ok?"ok":""}">${u.test.ok?"✅ ":"🔄 "}${esc(u.test.text)}</div>${u.test.nums&&u.test.nums.length?`<div class="tm">${u.test.nums.map(x=>`<div><b>${esc(x.v)}</b>${esc(x.l)}</div>`).join("")}</div>`:""}`:""}
+    ${u.passport?`<a class="btn" href="${BASE}/c/${encodeURIComponent(T)}/passport.pdf?pc=${u.n}" target="_blank" rel="noopener">📄 Паспорт ${esc(u.code)} (PDF)</a>`:""}
+  </div></details>`).join("")}</div>`}
 function render(d){
   if(d.svcOnly){renderSvc(d);return}
   D=d;
@@ -674,7 +700,7 @@ function render(d){
     <p class="sub" style="margin:8px 0 0;font-size:13px">Перед выдачей каждый ПК проходит стресс-тест процессора, памяти, видеокарты и диска.</p>
     ${d.passport&&!d.act?`<a class="btn" style="display:block;margin-top:12px" href="${BASE}/c/${encodeURIComponent(T)}/passport.pdf" target="_blank" rel="noopener">📄 Скачать паспорт компьютера (PDF)</a>
       <p class="hint" style="margin:6px 0 0">Результаты тестов, температуры, серийные номера и гарантия — сохраните.</p>`:""}</div>`:"";
-  const SNP=d.parts.some(p=>p.sn&&p.sn.length);
+  const SNP=d.parts.some(p=>p.sn&&p.sn.length);if(d.units&&d.units.length){d.parts.forEach(p=>{p.sn=[];p.model=""});d.hw=null;d.sn=[]}
   const parts=d.parts.length?(d.edit&&d.edit.mode==="full"?buildEditHTML(d):`<div class="card"><h3>${SNP?"Что внутри":esc(d.title)+(d.cash?" · "+money(d.cash):"")}</h3>${d.parts.map(p=>`<div class="part"><span class="k">${esc(p.name)}</span><span>${esc(p.val)}</span></div>`).join("")}
     ${d.parts.some(p=>p.model||(p.sn&&p.sn.length))?`<details class="dx3"${OPEN.sn?" open":""} data-o="sn"><summary>Точные модели и серийные номера</summary>${d.parts.filter(p=>p.model||(p.sn&&p.sn.length)).map(p=>`<div class="part"><span class="k">${esc(p.name)}</span><span>${p.model?`<small class="mdl">✓ ${esc(p.model)}</small>`:""}${(p.sn||[]).map(x=>`<code class="sn">S/N ${esc(x)}</code>`).join("")}</span></div>`).join("")}</details>`:""}
     ${d.games.length&&!d.gamesEdit?`<div class="part"><span class="k">Игры</span><span>${esc(d.games.join(", "))}</span></div>`:""}</div>`):"";
@@ -691,7 +717,7 @@ function render(d){
     ${d.shop&&d.shop.closed?`<div class="card" style="border-color:#6b4a12;background:#241c0e">📅 ${esc(d.shop.closed)}</div>`:""}
     <div class="cols"><div>
     ${repriceCard(d)}
-    ${done?"":liveScreen(d)}${minePC(d)}${done?workHTML(d):flowHTML(d)}${svcHTML(d.service)}
+    ${d.units&&d.units.length?pcsHTML(d):""}${done?"":liveScreen(d)}${minePC(d)}${done?workHTML(d):flowHTML(d)}${svcHTML(d.service)}
     ${done?"":test}${pick}${payHTML(d)}${hw}
     <div class="dk">${ask_}</div>
     </div><div>
