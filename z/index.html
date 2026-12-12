@@ -178,6 +178,7 @@ code{font-size:12px;color:var(--muted);word-break:break-all}
 .dx[open] summary:after,.dx2[open] summary:after,.dx3[open] summary:after{content:"Скрыть ▴"}
 .dx .stp2{margin-top:10px}.dx2 summary{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#9a9eab}.dx2[open] summary{margin-bottom:10px}
 .dx3{margin-top:10px;border-top:1px solid #23262d;padding-top:10px}.dx3[open] summary{margin-bottom:6px}.dx3 .mdl{display:block}
+.vb .vbw{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/5}.vb video{width:100%;height:100%;object-fit:cover;display:block}.vb .vbl{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:20px}.vb .vbl i{width:7px;height:7px;border-radius:50%;background:#e5232b;animation:onp 2s infinite}
 .pm.hasbg{border-color:rgba(255,255,255,.12)}
 .pm .pbg{position:absolute;inset:-6px;background:center/cover no-repeat;filter:blur(.6px) saturate(1.2) brightness(.72);animation:pbz 7s ease-in-out infinite alternate,pbh 10s ease-in-out infinite alternate;pointer-events:none}
 @keyframes pbz{to{transform:scale(1.1) translateX(-8px)}}@keyframes pbh{to{filter:blur(.6px) saturate(1.35) brightness(.8)}}
@@ -689,9 +690,12 @@ document.addEventListener("toggle",e=>{if(e.target&&e.target.id==="pgt")PG_OPEN=
 // 11.12 (макет Алмаза): шапка с фото (только настоящее фото этого ПК — «@»; нет — без фото) и «шаг N из 7» + один список «Ход работы» вместо трёх (полоска, «Этапы», «Что сделано»)
 const STG=["Заказ","Оплата","Сборка","Windows","Тест","Готов","Выдан"];
 const own=(v,f)=>String(v).startsWith("@")?`${BASE}/c/${encodeURIComponent(T)}/${f}?v=${String(v).slice(1)}`:v;
+// 12.12 (Алмаз): «как вживую выглядит системный блок» — его видео отдельным блоком под экраном ПК; в шапке тогда фото (кадр)
+function vidBlock(d){if(!d.video)return "";const pic=d.photo?own(d.photo,"photo.jpg"):"";
+  return `<div class="card vb"><h3>Ваш компьютер вживую</h3><div class="vbw"><video src="${esc(own(d.video,"video.mp4"))}"${pic?` poster="${esc(pic)}"`:""} autoplay muted loop playsinline preload="auto"></video><span class="vbl"><i></i>Снято в мастерской TSHOP</span></div><p class="hint" style="margin:8px 0 0">Это именно ваш системный блок, а не фото с сайта.</p></div>`}
 function phHero(d,title,sub){const n=d.stepN||1,pic=d.photo?own(d.photo,"photo.jpg"):"";
   // 11.12 (Алмаз): в кабинете — видео этого ПК без звука, по кругу; нет видео — его фото; нет ничего — без картинки
-  const media=d.video?`<video src="${esc(own(d.video,"video.mp4"))}"${pic?` poster="${esc(pic)}"`:""} autoplay muted loop playsinline preload="auto"></video>`
+  const media=d.video&&!(d.live&&["build","win","test"].includes(d.stage))?`<video src="${esc(own(d.video,"video.mp4"))}"${pic?` poster="${esc(pic)}"`:""} autoplay muted loop playsinline preload="auto"></video>`
     :pic?`<img src="${esc(pic)}" alt="" onerror="this.parentNode.classList.add('np');this.remove()">`:"";
   const onl=d.live&&["win","test"].includes(d.stage)?`<span class="onl"><i></i>Онлайн</span>`:"";
   return `<div class="ph${media?"":" np"}">${media}<div class="phs"></div>
@@ -778,7 +782,7 @@ function render(d){
     ${d.shop&&d.shop.closed?`<div class="card" style="border-color:#6b4a12;background:#241c0e">📅 ${esc(d.shop.closed)}</div>`:""}
     <div class="cols"><div>
     ${repriceCard(d)}
-    ${d.units&&d.units.length?pcsHTML(d):""}${done?"":liveScreen(d)}${minePC(d)}${done?workHTML(d):flowHTML(d)}${svcHTML(d.service)}
+    ${d.units&&d.units.length?pcsHTML(d):""}${done?"":liveScreen(d)}${vidBlock(d)}${minePC(d)}${done?workHTML(d):flowHTML(d)}${svcHTML(d.service)}
     ${done?"":test}${pick}${payHTML(d)}${hw}
     <div class="dk">${ask_}</div>
     </div><div>
