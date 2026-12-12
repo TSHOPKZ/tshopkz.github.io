@@ -713,7 +713,7 @@ function cardPulse(p,wst,wq,rb,now){
   // 11.12 (7V5G, Алмаз: «зачем он в BIOS зашёл?»): ПК сам ушёл в BIOS включать XMP (сигнал xmp прямо перед уходом) — ждёт человека, а не «вернётся сам»
   if(rb&&p.xmpt&&(p.t||0)-p.xmpt<600)return puHTML("you","🔧 ПК в BIOS — ждёт тебя","память ниже паспорта: включи XMP/EXPO (на H610 потолок 3200 — это норма) и нажми F10 → Yes · нет связи "+Math.round(p.ago/60)+" мин");
   if(rb)return puHTML(p.ago>45*60?"bad":p.ago>25*60?"you":"go",p.ago>25*60?"Долго нет связи после перезагрузки":"🔁 Перезагружается — вернётся сам",`нет связи ${Math.round(p.ago/60)} мин`+(p.ago>25*60?" — глянь на экран ПК":""));
-  if(p.off&&p.fin&&!offBad(p))return puHTML("done","✅ Готов — ПК выключен","подготовку прошёл, паспорт в порядке · включать не нужно, ждёт выдачи · выключен "+ago(p.ago));   // 12.12 (SCHM на ночь)
+  if(p.off&&pOK(p)&&!offBad(p))return puHTML("done","✅ Готов — ПК выключен","подготовку прошёл, паспорт в порядке · включать не нужно, ждёт выдачи · выключен "+ago(p.ago));   // 12.12 (SCHM на ночь)
   if(p.off)return puHTML("idle","Нет связи · "+ago(p.ago),"ПК выключен, завис или пропал интернет");
   const ap=agPulse(p);if(ap)return ap;
   const run=(p.cmds||[]).find(c=>(c.st==="run"||c.st==="new")&&nowS()-c.t<3600);
@@ -747,14 +747,14 @@ function cst(p){
   if(!wst&&rushRun)wst="wipestart";
   if(!wst&&wq)wst="wsent";
   if(wst==="wipestart"&&p.off)wst="wiped";   // 25.11 18:53 (Алмаз): почистился и отключился — значит отдан, «чистится…» не висит   // уборка: wipestart — чистится, wiped — готов к выдаче, wipefail — не вышло
-  const rb=p.off&&!p.fin&&!wst&&p.ago<3600;   // 26.11 02:45 (Алмаз): ПК сам ушёл в перезагрузку (проверка памяти, обновления) — не «нет связи»
+  const rb=p.off&&!pOK(p)&&!wst&&p.ago<3600;   // 26.11 02:45 (Алмаз): ПК сам ушёл в перезагрузку (проверка памяти, обновления) — не «нет связи»
   return {W,wq,wst,rb}}
 function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?servisCard(p):checkCard(p);if(p.kind==="bind")return bindCard(p);if(p.kind==="pe")return peCard(p);
   const fail=(p.st||[]).some(s=>s[1]==="failed"||s[1]==="crashed")||(p.problems||[]).some(x=>x.s==="FAIL");
   const warn=(p.problems||[]).some(x=>x.s==="WARN");
   const {W,wq,wst,rb}=cst(p);
   const acst=(p.acc_chk||{}).st;
-  const cls=acst==="fail"&&!wst?"bad":acst==="run"&&!wst&&!p.off?"":wst==="wiped"?"ok":wst==="wipefail"?"bad":wst==="wsent"?(nowS()-wq>WSLATE?"warn":""):rb?(p.ago>45*60?"bad":p.ago>25*60?"warn":"rb"):p.off&&!wst&&!(p.fin&&!fail)?"off":hasHold(p)?"warn":fail?"bad":p.fin?"ok":warn?"warn":"";
+  const cls=acst==="fail"&&!wst?"bad":acst==="run"&&!wst&&!p.off?"":wst==="wiped"?"ok":wst==="wipefail"?"bad":wst==="wsent"?(nowS()-wq>WSLATE?"warn":""):rb?(p.ago>45*60?"bad":p.ago>25*60?"warn":"rb"):p.off&&!wst&&!(pOK(p)&&!fail)?"off":hasHold(p)?"warn":fail?"bad":p.fin?"ok":warn?"warn":"";
   const who=p.order?`<a href="#" onclick="goOrder('${esc(p.order)}');return false" style="color:inherit">${p.unit?(p.unit.n?`<b style="font-size:1.25em">${esc(p.unit.code)}</b> · ПК ${p.unit.n} из ${p.unit.q}`:`Заказ ${esc(p.order)} · <span style="color:#f3c35c">номер ПК не определён</span>`):`Заказ ${esc(p.order)}`}</a>`:p.used?`♻️ Б/у ${esc(p.used.l)} на витрину`:p.svc?(p.svc==="trade"?"💰 Трейд-ин / выкуп":`Сервис ${esc(p.svc)}`):"Без заказа";
   let b=[];
   if(wst==="wiped")b.push(`<span class="badge g">${p.off?"почищен · отключён":"почищен · можно отдавать"}</span>`);
@@ -762,7 +762,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   else if(wst==="wsent")b.push(`<span class="badge y">🧹 команда на чистку отправлена</span>`);
   else if(wst==="wipefail")b.push(`<span class="badge r">уборка не прошла</span>`);
   else if(rb)b.push(p.ago>45*60?`<span class="badge r">нет связи ${Math.round(p.ago/60)} мин — глянь ПК</span>`:p.ago>25*60?`<span class="badge y">долго нет связи · ${Math.round(p.ago/60)} мин</span>`:`<span class="badge b">🔁 перезагружается · ${ago(p.ago)}</span>`);
-  else if(p.off&&p.fin&&!fail)b.push(`<span class="badge g">готов · выключен</span>`);
+  else if(p.off&&pOK(p)&&!fail)b.push(`<span class="badge g">готов · выключен</span>`);
   else if(p.off)b.push(`<span class="badge">нет связи · ${ago(p.ago)}</span>`);
   else if(hasHold(p))b.push(`<span class="badge y">⏸ тест на паузе</span>`);   // 02.12: после «⏹ Остановить тест»
   else if(fail)b.push(p.fin?`<span class="badge r">ошибка</span>`:`<span class="badge">идёт · Claude поправит</span>`);
@@ -1540,7 +1540,7 @@ function tState(p){
   const {wst,wq,rb}=cst(p),act=(p.st||[]).find(s=>s[1]==="active"||s[1]==="running"),now=p.now||(p.fin?"Всё сделано":act?act[0]:"");
   const pu=cardPulse(p,wst,wq,rb,rb?"":now),m=pu.match(/class="pu (\w+)"/),c=m?m[1]:"go",t=pu.match(/<div class="pt">([\s\S]*?)(<small>|<\/div>)/);
   const ttl=tPlain(t?t[1]:"");
-  if(p.off&&p.fin&&!rb&&wst!=="wiped")return offBad(p)?{st:"err",s:"Ошибка · выключен"}:{st:"ok",s:"Готов · выключен"};
+  if(p.off&&pOK(p)&&wst!=="wiped")return offBad(p)?{st:"err",s:"Ошибка · выключен"}:{st:"ok",s:"Готов · выключен"};
   if(c==="done")return {st:"ok",s:wst==="wiped"?(p.off?"Почищен · отдан":"Почищен · отдавать"):"Готов"+(p.order?" · почистить":"")};
   if(c==="bad")return {st:"err",s:ttl.replace(/^(Проблема|Замечание):\s*/,"")};
   if(c==="you")return {st:"wait",s:ttl};
@@ -1550,6 +1550,7 @@ function tState(p){
   if(wst==="wipestart"||wst==="wsent")return {st:"run",p:p.pct||100,s:"Чистится"};
   const n=String(now||"работает").replace(/\s*\(.*?\)\s*/g," ").split(/[:—–]/)[0].trim();
   return {st:"run",p:p.pct||0,s:n+(p.eta?" · ~"+p.eta:"")}}
+function pOK(p){const x=p.pass;return !!(p.fin||(x&&x.at&&/^ok$|готов/i.test(String(x.ov||""))&&!x.hot))}   // 12.12: ПК выключился сразу после паспорта, «fin» не успел — паспорт ОК тоже «готов»
 function offBad(p){return (p.problems||[]).some(x=>x.s==="FAIL")||(p.acc_chk||{}).st==="fail"||(p.st||[]).some(s=>s[1]==="failed"||s[1]==="crashed")||(p.items||[]).some(x=>x.k==="test"&&(x.s||"").toUpperCase()==="FAIL")}
 function tName(p){if(p.unit&&p.unit.n)return p.unit.code;if(p.order)return p.order;if(p.used)return "Б-"+String(p.used.n).padStart(2,"0");
   if(p.kind==="bind")return "Новый ПК";if(p.svc)return p.svc==="trade"?"Трейд-ин":"Сервис";const n=String(p.pc||"ПК").replace(/^DESKTOP-/i,"");return n.length>9?n.slice(0,9)+"…":n}
@@ -1597,8 +1598,8 @@ async function load(){
     // едет по инерции — не перерисовываем, догоним через секунду; после перерисовки возвращаем ту же карточку на то же место экрана
     if(Date.now()-TOUCH_T<1500||TOUCHING){clearTimeout(LOAD_LATER);LOAD_LATER=setTimeout(load,1200);DG=j.diag||[];return}
     const keep=scrollKeep();
-    const isRb=p=>p.off&&!p.fin&&!p.wipe&&p.ago<3600&&p.kind!=="check";
-    const pk=p=>p.off&&p.fin&&p.order&&p.ostage&&!["done","cancel"].includes(p.ostage)&&p.ago<3*86400;
+    const isRb=p=>p.off&&!pOK(p)&&!p.wipe&&p.ago<3600&&p.kind!=="check";
+    const pk=p=>p.off&&pOK(p)&&!offBad(p)&&p.order&&p.ostage&&!["done","cancel"].includes(p.ostage)&&p.ago<3*86400;
     const on=ps.filter(p=>!p.off||isRb(p)),bad=on.filter(p=>(p.problems||[]).some(x=>x.s==="FAIL")||(p.items||[]).some(x=>(x.s||"").toUpperCase()==="FAIL")||(p.st||[]).some(s=>s[1]==="failed"||s[1]==="crashed")||(isRb(p)&&p.ago>45*60));
     const nrb=on.filter(isRb).length;
     document.getElementById("sum").innerHTML=`в работе <i>${on.length}</i>${nrb?` (перезагружается ${nrb})`:""} · готовы <i>${on.filter(p=>p.fin).length+ps.filter(p=>pk(p)&&!on.includes(p)).length}</i> · с ошибкой <i${bad.length?' class="r"':""}>${bad.length}</i> · обновлено ${new Date().toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit",second:"2-digit"})} <button class="sadd" onclick="usvAsk()">➕ Б/у вручную</button>`;
@@ -1612,7 +1613,7 @@ async function load(){
     const gone0=p=>p.off&&(p.ago>7200||(p.ago>300&&(p.fin||p.wipe||(p.cmds||[]).some(c=>c.act==="rush"&&c.st==="ok"))));
     // 12.12 (Алмаз, SCHM: «на ночь оставил — прошли и отключились?»): прошёл подготовку и выключился, а заказ ещё не выдан —
     // не в архив, а зелёной плиткой «готов · выключен» (до «Выдан» / 3 суток)
-    const parked=p=>p.off&&p.fin&&p.order&&p.ostage&&!["done","cancel"].includes(p.ostage)&&p.ago<3*86400&&!(p.problems||[]).some(x=>x.s==="FAIL")&&(p.acc_chk||{}).st!=="fail"&&!(p.st||[]).some(s=>s[1]==="failed"||s[1]==="crashed");
+    const parked=p=>p.off&&pOK(p)&&p.order&&p.ostage&&!["done","cancel"].includes(p.ostage)&&p.ago<3*86400;
     const gone=p=>gone0(p)&&!parked(p);
     const live=ps.filter(p=>!gone(p)),old=ps.filter(gone);
     const wasOld=!!document.querySelector("#pcarch[open]");
@@ -1679,6 +1680,6 @@ main.tm>.cw.sel>.c{border-color:var(--blue)}
 .tnm{font-weight:800;font-size:14px;margin-top:8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tst{font-size:11.5px;color:var(--mut);margin-top:2px;line-height:1.25;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .terr .tst{color:#ff8a8a}.twait .tst{color:#f5c542}.tok .tst{color:#7ddc9c}.tcl{position:absolute;top:6px;right:7px;font-size:12px}
-main.tm>.cw{position:relative}.tx{position:absolute;top:10px;right:10px;z-index:1;font-size:13px;padding:4px 10px;border-radius:9px;border:1px solid var(--line);background:#14171c;color:var(--mut);cursor:pointer}.cw:not(.one)>.c>.top{padding-right:100px}
+main.tm>.cw{position:relative}@media(min-width:1000px){main.tm{max-width:1240px}main.tm>.cw.sel{zoom:1.1}}.tx{position:absolute;top:10px;right:10px;z-index:1;font-size:13px;padding:4px 10px;border-radius:9px;border:1px solid var(--line);background:#14171c;color:var(--mut);cursor:pointer}.cw:not(.one)>.c>.top{padding-right:100px}
 </style>
 </body></html>
