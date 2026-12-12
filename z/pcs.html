@@ -735,9 +735,8 @@ function cardPulse(p,wst,wq,rb,now){
   const ri=now?runInfo(now,p.cur0,0,now):null;
   if(ri&&ri.slow&&!/стресс|тест/i.test(now))return puHTML("you","Дольше обычного: "+esc(now),ri.txt+" — если так стоит больше часа, глянь на экран ПК",btns);
   return puHTML("go","Идёт сам: "+esc(now||"работает"),`${p.pct||0}%${p.eta?` · готов примерно к ${esc(p.eta)}`:""} · ничего не делать${agDone(p)}`,btns)}
-function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?servisCard(p):checkCard(p);if(p.kind==="bind")return bindCard(p);if(p.kind==="pe")return peCard(p);
-  const fail=(p.st||[]).some(s=>s[1]==="failed"||s[1]==="crashed")||(p.problems||[]).some(x=>x.s==="FAIL");
-  const warn=(p.problems||[]).some(x=>x.s==="WARN");
+// 12.12: состояние уборки/перезагрузки ПК — одно на карточку и плитку
+function cst(p){
   const W=p.wipe||{},rushRun=(p.cmds||[]).some(c=>c.act==="rush"&&(c.st==="ok"||c.st==="run")&&Date.now()/1000-c.t<1800);
   // 28.11 (Алмаз: «отправил на чистку — непонятно, отправил или нет, никакой анимации»): нажал «🧹 Почистить» —
   // сразу «команда отправлена» с бегущей полоской, пока ПК её не заберёт (watch.ps1 смотрит раз в 2 мин). wq — когда нажал
@@ -748,6 +747,11 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   if(!wst&&wq)wst="wsent";
   if(wst==="wipestart"&&p.off)wst="wiped";   // 25.11 18:53 (Алмаз): почистился и отключился — значит отдан, «чистится…» не висит   // уборка: wipestart — чистится, wiped — готов к выдаче, wipefail — не вышло
   const rb=p.off&&!p.fin&&!wst&&p.ago<3600;   // 26.11 02:45 (Алмаз): ПК сам ушёл в перезагрузку (проверка памяти, обновления) — не «нет связи»
+  return {W,wq,wst,rb}}
+function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?servisCard(p):checkCard(p);if(p.kind==="bind")return bindCard(p);if(p.kind==="pe")return peCard(p);
+  const fail=(p.st||[]).some(s=>s[1]==="failed"||s[1]==="crashed")||(p.problems||[]).some(x=>x.s==="FAIL");
+  const warn=(p.problems||[]).some(x=>x.s==="WARN");
+  const {W,wq,wst,rb}=cst(p);
   const acst=(p.acc_chk||{}).st;
   const cls=acst==="fail"&&!wst?"bad":acst==="run"&&!wst&&!p.off?"":wst==="wiped"?"ok":wst==="wipefail"?"bad":wst==="wsent"?(nowS()-wq>WSLATE?"warn":""):rb?(p.ago>45*60?"bad":p.ago>25*60?"warn":"rb"):p.off&&!wst?"off":hasHold(p)?"warn":fail?"bad":p.fin?"ok":warn?"warn":"";
   const who=p.order?`<a href="#" onclick="goOrder('${esc(p.order)}');return false" style="color:inherit">${p.unit?(p.unit.n?`<b style="font-size:1.25em">${esc(p.unit.code)}</b> · ПК ${p.unit.n} из ${p.unit.q}`:`Заказ ${esc(p.order)} · <span style="color:#f3c35c">номер ПК не определён</span>`):`Заказ ${esc(p.order)}`}</a>`:p.used?`♻️ Б/у ${esc(p.used.l)} на витрину`:p.svc?(p.svc==="trade"?"💰 Трейд-ин / выкуп":`Сервис ${esc(p.svc)}`):"Без заказа";
@@ -1317,7 +1321,7 @@ function agSide(){const el=document.getElementById("agside"),on=SIDE()&&AGL.leng
   if(!on){if(el.innerHTML)el.innerHTML="";return}
   const top=[...document.querySelectorAll("#tnav,header")].reduce((h,e)=>h+e.offsetHeight,0)+10;el.style.setProperty("--agtop",top+"px");
   // 29.11 19:05 (Алмаз: «справа пусто»): на широком мониторе панель стояла у правого края, далеко от карточки, — теперь сразу за карточками
-  const cr=Math.max(0,...[...document.querySelectorAll("#list > .c")].map(c=>c.getBoundingClientRect().right));
+  const cr=Math.max(0,...[...document.querySelectorAll("#list > .c, #list > .cw.sel > .c")].map(c=>c.getBoundingClientRect().right));
   el.style.right="auto";el.style.left=Math.max(12,Math.min(innerWidth-396,(cr||innerWidth)+14))+"px";
   const sc=el.scrollTop;
   el.innerHTML=`<h3>🤖 Claude на ПК</h3>`+AGL.map(x=>`<div class="agp" data-agk="${esc(x.k)}"><div class="agh"><span class="agt1">${esc(x.t||x.k)}</span><span class="agpc">${esc(x.k)}</span><a data-cardjump="${esc(x.k)}">← к карточке</a><small style="width:100%">${esc(x.hw)}</small></div>${agentHTML(x.a,x.k,x.cw,x.q,x.prep)}</div>`).join("");
@@ -1338,11 +1342,11 @@ function agBar(){const el=document.getElementById("agbar");let b=null;
   el.innerHTML=`<button class="m" data-agjump="${esc(b.k)}" data-agid="${esc(t.st==="run"||t.st==="ask"?"":t.id||"")}">${esc(m)} ›</button>${cl==="fin"?`<button data-agbx="${esc(t.id||"")}">✕</button>`:""}`}
 document.addEventListener("click",e=>{
   const j=e.target.closest("[data-agjump]");
-  if(j){const k=j.dataset.agjump,a=document.querySelector(`.ag[data-agpc="${CSS.escape(k)}"]`);agSeen(j.dataset.agid);
+  if(j){tOpen(j.dataset.agjump);const k=j.dataset.agjump,a=document.querySelector(`.ag[data-agpc="${CSS.escape(k)}"]`);agSeen(j.dataset.agid);
     if(a){a.scrollIntoView({behavior:"smooth",block:"center"});a.classList.remove("flash");void a.offsetWidth;a.classList.add("flash")}agBar();return}
   const x=e.target.closest("[data-agbx]");if(x){agSeen(x.dataset.agbx);agBar();return}
   const c=e.target.closest("[data-cardjump]");
-  if(c){const card=[...document.querySelectorAll("#list .c")].find(d=>{const q=d.querySelector(".pc");return q&&q.textContent.split(" · ")[0]===c.dataset.cardjump});
+  if(c){tOpen(c.dataset.cardjump);const card=[...document.querySelectorAll("#list .c")].find(d=>{const q=d.querySelector(".pc");return q&&q.textContent.split(" · ")[0]===c.dataset.cardjump});
     if(card){card.scrollIntoView({behavior:"smooth",block:"start"});card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash")}}});
 // 01.12: навёл на карточку или на блок справа — подсвечиваются оба (видно, что это один ПК)
 function agLink(pc){document.querySelectorAll(".lnk").forEach(e=>e.classList.remove("lnk"));if(!pc)return;
@@ -1523,6 +1527,55 @@ function scrollBack(m){if(!m||m.y<5)return;const go=()=>{OWN_SCROLL=Date.now();l
   if(m.k)for(const c of document.querySelectorAll("#list .c")){const pc=c.querySelector(".pc");if(pc&&pc.textContent===m.k){const d=c.getBoundingClientRect().top-m.top;if(Math.abs(d)>1)window.scrollBy(0,d);done=true;break}}
   if(!done&&Math.abs((window.scrollY||0)-m.y)>1)window.scrollTo(0,m.y)};
   go();requestAnimationFrame(go)}
+// 12.12 (Алмаз: «как у клиента — квадратиком, в центре анимация; зелёная — идёт, готово — галочка; надо посмотреть — разворот»):
+// сетка маленьких плиток, по одной на ПК; нажал — под плиткой разворачивается прежняя полная карточка. Макет одобрен 12.12 06:34
+let TSEL=LS.get("tshop_pcsel"),TLAST={};const TC=2*Math.PI*27;
+function tPlain(h){return txt(String(h||"")).replace(/^[^\p{L}\p{N}«]+/u,"").trim()}
+function tState(p){
+  if(p.kind==="bind")return {st:"wait",s:"Какой заказ?"};
+  if(p.kind==="check"||p.kind==="pe"){const s=p.srv||{};if(p.off)return {st:"off",s:"Нет связи · "+ago(p.ago)};
+    if(p.fin)return {st:"ok",s:p.kind==="pe"?"Проверка готова":"Проверка готова"};return {st:"run",p:p.pct||0,s:s.busy?"Сервис · проверка":p.kind==="pe"?"До Windows":"Проверка без установки"}}
+  const {wst,wq,rb}=cst(p),act=(p.st||[]).find(s=>s[1]==="active"||s[1]==="running"),now=p.now||(p.fin?"Всё сделано":act?act[0]:"");
+  const pu=cardPulse(p,wst,wq,rb,rb?"":now),m=pu.match(/class="pu (\w+)"/),c=m?m[1]:"go",t=pu.match(/<div class="pt">([\s\S]*?)(<small>|<\/div>)/);
+  const ttl=tPlain(t?t[1]:"");
+  if(c==="done")return {st:"ok",s:wst==="wiped"?(p.off?"Почищен · отдан":"Почищен · отдавать"):"Готов"+(p.order?" · почистить":"")};
+  if(c==="bad")return {st:"err",s:ttl.replace(/^(Проблема|Замечание):\s*/,"")};
+  if(c==="you")return {st:"wait",s:ttl};
+  if(c==="idle")return {st:"off",p:p.pct||0,s:"Нет связи · "+ago(p.ago)};
+  if(rb)return {st:"run",p:p.pct||0,s:"Перезагружается"};
+  if(c==="ai")return {st:"run",p:p.pct||0,s:/Claude чинит|Claude исправ/.test(ttl)?"Claude чинит":ttl};
+  if(wst==="wipestart"||wst==="wsent")return {st:"run",p:p.pct||100,s:"Чистится"};
+  const n=String(now||"работает").replace(/\s*\(.*?\)\s*/g," ").split(/[:—–]/)[0].trim();
+  return {st:"run",p:p.pct||0,s:n+(p.eta?" · ~"+p.eta:"")}}
+function tName(p){if(p.unit&&p.unit.n)return p.unit.code;if(p.order)return p.order;if(p.used)return "Б-"+String(p.used.n).padStart(2,"0");
+  if(p.kind==="bind")return "Новый ПК";if(p.svc)return p.svc==="trade"?"Трейд-ин":"Сервис";const n=String(p.pc||"ПК").replace(/^DESKTOP-/i,"");return n.length>9?n.slice(0,9)+"…":n}
+function tileOne(p,i){const T=tState(p),k=p.pc,col={run:"#3ddc84",ok:"#3ddc84",err:"#ff5a5a",wait:"#f5c542",off:"#6b7078"}[T.st];
+  const pct=T.st==="run"||T.st==="off"?Math.max(0,Math.min(100,Math.round(T.p||0))):100,from=TLAST[k]==null?pct:TLAST[k];TLAST[k]=pct;
+  const mid=T.st==="ok"?"✓":T.st==="err"?"!":T.st==="wait"?"✋":`${pct}<small>%</small>`;
+  const dl=-((Date.now()%2200)/1000).toFixed(2);   // огонёк не прыгает в начало при каждом обновлении
+  const bot=p.agent&&agBusy(p.agent)?`<span class="tcl" title="Claude работает на этом ПК">🤖</span>`:"";
+  return `<div class="tl t${T.st}${k===TSEL?" sel":""}" data-tile="${esc(k)}" style="order:${2*i}" title="${esc(p.pc)}">${bot}<div class="trg"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="#262a33" stroke-width="6"/><circle class="tarc" cx="32" cy="32" r="27" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${TC.toFixed(1)}" stroke-dashoffset="${(TC*(1-from/100)).toFixed(1)}" data-off="${(TC*(1-pct/100)).toFixed(1)}"/>${T.st==="run"?`<circle class="tcm" style="animation-delay:${dl}s" cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 ${TC.toFixed(0)}"/>`:""}</svg><b>${mid}</b></div><div class="tnm">${esc(tName(p))}</div><div class="tst">${esc(T.s||"")}</div></div>`}
+function tilesGrid(live){if(TSEL&&!live.some(p=>p.pc===TSEL))TSEL="";
+  const one=live.length===1;
+  return live.map((p,i)=>tileOne(p,i)+`<div class="cw${p.pc===TSEL||one?" sel":""}${one?" one":""}" data-k="${esc(p.pc)}">${one?"":`<button class="tx" data-tilex="1">✕ свернуть</button>`}${card(p)}</div>`).join("")}
+// развёрнутая карточка встаёт сразу за рядом своей плитки
+function tLay(){const L=document.getElementById("list");if(!L||!L.classList.contains("tm"))return;
+  const cols=Math.max(1,getComputedStyle(L).gridTemplateColumns.split(" ").filter(Boolean).length),tl=[...L.querySelectorAll(":scope > .tl")];
+  L.querySelectorAll(":scope > .cw").forEach(w=>{const i=tl.findIndex(t=>t.dataset.tile===w.dataset.k);const end=Math.min(tl.length-1,Math.floor(i/cols)*cols+cols-1);w.style.order=2*end+1});
+  requestAnimationFrame(()=>L.querySelectorAll(".tarc[data-off]").forEach(a=>a.setAttribute("stroke-dashoffset",a.dataset.off)))}
+function tSel(k,on){const L=document.getElementById("list");if(!L)return;TSEL=on===false?"":on===true?k:(TSEL===k?"":k);try{localStorage.setItem("tshop_pcsel",TSEL)}catch(_){}
+  L.querySelectorAll(":scope > .tl").forEach(t=>t.classList.toggle("sel",t.dataset.tile===TSEL));
+  L.querySelectorAll(":scope > .cw:not(.one)").forEach(w=>w.classList.toggle("sel",w.dataset.k===TSEL));tLay();
+  const w=TSEL&&L.querySelector(`:scope > .cw[data-k="${CSS.escape(TSEL)}"]`);if(w){const t=L.querySelector(`:scope > .tl[data-tile="${CSS.escape(TSEL)}"]`)||w;setTimeout(()=>{   // плитка ушла под шапку — прокрутить ровно до неё, иначе не дёргаем
+    const hh=[...document.querySelectorAll("#tnav,header")].reduce((h,e)=>getComputedStyle(e).position==="sticky"||getComputedStyle(e).position==="fixed"?h+e.offsetHeight:h,0),r=t.getBoundingClientRect();
+    if(r.top<hh+4)window.scrollBy({top:r.top-hh-8,behavior:"smooth"})},30)}
+  try{agSide()}catch(_){}}
+// найти ПК по ключу окна Claude (у сервиса бывает «-SRV») и развернуть его плитку
+function tOpen(k){const L=document.getElementById("list");if(!L||!k)return;const b=String(k).replace(/-SRV$/,"");
+  const w=[...L.querySelectorAll(":scope > .cw")].find(x=>x.dataset.k===k||x.dataset.k===b||x.dataset.k.replace(/-SRV$/,"")===b);if(w&&!w.classList.contains("sel"))tSel(w.dataset.k,true)}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-tile]");if(t){tSel(t.dataset.tile);return}
+  const x=e.target.closest&&e.target.closest("[data-tilex]");if(x){tSel("",false)}});
+addEventListener("resize",()=>tLay());
 async function load(){
   if(!DEV){document.getElementById("sum").textContent="";document.getElementById("list").innerHTML=`<div class="empty">Открой сначала приложение «TSHOP Заказы» на этом устройстве и подтверди вход — потом это окно заработает.</div>`;return}
   let GOT=0;try{const b=await apiBase();const r=await fetch(b+"/api/pcs",{headers:{"X-Dev":DEV},cache:"no-store"});
@@ -1555,12 +1608,13 @@ async function load(){
     const live=ps.filter(p=>!gone(p)),old=ps.filter(gone);
     const wasOld=!!document.querySelector("#pcarch[open]");
     USED=j.used||[];LIVEU=new Set(live.filter(p=>p.used).map(p=>+p.used.n));const orph=usedOrphans();
-    document.getElementById("list").innerHTML=(live.length?live.map(card).join(""):orph?"":`<div class="empty">Сейчас ни один ПК не ставится</div>`)+orph
+    const LST=document.getElementById("list");LST.classList.toggle("tm",live.length>0);
+    LST.innerHTML=(live.length?tilesGrid(live):orph?"":`<div class="empty">Сейчас ни один ПК не ставится</div>`)+orph
       +(old.length?`<details id="pcarch" style="grid-column:1/-1"${wasOld?" open":""}><summary style="font-size:14px;padding:6px 2px">🗄 Отключённые и отданные ПК за 3 дня (${old.length})</summary><div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));margin-top:10px">${old.map(card).join("")}</div></details>`:"")
       +diagBlock();
     usvPlace();   // сразу, до замеров высоты ниже (agSide) — иначе страница на миг короче и прыгает наверх
     document.querySelectorAll(".c").forEach(c=>{const k=c.querySelector(".pc").textContent;if(open.has(k)){const d=c.querySelector("details:not(.tsd):not(.agd):not(.okd):not(.dx):not(.agpw):not(.snd)");if(d)d.open=true}if(okOpen.has(k))c.querySelectorAll("details.okd").forEach(d=>{if(okOpen.get(k).has(d.dataset.ok))d.open=true});if(tsOpen.has(k)){const d=c.querySelector("details.tsd");if(d)d.open=tsOpen.get(k)}});
-    agSide();agBar();usvPlace();scrollBack(keep);
+    tLay();agSide();agBar();usvPlace();scrollBack(keep);
   }catch(e){if(GOT){jsErr(e,"load");document.getElementById("sum").textContent="⚠️ ошибка страницы (данные пришли): "+String(e&&e.message||e).slice(0,140);return}
     document.getElementById("sum").textContent="нет связи с сервером, пробую ещё…";API=""}}
 // 10.12 (Алмаз: «нет связи с сервером», хотя данные обновлялись): ошибка в отрисовке была без текста и выдавала себя за обрыв связи —
@@ -1597,4 +1651,25 @@ function libRender(L){const el=document.getElementById("lib");if(!el)return;
 #lib .lib.w{background:#2b230f;border-color:#6b5317}#lib .lib.r2{background:#0f1f2e;border-color:#21507a}
 #lib summary{cursor:pointer;line-height:1.4}#lib .lr{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px solid #ffffff14;font-size:13px}
 #lib .lr span:last-child{opacity:.75;text-align:right}</style>
+<style>/* 12.12 плитки ПК с кольцом */
+main.tm{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+@media(max-width:600px){main.tm{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+main.tm>:not(.tl){grid-column:1/-1;order:99999}main.tm>.cw{display:none;min-width:0}main.tm>.cw.sel{display:block;animation:tlop .25s ease both}
+@keyframes tlop{from{opacity:0;transform:translateY(-6px)}}
+main.tm>.cw.sel>.c{border-color:var(--blue)}
+.tl{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px 10px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:0;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.tl:active{transform:scale(.97)}.tl.sel{border-color:var(--blue);box-shadow:0 0 0 2px rgba(74,158,255,.35)}
+.tl.terr{border-color:#6b2a2a;background:#1d1416}.tl.twait{border-color:#6b5320;background:#1c1912}.tl.toff{opacity:.55}
+.trg{position:relative;width:64px;height:64px;border-radius:50%}.trg svg{width:64px;height:64px;transform:rotate(-90deg);display:block}
+.trg b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800}.trg b small{font-size:10px;font-weight:600;opacity:.7;margin-left:1px}
+.tarc{transition:stroke-dashoffset .9s ease}.trun .tarc{animation:tlg 2s ease-in-out infinite}@keyframes tlg{50%{stroke-opacity:.6}}
+.tcm{transform-origin:32px 32px;animation:tls 2.2s linear infinite}@keyframes tls{to{transform:rotate(360deg)}}
+.tok .trg b{color:#3ddc84;font-size:26px}.terr .trg b{color:#ff6b6b;font-size:26px}.twait .trg b{font-size:24px}
+.terr .trg{animation:tlpr 1.4s ease-out infinite}@keyframes tlpr{0%{box-shadow:0 0 0 0 rgba(255,90,90,.5)}100%{box-shadow:0 0 0 12px rgba(255,90,90,0)}}
+.twait .trg{animation:tlpy 1.6s ease-out infinite}@keyframes tlpy{0%{box-shadow:0 0 0 0 rgba(245,197,66,.45)}100%{box-shadow:0 0 0 12px rgba(245,197,66,0)}}
+.tnm{font-weight:800;font-size:14px;margin-top:8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tst{font-size:11.5px;color:var(--mut);margin-top:2px;line-height:1.25;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.terr .tst{color:#ff8a8a}.twait .tst{color:#f5c542}.tok .tst{color:#7ddc9c}.tcl{position:absolute;top:6px;right:7px;font-size:12px}
+main.tm>.cw{position:relative}.tx{position:absolute;top:10px;right:10px;z-index:1;font-size:13px;padding:4px 10px;border-radius:9px;border:1px solid var(--line);background:#14171c;color:var(--mut);cursor:pointer}.cw:not(.one)>.c>.top{padding-right:100px}
+</style>
 </body></html>
