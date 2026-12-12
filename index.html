@@ -848,6 +848,7 @@ img.v-wb{object-fit:contain!important;object-position:center!important;backgroun
 .pvid.on .pvid-p{opacity:0}
 .pvid-live{position:absolute;left:12px;bottom:36px;font:600 12px var(--f-body);color:#fff;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:20px;pointer-events:none}
 .pvid.lp:not(.on) .pvid-live{display:none}
+.v-thv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s;pointer-events:none}.v-thv.on{opacity:1}
 .v-tvid{position:absolute;left:8px;bottom:8px;z-index:1;font:600 11px var(--f-body);color:#fff;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:14px;pointer-events:none}
 .pgal-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}
 .pgal-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .2s}
@@ -1964,6 +1965,13 @@ const LOOP_OK=!((navigator.connection||{}).saveData)&&!matchMedia("(prefers-redu
 const LOOP_IO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector("video"),c=e.target;
   const s=c.parentNode,cur=s&&Math.round(s.scrollLeft/(s.clientWidth||1))===[...s.children].indexOf(c);
   if(e.isIntersecting&&cur&&LOOP_OK){v.play().then(()=>c.classList.add("on")).catch(()=>{})}else{v.pause();c.classList.remove("on")}}),{threshold:.35}):null;
+// В списке на компьютере: навёл мышку на плитку с «▶ видео» — поверх фото крутится тот же цикл, увёл — фото
+if(matchMedia("(hover:hover)").matches)document.addEventListener("mouseover",e=>{const t=e.target.closest&&e.target.closest(".v-tile");if(!t||t._hv)return;
+  const n=(t.getAttribute("href")||"").slice(1),v=VID[n];if(!v||!v.loop)return;const box=t.querySelector(".v-timg");if(!box)return;
+  let el=box.querySelector("video.v-thv");if(!el){el=document.createElement("video");el.className="v-thv";el.muted=true;el.loop=true;el.playsInline=true;el.src="img/"+v.loop;box.appendChild(el)}
+  t._hv=1;el.play().then(()=>el.classList.add("on")).catch(()=>{});
+  const out=ev2=>{if(t.contains(ev2.relatedTarget))return;t.removeEventListener("mouseout",out);t._hv=0;el.pause();el.classList.remove("on")};
+  t.addEventListener("mouseout",out)});
 function loopWatch(){if(!LOOP_IO)return;VIEW.querySelectorAll("[data-loop]").forEach(c=>LOOP_IO.observe(c))}
 let VID={};  // img/video.json: {номер: {"mp4":"v/1043.mp4","poster":"v/1043.jpg"}} — видео в карточке (2-й слайд)
 function gallery(b){
