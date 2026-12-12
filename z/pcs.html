@@ -1276,7 +1276,7 @@ document.addEventListener("pointerdown",e=>{const g=e.target.closest(".go.hold")
     if(act==="wipe"){const p=PCS.find(x=>x.pc===pc)||{};wipe(p.order,pc)}else send(pc,act,"")},2000)});
 const holdStop=()=>{if(HT){clearTimeout(HT);HT=null;document.querySelectorAll(".go.hold.ing").forEach(g=>g.classList.remove("ing"));toast("Держи 2 секунды, чтобы подтвердить")}};
 document.addEventListener("pointerup",holdStop);document.addEventListener("pointercancel",holdStop);document.addEventListener("pointerleave",holdStop);
-async function wipe(id,pc){try{const b=await apiBase();const r=await fetch(b+"/api/act",{method:"POST",headers:{"X-Dev":DEV,"Content-Type":"text/plain"},body:JSON.stringify({id,act:"pcwipe"})});
+async function wipe(id,pc){try{const b=await apiBase();const r=await fetch(b+"/api/act",{method:"POST",headers:{"X-Dev":DEV,"Content-Type":"text/plain"},body:JSON.stringify({id,act:"pcwipe",pc})});
   const j=await r.json().catch(()=>({}));if(r.ok&&!j.error){if(pc)sentNow(pc);toast("🧹 Команда отправлена — ход чистки виден в карточке ПК");close_();load()}else{toast("❌ "+(j.error||"не вышло"));close_()}}catch(e){toast("❌ нет связи с сервером");close_()}}
 // 28.11: сразу после нажатия карточка ПК показывает «команда отправлена» — не ждём следующего обновления окна
 function sentNow(pc){WSENT[pc]=nowS();const p=PCS.find(x=>x.pc===pc);if(!p)return;
