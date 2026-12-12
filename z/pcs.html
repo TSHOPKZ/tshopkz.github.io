@@ -1581,7 +1581,7 @@ function tileOne(p,i){const T=tState(p),k=p.pc,col={run:"#3ddc84",ok:"#3ddc84",e
   const dl=-((Date.now()%2200)/1000).toFixed(2);   // огонёк не прыгает в начало при каждом обновлении
   const bot=p.agent&&agBusy(p.agent)?`<span class="tcl" title="Claude работает на этом ПК">🤖</span>`:"";
   const kd=tKind(p),gn=tGone(p),tag=kd==="tr"?`<div class="ttag">💰 ТРЕЙД-ИН</div>`:kd==="sv"?`<div class="ttag">🛠 СЕРВИС</div>`:"";
-  return `<div class="tl t${T.st}${k===TSEL?" sel":""}${kd?" k"+kd:""}${gn?" tgone":""}" data-tile="${esc(k)}" data-g="${gn?1:0}" style="order:${2*i}" title="${esc(p.pc)}">${tag}${gn?`<span class="tpw" title="выключен">⏻</span>`:`<span class="tlv" title="на связи"></span>`}${bot}<div class="trg"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="#262a33" stroke-width="6"/><circle class="tarc" cx="32" cy="32" r="27" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${TC.toFixed(1)}" stroke-dashoffset="${(TC*(1-from/100)).toFixed(1)}" data-off="${(TC*(1-pct/100)).toFixed(1)}"/>${T.st==="run"?`<circle class="tcm" style="animation-delay:${dl}s" cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 ${TC.toFixed(0)}"/>`:""}</svg><b>${mid}</b></div><div class="tnm">${esc(tName(p))}</div><div class="tst">${esc(T.s||"")}</div></div>`}
+  return `<div class="tpc t${T.st}${k===TSEL?" sel":""}${kd?" k"+kd:""}${gn?" tgone":""}" data-tile="${esc(k)}" data-g="${gn?1:0}" style="order:${2*i}" title="${esc(p.pc)}">${tag}${gn?`<span class="tpw" title="выключен">⏻</span>`:`<span class="tlv" title="на связи"></span>`}${bot}<div class="trg"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="#262a33" stroke-width="6"/><circle class="tarc" cx="32" cy="32" r="27" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${TC.toFixed(1)}" stroke-dashoffset="${(TC*(1-from/100)).toFixed(1)}" data-off="${(TC*(1-pct/100)).toFixed(1)}"/>${T.st==="run"?`<circle class="tcm" style="animation-delay:${dl}s" cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 ${TC.toFixed(0)}"/>`:""}</svg><b>${mid}</b></div><div class="tnm">${esc(tName(p))}</div><div class="tst">${esc(T.s||"")}</div></div>`}
 function tilesGrid(live){if(TSEL&&!live.some(p=>p.pc===TSEL))TSEL="";
   const one=live.length===1,nOn=live.filter(p=>!tGone(p)).length,nOff=live.length-nOn;
   live=[...live.filter(p=>!tGone(p)),...live.filter(tGone)];
@@ -1590,15 +1590,15 @@ function tilesGrid(live){if(TSEL&&!live.some(p=>p.pc===TSEL))TSEL="";
   return hd+live.map((p,i)=>tileOne(p,i)+`<div class="cw${p.pc===TSEL||one?" sel":""}${one?" one":""}" data-k="${esc(p.pc)}">${one?"":`<button class="tx" data-tilex="1">✕ свернуть</button>`}${card(p)}</div>`).join("")}
 // развёрнутая карточка встаёт сразу за рядом своей плитки
 function tLay(){const L=document.getElementById("list");if(!L||!L.classList.contains("tm"))return;
-  const cols=Math.max(1,getComputedStyle(L).gridTemplateColumns.split(" ").filter(Boolean).length),all=[...L.querySelectorAll(":scope > .tl")];
+  const cols=Math.max(1,getComputedStyle(L).gridTemplateColumns.split(" ").filter(Boolean).length),all=[...L.querySelectorAll(":scope > .tpc")];
   [0,1].forEach(g=>{const tl=all.filter(t=>(t.dataset.g||"0")==g),B=g*100000;   // в каждом разделе свои ряды
     tl.forEach((t,i)=>t.style.order=B+2*i);const h=L.querySelector(`:scope > .tsec[data-sec="${g}"]`);if(h)h.style.order=B-1;
     L.querySelectorAll(":scope > .cw").forEach(w=>{const i=tl.findIndex(t=>t.dataset.tile===w.dataset.k);if(i<0)return;const end=Math.min(tl.length-1,Math.floor(i/cols)*cols+cols-1);w.style.order=B+2*end+1})});
   requestAnimationFrame(()=>L.querySelectorAll(".tarc[data-off]").forEach(a=>a.setAttribute("stroke-dashoffset",a.dataset.off)))}
 function tSel(k,on){const L=document.getElementById("list");if(!L)return;TSEL=on===false?"":on===true?k:(TSEL===k?"":k);try{localStorage.setItem("tshop_pcsel",TSEL)}catch(_){}
-  L.querySelectorAll(":scope > .tl").forEach(t=>t.classList.toggle("sel",t.dataset.tile===TSEL));
+  L.querySelectorAll(":scope > .tpc").forEach(t=>t.classList.toggle("sel",t.dataset.tile===TSEL));
   L.querySelectorAll(":scope > .cw:not(.one)").forEach(w=>w.classList.toggle("sel",w.dataset.k===TSEL));tLay();
-  const w=TSEL&&L.querySelector(`:scope > .cw[data-k="${CSS.escape(TSEL)}"]`);if(w){const t=L.querySelector(`:scope > .tl[data-tile="${CSS.escape(TSEL)}"]`)||w;setTimeout(()=>{   // плитка ушла под шапку — прокрутить ровно до неё, иначе не дёргаем
+  const w=TSEL&&L.querySelector(`:scope > .cw[data-k="${CSS.escape(TSEL)}"]`);if(w){const t=L.querySelector(`:scope > .tpc[data-tile="${CSS.escape(TSEL)}"]`)||w;setTimeout(()=>{   // плитка ушла под шапку — прокрутить ровно до неё, иначе не дёргаем
     const hh=[...document.querySelectorAll("#tnav,header")].reduce((h,e)=>getComputedStyle(e).position==="sticky"||getComputedStyle(e).position==="fixed"?h+e.offsetHeight:h,0),r=t.getBoundingClientRect();
     if(r.top<hh+4)window.scrollBy({top:r.top-hh-8,behavior:"smooth"})},30)}
   try{agSide()}catch(_){}}
@@ -1691,22 +1691,22 @@ function libRender(L){const el=document.getElementById("lib");if(!el)return;
 <style>/* 12.12 плитки ПК с кольцом */
 main.tm{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
 @media(max-width:600px){main.tm{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
-main.tm>:not(.tl){grid-column:1/-1;order:999999}main.tm>.cw{display:none;min-width:0}main.tm>.cw.sel{display:block;animation:tlop .25s ease both}
+main.tm>:not(.tpc){grid-column:1/-1;order:999999}main.tm>.cw{display:none;min-width:0}main.tm>.cw.sel{display:block;animation:tlop .25s ease both}
 @keyframes tlop{from{opacity:0;transform:translateY(-6px)}}
 main.tm>.cw.sel>.c{border-color:var(--blue)}
-.tl{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px 10px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:0;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .12s}
-.tl:active{transform:scale(.97)}.tl.sel{border-color:var(--blue);box-shadow:0 0 0 2px rgba(74,158,255,.35)}
-.tl.terr{border-color:#6b2a2a;background:#1d1416}.tl.twait{border-color:#6b5320;background:#1c1912}.tl.toff{opacity:.55}
+.tpc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px 10px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:0;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.tpc:active{transform:scale(.97)}.tpc.sel{border-color:var(--blue);box-shadow:0 0 0 2px rgba(74,158,255,.35)}
+.tpc.terr{border-color:#6b2a2a;background:#1d1416}.tpc.twait{border-color:#6b5320;background:#1c1912}.tpc.toff{opacity:.55}
 .tsec{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;padding:8px 2px 0}.tsec small{font-weight:500;color:var(--mut);font-size:12px}
 .tsec.ton{color:#7ddc9c}.tsec.toffs{color:#9aa0a6;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
 .tlv{position:absolute;top:7px;left:8px;width:8px;height:8px;border-radius:50%;background:#3ddc84;animation:tlv 1.6s infinite}@keyframes tlv{0%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}100%{box-shadow:0 0 0 7px rgba(61,220,132,0)}}
-.tl.tgone{background:#121418;border-style:dashed;border-color:#2a2e36;opacity:1}.tl.tgone.terr{border-color:#5a2a2a}.tgone .trg{opacity:.55;filter:saturate(.6)}.tgone .tnm{color:#b4b8bf}.tgone.tok .tst,.tgone.toff .tst{color:#8a8f98}.tgone.terr .tst{color:#d77}
+.tpc.tgone{background:#121418;border-style:dashed;border-color:#2a2e36;opacity:1}.tpc.tgone.terr{border-color:#5a2a2a}.tgone .trg{opacity:.55;filter:saturate(.6)}.tgone .tnm{color:#b4b8bf}.tgone.tok .tst,.tgone.toff .tst{color:#8a8f98}.tgone.terr .tst{color:#d77}
 .tpw{position:absolute;top:6px;left:7px;font-size:10.5px;color:#7b808a;background:#1b1e24;border:1px solid #2a2e36;border-radius:99px;padding:0 6px;line-height:1.5}
 .ttag{position:absolute;top:0;left:0;right:0;font-size:10px;font-weight:800;letter-spacing:.6px;padding:2px 0;color:#fff;border-radius:15px 15px 0 0}
-.tl.ktr,.tl.ksv{padding-top:22px}.tl.ktr .tlv,.tl.ksv .tlv{top:24px}.tl.ktr .tpw,.tl.ksv .tpw{top:22px}.tl.ktr .tcl,.tl.ksv .tcl{top:22px}
-.tl.ktr{border-color:#7c4dff;background:linear-gradient(#1c1630,var(--card) 55%)}.tl.ktr .ttag{background:#6a3df0}
-.tl.ksv{border-color:#e07b24;background:linear-gradient(#2a1c10,var(--card) 55%)}.tl.ksv .ttag{background:#c8651a}
-.tl.tgone.ktr{border-color:#6a4dbf}.tl.tgone.ksv{border-color:#a8601f}.tl.sel.ktr,.tl.sel.ksv{border-color:var(--blue)}
+.tpc.ktr,.tpc.ksv{padding-top:22px}.tpc.ktr .tlv,.tpc.ksv .tlv{top:24px}.tpc.ktr .tpw,.tpc.ksv .tpw{top:22px}.tpc.ktr .tcl,.tpc.ksv .tcl{top:22px}
+.tpc.ktr{border-color:#7c4dff;background:linear-gradient(#1c1630,var(--card) 55%)}.tpc.ktr .ttag{background:#6a3df0}
+.tpc.ksv{border-color:#e07b24;background:linear-gradient(#2a1c10,var(--card) 55%)}.tpc.ksv .ttag{background:#c8651a}
+.tpc.tgone.ktr{border-color:#6a4dbf}.tpc.tgone.ksv{border-color:#a8601f}.tpc.sel.ktr,.tpc.sel.ksv{border-color:var(--blue)}
 .trg{position:relative;width:64px;height:64px;border-radius:50%}.trg svg{width:64px;height:64px;transform:rotate(-90deg);display:block}
 .trg b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800}.trg b small{font-size:10px;font-weight:600;opacity:.7;margin-left:1px}
 .tarc{transition:stroke-dashoffset .9s ease}.trun .tarc{animation:tlg 2s ease-in-out infinite}@keyframes tlg{50%{stroke-opacity:.6}}
