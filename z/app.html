@@ -1217,7 +1217,34 @@ function usedCardHTML(u){const b=[],h=u.hold&&u.hold.until*1000>Date.now();
   if(u.ph)b.push(`<span class="b nb">📷 ${u.ph}</span>`);
   return `<div class="card ucard" data-used="${+u.n}"><div class="top"><span class="id">♻️ ${esc(u.l)}</span><span class="who">${u.pc?esc(u.pc):""}</span>${u.cash?`<span class="sum">${money(u.cash)}</span>`:""}</div>
     <div class="what">${esc(u.title)}</div><div class="badges">${b.join("")}</div>
-    <div class="qrow"><button class="qbtn${u.lbl?" ghost":""}" data-ulbl="${+u.n}">🏷 ${u.lbl?"Наклейка ещё раз":"Распечатать наклейку"}</button></div></div>`}
+    <div class="qrow"><button class="qbtn${u.lbl?" ghost":""}" data-ulbl="${+u.n}">🏷 ${u.lbl?"Наклейка ещё раз":"Распечатать наклейку"}</button>${u.cash&&(u.ph||u.vid)?`<button class="qbtn ghost" data-ustory="${+u.n}">📲 Сторис</button>`:""}</div></div>`}
+// 12.12 (Алмаз: «бушный комп выложить в Instagram Stories — нажимаешь, он готовит оформление»): used_story.py на сервере
+// делает картинку (главное фото) и видео этого товара 1080×1920 с характеристиками, ценой и «гарантия 30 дней»;
+// здесь — ждём и показываем, «Сохранить / Поделиться» через меню телефона (оттуда сразу в Instagram).
+async function usedStory(n,btn){if(btn)btn.disabled=true;const base=await apiBase();
+  try{const r=await fetch(base+"/api/used",{method:"POST",headers:H({"Content-Type":"application/json"}),body:JSON.stringify({act:"story",n})});
+    const j=await r.json().catch(()=>({}));if(!j.ok){toast(j.msg||"Не вышло");return}
+    toast(j.msg||"Готовлю сторис…");const t0=Date.now();
+    while(Date.now()-t0<300000){await new Promise(z=>setTimeout(z,2500));
+      const s=await (await fetch(base+"/api/usedstory/"+n,{headers:H()})).json().catch(()=>({}));
+      if(s.st==="ok"){storySheet(n,s,base);return}
+      if(s.st==="fail"){toast("Сторис: "+(s.msg||"не вышло"));return}}
+    toast("Сторис: долго — нажми ещё раз")}
+  catch(e){toast("Нет связи")}finally{if(btn)btn.disabled=false}}
+function storySheet(n,s,base){const u=f=>`${base}/api/usedstory/${n}/${f}?d=${encodeURIComponent(DEV)}&v=${s.v}`;
+  const w=document.createElement("div");w.className="mm-bg";w.style.cssText="position:fixed;inset:0;z-index:9999;background:#000e;overflow:auto;padding:16px;display:flex;flex-direction:column;align-items:center;gap:14px";
+  const box=(f,el)=>`<div style="width:min(92vw,380px);text-align:center">${el}<button class="qbtn" style="width:100%;margin-top:8px" data-sshare="${f}">📲 Сохранить / в Instagram</button></div>`;
+  w.innerHTML=`<div style="color:#fff;font-weight:600;text-align:center">Сторис готова — сохрани в телефон и выложи</div>`
+    +(s.photo?box(s.photo,`<img src="${u(s.photo)}" style="width:100%;border-radius:14px;display:block">`):"")
+    +(s.video?box(s.video,`<video src="${u(s.video)}" controls playsinline loop style="width:100%;border-radius:14px;display:block;background:#111"></video>`):"")
+    +`<button class="qbtn ghost" data-sclose style="width:min(92vw,380px)">Закрыть</button>`;
+  w.addEventListener("click",async e=>{if(e.target===w||e.target.closest("[data-sclose]")){w.remove();return}
+    const b=e.target.closest("[data-sshare]");if(!b)return;const f=b.dataset.sshare;b.disabled=true;
+    try{const bl=await (await fetch(u(f))).blob();const file=new File([bl],`tshop_story_${n}${f.endsWith(".mp4")?".mp4":".jpg"}`,{type:bl.type||(f.endsWith(".mp4")?"video/mp4":"image/jpeg")});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]})}
+      else{const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove()}}
+    catch(err){if(err&&err.name!=="AbortError")toast("Не вышло сохранить")}finally{b.disabled=false}});
+  document.body.appendChild(w)}
 // 07.12 15:14 (Алмаз: «2 компа уже сделал — тест прошёл, сама не выйдет; чтобы вручную мог распечатать»)
 async function usedLabel(n,btn){if(btn)btn.disabled=true;
   try{const r=await fetch(await apiBase()+"/api/used",{method:"POST",headers:H({"Content-Type":"application/json"}),body:JSON.stringify({act:"label",n})});
@@ -1694,6 +1721,7 @@ document.addEventListener("pointerdown",e=>{LASTBTN=e.target.closest&&e.target.c
 function refreshChat(){if(!CHAT)return;CHAT_SIG="";if(OC_BUSY){setTimeout(refreshChat,250);return}openChat(CHAT,true)}
 document.addEventListener("click",e=>{
   const ul=e.target.closest("[data-ulbl]");if(ul){usedLabel(+ul.dataset.ulbl,ul);return}
+  const us=e.target.closest("[data-ustory]");if(us){usedStory(+us.dataset.ustory,us);return}
   const uc=e.target.closest(".ucard");if(uc){openUsed(+uc.dataset.used);return}
   const c=e.target.closest(".card");
   if(c&&!e.target.closest("[data-openchat]")){const o=D.orders.find(x=>x.id===c.dataset.id);if(o)side(o);return}
@@ -2175,6 +2203,7 @@ async function pcsCount(){if(!DEV)return;try{const j=await (await fetch(await ap
 setInterval(pcsCount,30000);setTimeout(pcsCount,1500);
 window.addEventListener("message",e=>{if(e.origin!==location.origin||!e.data)return;
   if(e.data.nav){goNav(String(e.data.nav));return}
+  if(e.data.story){usedStory(+e.data.story);return}
   if(e.data.tab==="close"){closeTabs();return}
   if(e.data.ti==="n"){tabCounts();return}
   if(e.data.ti==="chat"){closeTabs();location.hash="#chat:"+e.data.id;if(typeof hashChat==="function")hashChat();return}
@@ -2740,7 +2769,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="a65a9a4e37";
+const APPV="2d5bcb899f";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
