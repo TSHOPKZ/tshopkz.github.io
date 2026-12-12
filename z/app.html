@@ -1007,7 +1007,15 @@ function shelfHTML(o){const p=o.shelf;if(!p)return "";const m=v=>Number(v||0).to
   const how={own:"твоя цена",site:"как сборка на сайте сегодня",cost:"закуп + наценка, как у сборок сайта",floor:"поднята до закупа — проверь"}[p.how]||"";
   return `<div class="blk"><h4>🏪 Цена на витрине</h4><div class="row"><span>Наличными</span><b>${m(p.cash)}</b></div><div class="row"><span>Рассрочка</span><span>${m(p.inst)}</span></div>
     <div class="hint">${esc(how)}${p.cost?` · закуп ${m(p.cost)} · сверху ${m(p.cash-p.cost)}`:""}. По этой цене бот предлагает ПК клиентам.</div>
-    <div class="qrow"><button class="qbtn" data-shelfp="${o.id}">✏️ Своя цена</button>${p.own?`<button class="qbtn" data-shelfauto="${o.id}">↩️ Считать само</button>`:""}</div></div>`}
+    <div class="qrow"><button class="qbtn" data-shelfp="${o.id}">✏️ Своя цена</button>${p.own?`<button class="qbtn" data-shelfauto="${o.id}">↩️ Считать само</button>`:""}</div></div>${shelfSiteHTML(o)}`}
+// 12.12 (Алмаз: «витринный вариант выпустить на сайт под новой сборкой — кнопки нету»): своя сборка витрины → новая сборка сайта
+function shelfSiteHTML(o){const s=o.shelf&&o.shelf.site;if(!s)return "";
+  if(s.on)return `<div class="blk"><h4>🌐 На сайте — сборка №${s.on}</h4><div class="hint">Цена — как на витрине, «⚡ Уже собран». Видео подсветки и одобренное видео теста этого ПК — там же. <a href="https://tshopkz.kz/${s.on}" target="_blank" rel="noopener">tshopkz.kz/${s.on}</a></div>
+    <div class="qrow"><button class="qbtn" data-act="shelfsiteoff">🙈 Снять с сайта</button></div></div>`;
+  const rows=(s.rows||[]).map(r=>`<div class="row"><span>${esc(r.name)}</span><span>${r.key?esc(r.key):`<b style="color:#e5a03a">нет в каталоге</b>`}</span></div>`).join("");
+  return `<div class="blk"><h4>🌐 Выложить на сайт новой сборкой</h4>${rows}
+    ${s.ok?`<div class="hint">Новый номер, цена — как на витрине, «⚡ Уже собран · забрать сегодня». Фото — из «📷 Снять», видео подсветки и одобренный тест — сами. Появится через 5–10 минут.</div><div class="qrow"><button class="qbtn main" data-act="shelfsite">🌐 Выложить на сайт</button></div>`
+      :`<div class="hint">Пока нельзя: ${esc((s.miss||[]).join("; "))}. Этой детали нет в каталоге сайта (нужна её цена у поставщиков) — напиши Claude «добавь деталь для витрины ${esc(o.id)}».</div>`}</div>`}
 document.addEventListener("click",async e=>{const t=e.target.closest("[data-shelfp],[data-shelfauto]");if(!t)return;e.preventDefault();
   if(t.dataset.shelfauto)return doAct({id:t.dataset.shelfauto,act:"shelfprice",price:0});
   const v=prompt("Цена наличными, ₸ (можно «550» = 550 000)","");if(v===null)return;
@@ -1630,6 +1638,8 @@ document.addEventListener("click",async e=>{
 // закрыть плеер: шаг «bench» в истории снимает popstate (закроет плеер и больше ничего), иначе — сразу
 function benchBack(){if(history.state&&history.state.v==="bench")history.back();else closeBench()}
 const ASK={
+  shelfsite:o=>["Выложить на сайт новой сборкой?",`${esc(o.id)}: появится на tshopkz.kz под новым номером, по цене витрины, с пометкой «Уже собран».`,"🌐 Выложить"],
+  shelfsiteoff:o=>["Снять сборку с сайта?",`№${o.shelf&&o.shelf.site&&o.shelf.site.on}: пропадёт с сайта, ПК останется на витрине.`,"🙈 Снять"],
   benchskip:o=>["Не отправлять это видео?",`${esc(o.client||o.id)}: ни клиенту, ни в контент не уйдёт. Передумаешь — кнопка «📤 Всё-таки отправить» в заказе.`,"🚫 Не отправлять"],
   actsend:o=>["Отправить акт клиенту?",`${esc(o.client||o.id)}: PDF с печатью и подписью уйдёт ему в WhatsApp. Не писал больше суток — уйдёт, когда ответит.`,"📤 Отправить"],
   benchsend:o=>(o.bench||[]).some(b=>b.shelf)?["Одобрить видео теста?",`${esc(o.id)} на витрине — клиента пока нет, никому сейчас не уходит. После одобрения: на сайте у этой сборки кнопка «🎮 Видео теста», бот может показать его тем, кто интересуется, покупателю уйдёт само при продаже.`,"✅ Одобрить"]:["Отправить видео теста клиенту?",`${esc(o.client||o.id)}: ролик уйдёт клиенту в WhatsApp и контент-менеджеру (если такая связка ещё не выходила).`,"📤 Отправить"],
@@ -1721,7 +1731,7 @@ async function doAct(body,confirmText){
     if(CHAT_OPEN)NEED_RENDER=true;else render();if(SEL===j.order.id)side(j.order);   // сразу перекладываем карточку в новую колонку
     if(CHAT_OPEN){try{loadChats()}catch(_){}}
     if(CHAT_OPEN&&CHAT)refreshChat();             // открыт чат — плашка заказа и правая колонка меняются сразу (23.11)
-    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?((D.orders||[]).some(x=>x.id===body.id&&(x.bench||[]).some(b=>b.shelf))?"✅ Видео теста одобрено":"📤 Видео уходит клиенту"):body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🏷 Наклейка на корпус — на принтер, если этот ПК уже прошёл тест":body.act==="shelfprice"?"💰 Цена витрины сохранена":body.act==="sheet"?"🖨 Лист сборщику уйдёт на принтер через ~10 секунд":body.act==="shiplabel"?"🏷 Наклейки на коробки уходят на принтер этикеток":body.act==="unitlabels"?"🏷 Наклейки на корпуса уходят на принтер этикеток — через ~10 секунд":body.act==="prep"?"🖨 Акт и наклейки уходят на принтер — через 20–30 секунд здесь появится ✅":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
+    toast(body.act==="actdoc"?"📄 Акт появится здесь, в заказе, через 10–20 секунд":body.act==="actprint"?"🖨 Через 10–20 секунд акт уйдёт на принтер мастерской":body.act==="actsend"?"📤 Через 10–20 секунд акт уйдёт клиенту":body.act==="benchsend"?((D.orders||[]).some(x=>x.id===body.id&&(x.bench||[]).some(b=>b.shelf))?"✅ Видео теста одобрено":"📤 Видео уходит клиенту"):body.act==="benchskip"?"🚫 Видео не отправляем":body.act==="label"?"🏷 Наклейка на корпус — на принтер, если этот ПК уже прошёл тест":body.act==="shelfprice"?"💰 Цена витрины сохранена":body.act==="shelfsite"?"🌐 Сборка уходит на сайт — через 5–10 минут":body.act==="shelfsiteoff"?"🙈 Снимаю с сайта — через 5–10 минут":body.act==="sheet"?"🖨 Лист сборщику уйдёт на принтер через ~10 секунд":body.act==="shiplabel"?"🏷 Наклейки на коробки уходят на принтер этикеток":body.act==="unitlabels"?"🏷 Наклейки на корпуса уходят на принтер этикеток — через ~10 секунд":body.act==="prep"?"🖨 Акт и наклейки уходят на принтер — через 20–30 секунд здесь появится ✅":body.act==="clink"?"Ссылка готова — нажми «📤 Ссылка клиенту» ещё раз":body.act==="story"?"📸 Ссылка для сторис готова — ниже в карточке":body.act==="pcoff"?"⏻ Отправил — выключится за 1–2 минуты":body.act==="pcwipe"?"🧹 Отправил — ПК почистится за 2–4 минуты, придёт «✅ почищен»":"Готово");
     return true
   }catch(e){toast("⚠️ нет связи")}
   finally{BUSY=false;if(btn)btn.classList.remove("busy");await load()}
@@ -2779,7 +2789,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="41c3b07b3a";
+const APPV="7fcbbad91f";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
