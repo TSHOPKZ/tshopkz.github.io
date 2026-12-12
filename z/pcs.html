@@ -305,7 +305,7 @@ function wsHTML(p){const w=p.ws;if(!w)return "";const pc=esc(p.pc);
   return `<div class="wkb nx"><b>🧰 ${esc(WSG[w.goal]||w.gl)} · ${esc(w.name||"клиент")}${w.oid?` · заказ ${esc(w.oid)}`:""}</b>
   <div>${esc(w.what)}</div><div class="now">${S[w.st]||""}</div>
   ${can&&w.st!=="test"&&!p.ti?`${w.lo?`<div class="eta">По таблице ${w.goal==="ti"?"в зачёт":"деньгами"}: ${money(w.lo)}–${money(w.hi)}</div>`:""}
-  <div class="acts">${sug}<input data-wsn="${pc}" inputmode="numeric" placeholder="своя сумма" style="width:120px"><button data-wsn2="${pc}">Предложить</button></div>`:""}
+  <div class="acts">${sug}<input data-wsn="${pc}" value="${esc(WSNV[pc]||"")}" inputmode="numeric" placeholder="своя сумма" style="width:120px"><button data-wsn2="${pc}">Предложить</button></div>`:""}
   ${w.est&&!p.ti?`<details><summary>💰 Оценка по таблице</summary><pre>${esc(w.est)}</pre></details>`:""}
   <div class="acts">${w.chat?`<button onclick="goChat('${esc(w.chat)}','${esc(w.oid||"")}')" style="border-color:#4a9eff;color:#cfe3ff;font-weight:700">💬 Открыть чат</button>`:""}${p.fin?`<button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button>`:""}<button class="dn" data-wsx="${pc}">✂️ Отвязать клиента</button></div></div>`}
 // 11.12 (Алмаз: «как клиенту показать, что с компом реально всё нормально?»): превью картинки по паспорту → «📤 Отправить клиенту»
@@ -322,6 +322,8 @@ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.c
     if(j){toast(j.msg);const o=document.getElementById("wsrep");if(o)o.remove();load()}else t.disabled=false}});
 async function wsApi(q){try{const b=await apiBase();const r=await fetch(b+"/api/workshop",{method:"POST",headers:{"X-Dev":DEV,"Content-Type":"application/json"},body:JSON.stringify(q)});
   const j=await r.json().catch(()=>({}));if(!(r.ok&&j.ok)){toast("❌ "+(j.error||"не вышло"));return null}return j}catch(e){toast("❌ нет связи с сервером");return null}}
+// 12.12 (Алмаз: «обновляет страницу — моя оценка обнуляется»): вписанная сумма живёт между перерисовками
+const WSNV={};document.addEventListener("input",e=>{const i=e.target;if(i&&i.dataset&&i.dataset.wsn!==undefined)WSNV[i.dataset.wsn]=i.value});
 document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-wsb],[data-wss],[data-wso],[data-wsn2],[data-wsx]");if(!t)return;
   if(t.dataset.wsb){const [pc,chat,oid,goal,name]=t.dataset.wsb.split("|");
     if(!confirm(`${WSG[goal]}: ${name}${oid?" · заказ "+oid:""}?\nКлиенту сразу уйдёт «начали проверку».`))return;
@@ -331,7 +333,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.c
   if(t.dataset.wso||t.dataset.wsn2){let pc,sum;if(t.dataset.wso)[pc,sum]=t.dataset.wso.split("|");else{pc=t.dataset.wsn2;sum=((document.querySelector(`[data-wsn="${CSS.escape(pc)}"]`)||{}).value||"").replace(/\D/g,"")}
     if(!sum||+sum<1000){toast("Впиши сумму");return}
     if(!confirm(`Клиенту уйдёт оценка ${money(+sum)} и вопрос «устраивает?». Отправить?`))return;
-    const j=await wsApi({pc,act:"offer",sum});if(j){toast(j.msg);load()}return}
+    const j=await wsApi({pc,act:"offer",sum});if(j){delete WSNV[pc];toast(j.msg);load()}return}
   if(t.dataset.wsx){if(!confirm("Отвязать клиента? Больше ничего не уйдёт."))return;const j=await wsApi({pc:t.dataset.wsx,act:"unbind"});if(j){toast(j.msg);load()}}});
 document.addEventListener("keydown",e=>{const i=e.target.closest&&e.target.closest("[data-wsq]");if(i&&e.key==="Enter"){const b=document.querySelector(`[data-wss="${CSS.escape(i.dataset.wsq)}"]`);if(b)b.click()}});
 function checkCard(p){
@@ -524,7 +526,7 @@ function tiSend(p,t){const w=p.ws,pc=esc(p.pc);
   if(w.st==="yes")return `<div class="now">✅ Клиент согласился на ${money(w.sum)}</div>`;
   const sg=w.goal==="buy"?t.c_lo:t.lo;
   return `${w.st==="offer"?`<div class="now">📨 Клиенту предложено ${money(w.sum)} — ждём ответа</div>`:w.st==="no"?`<div class="now">✖ Не согласен на ${money(w.sum)} — можно другую сумму</div>`:""}
-  <div class="acts" style="margin-top:6px"><input data-wsn="${pc}" inputmode="numeric" placeholder="твоя оценка, ₸" style="width:140px;font-size:15px"><button data-wsn2="${pc}" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">📤 Отправить клиенту</button>${w.chat?`<button onclick="goChat('${esc(w.chat)}','${esc(w.oid||"")}')">💬 Чат</button>`:""}
+  <div class="acts" style="margin-top:6px"><input data-wsn="${pc}" value="${esc(WSNV[pc]||"")}" inputmode="numeric" placeholder="твоя оценка, ₸" style="width:140px;font-size:15px"><button data-wsn2="${pc}" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">📤 Отправить клиенту</button>${w.chat?`<button onclick="goChat('${esc(w.chat)}','${esc(w.oid||"")}')">💬 Чат</button>`:""}
   ${sg?`<button data-wso="${pc}|${sg}">Предложить ${money(sg)}</button>`:""}</div>
   <div class="eta">${w.goal==="buy"?"Выкуп деньгами":"В зачёт заказа"} · ${esc(w.name||"клиент")} в WhatsApp получит: «проверили ✅, ${w.goal==="buy"?"можем дать N ₸ деньгами":"оценка в зачёт N ₸"}, устраивает?»${w.st==="test"||p.srv&&p.srv.busy?" · проверка ещё идёт — можно и после неё":""}</div>`}
 function srvStat(p){const s=p.srv||{},its=s.items||[],sel=s.sel||[],r={};
@@ -1590,7 +1592,7 @@ async function load(){
     for(const p of ps)if(WSENT[p.pc]&&(p.wreq||SNOW-WSENT[p.pc]>90))delete WSENT[p.pc];
     if(document.getElementById("sheet").classList.contains("on"))return;   // открыт выбор — не перерисовываем под рукой
     AGRUN=[...ps,...(j.diag||[])].some(p=>p.agent&&((p.agent.task&&["run","ask"].includes(p.agent.task.st))||p.agent.pend));
-    if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".ag textarea,[data-vans],#usv input,#usv textarea,#usv select,.wkb input")){DG=j.diag||[];return}
+    if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".ag textarea,[data-vans],#usv input,#usv textarea,#usv select,.wkb input,[data-wsn]")){DG=j.diag||[];return}
     // 07.12 04:18 (Алмаз: «фотки выгружаю — прыгает постоянно, наверх дёргается»): пока открыт редактор витрины в карточке,
     // список не перерисовываем вообще (иначе раз в 3–10 с карточки пересоздаются и страница прыгает) — обновится, когда свернёшь
     if(USV&&USVW&&USVW.classList.contains("inl")&&USVW.isConnected){DG=j.diag||[];USED=j.used||USED;return}   // 29.11: пишет задачу — не стираем
