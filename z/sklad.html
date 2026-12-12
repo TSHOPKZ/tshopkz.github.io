@@ -348,8 +348,10 @@ const MULTI_SEP=/[|;,\t\r\n]+/;let PEND=[];
 let UNKMODEL="",UNKPN="",ESFNEW=[],ESFQ="",UNKCODES=[];let LASTCUR=null;function unkSet(j){if(CUR)LASTCUR=CUR;UNKNOWN=j.ean||j.model||j.pn||"?";UNKMODEL=j.model||"";UNKPN=j.pn||"";ESFNEW=j.esf_lines||[];CUR=null;FOUND=null}
 function cartAdd(j){if(CART.some(x=>(j.iid&&x.iid===j.iid)||(j.sn&&x.sn===j.sn))){sound("dup","уже в корзине");show("warn","🔁 Уже в корзине",j.name||"");return}
   SALEDONE=null;CART.push({iid:j.iid||0,sn:j.sn||"",pkey:j.pkey||"",name:j.name||"",cost:j.cost||0,cash:j.cash||0,how:j.how||"none",guess:j.cost_guess});STOTAL=null;
-  sound(j.cash&&j.how!=="nomarket"?"ok":"ask",j.cash?(j.how==="nomarket"?"проверь цену":""):"впиши цену");show(j.cash&&j.how!=="nomarket"?"ok":"warn","🛒 "+(j.name||"Деталь"),j.cash?"В корзине · "+money(j.cash)+(j.how==="site"?" (как на сайте)":j.how==="market"?" (рынок +15%)":j.how==="nomarket"?" ⚠️ у дистрибьюторов нет — это закуп +15%, проверь цену":" (закуп +15%)"):"Цену не знаю — впиши сам");drawExtra()}
+  sound(j.cash&&j.how!=="nomarket"?"ok":"ask",j.cash?(j.how==="nomarket"?"проверь цену":""):"впиши цену");show(j.cash&&j.how!=="nomarket"?"ok":"warn","🛒 "+(j.name||"Деталь"),j.cash?"В корзине · "+money(j.cash)+(j.how==="site"?" (как на сайте)":j.how==="market"?" (рынок +15%)":j.how==="nomarket"?" ⚠️ у дистрибьюторов нет — это закуп +15%, проверь цену":j.how==="floor"?" ⚠️ на сайте "+money(j.site||0)+" — ниже закупа, поднял до закупа +15%":" (закуп +15%)"):"Цену не знаю — впиши сам");drawExtra()}
 function instOf(v){return v>0?Math.ceil(v*1.15/1000)*1000:0}
+function under(x){return x.cost&&(+x.cash||0)>0&&(+x.cash)<x.cost}   // 12.12: ниже закупа не продаём без явного «да»
+let UNDEROK=0;
 function itemPrice(x){return PAY==="inst"?(x.inst_m!=null?x.inst_m:instOf(+x.cash||0)):(+x.cash||0)}
 function cartSum(){const g=CART.reduce((a,x)=>a+itemPrice(x),0),t=TIN.reduce((a,x)=>a+(+x.sum||0),0);return Math.max(0,g-t)}
 function cartHTML(){
@@ -359,7 +361,7 @@ function cartHTML(){
   if(!CART.length&&!TIN.length){const w=(INIT.sales||[]).filter(x=>!x.paid);return w.length?`<div class="cur show"><small>Ждут чек Kaspi (пикни QR на чеке):</small>${w.map(x=>`<div style="font-size:13px;margin-top:4px">${esc(x.id)} · ${money(x.total)} · ${esc(x.method)} · ${esc(x.date.slice(0,5))} ${esc(x.date.slice(11))}</div>`).join("")}</div>`:""}
   const tot=cartSum();
   return `<div class="cur show cart"><div class="n">🛒 Продажа · ${CART.length} шт.</div>
-  ${CART.map((x,i)=>`<div class="ci"><div class="nm">${esc(x.name.slice(0,70))}<br><small class="muted">${x.sn?"S/N "+esc(x.sn):"без S/N"}${x.cost?" · закуп "+money(x.cost)+(x.guess?" (по прайсу)":""):""}</small></div><input class="sin" data-ci="${i}" inputmode="numeric" value="${itemPrice(x)||""}" placeholder="цена ₸"><button class="nsb red" data-a="cdel" data-i="${i}">✕</button></div>`).join("")}
+  ${CART.map((x,i)=>`<div class="ci"><div class="nm">${esc(x.name.slice(0,70))}<br><small class="muted">${x.sn?"S/N "+esc(x.sn):"без S/N"}${x.cost?" · закуп "+money(x.cost)+(x.guess?" (по прайсу)":""):""}${under(x)?'<br><b style="color:#ff5562">⛔ цена ниже закупа</b>':x.how==="floor"?'<br><b style="color:#f5d76e">⚠️ на сайте дешевле закупа — поднял до закупа +15%</b>':""}</small></div><input class="sin" data-ci="${i}" inputmode="numeric" value="${itemPrice(x)||""}" placeholder="цена ₸"><button class="nsb red" data-a="cdel" data-i="${i}">✕</button></div>`).join("")}
   ${TIN.map((x,i)=>`<div class="ci"><div class="nm">${x.nw?"✨":"♻️"} В зачёт${x.nw?" (новое)":""}: ${esc(x.name)}${x.sn?"<br><small class='muted'>S/N "+esc(x.sn)+"</small>":""}</div><b>−${money(x.sum)}</b><button class="nsb red" data-a="tdel" data-i="${i}">✕</button></div>`).join("")}
   ${TINF?`<div class="row"><input class="sin" id="tin_n" placeholder="Что сдал (видеокарта RTX 2060…)" style="flex:2"><input class="sin" id="tin_s" inputmode="numeric" placeholder="в зачёт ₸" style="flex:1"></div><div class="row"><input class="sin" id="tin_sn" placeholder="Серийник (если есть)" style="flex:1"><button class="btn green" data-a="tadd">Добавить</button></div><label style="display:block;margin:4px 0;font-size:14px"><input type="checkbox" id="tin_nw"> ✨ Новое, в упаковке (не б/у)</label>`:`<button class="link" data-a="tform">♻️ Трейд-ин — человек сдаёт в зачёт</button>`}
   <div class="pm">${[["cash","💵 Наличные"],["gold","💳 Kaspi Gold"],["inst","📆 Рассрочка"]].map(([k,t])=>`<button data-a="spay" data-k="${k}" class="${PAY===k?"on":""}">${t}</button>`).join("")}</div>
@@ -533,6 +535,10 @@ async function doAct(a,el){
   if(a==="sclear"){CART=[];TIN=[];STOTAL=null;TINF=false;drawExtra();show("info","","Корзина пустая");focusScan();return}
   if(a==="snew"){SALEDONE=null;CART=[];TIN=[];PAY="cash";STOTAL=null;drawExtra();focusScan();return}
   if(a==="screate"){if(!CART.length)return show("bad","Пикни, что продаёшь","");if(CART.some(x=>!itemPrice(x))){sound("bad");return show("bad","Впиши цену у каждой вещи","")}
+    const low=CART.filter(under);
+    if(low.length&&Date.now()-UNDEROK>15000){UNDEROK=Date.now();sound("bad");drawExtra();
+      return show("bad","⛔ Ниже закупа: "+low.map(x=>x.name.slice(0,40)+" — "+money(+x.cash)+" < закуп "+money(x.cost)).join("; "),"Специально? Нажми «Продать» ещё раз")}
+    UNDEROK=0;
     const tot=cartSum();
     const items=CART.map(x=>({iid:x.iid,sn:x.sn,pkey:x.pkey,name:x.name,cost:x.cost,price:itemPrice(x)}));
     const j=await call({act:"sale_create",items,method:PAY,total:tot,phone:(document.getElementById("sphone")||{}).value||"",tradein:TIN});
@@ -728,7 +734,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 // со старой страницей и терминал так на ней и оставался; теперь к метке дописывается время.
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="32916995e5";
+const APPV="51db53d9f0";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
