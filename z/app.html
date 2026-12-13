@@ -652,6 +652,14 @@ button,a,[data-chat],.mg{touch-action:manipulation}
   input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
   img{-webkit-user-drag:none}}
 .chats .ch-msgs{overscroll-behavior:contain}
+/* 13.12 (Алмаз: «курсор мигает, раздражает; нет чувства приложения»): на компьютере кнопки, вкладки, карточки и заголовки —
+   обычная стрелка, без текстового курсора и случайного выделения; текст выделяется и курсор мигает только в полях ввода и в сообщениях */
+@media (pointer:fine){body{cursor:default}
+  button,.btn,.qbtn,.tabs button,.xchip,.col h3,.card,.ci,.ra,.ch-bar,label,summary,[data-act],[data-x],[data-tab],[data-chat]{-webkit-user-select:none;user-select:none}
+  input,textarea,select,[contenteditable],.chats .mg,.blk .sel-ok{-webkit-user-select:text;user-select:text}}
+input,textarea{caret-color:var(--red,#e53946)}
+.rfr.nv{color:#25d366;text-shadow:0 0 8px #25d36699}
+.upd .nv{margin-left:6px;background:#25d366;color:#04130a;border:0;border-radius:10px;padding:2px 8px;font:700 12px system-ui;cursor:pointer}
 /* шапка чата: стрелка назад и значки вместо кнопок-плашек */
 .chats .ch-back{display:flex;align-items:center;padding:0 2px;margin-left:-6px}
 .chats .ch-back svg{width:26px;height:26px}
@@ -1298,6 +1306,25 @@ async function usedLabel(n,btn){if(btn)btn.disabled=true;
     if(j.ok){const u=(D.used||[]).find(x=>+x.n===+n);if(u)u.lbl=true;render()}}
   catch(e){toast("Нет связи")}finally{if(btn)btn.disabled=false}}
 function openUsed(n){LS.set("tshop_usv",String(n));const w=$("#pcsw");if(w)w.remove();openPcs()}
+// 13.12 (Алмаз: «пишешь — соскакивает, интерфейс прыгает»): перерисовка без потери ввода.
+// Блок меняется, только если правда изменился; набранный текст, курсор, фокус и прокрутка остаются на месте.
+function editing(){const a=document.activeElement;return !!(a&&a!==document.body&&(a.matches("input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select,[contenteditable]")))}
+function fieldKey(el,i){return el.id||el.name||(el.dataset&&(el.dataset.k||el.dataset.f))||((el.placeholder||el.tagName)+"#"+i)}
+function swapHTML(box,html){if(!box)return false;if(box.__h===html)return false;
+  const fs=[...box.querySelectorAll("input:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),textarea")],vals={};
+  fs.forEach((el,i)=>{if(el.value!==el.defaultValue)vals[fieldKey(el,i)]=el.value});
+  const a=document.activeElement,fk=a&&box.contains(a)?fieldKey(a,fs.indexOf(a)):null,ss=fk&&a.selectionStart!=null?[a.selectionStart,a.selectionEnd]:null;
+  const sc=[box.scrollTop,...[...box.querySelectorAll("[data-sk]")].map(x=>[x.dataset.sk,x.scrollTop])];
+  box.innerHTML=html;box.__h=html;box.scrollTop=sc[0];
+  sc.slice(1).forEach(([k,t])=>{const x=box.querySelector(`[data-sk="${k}"]`);if(x)x.scrollTop=t});
+  const nf=[...box.querySelectorAll("input:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),textarea")];
+  nf.forEach((el,i)=>{const k=fieldKey(el,i);if(k in vals)el.value=vals[k];if(fk&&k===fk){el.focus({preventScroll:true});if(ss)try{el.setSelectionRange(ss[0],ss[1])}catch(_){}}});
+  return true}
+let LASTACT=Date.now();["pointerdown","keydown","input","wheel","touchmove"].forEach(ev=>document.addEventListener(ev,()=>{LASTACT=Date.now()},{capture:true,passive:true}));
+// черновик в чате не теряется: ни при переходе в другой чат, ни при обновлении приложения
+function draftSave(){const t=$("#ctext");if(t&&CHAT){const v=t.value;try{v.trim()?localStorage.setItem("tshop_draft_"+CHAT,v):localStorage.removeItem("tshop_draft_"+CHAT)}catch(_){}}}
+function draftGet(id){try{return localStorage.getItem("tshop_draft_"+id)||""}catch(_){return ""}}
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="ctext")draftSave()},true);
 function render(){
   const q=$("#q").value.trim();
   const keys=ACTIVE.concat(SHOW_DONE?["done","cancel"]:[]);
@@ -1308,23 +1335,23 @@ function render(){
   // поиск на телефоне: если во вкладке ничего не нашлось — сами переходим во вкладку, где найдено (в т.ч. «Выданные»)
   if(q&&TAB!=="all"){const hit=keys.find(k=>os.some(o=>o.stage===k));if(hit&&!os.some(o=>o.stage===TAB))TAB=hit}
   document.body.classList.toggle("allv",TAB==="all");
-  $("#tabs").innerHTML=`<button class="all${TAB==="all"?" on":""}" data-tab="all">Все · ${os.filter(o=>keys.includes(o.stage)).length}</button>`+
+  swapHTML($("#tabs"),`<button class="all${TAB==="all"?" on":""}" data-tab="all">Все · ${os.filter(o=>keys.includes(o.stage)).length}</button>`+
     keys.map(k=>{const s=D.stages.find(x=>x.key===k)||{};const n=os.filter(o=>o.stage===k).length+(k==="shelf"?usedList(q).length:0);
     return `<button class="${TAB===k?"on":""}${n?"":" z"}" data-tab="${k}">${s.emoji||""} ${esc(s.name||k)}<span class="c">${n}</span></button>`}).join("")+
-    `<button class="xchip" data-x="need">🛒 Дозаказать${D.need.length?" · "+D.need.length:""}</button><button class="xchip${SHOW_DONE?" on":""}" data-x="done">✅ Выданные</button>`;
-  $("#board").innerHTML=keys.map(k=>{
+    `<button class="xchip" data-x="need">🛒 Дозаказать${D.need.length?" · "+D.need.length:""}</button><button class="xchip${SHOW_DONE?" on":""}" data-x="done">✅ Выданные</button>`);
+  swapHTML($("#board"),keys.map(k=>{
     const s=D.stages.find(x=>x.key===k)||{};let list=os.filter(o=>o.stage===k);
     const more=(!ACTIVE.includes(k)&&!q&&list.length>60)?list.length-60:0; if(more)list=list.slice(0,60);
     const ul=k==="shelf"?usedList(q):[];   // 07.12 15:06: б/у на витрине — в той же колонке, после новых
     // 11.12: пустая колонка — узкая полоска; >6 карточек — плотнее (без серых меток); витрина — узкая, б/у свёрнуты
     const cnt=list.length+ul.length,cc=(cnt?"":" z")+(cnt>6?" d2":"")+(k==="shelf"?" shelf":"");
-    return `<section class="col${cc}${TAB===k||(TAB==="all"&&(list.length||ul.length))?" on":""}"><h3><span>${s.emoji||""} ${esc(s.name||k)}</span><span class="n">${list.length+ul.length}</span></h3>
-      ${list.map(cardHTML).join("")}${ul.length?(()=>{const w=ul.filter(u=>u.st!=="site").length;return `<details class="useg"${q||!list.length?" open":""}><summary>♻️ Б/у на витрине · ${ul.length}${w?` · <b>${w} ждут фото и цену</b>`:""} ▾</summary>`+ul.map(usedCardHTML).join("")+`</details>`})():""}${list.length||ul.length?"":'<div class="empty">пусто</div>'}${more?`<div class="empty">ещё ${more} — найдите через поиск</div>`:""}</section>`}).join("");
+    return `<section data-sk="c_${k}" class="col${cc}${TAB===k||(TAB==="all"&&(list.length||ul.length))?" on":""}"><h3><span>${s.emoji||""} ${esc(s.name||k)}</span><span class="n">${list.length+ul.length}</span></h3>
+      ${list.map(cardHTML).join("")}${ul.length?(()=>{const w=ul.filter(u=>u.st!=="site").length;return `<details class="useg"${q||!list.length?" open":""}><summary>♻️ Б/у на витрине · ${ul.length}${w?` · <b>${w} ждут фото и цену</b>`:""} ▾</summary>`+ul.map(usedCardHTML).join("")+`</details>`})():""}${list.length||ul.length?"":'<div class="empty">пусто</div>'}${more?`<div class="empty">ещё ${more} — найдите через поиск</div>`:""}</section>`}).join(""));
   $("#doneBtn").classList.toggle("on",SHOW_DONE);
   $("#needN").textContent=D.need.length?` ${D.need.length}`:"";
   $("#need").innerHTML=D.need.length?`<b>🛒 Что дозаказать</b><ul style="padding-left:18px;margin:10px 0 0">${D.need.map(n=>`<li>${esc(n.what)} — <b>${n.ids.length} шт.</b> <span style="color:var(--dim)">(${n.ids.join(", ")})</span></li>`).join("")}</ul>`:"🛒 Дозаказывать нечего — по всем заказам железо есть.";
   if(SEL){const o=D.orders.find(x=>x.id===SEL);
-    const typing=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#side input");
+    const typing=editing()&&document.activeElement.closest("#side");
     if(!o)closeSide();else if(!typing)side(o)}
 }
 let SIDE_HTML="",SIDE_ID="";const TOPEN={},MORE={},HAND={};
@@ -1523,7 +1550,7 @@ function side(o){
   // автообновление раз в 10 с: если в карточке ничего не поменялось — не перерисовываем (не сбиваем прокрутку и картинку);
   // поменялось — перерисовываем, но остаёмся на том же месте прокрутки
   const same=SIDE_ID===o.id&&SIDE_HTML===html, sbOld=$("#side .sb"), keep=SIDE_ID===o.id&&sbOld?sbOld.scrollTop:0, keep2=SIDE_ID===o.id?$("#side").scrollTop:0;
-  if(!same){$("#side").innerHTML=html;SIDE_HTML=html;SIDE_ID=o.id;const sb=$("#side .sb");if(sb&&keep)sb.scrollTop=keep;if(keep2)$("#side").scrollTop=keep2;mcLoad()}
+  if(!same){const sideEl=$("#side");if(SIDE_ID===o.id)swapHTML(sideEl,html);else{sideEl.innerHTML=html;sideEl.__h=html}SIDE_HTML=html;SIDE_ID=o.id;const sb=$("#side .sb");if(sb&&keep)sb.scrollTop=keep;if(keep2)$("#side").scrollTop=keep2;mcLoad()}
   $("#side").classList.add("open");document.body.classList.add("sideopen");
   if(innerWidth<760)$("#shade").classList.add("open");
   document.querySelectorAll(".card").forEach(c=>c.classList.toggle("sel",c.dataset.id===o.id));
@@ -2125,7 +2152,7 @@ function drawChat(id,keep,j){
     if(keep&&[...document.querySelectorAll("#cmsgs audio,#cmsgs video")].some(a=>!a.paused))return;   // слушает голосовое
     if($("#cdz"))DZ_OPEN=$("#cdz").open;
     if(keep&&CHAT===id&&sig===CHAT_SIG)return;CHAT_SIG=sig;
-    const box=$("#cmsgs"),stick=!box||box.scrollHeight-box.scrollTop-box.clientHeight<80,draft=$("#ctext")?$("#ctext").value:"";
+    const box=$("#cmsgs"),stick=!box||box.scrollHeight-box.scrollTop-box.clientHeight<80,ct0=$("#ctext"),draft=ct0&&ct0.dataset.chat===String(id)?ct0.value:draftGet(id);
     const c=j.chat,ph=phoneOf(c.name);let lastDay="";
     if(UNR&&UNR.id===id&&!UNR.set&&j.chat.read0!==undefined){UNR.t=j.chat.read0;UNR.set=true}
     const ut=UNR&&UNR.id===id&&UNR.t?UNR.t:0,un=ut?j.msgs.filter(m=>m.w==="in"&&m.t>ut).length:0;let uDone=!un;
@@ -2175,13 +2202,13 @@ function drawChat(id,keep,j){
       +(c.src==="wa"&&Date.now()/1000-(c.lin||0)>23.5*3600?`<div class="ch-bar w24">⏳ ${c.lin?"Клиент не писал больше суток.":"Клиент ещё не писал в этот WhatsApp."} Пиши как обычно — ему уйдёт «ответьте любым словом», а твоё сообщение отправится само, как только он ответит. Срочно — позвони</div>`:"");
     if(keep&&CHAT===id&&$("#cmsgs")&&$("#ctext")&&!(document.activeElement&&document.activeElement.id==="cnote")){
       // тот же чат: меняем только шапку и полосу «ведёшь ты» — поле ввода, клавиатура и курсор не трогаются
-      SHELL_SIG=shell;if($("#cdz"))DZ_OPEN=$("#cdz").open;$("#chtop").innerHTML=topHTML;$("#chbar").innerHTML=barHTML;if($("#chx"))$("#chx").innerHTML=asideHTML(c);
+      SHELL_SIG=shell;if($("#cdz"))DZ_OPEN=$("#cdz").open;swapHTML($("#chtop"),topHTML);swapHTML($("#chbar"),barHTML);if($("#chx"))swapHTML($("#chx"),asideHTML(c));
       patchMsgs(msgs);return}
-    if(keep&&CHAT===id&&$("#cmsgs")&&$("#chx")){const xh=asideHTML(c);if(XH!==xh){const st=$("#chx").scrollTop;$("#chx").innerHTML=xh;$("#chx").scrollTop=st;XH=xh}}
+    if(keep&&CHAT===id&&$("#cmsgs")&&$("#chx")){const xh=asideHTML(c);if(XH!==xh){swapHTML($("#chx"),xh);XH=xh}}
     chShell();$("#chats").classList.add("showchat");document.body.classList.add("inchat");
     if(WIDE()&&!chPanel()&&!$("#chl .rail"))renderRail();else if(chPanel()&&$("#chl .rail"))renderChats();
     document.querySelectorAll("#chl [data-chat]").forEach(x=>x.classList.toggle("sel",x.dataset.chat===String(id)));
-    $("#chx").innerHTML=asideHTML(c);
+    swapHTML($("#chx"),asideHTML(c));
     $("#chv").innerHTML=`<div id="chtop">${topHTML}</div>
       <div class="ch-msgs" id="cmsgs">${msgs||'<div class="empty">Сообщений нет</div>'}</div><button id="cdown" class="cdown" hidden aria-label="Вниз">⌄<b class="cdn" hidden></b></button><div id="cdate" class="cdate" hidden></div>
       <div id="chbar">${barHTML}</div>
@@ -2192,7 +2219,7 @@ function drawChat(id,keep,j){
         <div class="cpill"><textarea id="ctext" rows="1" placeholder="Сообщение" title="«!» в начале — указание боту, «.» — заметка себе"></textarea>
         <button class="ib" data-ch="sug" title="Суфлёр: проверить черновик или предложить ответ">${IC.spark}</button><button class="ib cam2" data-ch="cam" title="Камера">${IC.cam}</button></div>
         <button class="ib" data-ch="mic" id="cmic" title="Голосовое — зажми">${IC.mic}</button><button data-ch="send" title="Отправить">${IC.send}</button></div>`;
-    const t=$("#ctext");t.value=draft;bindInput(t);
+    const t=$("#ctext");t.dataset.chat=String(id);t.value=draft;bindInput(t);
     const b=$("#cmsgs");if(stick||!keep)b.scrollTop=b.scrollHeight;
     const ur=!keep&&b.querySelector(".unr");if(ur){b.scrollTop+=ur.getBoundingClientRect().top-b.getBoundingClientRect().top-8;CM_NEAR=false;CM_ANCH=anchorGet(b)}   // открылся на первом новом, как WhatsApp
     NEWIN=0;cdownSet(b);
@@ -2214,7 +2241,7 @@ function ovTop(){const g=$("#gtabs");return g&&getComputedStyle(g).display!=="no
 // вернулся в приложение — живая лента переподключается заново (iPhone рвёт её в фоне, а приложение думало, что она жива)
 function ovReload(w){const f=w&&w.querySelector("iframe");if(!f)return;try{f.contentWindow.location.reload()}catch(_){f.src=f.src}}
 function liveReset(){try{if(ES)ES.close()}catch(_){}ES=null;SSE_OK=false;liveStart()}
-async function refreshAll(){const b=$("#rfr");if(b)b.classList.add("spin");
+async function refreshAll(){if(window.appGo&&window.appGo())return;const b=$("#rfr");if(b)b.classList.add("spin");
   try{liveReset();document.querySelectorAll(".ovw").forEach(ovReload);await Promise.all([load(),loadChats()]);if(CHAT_OPEN&&CHAT)openChat(CHAT,true);if(window.appCheck)appCheck()}catch(_){}
   setTimeout(()=>{if(b)b.classList.remove("spin")},500)}
 function ovBot(){const t=document.querySelector(".tabbar");return t&&getComputedStyle(t).display!=="none"?Math.ceil(t.getBoundingClientRect().height):0}
@@ -2545,7 +2572,7 @@ function quickPanel(v){const p=$("#cqr");if(!p)return;if(!/^\//.test(v||"")){p.h
 document.addEventListener("click",e=>{const b=e.target.closest("[data-qr]");if(!b)return;e.stopPropagation();const t=$("#ctext");
   if(b.dataset.qr==="edit"){sheet(`<div style="padding:4px 6px;color:#e9edef;font-weight:700">Быстрые ответы — по одному на строку</div><textarea id="qre" rows="10" style="width:100%;background:#2a3942;border:0;border-radius:10px;color:#e9edef;padding:10px;font:inherit;font-size:15px">${esc((QUICK||[]).join("\n"))}</textarea><button data-mm="qsave" style="text-align:center;color:#25d366;font-weight:700">Сохранить</button><button data-mm="x" class="mm-x">Отмена</button>`);return}
   if(t){t.value=QUICK[+b.dataset.qr]||"";t.oninput&&t.oninput();t.focus()}$("#cqr").hidden=true},true);
-function freshInput(){const o=$("#ctext");if(!o)return;const n=o.cloneNode(false);n.value="";o.replaceWith(n);bindInput(n);n.focus()}
+function freshInput(){const o=$("#ctext");if(!o)return;const n=o.cloneNode(false);n.value="";o.replaceWith(n);bindInput(n);draftSave();n.focus()}
 const CHUNK=8e6;
 async function chatUpload(blob,name,caption,label){
   if(!CHAT)return false;if(blob.size>300e6){toast("⚠️ Файл больше 300 МБ");return false}
@@ -2669,7 +2696,7 @@ document.addEventListener("click",async e=>{
     refreshAll();return}closeAll();if(tb.dataset.nav==="chats"){if(!CHAT_OPEN)navPush("chats");CHAT_OPEN=true;document.body.classList.add("chatson");$("#chats").classList.add("open");renderChats();loadChats()}else closeChats();return}
   if(e.target.closest("#chatsBtn")){if(!CHAT_OPEN)navPush("chats");CHAT_OPEN=true;document.body.classList.add("chatson");$("#chats").classList.add("open");renderChats();loadChats();return}
   const xt=e.target.closest("#chx [data-xtile]");if(xt){const ob=xt.closest("[data-oid]"),k=xt.dataset.xtile;if(ob&&XC){const key="x"+ob.dataset.oid;TOPEN[key]=TOPEN[key]===k?"":k;
-      const st=$("#chx").scrollTop;$("#chx").innerHTML=asideHTML(XC);XH="";$("#chx").scrollTop=st;const t=$("#chx .topen");if(TOPEN[key]&&t)t.scrollIntoView({block:"nearest",behavior:"smooth"})}return}
+      const st=$("#chx").scrollTop;$("#chx").innerHTML=asideHTML(XC);$("#chx").__h="";XH="";$("#chx").scrollTop=st;const t=$("#chx .topen");if(TOPEN[key]&&t)t.scrollIntoView({block:"nearest",behavior:"smooth"})}return}
   const tl=e.target.closest("#side [data-tile]");if(tl&&SEL){const k=tl.dataset.tile;TOPEN[SEL]=TOPEN[SEL]===k?"":k;const o=D.orders.find(x=>x.id===SEL);if(o){side(o);
       if(TOPEN[SEL]){const t=$("#side .topen");if(t)t.scrollIntoView({block:"nearest",behavior:"smooth"})}}return}
   const pk=e.target.closest("[data-pack]");if(pk){e.stopPropagation();const id=pk.dataset.oid||SEL;if(id)packItem(id,pk.dataset.pack,pk.dataset.on!=="0",pk);return}
@@ -2819,14 +2846,22 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="004bcd18ae";
+const APPV="af3612b297";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
+  // 13.12 (Алмаз: «обновление выходит — пишешь, соскакивает, или тёмный экран»): новая версия больше не перезагружает
+  // страницу у тебя на глазах. Ставится сама, когда приложение свёрнуто или ты минуту ничего не трогаешь
+  // и ничего не набрано; или сразу — по нажатию «🔄 Обновить» внизу шапки. Черновики чатов сохраняются.
+  let NEWV="";
+  const go=()=>{if(!NEWV)return;try{draftSave()}catch(_){}LS.set("tshop_vtry_app",NEWV);const q=new URLSearchParams(location.search);q.set("v",NEWV);location.replace(location.pathname+"?"+q+location.hash)};
+  const unsafe=()=>!!REC||!!(typeof CAM!=="undefined"&&CAM&&CAM.rec)||PEND.some(p=>p.st==="chk"||p.st==="wait"||(p.undo&&p.undo>Date.now()))||!!document.querySelector("#side .busy,.ask .busy");
+  const busy=()=>unsafe()||editing()||!!SEL||!!document.querySelector(".ask")||[...document.querySelectorAll("audio,video")].some(a=>!a.paused)||!!(($("#ctext")||{}).value||"").trim();
+  window.appGo=()=>{if(!NEWV)return false;go();return true};
+  const offer=()=>{const r=$("#rfr");if(r){r.classList.add("nv");r.title="Есть новая версия — нажми, чтобы обновить"}const u=$("#upd");if(!u||u.querySelector(".nv"))return;u.insertAdjacentHTML("beforeend",' <button class="nv" type="button">🔄 Обновить</button>');u.querySelector(".nv").onclick=e=>{e.stopPropagation();go()}};
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
-    const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
-      // 10.12 (Алмаз: «зашёл — сразу чёрный экран», айфон и Андроид): reload() брал страницу из кеша сайта (до 10 мин старая) —
-      // старая снова видела «есть новая» и перезагружалась по кругу. Теперь — на свежий адрес и одна попытка на версию.
-      LS.set("tshop_vtry_app",m[1]);const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q+location.hash)}}catch(e){}};
-  window.appCheck=chk;chk();setInterval(chk,120000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})}
+    const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&LS.get("tshop_vtry_app")!==m[1]){NEWV=m[1];offer()}}catch(e){}};
+  window.appCheck=chk;chk();setInterval(chk,120000);
+  setInterval(()=>{if(NEWV&&!document.hidden&&Date.now()-LASTACT>60000&&!busy())go();if(NEWV)offer()},5000);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){if(NEWV&&!unsafe())go()}else chk()})}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 </script>
 </body>
