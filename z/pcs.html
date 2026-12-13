@@ -321,7 +321,7 @@ function wsHTML(p){const w=p.ws;if(!w)return "";const pc=esc(p.pc);
     ${r?(r.length?r.map(x=>wsRow(p,x)).join(""):`<div class="eta">Не нашёл</div>`):""}
     <div class="eta" style="margin-top:8px">➕ Новый клиент — не писал нам: имя и номер, первое сообщение бот отправит сам</div>
     <div class="acts"><input data-wnn="${pc}" value="${esc(SVV["wnn"+p.pc]||"")}" placeholder="Имя" style="flex:1;min-width:110px"><input data-wnp="${pc}" value="${esc(SVV["wnp"+p.pc]||"")}" placeholder="Номер 8 7…" inputmode="tel" style="flex:1;min-width:130px"></div>
-    <div class="acts"><button data-wnew="${pc}|fix">🛠 Ремонт</button><button data-wnew="${pc}|buy">💵 Выкуп</button></div></details>${p.fin?`<div class="acts"><button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button></div>`:""}`}
+    <div class="acts"><button data-wnew="${pc}|fix">🛠 Ремонт</button><button data-wnew="${pc}|buy">💵 Выкуп</button></div></details>${p.fin&&p.kind!=="check"?`<div class="acts"><button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button></div>`:""}`}
   const S={test:"⏳ Идёт проверка — клиенту ушло «начали проверку»",eval:"✅ Проверка готова — клиенту ушло «смотрим отчёт». Предложи сумму ↓",
     offer:`📨 Клиенту предложено ${money(w.sum)} — ждём ответа (бот запишет «да» сам)`,yes:`✅ Клиент согласился на ${money(w.sum)}${w.goal==="ti"?" — зачёт в заказе":" — выдай деньги"}`,
     no:`✖ Клиент не согласен на ${money(w.sum)} — реши сам (можно предложить другую сумму)`,done:"✅ Диагностика закончена — клиенту ушло «смотрим результат», итог напиши сам"};
@@ -333,7 +333,7 @@ function wsHTML(p){const w=p.ws;if(!w)return "";const pc=esc(p.pc);
   <div class="acts">${sug}<input data-wsn="${pc}" value="${esc(WSNV[pc]||"")}" inputmode="numeric" placeholder="своя сумма" style="width:120px"><button data-wsn2="${pc}">Предложить</button></div>`:""}
   ${w.est&&!p.ti?`<details><summary>💰 Оценка по таблице</summary><pre>${esc(w.est)}</pre></details>`:""}
   ${svcHTML(p,w)}
-  <div class="acts">${w.chat?`<button onclick="goChat('${esc(w.chat)}','${esc(w.oid||"")}')" style="border-color:#4a9eff;color:#cfe3ff;font-weight:700">💬 Открыть чат</button>`:""}${p.fin?`<button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button>`:""}<button class="dn" data-wsx="${pc}">✂️ Отвязать клиента</button></div></div>`}
+  <div class="acts">${w.chat?`<button onclick="goChat('${esc(w.chat)}','${esc(w.oid||"")}')" style="border-color:#4a9eff;color:#cfe3ff;font-weight:700">💬 Открыть чат</button>`:""}${p.fin&&p.kind!=="check"?`<button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button>`:""}<button class="dn" data-wsx="${pc}">✂️ Отвязать клиента</button></div></div>`}
 // 13.12 (Алмаз: «чтобы все статусы он мог отслеживать»): «🛠 Ремонт» заводит наряд — кабинет клиента, цена, «Готов», «Выдан»
 const SVV={};   // вписанное в поля наряда / нового клиента — живёт между перерисовками
 document.addEventListener("input",e=>{const i=e.target;if(!i||!i.dataset)return;for(const a of ["svw","svp","svt","wnn","wnp"])if(i.dataset[a]!==undefined)SVV[a+i.dataset[a]]=i.value});
