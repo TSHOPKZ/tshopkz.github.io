@@ -894,7 +894,7 @@ function render(d){
   else if(nv){nv.muted=true;const pl=nv.play();if(pl&&pl.catch)pl.catch(()=>{})}
   liveAnim();sensStart(d);
   if(!SCROLLED&&location.hash==="#live"){SCROLLED=true;const lv=$("#live");if(lv)setTimeout(()=>lv.scrollIntoView({behavior:"smooth",block:"start"}),300)}
-  clearTimeout(timer); if(!done)timer=setTimeout(()=>load(),d.live&&d.live.sens?10000:30000);   // 13.12: датчики идут — чаще
+  clearTimeout(timer); if(!done)timer=setTimeout(()=>load(),d.live&&d.live.sens&&!SNS.live?10000:30000);   // 13.12: датчики идут — чаще (14.12: живой канал есть — как обычно)
 }
 // ---- 13.12 (Алмаз: «датчики — и клиенту в личный кабинет»): живые датчики ЭТОГО ПК ----
 // Данные шлёт сам ПК (TSHOP_UI.ps1 → /pcs/sens), сервер отдаёт live.sens: h — [[время, нагрузка %], …] за ~5 мин, остальное — последние цифры.
@@ -902,20 +902,22 @@ function render(d){
 const SNS={h:[],skew:0,v:null,fx:null,raf:0};
 function snTile(k,ic,name,val,unit,pct,col,note){return `<div class="${k}"><small>${ic} ${name}</small><b>${val}${unit?`<span> ${unit}</span>`:""}</b>${pct!=null?`<div class="br"><i style="width:${Math.max(3,Math.min(100,pct)).toFixed(0)}%;background:${col}"></i></div>`:""}<em>${note||""}</em></div>`}
 function sensHTML(d){const L=d.live,S=L&&L.sens;if(!S||!["win","test"].includes(d.stage))return "";
-  const test=d.stage==="test"||!!S.test,ct=S.ct,gt=S.gt;
+  const test=d.stage==="test"||!!S.test;
+  return `<div class="card sn" id="sens"><div class="sh"><i></i>Ваш компьютер прямо сейчас</div>
+  <div class="sg"><canvas id="snc"></canvas><div class="sl"><b id="snv">${S.cl!=null?Math.round(S.cl):"–"}<small>%</small></b><div>нагрузка процессора</div><em id="snw"></em></div><div class="sk" id="snk"${S.ck?"":" hidden"}>частота<b>${S.ck?(+S.ck).toFixed(1)+" ГГц":""}</b></div></div>
+  <div class="sm" id="snm">${sensTiles(d,S)}</div><div class="sf">Цифры приходят с вашего компьютера в мастерской и обновляются сами${test?". Во время теста горячо и громко — так и задумано":""}</div></div>`}
+function sensTiles(d,S,noFan){const test=d.stage==="test"||!!S.test,ct=S.ct,gt=S.gt;
   const cpuN=test?(ct>=90?"горячо — следим":"под нагрузкой — норма"):"норма до 95°";
   const T=[];
   if(ct)T.push(snTile("","🌡","Процессор",Math.round(ct)+"°","",ct/100*100,test?"linear-gradient(90deg,#25d366,#f5a524)":"linear-gradient(90deg,#25d366,#a3e635)",cpuN));
   if(gt)T.push(snTile("","🎮","Видеокарта",Math.round(gt)+"°","",gt,"linear-gradient(90deg,#25d366,#2ec4b6)",S.gl!=null?`загружена на ${Math.round(S.gl)}%`:"норма до 85°"));
   else if(!test)T.push(`<div class="wt"><small>🎮 Видеокарта</small><b>подключится после драйвера</b></div>`);
   // 13.12: кулер — 3D-видео (Blender, 3 скорости, z/fan/1-3.mp4), плавный переход по оборотам; узел живёт между перерисовками (fanVid)
-  if(S.fan)T.unshift(`<div class="fv" id="snfan"></div>`);
+  if(S.fan&&!noFan)T.unshift(`<div class="fv" id="snfan"></div>`);
   if(S.w)T.push(snTile("","⚡","Потребление ≈",Math.round(S.w),"Вт",S.w/650*100,"linear-gradient(90deg,#f5a524,#facc15)",test?"работает на полную":"от розетки, примерно"));
   if(S.ru&&S.rt)T.push(snTile("","🧠","Оперативка",(+S.ru).toFixed(1),"из "+Math.round(S.rt)+" ГБ",S.ru/S.rt*100,"linear-gradient(90deg,#60a5fa,#a78bfa)",test?"проверяем всю память":"занято сейчас"));
   if(S.dr!=null||S.dw!=null){const f=v=>v>=10?Math.round(v):(+v||0).toFixed(1);T.push(snTile("","💾","Диск",f(S.dr||0)+" / "+f(S.dw||0),"МБ/с",Math.min(100,((S.dr||0)+(S.dw||0))/30),"linear-gradient(90deg,#2ec4b6,#60a5fa)","чтение / запись"))}
-  return `<div class="card sn" id="sens"><div class="sh"><i></i>Ваш компьютер прямо сейчас</div>
-  <div class="sg"><canvas id="snc"></canvas><div class="sl"><b id="snv">${S.cl!=null?Math.round(S.cl):"–"}<small>%</small></b><div>нагрузка процессора</div><em id="snw"></em></div>${S.ck?`<div class="sk">частота<b>${(+S.ck).toFixed(1)} ГГц</b></div>`:""}</div>
-  <div class="sm">${T.join("")}</div><div class="sf">Цифры приходят с вашего компьютера в мастерской и обновляются сами${test?". Во время теста горячо и громко — так и задумано":""}</div></div>`}
+  return T.join("")}
 function snCap(v){return v<8?["отдыхает","#8b93a1"]:v<35?["спокойно работает","#25d366"]:v<75?["работает — ставим и настраиваем","#a3e635"]:["работает на полную — так и нужно","#f5a524"]}
 function fanVid(){if(SNS.fvw)return SNS.fvw;const e=document.createElement("div");e.className="fvw";
   e.innerHTML=[1,2,3].map(i=>`<video src="fan/${i}.mp4" muted loop playsinline autoplay preload="auto" style="opacity:${i==1?1:0}"></video>`).join("")+`<div class="fx"><small>🌀 Кулер</small><b><i id="fvr" style="font-style:normal">–</i><span> об/мин</span></b><em id="fvn"></em></div>`;
@@ -924,17 +926,35 @@ function fanSet(r){const e=fanVid(),V=e.querySelectorAll("video"),L=[900,1600,24
   if(r<=L[0])w[0]=1;else if(r>=L[2])w[2]=1;else{const i=r<L[1]?0:1,t=(r-L[i])/(L[i+1]-L[i]);w[i]=1-t;w[i+1]=t}
   V.forEach((v,i)=>{v.style.opacity=w[i];try{v.playbackRate=Math.max(.6,Math.min(1.6,r/L[i]))}catch(_){}if(v.paused)v.play().catch(()=>{})});
   e.querySelector("#fvr").textContent=Math.round(r).toLocaleString("ru-RU");e.querySelector("#fvn").textContent=r>1600?"дует сильнее — компьютер работает":"крутится тихо"}
-function sensStart(d){const S=d.live&&d.live.sens;if(!S)return;
+function sensStart(d){const S=d.live&&d.live.sens;if(!S){sensStop();return}
   const ph=$("#snfan");if(ph&&S.fan){ph.appendChild(fanVid());fanSet(S.fan)}
-  SNS.skew=Date.now()/1000-(S.now||Date.now()/1000);SNS.v=S;
-  const seen=new Set(SNS.h.map(x=>x[0]));(S.h||[]).forEach(x=>{if(!seen.has(x[0]))SNS.h.push(x)});SNS.h.sort((a,b)=>a[0]-b[0]);
-  const cut=Date.now()/1000-SNS.skew-330;SNS.h=SNS.h.filter(x=>x[0]>cut);
+  if(!SNS.es||SNS.es.readyState===2){sensMerge(S)}else if(SNS.v)snUpd()
+  sensLive(d);
   if(!SNS.raf)SNS.raf=requestAnimationFrame(sensDraw)}
+function sensMerge(S){SNS.skew=Date.now()/1000-(S.now||Date.now()/1000);SNS.v=Object.assign({},S,{h:undefined});
+  const seen=new Set(SNS.h.map(x=>x[0]));(S.h||[]).forEach(x=>{if(!seen.has(x[0]))SNS.h.push(x)});SNS.h.sort((a,b)=>a[0]-b[0]);
+  const cut=Date.now()/1000-SNS.skew-330;SNS.h=SNS.h.filter(x=>x[0]>cut)}
+// 14.12 (Алмаз: «в кабинете цифры отстают от окна на ПК на 10–15 с»): живой канал /c/<токен>/sens — каждая новая точка с ПК
+// приходит сразу (~0,3 с). Канал не открылся (старый браузер, сеть) — работает как раньше, обновлением раз в 10 с.
+// плитки — заново, а видео кулера остаётся на месте (не перезапускается каждые 2 с)
+function snUpd(){const m=$("#snm");if(!m||!D||!SNS.v)return;const f=$("#snfan");
+  if(f&&SNS.v.fan&&f.parentNode===m){[...m.children].forEach(c=>{if(c!==f)c.remove()});f.insertAdjacentHTML("afterend",sensTiles(D,SNS.v,1));if(!f.firstChild)f.appendChild(fanVid());fanSet(SNS.v.fan)}
+  else{m.innerHTML=sensTiles(D,SNS.v);const p=$("#snfan");if(p&&SNS.v.fan){p.appendChild(fanVid());fanSet(SNS.v.fan)}}}
+function sensStop(){if(SNS.es){try{SNS.es.close()}catch(_){}SNS.es=null}SNS.live=false}
+function sensLive(d){if(!window.EventSource||!BASE||DEMO||(SNS.es&&SNS.es.readyState!==2))return;
+  if(SNS.esFail&&Date.now()-SNS.esFail<60000)return;
+  let es;try{es=new EventSource(BASE+"/c/"+encodeURIComponent(T)+"/sens")}catch(_){return}
+  SNS.es=es;
+  es.onmessage=ev=>{let j;try{j=JSON.parse(ev.data)}catch(_){return}SNS.live=true;SNS.liveT=Date.now();sensMerge(j);
+    snUpd();
+    const k=$("#snk");if(k){k.hidden=!SNS.v.ck;if(SNS.v.ck)k.querySelector("b").textContent=(+SNS.v.ck).toFixed(1)+" ГГц"}};
+  es.addEventListener("gone",()=>{sensStop();load()});
+  es.onerror=()=>{if(es.readyState===2){SNS.es=null;SNS.live=false;SNS.esFail=Date.now()}}}
 function sensDraw(){const c=$("#snc");if(!c){SNS.raf=0;return}SNS.raf=requestAnimationFrame(sensDraw);
   const fc=$("#snf");if(fc&&SNS.v&&SNS.v.fan){if(!SNS.fx)SNS.fx=FanFx();const fw=fc.clientWidth,fh=fc.clientHeight;SNS.fx(fc,SNS.v.fan,Math.max(205,fw*0.64),fh/2,fh*0.34)}
   const r=c.getBoundingClientRect(),k=devicePixelRatio||1,w=r.width,h=r.height;if(c.width!==Math.round(w*k)){c.width=Math.round(w*k);c.height=Math.round(h*k)}
   const g=c.getContext("2d");g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,w,h);
-  const now=Date.now()/1000-SNS.skew-12,span=300,x=t=>w-(now-t)/span*w,T0=104,B=h-6,y=v=>B-(B-T0)*Math.max(0,Math.min(100,v))/100;
+  const now=Date.now()/1000-SNS.skew-(SNS.live&&Date.now()-SNS.liveT<8000?2.6:12),span=300,x=t=>w-(now-t)/span*w,T0=104,B=h-6,y=v=>B-(B-T0)*Math.max(0,Math.min(100,v))/100;
   g.strokeStyle="rgba(255,255,255,.06)";g.lineWidth=1;for(let i=0;i<=4;i++){const yy=T0+(B-T0)*i/4;g.beginPath();g.moveTo(0,yy);g.lineTo(w,yy);g.stroke()}
   for(let t=Math.floor((now-span)/30)*30;t<now;t+=30){const xx=x(t);g.beginPath();g.moveTo(xx,T0);g.lineTo(xx,B);g.stroke()}
   const H=SNS.h;if(H.length<2)return;
