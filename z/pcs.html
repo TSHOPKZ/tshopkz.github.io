@@ -1017,7 +1017,7 @@ function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
     else if(s==="RUN"){const ri=runInfo(x.t,test?((p.tr0||{})[nk(x.t)]||p.cur0):p.cur0,test?1:0,test?x.n:p.cur);pct=ri.pct;
       const m=ri.txt.match(/ещё ~?(\S+) мин/);ex=pct+"%";left+=m?(+m[1]||1):1;cur=tShort(tl,tIco(tl)[1]);curPct=pct}
     else if(s==="FAIL"||s==="STOP"){if(!bad){bad=tShort(tl,tIco(tl)[1]);badSelf=!test&&!p.fin&&/^(game|order_games|nvapp|vcpp|directx|chrome|steam|onlyoffice|faceit|sevenzip|vlc)/.test(x.k||"")}}
-    else if(s!=="OK"&&s!=="WARN"){const m=normMin(x.t,test?1:0);left+=m;ex=p.fin&&s!=="SKIP"?"не начат":"~"+fm(m)+" мин"}   // 13.12 (QKJ6C0E): у пройденных было «не начат»
+    else if(s!=="OK"&&s!=="WARN"){const m=normMin(x.t,test?1:0);left+=m;ex=p.fin?(test?"не проверен":s!=="SKIP"?"не начат":"~"+fm(m)+" мин"):"~"+fm(m)+" мин"}  // 13.12 (QKJ6C0E «почему бп не проверил»)   // 13.12 (QKJ6C0E): у пройденных было «не начат»
     // 10.12: пока подготовка идёт, сбойная плитка жёлтая (Claude чинит сам), не красная
     return {h:tileHTML(p,tl,(s==="FAIL"||s==="STOP")&&!p.fin&&!p.off?"WARN":s,ex,add(x.t,x.n),pct),s,x,lb:tShort(tl,tIco(tl)[1]),tl,ex,pct}};
   // 10.12 04:04 (Алмаз: «программы — в одну плитку, с ними почти не бывает проблем; игры клиента — каждая отдельно с галочкой»)
@@ -1185,12 +1185,15 @@ function nextList(p,wst){
     if(p.wait&&!p.order&&!p.svc)L.push(["🔗","Выбери, какой это заказ (можно и позже — паспорт и ролики догонят)",btn("bind","🔗 Привязать")]);
   }else{
     const bad=(t.s||"").toUpperCase()==="FAIL"||(p.problems||[]).some(x=>x.s==="FAIL");
+    // 13.12 (QKJ6C0E, Алмаз: «почему бп не проверил?»): этап стресс-теста не прошёл (пропущен/не начат) — «Готов» не пишем
+    const miss=testRows(p).filter(x=>!x.kept&&!GAME_RE.test(x.t||"")&&!/бенчмарк|ролик|видео/i.test(x.t||"")&&!["OK","WARN","FAIL","STOP"].includes((x.s||"").toUpperCase()));
     const vOnly=String(gs.v)==="1"||/ролики теста не записаны|ролики игрового теста/i.test(tn);
     const gOnly=!vOnly&&(String(gs.g)==="1"||/игровой тест[^.]*не запускал|CS2 не запустилась/i.test(tn));
     if(bad&&(vOnly||gOnly)&&!p.office){
       L.push(["🎯",vOnly?"Железо проверено, не хватает ролика теста — переснять игру и ролик (~25 мин, ПК не трогать)":"Игровой тест не прошёл — запустить заново (~25 мин)",btn("gametest","🎯 Игровой тест")]);
       L.push(["🆘","Второй раз не вышло — у строки теста «🆘 Позвать Claude» (заявка), или «📋 Для Claude» и вставь мне в чат"]);
     }else if(bad)L.push(["🔁","Ошибка — у красной строки: «🔁 Допроверить» (только этот этап) или «🆘 Позвать Claude». ПК не выключай"]);
+    else if(miss.length)L.push(["⚡",`Не проверено: ${esc(miss.map(x=>x.t).join(", "))}. Это ещё не «Готов» — «🔁 Допроверить» у строки или «Весь тест заново»`,miss.map(x=>rtBtn(p,x.t)).find(Boolean)||btn("fulltest","🔁 Весь тест заново")]);
     else if(brk(p))L.push(["🔁",`Тест прерывался выключением в ${hm(p.lost.t)}. Меняли деталь — прогони «Весь тест заново» (~1 ч), потом чисти`,btn("fulltest","🔁 Весь тест заново")]);
     else if(p.order)L.push(["🧹","Готов. Почисти к выдаче, потом «Выдан» в заказе",btn("wipe","🧹 Почистить")]);
     else L.push(["🧹","Готов. Отдаёшь без заказа — почисти",btn("rush","🧹 Почистить")]);
