@@ -942,7 +942,11 @@ const TSI={OK:["✅","ok"],WARN:["⚠️","wa"],FAIL:["❌","fa"],SKIP:["⏭","p
 const TSW={SKIP:"пропущен",WAIT:"впереди",STOP:"оборвался"};
 // 11.12 (36NK, Алмаз: «в мастерской ошибки, а на компе всё штатно»): ПК старше 2026-12-11.6 через 20 мин длинного этапа
 // (memtest 30 мин) слал невыполненные этапы как «обрыв» (STOP) — пока ПК на связи и подготовка идёт, это «идёт» / «ждёт»
-function testRows(p){const r=((p.test||{}).rows||[]);if(p.fin||p.off||!r.some(x=>x.s==="STOP"&&!x.n))return r;
+// 13.12 (Алмаз: «на сервисе бенчмарк и видео не нужно»): сервис/ремонт без заказа — бенчмарка и ролика нет ни в плитках, ни во времени
+function noBench(p){return !!(p&&p.svc&&p.svc!=="trade"&&!p.order&&!p.used)}
+const NB_RE=/бенчмарк|benchmark|ролик/i;
+function tplRows(p){return (NORMS.test_tpl||[]).filter(t=>!(noBench(p)&&NB_RE.test(t)))}
+function testRows(p){const r=((p.test||{}).rows||[]).filter(x=>!(noBench(p)&&NB_RE.test(x.t||"")));if(p.fin||p.off||!r.some(x=>x.s==="STOP"&&!x.n))return r;
   let run=r.some(x=>x.s==="RUN");return r.map(x=>{if(x.s!=="STOP"||x.n)return x;const s=run?"WAIT":"RUN";run=true;return Object.assign({},x,{s})})}
 // 28.11 (Алмаз): «каждый этап можно допроверить отдельно, не гоняя весь тест» — область TEST.bat по названию строки (игровые строки — своя кнопка «Игровой тест»)
 const RTS=[[/блок питания/i,"psu"],[/видеокарт|видеопамят|furmark|heaven|vram/i,"gpu"],[/процессор|per.?core|ядр|y-cruncher/i,"cpu"],[/памят/i,"ram"],[/диск|ssd|nvme|disk/i,"disk"]];
@@ -998,7 +1002,7 @@ function tBad(p,x,test){const s=(x.s||"").toUpperCase(),[e,l]=tIco(x.t),nm=tShor
 let TINFO={};
 function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
   const it=(p.items||[]).filter(x=>(x.s||"").toUpperCase()!=="SKIP"&&x.k!=="test"&&!/^(сторож|стресс)/i.test(x.t||""));
-  const rows=testRows(p);const tpl=!rows.length&&(NORMS.test_tpl||[]).length&&!p.fin?NORMS.test_tpl.map(t=>({t,s:"WAIT"})):rows;
+  const rows=testRows(p);const tpl=!rows.length&&tplRows(p).length&&!p.fin?tplRows(p).map(t=>({t,s:"WAIT"})):rows;
   if(!it.length&&!tpl.length&&!(p.plan||[]).length)return "";
   TINFO[p.pc]=[];let i=0;const add=(t,n)=>{TINFO[p.pc].push({t,n});return i++};
   let done=0,all=0,left=0,cur="",curPct=null,bad=null,badSelf=false;
@@ -1029,10 +1033,10 @@ function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
   const ogr=og.map(g=>{const s=g.s||"WAIT";all++;if(s==="OK")done++;
     return {h:tileHTML(p,g.n,s,s==="RUN"?"качается…":s==="WAIT"?(p.fin?"не стоит":"впереди"):s==="FAIL"?"не стоит":"",add(g.n,s==="FAIL"?"Игры нет на ПК — 🎮 Игры или Claude поставит":""),null,"🎮"),s,x:{t:g.n,s,n:"Игры нет на ПК"}}});
   // 10.12 (89QY, Алмаз: «пишет бенчмарк готов, а видео нету»): ролика нет — бенчмарк не зелёный
-  const noVid=(!!((p.gs||{}).v)&&!((p.bench||[]).length))||((p.acc_chk||{}).items||[]).some(i=>/Ролик теста|Бенчмарк/i.test(i.t||"")&&String(i.s)==="fail"),fixB=x=>(noVid&&/бенчмарк/i.test(x.t||"")&&(x.s||"").toUpperCase()==="OK")?Object.assign({},x,{s:"WARN",n:"Нет ролика бенчмарка — «🎯 Игровой тест» переснимет только его. "+(x.n||"")}):x;
+  const noVid=!noBench(p)&&(!!((p.gs||{}).v)&&!((p.bench||[]).length))||((p.acc_chk||{}).items||[]).some(i=>/Ролик теста|Бенчмарк/i.test(i.t||"")&&String(i.s)==="fail"),fixB=x=>(noVid&&/бенчмарк/i.test(x.t||"")&&(x.s||"").toUpperCase()==="OK")?Object.assign({},x,{s:"WARN",n:"Нет ролика бенчмарка — «🎯 Игровой тест» переснимет только его. "+(x.n||"")}):x;
   // 11.12 (Алмаз, 36NK: «где бенчмарк? плитка должна быть серой, после прогона — галочка»): ПК шлёт строку бенчмарка только когда он начался — до этого показываем «ждёт»
   const bots=tpl.some(x=>/CS2 с ботами/i.test(x.t||"")),hasB=tpl.some(x=>/бенчмарк/i.test(x.t||""));
-  const tpl2=bots&&!hasB&&!p.office?tpl.concat([(p.fin||p.off)?{t:"Игра: CS2, бенчмарк Dust2 (FPS для клиента)",s:"WARN",n:"Бенчмарк не запускался — «🎯 Игровой тест» → «Только бенчмарк и ролик»"}:{t:"Игра: CS2, бенчмарк Dust2 (FPS для клиента)",s:"WAIT"}]):tpl;
+  const tpl2=bots&&!hasB&&!p.office&&!noBench(p)?tpl.concat([(p.fin||p.off)?{t:"Игра: CS2, бенчмарк Dust2 (FPS для клиента)",s:"WARN",n:"Бенчмарк не запускался — «🎯 Игровой тест» → «Только бенчмарк и ролик»"}:{t:"Игра: CS2, бенчмарк Dust2 (FPS для клиента)",s:"WAIT"}]):tpl;
   const st=[],gm=[];tpl2.forEach(x=>(GAME_RE.test(x.t)?gm:st).push(one(fixB(x),1)));
   const blk=(name,L,test)=>{if(!L.length)return "";const ok=L.filter(r=>r.s==="OK"||r.s==="WARN").length,f=(p.fin||p.off)&&L.some(r=>r.s==="FAIL"||r.s==="STOP");
     const lf=L.filter(r=>r.s==="WAIT").reduce((a,r)=>a+normMin(r.x.t,test),0);
@@ -1092,7 +1096,7 @@ function runInfo(title,startT,test,hint){const el=Math.max(0,(nowS()-(startT||no
   const pct=Math.round(Math.min(95,el/exp*100));return {pct,txt:`~${pct}% · ещё ~${fm(Math.max(1,exp-el))} мин`,slow:false}}
 // стресс-тест: заголовок-полоска + развернуть этапы
 function testGroup(p,state,item){let r=testRows(p),tpl=false;
-  if(!r.length&&(NORMS.test_tpl||[]).length){r=NORMS.test_tpl.map(t=>({t,s:"WAIT",m:0,n:""}));tpl=true}
+  if(!r.length&&tplRows(p).length){r=tplRows(p).map(t=>({t,s:"WAIT",m:0,n:""}));tpl=true}
   const tot=r.reduce((a,x)=>a+normMin(x.t,1),0)||normMin("Стресс-тест");
   let doneM=0;const okR=[];const sub=r.map(x=>{const k=nk(x.t),m=normMin(x.t,1);
     const fz=(p.fast||{})[k];   // 26.11: этап прошёл подозрительно быстро (pc_live._timing)
