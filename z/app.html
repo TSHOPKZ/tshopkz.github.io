@@ -1435,10 +1435,10 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
     else if(before){main=o.cash?`Ждёт ${money(o.cash)}`:"Ждёт оплаты";sub=o.inst?`рассрочка ${money(o.inst)}`:esc(o.pay||"способ не выбран");c="y"}
     else if(o.rest){main=`Остаток ${money(o.rest)}`;sub=o.ti&&o.ti.sum?`зачёт ${money(o.ti.sum)}${o.prepaid?" + аванс "+money(o.prepaid):""}`:`аванс ${money(o.prepaid)} получен`;c="r"}
     else if(o.stage==="cancel"){main="Отменён";sub=o.cash?money(o.cash):"";c=""}
-    else{main=o.cash?`Оплачено ${money(o.cash)}`:"Оплачено";const pk=o.rcpt&&o.rcpt.kind?o.rcpt.kind:(o.pay||"");
+    else{const got=o.ti&&o.ti.sum?o.cash:(o.paidGot||o.cash);main=got?`Оплачено ${money(got)}`:"Оплачено";const pk=o.paidHow||(o.rcpt&&o.rcpt.kind?o.rcpt.kind:(o.pay||""));
       // 12.12 (Алмаз, JYD8): с зачётом — видно, сколько деньгами и сколько техникой
       sub=o.ti&&o.ti.sum&&o.cash?`${money(o.cash-o.ti.sum)} ${esc(pk||"деньгами")} + ${money(o.ti.sum)} зачёт`:esc(pk);c="g"}
-    if(o.tiWait&&c!=="r")c="y";
+    if(o.tiWait&&c!=="r"&&c!=="g")c="y";   // 13.12 (UWAG): оплачено полностью — зелёный, даже если зачёт не вписан
     const det=`<div class="blk">
       ${o.cash&&o.qty>1?`<div class="row"><span class="k">Сумма</span><span><b>${money(o.cash)}</b> за ${o.qty} шт${o.disc?` · скидка ${o.disc}%`:""} · ${money(Math.floor(o.cash/o.qty))} за 1 шт</span></div>`
         :o.cash?`<div class="row"><span class="k">Сумма</span><span><b>${money(o.cash)}</b>${o.rest&&o.restI?` · остаток ${money(o.rest)}, в рассрочку ${money(o.restI)}`:o.inst?` · рассрочка ${money(o.inst)}`:""}</span></div>`:""}
@@ -2879,7 +2879,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="9b5e633252";
+const APPV="78f81be568";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   // 13.12 (Алмаз: «обновление выходит — пишешь, соскакивает, или тёмный экран»): новая версия больше не перезагружает
   // страницу у тебя на глазах. Ставится сама, когда приложение свёрнуто или ты минуту ничего не трогаешь
