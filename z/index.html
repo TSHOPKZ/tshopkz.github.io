@@ -261,6 +261,26 @@ code{font-size:12px;color:var(--muted);word-break:break-all}
 .dmc button{flex:none;background:#22242b;color:#c9ccd5;border:1px solid #33363f;border-radius:20px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
 .dmc button.on{background:#ff3b4a;border-color:#ff3b4a;color:#fff;font-weight:600}.dmc button[data-dplay]{background:#1d3a2a;border-color:#2b5a3e;color:#9ee6b8}
 .dmf{border-color:#2b5a3e}
+/* 13.12 (Алмаз: «эти данные можно и клиенту в личный кабинет»): живые датчики ПК — то же, что на мониторе в мастерской */
+.sn{background:radial-gradient(120% 90% at 0 0,#14241c 0,#0f1115 55%);border:1px solid #23402f;padding:14px 14px 12px}
+.sn .sh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}.sn .sh i{width:8px;height:8px;border-radius:50%;background:#25d366;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:snp 1.6s infinite}
+.sn .sh span{margin-left:auto;color:#8b93a1;font-size:12px;font-weight:600}
+@keyframes snp{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 9px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.sn .sg{position:relative;margin:10px -4px 4px;height:200px}.sn .sg canvas{width:100%;height:100%;display:block}
+.sn .sl{position:absolute;left:8px;top:2px;pointer-events:none}.sn .sl b{font-size:40px;font-weight:900;line-height:1}.sn .sl b small{font-size:18px;color:#9aa}
+.sn .sl div{font-size:12px;color:#aab3bf;margin-top:3px}.sn .sl em{display:block;font-style:normal;font-size:13px;font-weight:700;margin-top:2px}
+.sn .sk{position:absolute;right:8px;top:4px;text-align:right;pointer-events:none;font-size:12px;color:#8b93a1}.sn .sk b{display:block;font-size:20px;color:#e8e9ee}
+.sn .sm{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.sn .sm>div{flex:1 1 calc(50% - 4px);min-width:0}
+.sn .sm>div{position:relative;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:9px 11px 10px;min-height:78px}
+.sn .sm small{color:#9aa3b1;font-size:12px}.sn .sm b{display:block;font-size:24px;font-weight:900;margin-top:1px}.sn .sm b span{font-size:13px;color:#9aa;font-weight:700}
+.sn .sm em{font-style:normal;font-size:11px;color:#8b93a1}.sn .sm .br{height:5px;border-radius:9px;background:#262a33;margin:5px 0 3px;overflow:hidden}
+.sn .sm .br i{display:block;height:100%;border-radius:9px;transition:width .8s;background:linear-gradient(90deg,#25d366,#a3e635);position:relative;overflow:hidden}
+.sn .sm .br i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-100%);animation:snsh 2.4s infinite}
+@keyframes snsh{to{transform:translateX(100%)}}
+.sn .sm .fn{flex-basis:100%;height:118px;padding:0;background:radial-gradient(90% 120% at 60% 50%,#101a24,#0e1218)}.sn .sm .fn canvas{position:absolute;inset:0;width:100%;height:100%}.sn .sm .fn .fx{position:absolute;left:12px;top:10px;z-index:1}.sn .sm .fn b{font-size:24px}
+.sn .sm .wt b{font-size:15px;color:#8b93a1;margin-top:6px}.sn .sm .wt{border-style:dashed}
+.sn .sf{margin-top:8px;font-size:11.5px;color:#7d8593;text-align:center}
+.sn.off{opacity:.55}
 </style>
 </head>
 <body>
@@ -298,6 +318,11 @@ function demoData(st){
   if(st==="build")live={pct:35,eta:"",now:"Сборка",prog:[{t:"Сборка",st:"run",pct:60},{t:"Windows и программы",st:"wait",m:40},{t:"Проверка под нагрузкой",st:"wait",m:60}]};
   if(st==="win"){const p=DPCT.win;live={pct:p,eta:"13:00",now:"Windows и драйверы",prog:[{t:"Сборка",st:"done",mm:55},{t:"Windows и драйверы",st:"run",pct:Math.min(99,p*3),left:Math.max(1,12-Math.round(p/3))},{t:"Программы и игры",st:"wait",m:15},{t:"Обновления Windows",st:"wait",m:10},{t:"Проверка под нагрузкой",st:"wait",m:60}]}}
   if(st==="test"){const p=DPCT.test;live={pct:60+Math.round(p*0.4),eta:"13:00",now:"Проверка под нагрузкой",prog:[{t:"Сборка",st:"done",mm:55},{t:"Windows и драйверы",st:"done",mm:18},{t:"Программы и игры",st:"done",mm:14},{t:"Обновления Windows",st:"done",mm:9},{t:"Проверка под нагрузкой",st:"run",pct:p,left:Math.max(1,60-Math.round(p*0.6)),sub:[{t:"Процессор",st:"done",mm:10},{t:"Видеокарта",st:p<40?"run":"done",pct:Math.min(99,p*2.5)},{t:"Память",st:p<40?"wait":p<70?"run":"done",m:10},{t:"Игровой тест CS2",st:p<70?"wait":"run",m:10},{t:"Замер FPS с видео",st:"wait",m:5}]}]}}
+  // 13.12: живые датчики в примере — выдуманная, но правдоподобная кривая (в настоящем кабинете — только с ПК)
+  if(live&&(st==="win"||st==="test")){const tn=Date.now()/1000,t0=Math.floor(tn/10)*10,rn=i=>{const x=Math.sin(i*12.9898)*43758.5453;return x-Math.floor(x)},H=[];
+    for(let t=t0-320;t<=t0;t+=10){const i=t/10;H.push([t,st==="test"?Math.round(92+rn(i)*8):Math.round(18+38*Math.abs(Math.sin(i/7))+rn(i)*22)])}
+    const cl=H[H.length-1][1],T_=st==="test";
+    live.sens=T_?{now:tn,h:H,cl,ck:4.9,ct:82,gt:71,gl:99,fan:2050,w:395,ru:27.6,rt:32,dr:0.4,dw:1.2,test:1}:{now:tn,h:H,cl,ck:4.6,ct:Math.round(44+cl/6),fan:Math.round(900+cl*9),w:Math.round(80+cl*1.4),ru:6.4,rt:32,dr:38+Math.round(rn(t0)*60),dw:12+Math.round(rn(t0+1)*40)}}
   const W=[["done","Сборка","Кабели уложены, XMP включён"],["done","Windows 11 Pro","последняя версия, все обновления"],["done","Драйверы и программы","видеокарта, чипсет, звук, Wi-Fi · 7-Zip, VLC, Chrome"],["done","Игры","CS2, Dota 2"],["done","Стресс-тест","60 мин под полной нагрузкой · 12/12 проверок"]];
   const work=pos>=5?{steps:W,nums:[["60 мин","под нагрузкой","без сбоев","#e8e9ee"],["78°","процессор, макс.","норма до 95°","#f5a524"],["67°","видеокарта, макс.","норма до 85°","#2ec4b6"]]}:null;
   const hist=pos>=5?{mb:"B650M",mb_sn:"SN-B650M-24A0001",cpu:"AMD Ryzen 5 7500F 6-Core",gpu:"NVIDIA GeForce RTX 5060",gpu_sn:"N5060-DEMO-0042",ram:[{gb:16,model:"DDR5 6000",sn:"DEMO1600A1"},{gb:16,model:"DDR5 6000",sn:"DEMO1600A2"}],disks:[{gb:1000,model:"NVMe 1TB",sn:"NV1TB-DEMO-778",kind:"ssd"}]}:null;
@@ -733,7 +758,7 @@ function liveScreen(d){const L=d.live;if(!L||!["build","win","test"].includes(d.
   const pic=d.photo?own(d.photo,"photo.jpg"):"";
   // температуры — только если ПК их прислал (L.temps {cpu,gpu,cpuLim,gpuLim}); выдуманных нет
   const TT=L.temps||{},tb=(n,v,lim)=>v?`<div><small>${n}</small><b>${Math.round(v)}°</b><div class="th"><i style="width:${Math.min(100,v/(lim||100)*100).toFixed(0)}%"></i></div><em>норма до ${lim||100}°</em></div>`:"";
-  const temps=TT.cpu||TT.gpu?`<div class="tt">${tb("Процессор",TT.cpu,TT.cpuLim||95)}${tb("Видеокарта",TT.gpu,TT.gpuLim||85)}</div>`:"";
+  const temps=!L.sens&&(TT.cpu||TT.gpu)?`<div class="tt">${tb("Процессор",TT.cpu,TT.cpuLim||95)}${tb("Видеокарта",TT.gpu,TT.gpuLim||85)}</div>`:"";
   // 12.12 (Алмаз): один квадрат — системный блок во весь рост (видео, нет — фото), чуть размыт, поверх круг и «Сейчас»
   const vid=d.video?own(d.video,"video.mp4"):"",sq=!!(vid||pic);
   const fg=vid?`<video class="pfg" src="${esc(vid)}"${pic?` poster="${esc(pic)}"`:""} autoplay muted loop playsinline preload="auto"></video>`:pic?`<img class="pfg" src="${esc(pic)}" alt="">`:"";
@@ -800,7 +825,7 @@ function render(d){
     ${d.shop&&d.shop.closed?`<div class="card" style="border-color:#6b4a12;background:#241c0e">📅 ${esc(d.shop.closed)}</div>`:""}
     <div class="cols"><div>
     ${repriceCard(d)}
-    ${d.units&&d.units.length?pcsHTML(d):""}${done?"":liveScreen(d)}${vidBlock(d)}${minePC(d)}${done?workHTML(d):flowHTML(d)}${svcHTML(d.service)}
+    ${d.units&&d.units.length?pcsHTML(d):""}${done?"":liveScreen(d)}${done?"":sensHTML(d)}${vidBlock(d)}${minePC(d)}${done?workHTML(d):flowHTML(d)}${svcHTML(d.service)}
     ${done?"":test}${pick}${payHTML(d)}${hw}
     <div class="dk">${ask_}</div>
     </div><div>
@@ -813,10 +838,86 @@ function render(d){
   const nv=$(".ph>video");
   if(ov&&nv&&ov.getAttribute("src")===nv.getAttribute("src"))nv.replaceWith(ov);   // видео не начинается заново при обновлении
   else if(nv){nv.muted=true;const pl=nv.play();if(pl&&pl.catch)pl.catch(()=>{})}
-  liveAnim();
+  liveAnim();sensStart(d);
   if(!SCROLLED&&location.hash==="#live"){SCROLLED=true;const lv=$("#live");if(lv)setTimeout(()=>lv.scrollIntoView({behavior:"smooth",block:"start"}),300)}
-  clearTimeout(timer); if(!done)timer=setTimeout(()=>load(),30000);
+  clearTimeout(timer); if(!done)timer=setTimeout(()=>load(),d.live&&d.live.sens?10000:30000);   // 13.12: датчики идут — чаще
 }
+// ---- 13.12 (Алмаз: «датчики — и клиенту в личный кабинет»): живые датчики ЭТОГО ПК ----
+// Данные шлёт сам ПК (TSHOP_UI.ps1 → /pcs/sens), сервер отдаёт live.sens: h — [[время, нагрузка %], …] за ~5 мин, остальное — последние цифры.
+// Ничего не выдумываем: нет датчика — нет плитки; данные старше 90 с — блок не показывается.
+const SNS={h:[],skew:0,v:null,fx:null,raf:0};
+function snTile(k,ic,name,val,unit,pct,col,note){return `<div class="${k}"><small>${ic} ${name}</small><b>${val}${unit?`<span> ${unit}</span>`:""}</b>${pct!=null?`<div class="br"><i style="width:${Math.max(3,Math.min(100,pct)).toFixed(0)}%;background:${col}"></i></div>`:""}<em>${note||""}</em></div>`}
+function sensHTML(d){const L=d.live,S=L&&L.sens;if(!S||!["win","test"].includes(d.stage))return "";
+  const test=d.stage==="test"||!!S.test,ct=S.ct,gt=S.gt;
+  const cpuN=test?(ct>=90?"горячо — следим":"под нагрузкой — норма"):"норма до 95°";
+  const T=[];
+  if(ct)T.push(snTile("","🌡","Процессор",Math.round(ct)+"°","",ct/100*100,test?"linear-gradient(90deg,#25d366,#f5a524)":"linear-gradient(90deg,#25d366,#a3e635)",cpuN));
+  if(gt)T.push(snTile("","🎮","Видеокарта",Math.round(gt)+"°","",gt,"linear-gradient(90deg,#25d366,#2ec4b6)",S.gl!=null?`загружена на ${Math.round(S.gl)}%`:"норма до 85°"));
+  else if(!test)T.push(`<div class="wt"><small>🎮 Видеокарта</small><b>подключится после драйвера</b></div>`);
+  // 13.12: кулер пока цифрой (Алмаз выбирает анимацию из вариантов; FanFx ниже — для нее, сейчас не рисуется)
+  if(S.fan){const r=Math.round(S.fan);T.push(snTile("","🌀","Кулер",r.toLocaleString("ru-RU"),"об/мин",r/2500*100,"linear-gradient(90deg,#6ee7a8,#60a5fa)",r>1600?"дует сильнее":"крутится тихо"))}
+  if(S.w)T.push(snTile("","⚡","Потребление ≈",Math.round(S.w),"Вт",S.w/650*100,"linear-gradient(90deg,#f5a524,#facc15)",test?"работает на полную":"от розетки, примерно"));
+  if(S.ru&&S.rt)T.push(snTile("","🧠","Оперативка",(+S.ru).toFixed(1),"из "+Math.round(S.rt)+" ГБ",S.ru/S.rt*100,"linear-gradient(90deg,#60a5fa,#a78bfa)",test?"проверяем всю память":"занято сейчас"));
+  if(S.dr!=null||S.dw!=null){const f=v=>v>=10?Math.round(v):(+v||0).toFixed(1);T.push(snTile("","💾","Диск",f(S.dr||0)+" / "+f(S.dw||0),"МБ/с",Math.min(100,((S.dr||0)+(S.dw||0))/30),"linear-gradient(90deg,#2ec4b6,#60a5fa)","чтение / запись"))}
+  return `<div class="card sn" id="sens"><div class="sh"><i></i>Ваш компьютер прямо сейчас</div>
+  <div class="sg"><canvas id="snc"></canvas><div class="sl"><b id="snv">${S.cl!=null?Math.round(S.cl):"–"}<small>%</small></b><div>нагрузка процессора</div><em id="snw"></em></div>${S.ck?`<div class="sk">частота<b>${(+S.ck).toFixed(1)} ГГц</b></div>`:""}</div>
+  <div class="sm">${T.join("")}</div><div class="sf">Цифры приходят с вашего компьютера в мастерской и обновляются сами${test?". Во время теста горячо и громко — так и задумано":""}</div></div>`}
+function snCap(v){return v<8?["отдыхает","#8b93a1"]:v<35?["спокойно работает","#25d366"]:v<75?["работает — ставим и настраиваем","#a3e635"]:["работает на полную — так и нужно","#f5a524"]}
+function sensStart(d){const S=d.live&&d.live.sens;if(!S)return;
+  SNS.skew=Date.now()/1000-(S.now||Date.now()/1000);SNS.v=S;
+  const seen=new Set(SNS.h.map(x=>x[0]));(S.h||[]).forEach(x=>{if(!seen.has(x[0]))SNS.h.push(x)});SNS.h.sort((a,b)=>a[0]-b[0]);
+  const cut=Date.now()/1000-SNS.skew-330;SNS.h=SNS.h.filter(x=>x[0]>cut);
+  if(!SNS.raf)SNS.raf=requestAnimationFrame(sensDraw)}
+function sensDraw(){const c=$("#snc");if(!c){SNS.raf=0;return}SNS.raf=requestAnimationFrame(sensDraw);
+  const fc=$("#snf");if(fc&&SNS.v&&SNS.v.fan){if(!SNS.fx)SNS.fx=FanFx();const fw=fc.clientWidth,fh=fc.clientHeight;SNS.fx(fc,SNS.v.fan,Math.max(205,fw*0.64),fh/2,fh*0.34)}
+  const r=c.getBoundingClientRect(),k=devicePixelRatio||1,w=r.width,h=r.height;if(c.width!==Math.round(w*k)){c.width=Math.round(w*k);c.height=Math.round(h*k)}
+  const g=c.getContext("2d");g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,w,h);
+  const now=Date.now()/1000-SNS.skew-12,span=300,x=t=>w-(now-t)/span*w,T0=104,B=h-6,y=v=>B-(B-T0)*Math.max(0,Math.min(100,v))/100;
+  g.strokeStyle="rgba(255,255,255,.06)";g.lineWidth=1;for(let i=0;i<=4;i++){const yy=T0+(B-T0)*i/4;g.beginPath();g.moveTo(0,yy);g.lineTo(w,yy);g.stroke()}
+  for(let t=Math.floor((now-span)/30)*30;t<now;t+=30){const xx=x(t);g.beginPath();g.moveTo(xx,T0);g.lineTo(xx,B);g.stroke()}
+  const H=SNS.h;if(H.length<2)return;
+  // плавная линия: косинусная склейка между точками
+  const pts=[];for(let i=0;i<H.length;i++){if(H[i][0]>now)break;pts.push([x(H[i][0]),y(H[i][1])])}
+  let cur=H[H.length-1][1];for(let i=1;i<H.length;i++){if(H[i][0]>now){const a=H[i-1],b=H[i],q=(now-a[0])/(b[0]-a[0]),m=(1-Math.cos(Math.PI*q))/2;cur=a[1]+(b[1]-a[1])*m;pts.push([w,y(cur)]);break}}
+  if(pts.length<2)return;const col=cur>=75?"#f5a524":cur>=35?"#a3e635":"#25d366";
+  g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i],mx=(p[0]+q[0])/2;g.bezierCurveTo(mx,p[1],mx,q[1],q[0],q[1])}
+  const fillG=g.createLinearGradient(0,T0,0,B);fillG.addColorStop(0,col+"66");fillG.addColorStop(1,col+"00");
+  g.save();g.lineTo(pts[pts.length-1][0],B);g.lineTo(pts[0][0],B);g.closePath();g.fillStyle=fillG;g.fill();g.restore();
+  g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i],mx=(p[0]+q[0])/2;g.bezierCurveTo(mx,p[1],mx,q[1],q[0],q[1])}
+  g.strokeStyle=col;g.lineWidth=2.5;g.shadowColor=col;g.shadowBlur=10;g.stroke();g.shadowBlur=0;
+  const hp=pts[pts.length-1],beat=1+0.35*Math.abs(Math.sin(performance.now()/420));
+  g.beginPath();g.arc(hp[0]-3,hp[1],5*beat,0,7);g.fillStyle=col+"55";g.fill();g.beginPath();g.arc(hp[0]-3,hp[1],3.5,0,7);g.fillStyle="#fff";g.fill();
+  const v=$("#snv"),e=$("#snw");if(v)v.innerHTML=Math.round(cur)+"<small>%</small>";if(e){const [t,cc]=snCap(cur);e.textContent=t;e.style.color=cc}
+}
+// 13.12 (Алмаз: «вентилятор — как поток, сильнее ускорение, красиво»): кулер на canvas — лопасти размываются от скорости, из него дует поток воздуха; чем выше обороты, тем быстрее, гуще и ярче
+function FanFx(){var P=[],ang=0,sp=0,last=0,em=0;
+ return function(cv,rpm,fx,fy,R){var t=performance.now(),dt=Math.min(50,last?t-last:16)/16.7;last=t;
+  var d=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(cv.width!=Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+  var g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+  var tg=Math.max(0,Math.min(1.25,(rpm||0)/2200));sp+=(tg-sp)*0.04*dt;var s=sp;
+  var c1=s<.5?[110,231,168]:s<.85?[120,210,255]:[170,225,255],rgb=function(a){return 'rgba('+c1[0]+','+c1[1]+','+c1[2]+','+a+')'};
+  // поток воздуха: конус-свечение + бегущие струи
+  var cg=g.createLinearGradient(fx,0,w,0);cg.addColorStop(0,'rgba(143,200,255,'+(0.05+s*0.16)+')');cg.addColorStop(1,'rgba(143,200,255,0)');
+  g.beginPath();g.moveTo(fx+R*0.4,fy-R*0.85);g.lineTo(w,fy-R*(1.05+s*0.5));g.lineTo(w,fy+R*(1.05+s*0.5));g.lineTo(fx+R*0.4,fy+R*0.85);g.closePath();g.fillStyle=cg;g.fill();
+  em+=(0.25+s*2.6)*dt;while(em>=1){em-=1;var a0=(Math.random()*2-1);P.push({x:fx+R*0.55,y:fy+a0*R*0.8,o:a0,ph:Math.random()*6.3,age:0,v:(2+s*11)*(0.75+Math.random()*0.5)})}
+  g.lineCap='round';
+  for(var i=P.length-1;i>=0;i--){var p=P[i];p.age+=dt;p.x+=p.v*dt;p.y+=(p.o*0.35*s+Math.sin(p.age*0.18+p.ph)*0.5*(0.3+s))*dt;
+   var k=(p.x-fx)/(w-fx);if(k>1){P.splice(i,1);continue}
+   var L=8+s*46,al=Math.min(1,p.age/6)*(1-k)*(0.35+s*0.5),gr=g.createLinearGradient(p.x-L,0,p.x,0);gr.addColorStop(0,'rgba(190,225,255,0)');gr.addColorStop(1,'rgba(190,225,255,'+al.toFixed(3)+')');
+   g.strokeStyle=gr;g.lineWidth=1.2+s*1.6;g.beginPath();g.moveTo(p.x-L,p.y-p.o*s*2);g.lineTo(p.x,p.y);g.stroke()}
+  // рамка кулера
+  var rg=g.createRadialGradient(fx,fy,R*0.2,fx,fy,R*1.12);rg.addColorStop(0,'#0d1117');rg.addColorStop(0.86,'#121823');rg.addColorStop(1,'#2a3445');
+  g.beginPath();g.arc(fx,fy,R*1.1,0,7);g.fillStyle=rg;g.fill();g.lineWidth=2;g.strokeStyle=rgb(0.25+s*0.5);g.shadowColor=rgb(0.8);g.shadowBlur=6+s*18;g.stroke();g.shadowBlur=0;
+  // лопасти: вращение + размытие (несколько полупрозрачных копий по ходу вращения)
+  var step=(0.04+s*0.5)*dt;ang+=step;var K=1+Math.round(s*6),spread=Math.min(0.55,step*1.2);
+  function blade(a,al){g.save();g.translate(fx,fy);g.rotate(a);g.beginPath();g.moveTo(R*0.2,-R*0.08);g.bezierCurveTo(R*0.55,-R*0.45,R*0.95,-R*0.38,R*0.98,-R*0.05);g.bezierCurveTo(R*0.8,R*0.1,R*0.45,R*0.12,R*0.2,R*0.08);g.closePath();
+   var bg=g.createLinearGradient(0,0,R,0);bg.addColorStop(0,rgb(al*0.7));bg.addColorStop(1,rgb(al));g.fillStyle=bg;g.fill();g.restore()}
+  for(var j=K-1;j>=0;j--){var al=j==0?0.9:0.32*(1-j/K);for(var b=0;b<7;b++)blade(ang-j*spread/K+b*Math.PI*2/7,al)}
+  if(s>0.35){var dg=g.createRadialGradient(fx,fy,R*0.2,fx,fy,R);dg.addColorStop(0,rgb(0));dg.addColorStop(0.7,rgb((s-0.35)*0.22));dg.addColorStop(1,rgb(0));g.beginPath();g.arc(fx,fy,R,0,7);g.fillStyle=dg;g.fill()}
+  // ступица
+  var hg=g.createRadialGradient(fx-R*0.06,fy-R*0.06,1,fx,fy,R*0.24);hg.addColorStop(0,'#3a4558');hg.addColorStop(1,'#0f141c');g.beginPath();g.arc(fx,fy,R*0.22,0,7);g.fillStyle=hg;g.fill();g.lineWidth=1.5;g.strokeStyle=rgb(0.7);g.stroke();
+  g.beginPath();g.arc(fx,fy,R*0.06,0,7);g.fillStyle=rgb(0.6+0.4*Math.abs(Math.sin(t/300*(0.5+s))));g.fill()}}
+
 let SCROLLED=false,LASTPCT=null;
 // 12.12 (Алмаз: «анимаций, чтобы красиво и живо»): круг доезжает до нового процента, цифра считает вверх
 function liveAnim(){const a=$(".pm .arc"),n=$(".pm .pn");if(!a||!n)return;
