@@ -125,6 +125,16 @@ body.agbon main{padding-bottom:76px}.ag.flash,.c.flash{animation:agf 1.8s}@keyfr
 @keyframes tblk{0%,100%{opacity:1}50%{opacity:.35}}
 .tbm{margin:3px 0 1px;font-size:12px;color:#9a948c;line-height:1.35}.tbd{margin:5px 0 2px;background:#2a1215;border:1px solid #c0413d;border-radius:9px;padding:7px 9px}.tbd b{color:#ff8c8a;font-size:13px}.tbd .w{font-size:12.5px;color:#d9d4cc;margin:2px 0 5px}
 .tbd.wa{background:#2a2412;border-color:#6b5a1e}.tbd.wa b{color:#f3c35c}.tbd .cp{margin:2px 5px 2px 0;padding:4px 9px;font-size:12.5px}
+.tl h4.bk{font-size:13.5px;color:#cfcac2;font-weight:800;margin:10px 0 5px}.tl h4.bk span:last-child{font-weight:500;font-size:12px}
+.bkok{color:#6fd68a}.tl .dx>summary{font-size:13px}.tl .mut{color:var(--mut);font-size:12.5px}
+.hpg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}@media(max-width:340px){.hpg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hpt{position:relative;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:#1d2129;cursor:pointer;min-width:0}
+.hpt i{font-style:normal;font-size:15px}.hpt b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hpt small{display:block;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpt.ok{border-color:#2f6f45;background:#16241b}.hpt.ok small{color:#6fd68a}.hpt.ru{border-color:var(--blue);background:#14213a;animation:tpul 1.4s ease-in-out infinite}.hpt.ru small{color:#8fbcf0;font-weight:700}
+.hpt.fa{border-color:#c0413d;background:#2a1616}.hpt.fa small{color:#ff8c8a;font-weight:700}.hpt.wa{border-color:#6b5a1e;background:#2a2412}.hpt.wa small{color:#f3c35c}
+.hpt.pl{border-style:dashed;background:transparent}.hpt.pl b,.hpt.pl small{color:#6e7681}
+.hpt u{display:block;height:3px;background:#2a2d36;border-radius:3px;margin-top:4px;overflow:hidden}.hpt u em{display:block;height:100%;background:var(--blue)}
+.shb{margin-top:10px}.shb .tbd{margin:6px 0}.acts.am{margin-top:4px}.acts button{padding:5px 9px;font-size:12.5px}
 .bvl{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}.bvl .mut{flex:1;min-width:160px}
 .cp.rt.off{opacity:.55}details.snd>summary{list-style:none;cursor:pointer}details.snd>summary::-webkit-details-marker{display:none}details.snd[open]>summary{display:none}.sr.s-fa+small.sn,.s-fa~small.sn{color:#c9a3a2}
 .cp.rt{border-color:#2f4f7a;background:#16202e;color:#8fbcf0}.cp.hp{border-color:#6a5a1f;background:#2a2512;color:#f3c35c}.sn .cp{margin:5px 6px 0 0}.rt .cp{margin:0 0 0 6px;padding:0 6px}
@@ -880,6 +890,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   const nx=(p.st||[]).find(s=>!s[1]||s[1]==="pending");
   const now=p.now||(p.fin?"Всё сделано":act?act[0]:"");
   const bad=(p.problems||[]).filter(x=>x.s==="FAIL"),w=(p.problems||[]).filter(x=>x.s==="WARN");
+  TL=tilesHTML(p,now);
   const pr=(a,c)=>a.length?`<div class="pr ${c}">${a.map(x=>`<div><b>${esc(x.t)}</b>${x.n?" — "+esc(x.n):""}</div>`).join("")}</div>`:"";
   return `<div class="c ${cls}"><div class="top"><span class="ord">${who}</span><span class="pc">${esc(p.pc)}</span>${b.join("")}</div>
   ${custHTML(p)}
@@ -887,11 +898,10 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   ${uBlock(p)}
   ${p.order?"":wsHTML(p)}
   ${cardPulse(p,wst,wq,rb,rb?"":now)}
-  ${tilesHTML(p,now)}
   ${lostHTML(p)}
-  <div class="bar"><i style="width:${Math.max(2,Math.min(100,p.pct||0))}%"></i></div>
-  <div class="cb"><div class="ct">${passPc(p)}${benchPc(p)}</div>
-  <div class="cl">${pcwBox(p)}${revBox(p)}${dxBox(p.pc,"it",itemsTitle(p,nx),itemsHTML(p,now,rb)||(st?`<ul class="st">${st}</ul>`:""))}
+  ${TL?"":`<div class="bar"><i style="width:${Math.max(2,Math.min(100,p.pct||0))}%"></i></div>`}
+  <div class="cb"><div class="ct">${passPc(p)}${HASGM[p.pc]?"":benchPc(p)}</div>
+  <div class="cl">${TL}${pcwBox(p)}${revBox(p)}${dxBox(p.pc,"it",itemsTitle(p,nx),itemsHTML(p,now,rb)||(st?`<ul class="st">${st}</ul>`:""))}
   ${(p.items||[]).length?"":pr(bad,"")+pr(w,"w")}</div>
   <div class="cbt">${prepAgent(p,wst)}
   ${wst==="wipestart"?wipeFlow(p,2,W.t||wq):wst==="wsent"?wipeFlow(p,1,wq):""}
@@ -1017,7 +1027,7 @@ function tBad(p,x,test){const s=(x.s||"").toUpperCase(),[e,l]=tIco(x.t),nm=tShor
   // 11.12 (Алмаз, 7V5G: «замечание глаза мозолит»): проверил сам — не ошибка, скрыть
   if(wa)b+=`<button class="cp" data-act="hidewarn" data-pc="${esc(p.pc)}" data-arg="${esc(x.t)}">👌 Не ошибка — скрыть</button>`;
   return `<div class="tbd${wa?" wa":""}"><b>${e} ${esc(nm)} — ${wa?"замечание":s==="STOP"?"оборвался":"ошибка"}</b>${why?`<div class="w">${esc(why.length>170?why.slice(0,160)+"…":why)}</div>`:""}<div>${b}</div></div>`}
-let TINFO={};
+let TINFO={},TL="";
 function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
   const it=(p.items||[]).filter(x=>(x.s||"").toUpperCase()!=="SKIP"&&x.k!=="test"&&!/^(сторож|стресс)/i.test(x.t||""));
   const rows=testRows(p);const tpl=!rows.length&&tplRows(p).length&&!p.fin?tplRows(p).map(t=>({t,s:"WAIT"})):rows;
@@ -1056,6 +1066,23 @@ function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
   const bots=tpl.some(x=>/CS2 с ботами/i.test(x.t||"")),hasB=tpl.some(x=>/бенчмарк/i.test(x.t||""));
   const tpl2=bots&&!hasB&&!p.office&&!noBench(p)?tpl.concat([(p.fin||p.off)?{t:"Игра: CS2, бенчмарк Dust2 (FPS для клиента)",s:"WARN",n:"Бенчмарк не запускался — «🎯 Игровой тест» → «Только бенчмарк и ролик»"}:{t:"Игра: CS2, бенчмарк Dust2 (FPS для клиента)",s:"WAIT"}]):tpl;
   const st=[],gm=[];tpl2.forEach(x=>(GAME_RE.test(x.t)?gm:st).push(one(fixB(x),1)));
+  // 13.12 (Алмаз, FGUH: «по блокам, компактно; процессор, видеокарта, диск, оперативка, БП — проверено; проблема — тыкнул, провалился внутрь»):
+  // ② Железо — по плитке на деталь (все этапы теста этой детали в одной плитке), подробности и кнопки — по нажатию
+  const hwBlk=L=>{if(!L.length)return "";const ord=["cpu","gpu","ram","disk","psu"],G={},K=[];
+    L.forEach(r=>{const k=rtScope(r.x.t)||("x:"+r.lb);if(!G[k]){G[k]=[];K.push(k)}G[k].push(r)});
+    K.sort((a,b)=>(ord.indexOf(a)<0?9:ord.indexOf(a))-(ord.indexOf(b)<0?9:ord.indexOf(b)));
+    const ok=K.filter(k=>G[k].every(r=>r.s==="OK"||r.s==="WARN")).length,ru=K.find(k=>G[k].some(r=>r.s==="RUN"));
+    const f=K.some(k=>G[k].some(r=>r.s==="FAIL"||r.s==="STOP"))&&(p.fin||p.off);
+    const tiles=K.map(k=>{const g=G[k],[e0,l0]=tIco(g[0].x.t),nm=HWN[k]||[e0,l0||g[0].lb];
+      const okN=g.filter(r=>r.s==="OK"||r.s==="WARN").length,r1=g.find(r=>r.s==="RUN"),fa=g.some(r=>r.s==="FAIL"||r.s==="STOP"),wa=g.some(r=>r.s==="WARN");
+      const c=fa?((p.fin||p.off)?"fa":"wa"):r1?"ru":wa&&okN===g.length?"wa":okN===g.length?"ok":"pl";
+      const lf=g.filter(r=>r.s==="WAIT").reduce((a,r)=>a+normMin(r.x.t,1),0);
+      const tx=c==="fa"?"✕ ошибка":c==="ru"?"идёт"+(r1.pct!=null?" · "+r1.pct+"%":""):c==="wa"?(fa?"⏳ Claude поправит":"⚠️ замечание"):c==="ok"?"✓ проверено":(p.fin||p.off)?"не проверено":lf?"~"+fm(lf)+" мин":"впереди";
+      const ii=add(nm[1],g.map(r=>((TSI[r.s]||["•"])[0])+" "+r.x.t+(r.x.m?" — "+r.x.m+" мин":"")+(r.x.n&&r.s!=="OK"?" — "+r.x.n:"")).join("\n"));
+      TINFO[p.pc][ii].h=g.filter(r=>["FAIL","STOP","WARN"].includes(r.s)).map(r=>tBad(p,r.x,1)).join("")||(c==="ok"||c==="wa"?rtBtn(p,g[0].x.t):"");
+      return `<div class="hpt ${c}" data-tinfo="${esc(p.pc)}|${ii}"><i>${nm[0]}</i><b>${esc(nm[1])}</b><small>${tx}</small>${c==="ru"&&r1.pct!=null?`<u><em style="width:${Math.max(3,Math.min(100,r1.pct))}%"></em></u>`:""}</div>`});
+    const tag=f?`<span class="r">${ok} из ${K.length} · ошибка</span>`:ok===K.length?`<span class="g">${ok} из ${K.length} ✓</span>`:`<span>${ok} из ${K.length}${ru?" · идёт "+esc((HWN[ru]||["",""])[1]).toLowerCase():""}</span>`;
+    return `<h4 class="bk"><span>② Железо</span>${tag}</h4><div class="hpg">${tiles.join("")}</div>`};
   const blk=(name,L,test)=>{if(!L.length)return "";const ok=L.filter(r=>r.s==="OK"||r.s==="WARN").length,f=(p.fin||p.off)&&L.some(r=>r.s==="FAIL"||r.s==="STOP");
     const lf=L.filter(r=>r.s==="WAIT").reduce((a,r)=>a+normMin(r.x.t,test),0);
     const tag=f?`<span class="r">${ok}/${L.length} · ошибка</span>`:ok===L.length?`<span class="g">${ok}/${L.length} ✓</span>`:`<span>${ok}/${L.length}${lf&&!p.fin?" · ~"+(lf>=60?Math.round(lf/6)/10+" ч":fm(lf)+" мин"):""}</span>`;
@@ -1075,14 +1102,21 @@ function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
     :done===all&&all&&brk(p)?`<div class="tn"><div class="w">⚠️ Всё прошло, но тест прерывался выключением в ${hm(p.lost.t)}</div><div class="br"><i style="width:100%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span>меняли деталь — «🔁 Весь тест заново»</span></div></div>`
     :done===all&&all?`<div class="tn done"><div class="w">✅ Всё прошло</div><div class="br"><i style="width:100%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span></span></div></div>`
     :`<div class="tn"><div class="w">▶ Сейчас: ${esc(cur||now||"ждёт следующего шага")}${curPct!=null?" — "+curPct+"%":""}</div><div class="br"><i style="width:${pc}%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span>${left&&!p.off?"всего ещё ~"+lt:""}</span></div></div>`;
-  return `<div class="tl">${head}${blk("Подготовка",prep,0)}${blk("Игры клиента",ogr,0)}${blk("Стресс-тест",st,1)}${blk("Игровой тест и видео",gm,1)}${prevHTML(p)}</div>`}
+  // ① Установка: всё встало — одна строка (раскрыть — плитки), идёт или сбой — плитки сразу
+  const inst=prep.concat(ogr),iOk=inst.filter(r=>r.s==="OK"||r.s==="WARN").length,iDone=inst.length&&iOk===inst.length&&!inst.some(r=>r.s==="WARN");
+  const iBody=blk("Подготовка",prep,0)+blk("Игры клиента",ogr,0);
+  const instH=!inst.length?"":iDone?dxBox(p.pc,"inst",`<b class="bkok">① Установка ✓</b> <span class="mut">Windows · драйверы · программы${ogr.length?" · игры":""} — ${iOk} из ${inst.length}</span>`,iBody)
+    :`<h4 class="bk"><span>① Установка</span><span>${iOk} из ${inst.length}</span></h4>${iBody.replace(/<h4><span>Подготовка<\/span>.*?<\/h4>/,"")}`;
+  HASGM[p.pc]=gm.length>0;const gmH=gm.length?blk("③ Игровой тест",gm,1).replace("<h4>",'<h4 class="bk">')+benchPc(p):"";
+  return `<div class="tl">${head}${instH}${hwBlk(st)}${gmH}${prevHTML(p)}</div>`}
+const HASGM={};const HWN={cpu:["🧠","Процессор"],gpu:["🎮","Видеокарта"],ram:["🧩","Оперативка"],disk:["💾","Диск"],psu:["⚡","БП"]};
 // 13.12 (Алмаз, JYD8: «проверка идёт заново — старый тест свернуть вниз, это новый тест, ошибок ещё не было»): что было не в порядке
 // до «🔁 Весь тест заново» — свёрнуто серым внизу (сервер pc_live.prev_run убирает это из пунктов карточки)
 function prevHTML(p){const v=p.prev;if(!v||!(v.items||[]).length)return "";
   return `<details class="prv"><summary>🗂 Прошлый прогон (до ${hm(v.t)}) — ${v.items.length} ${v.items.length===1?"замечание":v.items.length<5?"замечания":"замечаний"}</summary>${v.items.map(i=>`<div class="prvi"><b>${esc(i.t||"")}</b>${i.n?" — "+esc(i.n):""}</div>`).join("")}</details>`}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-tinfo]");if(!t||e.target.closest("[data-rt]"))return;
   const [pc,i]=t.dataset.tinfo.split("|"),x=(TINFO[pc]||[])[+i];if(!x)return;
-  sheet(`<h3>${esc(x.t)}</h3><div style="white-space:pre-line;line-height:1.6">${esc(x.n||"подробностей нет")}</div><div class="row"><button class="no" data-x>Закрыть</button></div>`)});
+  sheet(`<h3>${esc(x.t)}</h3><div style="white-space:pre-line;line-height:1.6">${esc(x.n||"подробностей нет")}</div>${x.h?`<div class="shb">${x.h}</div>`:""}<div class="row"><button class="no" data-x>Закрыть</button></div>`)});
 // 10.12 (Алмаз, 275D: «этап отвалился — кнопку прям рядом нажал, допроверить»): кнопка у красной строки есть всегда; нельзя сейчас — говорит почему
 function rtWhy(p){if(p.off||p.gone)return "ПК не на связи — включи его в сети мастерской, кнопка заработает";
   if(!(p.caps||[]).includes("retest")||!verOk(p,[2026,12,2,1]))return "На ПК старый скрипт установки — включи ПК в сети мастерской, он обновится сам за 2–5 мин";
@@ -1221,7 +1255,10 @@ function nextList(p,wst){
 function nextHTML(p,wst){const L=nextList(p,wst);if(!L.length)return "";
   return `<div class="nx"><b>👉 Что дальше</b>${L.map(x=>`<div>${x[0]} <span>${x[1]}</span>${x[2]||""}</div>`).join("")}</div>`}
 function actsHTML(p){const b=(a,t,c)=>`<button data-act="${a}" data-pc="${esc(p.pc)}"${c?` class="${c}"`:""}>${t}</button>`;
-  return `<div class="acts">${stopBtn(p,hotRows(p).length)}${resumeBtn(p)}${p.order?`<button onclick="goOrder('${esc(p.order)}')" style="border-color:#2f6f45;color:#8fd6a0">📦 Открыть заказ ${esc(p.order)}</button>`:""}${p.order?b("bind","🔁 Сменить заказ")+b("unbind","✂️ Отвязать","dn"):p.svc?"":b("bind","🔗 Привязать к заказу")}${!p.order&&!p.used&&(!p.svc||p.svc==="trade")?b("tovit","♻️ На витрину б/у"):""}${(p.games||[]).length?b("games","🎮 Игры"):""}${b("app","📦 Программа")}${p.office?"":b("gametest","🎯 Игровой тест")}${p.fin?b("fulltest","🔁 Весь тест заново"):""}${p.order&&p.fin?b("wipe","🧹 Почистить к выдаче","dn"):b("rush",p.fin?"🧹 Почистить к выдаче":"⚡ Срочно отдать","dn")}${b("reboot","🔄 Перезагрузить","dn")}${b("off","⏻ Выключить","dn")}</div>`}
+  // 13.12 (Алмаз: «кнопки небольшие, только нужные»): главные — сразу, остальное — под «⋯ Ещё»
+  const main=`${stopBtn(p,hotRows(p).length)}${resumeBtn(p)}${p.order?`<button onclick="goOrder('${esc(p.order)}')" style="border-color:#2f6f45;color:#8fd6a0">📦 Заказ ${esc(p.order)}</button>`:p.svc?"":b("bind","🔗 Привязать к заказу")}${p.order&&p.fin?b("wipe","🧹 Почистить к выдаче","dn"):b("rush",p.fin?"🧹 Почистить к выдаче":"⚡ Срочно отдать","dn")}${(p.games||[]).length?b("games","🎮 Игры"):""}${b("app","📦 Программа")}${p.office?"":b("gametest","🎯 Игровой тест")}`;
+  const more=`${p.order?b("bind","🔁 Сменить заказ")+b("unbind","✂️ Отвязать","dn"):""}${!p.order&&!p.used&&(!p.svc||p.svc==="trade")?b("tovit","♻️ На витрину б/у"):""}${p.fin?b("fulltest","🔁 Весь тест заново"):""}${b("reboot","🔄 Перезагрузить","dn")}${b("off","⏻ Выключить","dn")}`;
+  return `<div class="acts">${main}</div>${dxBox(p.pc,"more","⋯ Ещё",`<div class="acts am">${more}</div>`)}`}
 // 30.11 (Алмаз: «видео теста в Телеге смотреть неудобно — открыл, посмотрел, нажал «Отправить клиенту»): ролик в карточке ПК.
 // Плеер — поверх окна (не в карточке: она перерисовывается и сбивала бы видео). Отправка — тот же act benchsend, что в заказе
 // 10.12 (Алмаз: «видео бывает несколько — бракованное сразу удалить»): все ролики заказа, у каждого «🗑 Удалить» (act benchdel)
