@@ -66,7 +66,29 @@ body.nofoc #nofoc{display:block}
 .esfl .ln{font-size:13px;color:#cfd3dc;padding:2px 0}.esfl .ln b{color:#fff}.esfl .ok{color:#8fe0a4}
 .w1{color:#f5d76e}.w2{color:#ff9aa2}.rmab{text-align:left}.rmab b{color:#fff}
 .lock{max-width:440px;margin:60px auto;text-align:center;font-size:16px;line-height:1.5}
-</style></head><body>
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap"><style>/* Общее оформление всех экранов TSHOP (13.12, макет одобрен Алмазом «утверждай»).
+   Один файл: сервер вставляет его в каждую страницу вместо <!--TSHOP_THEME--> (web_panel.publish_base).
+   Поменял тут — поменялось в приложении, кабинете клиента, терминале и всех окнах поверх приложения. */
+:root{
+  --bg:#0f1013;--panel:#17181d;--card:#1e2027;--card2:#252831;--line:#2c2f39;
+  --text:#ecedf0;--muted:#9a9eab;--dim:#6b7080;
+  --red:#e53946;--red2:#ff5562;--green:#2fbf71;--yellow:#f2b33d;--blue:#4c8dff;
+  /* те же цвета под старыми именами окон «ПК в работе», «Бот», «Контент», «Закупщик», «Пруфы», «Оценки» */
+  --tx:#ecedf0;--mut:#9a9eab;--ok:#2fbf71;--warn:#f2b33d;--bad:#ff5562;--acc:#e53946;
+  --tshop-font:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+/* один шрифт — как на сайте и в постах; моноширинный (серийники, код) не трогаем */
+*:not(code):not(pre):not(kbd):not(samp):not(.mono):not(.sn){font-family:var(--tshop-font)!important}
+/* ощущение приложения: без синих вспышек при нажатии, без «резинки» страницы */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+input,textarea{caret-color:var(--red)}
+/* на компьютере: обычная стрелка над кнопками и карточками, курсор мигает только в полях ввода */
+@media (pointer:fine){body{cursor:default}
+  button,label,summary,[role=button]{-webkit-user-select:none;user-select:none}
+  a,button,label,summary,[role=button],[data-act],[data-tile]{cursor:pointer}}
+*{scrollbar-width:thin;scrollbar-color:#374248 transparent}
+</style>
+</head><body>
 <div id="app"></div>
 <script>
 const LS={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
@@ -759,7 +781,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 // со старой страницей и терминал так на ней и оставался; теперь к метке дописывается время.
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="d46f779886";
+const APPV="b0e5b93d8f";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
