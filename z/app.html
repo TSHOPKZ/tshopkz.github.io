@@ -537,6 +537,9 @@ details.rv{padding:3px 0;border-top:1px solid var(--line)}details.rv summary{cur
 .tile.c-r{border-color:var(--red);background:rgba(229,57,70,.10)}.tile.c-r .tm{color:var(--red2)}
 .tile.c-y{border-color:var(--yellow);background:rgba(242,179,61,.09)}.tile.c-y .tm{color:var(--yellow)}
 .tile.c-g{border-color:var(--green);background:rgba(47,191,113,.08)}.tile.c-g .tm{color:var(--green)}
+.tile .nb{margin-top:5px;font-size:11px;font-weight:800;color:#fff;background:var(--red);border-radius:99px;padding:2px 8px}
+.tile .vb{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.tile .vbb{font-size:12px;font-weight:700;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 8px;white-space:nowrap;cursor:pointer}.tile .vbb.main{background:var(--red);border-color:var(--red);color:#fff}
+.chgbox{border:1.5px solid var(--yellow);background:rgba(242,179,61,.08);border-radius:10px;padding:9px 10px;margin-bottom:10px}.chgbox .ch1{font-weight:800;color:var(--yellow);margin-bottom:4px}.chgbox .blk{background:none;border:0;padding:2px 0;margin:0}
 .tile.on{outline:2px solid var(--blue);outline-offset:1px}.tile.on .tch{transform:rotate(90deg);color:var(--blue)}
 .topen{border:1.5px solid var(--blue);border-radius:12px;padding:10px;margin-bottom:10px}.topen .toh{display:flex;align-items:center;font-weight:800;margin-bottom:8px}.topen .toh .tcl{margin-left:auto;background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer}
 #chx .tiles.xtl{gap:6px;margin:6px 0 8px}#chx .xtl .tile{min-height:0;padding:7px 20px 7px 9px;border-radius:10px}#chx .xtl .tile .tt{margin-top:0;font-size:10px}#chx .xtl .tile .tm{font-size:13px}#chx .xtl .tile .ts{font-size:11px}#chx .xtl .tile .tch{right:6px;top:7px;font-size:13px}
@@ -1425,6 +1428,7 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
       ${rcptHTML(o)}${tiHTML(o)}${shelfHTML(o)}`;
     tiles.push(["pay","💰","Оплата",main,sub,c,det]);
   }
+  let CHG="",CHGN=0;   // 13.12 (Алмаз): «Докупки» и «Изменения» — внутри «Состава», плитка подсвечивается
   if(!before&&o.src!=="stock"){ // 🛒 Докупки после листа
     const un=o.addons&&o.addons.some(x=>!x.paid);
     const main=LN.length?`${LN.length} не положено`:LI.length?"Всё положено ✓":"Нет";
@@ -1437,7 +1441,7 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
       ${o.gift?`<div class="row" style="margin-top:6px"><span class="k">🎁 Подарок</span><span><b>${esc(o.gift)}</b> — положить</span></div>`:""}
       ${L.old&&LI.length?`<div class="hint">Заказ оплачен до 11.12 — здесь только то, что добавили после оплаты через бота и кабинет.</div>`:""}
       ${un?`<button class="btn main" style="margin-top:8px;width:100%" data-act="addpaid">✅ Доплата за добавленное получена</button>`:""}</div>`;
-    tiles.push(["late","🛒","Докупки",main,sub,LN.length?"r":LI.length?"g":"",det]);
+    const lateDet=LI.length||un||o.gift?det:"";
     // 🔁 Изменения после оплаты — лентой
     // 11.12: докупки здесь не повторяем — они в плитке «Докупки» (Алмаз: «две плитки дублируют друг друга»)
     const ev=[]
@@ -1448,7 +1452,8 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
     const det2=`<div class="blk">${ev.length?ev.map(x=>`<div class="ev"><span class="evt">${x.t?hm(x.t):"—"}</span><div><div>${x.h}</div><small>${x.s}</small></div></div>`).join(""):`<div class="hint">После оплаты заказ не меняли.</div>`}
       ${L.cash?`<div class="hint" style="margin-top:6px">Сумма: ${money(L.cash[0])} → <b>${money(L.cash[1])}</b></div>`:""}
       <div class="hint">Лист напечатан ${dt(L.t)}.</div></div>`;
-    tiles.push(["chg","🔁","Изменения",ev.length?`${ev.length} после оплаты`:"Не было",ev.length?(last?"последнее "+hm(last):"после листа"):"всё как на листе",ev.length?"y":"",det2]);
+    CHGN=LI.length+ev.length;
+    if(CHGN||lateDet)CHG=`<div class="chgbox">${CHGN?`<div class="ch1">🆕 После оплаты клиент поменял · ${CHGN}</div>`:""}${lateDet}${ev.length||L.cash?det2:""}</div>`;
   }
   { // 🚚 Доставка
     const d=o.dlv||{};let main,sub,det;
@@ -1465,8 +1470,9 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
     const det=mini?`<div class="blk">${siteHTML(o)}${parts||'<div class="hint">Состав не указан.</div>'}${extra}<button class="xbtn" data-openorder="${o.id}">📝 Изменить — весь заказ</button></div>`:`<div class="blk">${o.qty>1?`<div class="hint" style="color:#ffc107;margin-bottom:6px">📦 ${o.qty} одинаковых компьютера(ов) — состав на 1 шт, деталей закупать ×${o.qty}</div>`:""}${siteHTML(o)}${PE[o.id]?"":(parts||'<div class="empty">Состав не указан — нажми «📝 Изменить состав».</div>')}
       ${!PE[o.id]&&o.parts.length?`<div class="hint">Нажми на деталь, чтобы отметить «нет на складе» — заказ сам уйдёт в «Ждут железо».</div>`:""}
       ${peHTML(o)}${extra?`<div style="margin-top:8px">${extra}</div>`:""}</div>`;
-    tiles.push(["parts","🧩",`Состав${o.qty>1?" × "+o.qty:""}`,miss?`нет ${miss} из ${n}`:n?`${n} деталей${o.stage!=="pay"?" ✓":""}`:"не указан",
-      esc(o.title)+(o.serials.length?` · S/N ${o.serials.length}`:""),miss?"r":n&&!before?"g":"",det]);
+    tiles.push(["parts","🧩",`Состав${o.qty>1?" × "+o.qty:""}`,miss?`нет ${miss} из ${n}`:n?`${n} деталей${CHGN?" · 🆕 "+CHGN:o.stage!=="pay"?" ✓":""}`:"не указан",
+      CHGN?"клиент поменял после оплаты":esc(o.title)+(o.serials.length?` · S/N ${o.serials.length}`:""),miss?"r":CHGN?"y":n&&!before?"g":"",CHG+det,
+      LN.length?`<span class="nb">не положено ${LN.length}</span>`:""]);
   }
   { // 🖥 ПК и тест
     const f=o.flash,pend=(o.bench||[]).some(b=>b.pend);let main="—",sub="",c="";
@@ -1477,8 +1483,13 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
     else if(o.testOk||["ready","shelf","done"].includes(o.stage)){main="Тест пройден";sub=pend?"🎬 видео ждёт тебя":(o.bench||[]).some(b=>b.sent)?"видео отправлено":"";c=pend?"y":"g"}
     else if(f&&!flashStale(o)){main=f.fin?"Подготовка готова":`Идёт ${f.pct||0}%`;sub=f.eta?"~"+esc(f.eta):"";c=""}
     else if(["build","parts"].includes(o.stage)){main="Ещё не включали";sub=""}
-    const det=`${shotHTML(o)}${benchHTML(o)}${hotHTML(o)}${reviewHTML(o)}${wipeHTML(o)}${flashHTML(o)}${hwHTML(o)}${sn}`;
+    const det=`${benchHTML(o)}${hotHTML(o)}${reviewHTML(o)}${wipeHTML(o)}${flashHTML(o)}${hwHTML(o)}${sn}`;
     tiles.push(["pc","🖥","ПК и тест",main,sub,c,det||'<div class="blk"><div class="hint">ПК ещё не выходил на связь.</div></div>']);
+  }
+  if(o.media){ // 🎬 Видео для клиента — своя плитка, снимать прямо с неё (13.12, Алмаз)
+    const m=o.media,got=m.ph||m.vd?`${m.vd?m.vd+" видео":""}${m.ph&&m.vd?", ":""}${m.ph?m.ph+" фото":""}`:"";
+    const ex=`<span class="vb"><label class="vbb main">🎬 Снять<input type="file" accept="video/*" capture="environment" data-shot="${esc(o.id)}" hidden></label><label class="vbb">📁 Галерея<input type="file" accept="video/*,image/*" data-shot="${esc(o.id)}" hidden></label></span>`;
+    tiles.push(["vid","🎬","Видео для клиента",got?"Снято: "+got:"Не снято",got?"клиент видит в кабинете":"клиент ждёт в кабинете",got?"g":"y",shotHTML(o)+'<div class="hint">Клиент видит видео в кабинете, кадр из него идёт на карточки в WhatsApp.</div>',ex,1]);
   }
   { // 📄 Документы
     const a=o.act||{};
@@ -1489,7 +1500,7 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
   }
   if(o.cost){const c=o.cost;     // 12.12, Алмаз: «куда делся блок: за сколько купили, продали, налоги, чистыми» — плиткой, не в «Ещё»
     tiles.splice(1,0,["profit","💵","Прибыль",`${c.net>0?"+":""}${money(c.net)||"0 ₸"} · ${c.npct}%`,`закуп ${money(c.cost)} · продаём ${money(c.sale)}${c.unknown||c.guessed?" · проверь":""}`,c.low?"r":(c.unknown||c.guessed)?"y":"g",costHTML(o,1)])}
-  if(mini)return {tiles:tiles.filter(t=>["pay","late","chg","dlv","parts"].includes(t[0])),LN,LI,T};
+  if(mini)return {tiles:tiles.filter(t=>["pay","dlv","parts"].includes(t[0])),LN,LI,T};
   return {tiles,LN,LI,T}}
 function side(o){
   if(SEL!==o.id&&!$("#side").classList.contains("open"))navPush("order");
@@ -1525,7 +1536,7 @@ function side(o){
   // остальное — в «⋯ Ещё». Убрано: фото сборки с сайта, второй «Открыть чат», «💬 WhatsApp», длинная ссылка для клиента
   const acts1=acts.filter(a=>/class="btn main"|class="hint"|class="prow"/.test(a)),acts2=acts.filter(a=>!acts1.includes(a));
   const {tiles,LN,T}=orderTiles(o);
-  const tileH=t=>`<button class="tile c-${t[5]||"n"}${T===t[0]?" on":""}" data-tile="${t[0]}"><span class="ti">${t[1]}</span><span class="tt">${t[2]}</span><b class="tm">${t[3]}</b><small class="ts">${t[4]||"&nbsp;"}</small><i class="tch">›</i></button>`;
+  const tileH=t=>{const tg=t[8]?"div":"button";return `<${tg} class="tile c-${t[5]||"n"}${T===t[0]?" on":""}" data-tile="${t[0]}"${t[8]?' role="button" tabindex="0"':""}><span class="ti">${t[1]}</span><span class="tt">${t[2]}</span><b class="tm">${t[3]}</b><small class="ts">${t[4]||"&nbsp;"}</small>${t[7]||""}<i class="tch">›</i></${tg}>`};
   // 12.12 (Алмаз: «переписка открывается на всю страницу — неудобно»): чат раскрывается прямо в плитке, ⛶ — на весь экран
   const chatT=o.chat?`<button class="tile c-n${T==="chat"?" on":""}" data-tile="chat"><span class="ti">💬</span><span class="tt">Чат</span><b class="tm">Переписка</b><small class="ts">последние сообщения</small><i class="tch">›</i></button>`
     :o.wa?`<a class="tile c-n" href="${o.wa}" target="_blank" rel="noopener"><span class="ti">💬</span><span class="tt">Чат</span><b class="tm">WhatsApp</b><small class="ts">${esc(o.phone)}</small><i class="tch">›</i></a>`:"";
@@ -1953,7 +1964,7 @@ function asideHTML(c){XC=c;
       const {tiles,LN,T}=orderTiles(o,1),op=tiles.find(t=>t[0]===T);
       return `<div class="xo ${stageCls(o.stage)}" data-oid="${o.id}"><div class="xh"><b>${o.id}</b><span class="xs">${o.emoji||""} ${esc(o.stageName||"")}</span></div>
       ${o.gift&&o.stage!=="done"&&!LN.length?`<div class="cw">🎁 Подарок: <b>${esc(o.gift)}</b> — положить</div>`:""}
-      <div class="tiles xtl">${tiles.map(t=>`<button class="tile c-${t[5]||"n"}${T===t[0]?" on":""}" data-xtile="${t[0]}"><span class="tt">${t[1]} ${t[2]}</span><b class="tm">${t[3]}</b><small class="ts">${t[4]||"&nbsp;"}</small><i class="tch">›</i></button>`).join("")}</div>
+      <div class="tiles xtl">${tiles.map(t=>`<button class="tile c-${t[5]||"n"}${T===t[0]?" on":""}" data-xtile="${t[0]}"><span class="tt">${t[1]} ${t[2]}</span><b class="tm">${t[3]}</b><small class="ts">${t[4]||"&nbsp;"}</small>${t[7]||""}<i class="tch">›</i></button>`).join("")}</div>
       ${op?`<div class="topen"><div class="toh">${op[1]} ${op[2]}<button class="tcl" data-xtile="${op[0]}">свернуть ✕</button></div>${op[6]}</div>`:""}
       ${costHTML(o)}${asideDocs(o)}
       ${q&&canPrt(o)?`<div class="xbs"><button class="qbtn" data-qact="${q[0]}" data-id="${o.id}">${esc(q[1])}</button>${prtBtn(o,"qbtn")}</div>`:q?`<button class="qbtn" data-qact="${q[0]}" data-id="${o.id}">${esc(q[1])}</button>`:""}
@@ -2697,7 +2708,7 @@ document.addEventListener("click",async e=>{
   if(e.target.closest("#chatsBtn")){if(!CHAT_OPEN)navPush("chats");CHAT_OPEN=true;document.body.classList.add("chatson");$("#chats").classList.add("open");renderChats();loadChats();return}
   const xt=e.target.closest("#chx [data-xtile]");if(xt){const ob=xt.closest("[data-oid]"),k=xt.dataset.xtile;if(ob&&XC){const key="x"+ob.dataset.oid;TOPEN[key]=TOPEN[key]===k?"":k;
       const st=$("#chx").scrollTop;$("#chx").innerHTML=asideHTML(XC);$("#chx").__h="";XH="";$("#chx").scrollTop=st;const t=$("#chx .topen");if(TOPEN[key]&&t)t.scrollIntoView({block:"nearest",behavior:"smooth"})}return}
-  const tl=e.target.closest("#side [data-tile]");if(tl&&SEL){const k=tl.dataset.tile;TOPEN[SEL]=TOPEN[SEL]===k?"":k;const o=D.orders.find(x=>x.id===SEL);if(o){side(o);
+  const tl=!e.target.closest("label,input")&&e.target.closest("#side [data-tile]");if(tl&&SEL){const k=tl.dataset.tile;TOPEN[SEL]=TOPEN[SEL]===k?"":k;const o=D.orders.find(x=>x.id===SEL);if(o){side(o);
       if(TOPEN[SEL]){const t=$("#side .topen");if(t)t.scrollIntoView({block:"nearest",behavior:"smooth"})}}return}
   const pk=e.target.closest("[data-pack]");if(pk){e.stopPropagation();const id=pk.dataset.oid||SEL;if(id)packItem(id,pk.dataset.pack,pk.dataset.on!=="0",pk);return}
   const cpy=e.target.closest("[data-copy]");if(cpy){const v=cpy.dataset.copy;navigator.clipboard.writeText(v).then(()=>toast("📋 Скопировано: "+v.slice(0,40)),()=>prompt("Скопируй:",v));return}
@@ -2846,7 +2857,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="af3612b297";
+const APPV="f3067e677f";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   // 13.12 (Алмаз: «обновление выходит — пишешь, соскакивает, или тёмный экран»): новая версия больше не перезагружает
   // страницу у тебя на глазах. Ставится сама, когда приложение свёрнуто или ты минуту ничего не трогаешь
