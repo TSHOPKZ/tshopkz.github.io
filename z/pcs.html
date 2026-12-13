@@ -361,9 +361,12 @@ function checkCard(p){
   ${rtiHTML(p)}${tiHTML(p)}${p.est?`<details${p.ti?"":" open"}><summary>💰 Оценка трейд-ина (текст для бота)</summary><pre>${esc(p.est)}</pre></details>`:""}
   ${p.fin&&(p.ext||{}).progs&&p.ext.progs.length?`<details><summary>📦 Что ставили после установки Windows (${p.ext.progs.length})</summary><pre>${esc(p.ext.progs.join("\n"))}${(p.ext.drivers||[]).length?"\n\nДрайверы:\n"+esc(p.ext.drivers.join("\n")):""}</pre></details>`:""}
   ${p.text&&p.fin?`<details><summary>Подробно</summary><pre>${esc(p.text)}</pre></details>`:""}
-  ${usedCheckBtn(p)}
+  ${reportBtn(p)}${usedCheckBtn(p)}
   ${p.fin?`<div class="eta">Компьютер можно отдавать или выключать — на нём ничего не осталось. Отчёт ушёл и в Telegram.</div>`:""}</div>`}
 // 07.12 (Алмаз: «ноутбук — винда уже стоит: файл запустил, тесты прогнал, данные взял — и на витрину»)
+// 13.12 (Алмаз: «кнопка «Отправить клиенту» — отчёт в WhatsApp»): картинка отчёта клиенту, только у законченной проверки
+function reportBtn(p){if(!p.fin||!(p.items||[]).length)return "";
+  return `<div class="acts"><button data-rep="${esc(p.pc)}" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">📤 Отправить клиенту — отчёт в WhatsApp</button></div>`}
 function usedCheckBtn(p){if(p.used)return uBlock(p);if(p.off)return "";
   return `<div class="acts"><button data-act="tovit" data-pc="${esc(p.pc)}" style="border-color:#2f6f45;color:#8fd6a0">♻️ На витрину б/у</button></div>`}
 // 28.11 (Алмаз: «заказ тут не вышел — винда установилась, написано „без заказа“, привязать можно только на компе»): новый ПК,
@@ -402,7 +405,7 @@ function peCard(p){const st=p.stage,ci=PEK.indexOf(st),ch=p.chosen,hit=p.hit;
   ${hw?`<div class="hw">${hw}</div>`:""}${head}<details class="dx pe"><summary>Этапы установки</summary>${steps}</details>${bind}</div>`}
 // 28.11 (Алмаз: «файл запускаю на компе — гарантия, трейд-ин, апгрейд; выбираю у себя на мониторе, что гонять; можно подключить Claude»):
 // сервисное меню TEST\SERVIS.ps1 (проект «Виндовс») — kind=check с полем srv; выбор — в листе (карточка перерисовывается раз в 10 с)
-const SRVM={warranty:"🛡 Гарантия",tradein:"🔄 Трейд-ин",upgrade:"⬆ Апгрейд: было / стало",sale:"🏷 Продажа: всё",custom:"☑ Свой выбор",office:"💻 Продажа: офисный ноутбук"};
+const SRVM={express:"⚡ Трейд-ин: экспресс 10 мин",warranty:"🛡 Гарантия",tradein:"🔄 Трейд-ин",upgrade:"⬆ Апгрейд: было / стало",sale:"🏷 Продажа: всё",custom:"☑ Свой выбор",office:"💻 Продажа: офисный ноутбук"};
 const SRVP={warranty:["hw","disk","ram","cpu","gpu","psu","bots"],tradein:["hw","disk","ram","cpu","gpu","psu"],upgrade:["hw","bott","fps"],sale:["hw","disk","ram","cpu","gpu","psu","bott","fps","bots"],
   // 07.12 17:18 (Алмаз: «не все ноуты игровые, некоторые офисные»): без CS2, ролика и блока питания — на встроенной графике
   // игровой тест бессмысленен (качать 35 ГБ ради 30 FPS), БП у ноутбука не проверить. На ПК уходит как sale (журнал целиком, вывод «можно продавать»).
@@ -581,7 +584,7 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,lost=s.busy&&p.off,
   const st=lost?`<span class="badge r">связь пропала во время проверки</span>`:p.off?`<span class="badge">нет связи · ${ago(p.ago)}</span>`:busy?`<span class="badge">идёт проверка</span>`:p.fin?`<span class="badge ${bad.length?"r":w.length?"y":"g"}">${esc(p.verdict||"готово")}</span>`:`<span class="badge">ждёт выбора</span>`;
   const li=(a,ic,c)=>a.map(x=>`<li class="${c}"><span class="ic">${ic}</span><span>${esc(x.t)}</span>${c==="fa"?`<button class="cp" data-cpc="${esc(p.pc)}">📋 Для Claude</button>`:""}</li>`).join("");
   const pick=!busy&&!p.off?`${p.used?"":`<div class="acts"><button data-sell="${esc(p.pc)}" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">♻️ На продажу / витрину б/у — всё само</button></div>`}<div class="need">${p.fin?"Ещё проверить? ":"Что проверяем? "}(или галочками на самом ПК)</div><div class="acts">
-    <button data-srv="${esc(p.pc)}|warranty">🛡 Гарантия</button><button data-srv="${esc(p.pc)}|tradein">🔄 Трейд-ин</button>
+    <button data-srv="${esc(p.pc)}|express" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">⚡ Трейд-ин: экспресс 10 мин</button><button data-srv="${esc(p.pc)}|warranty">🛡 Гарантия</button><button data-srv="${esc(p.pc)}|tradein">🔄 Трейд-ин</button>
     <button data-srv="${esc(p.pc)}|upgrade">⬆ Апгрейд: было / стало</button><button data-srv="${esc(p.pc)}|sale">🏷 Продажа: всё</button><button data-srv="${esc(p.pc)}|office">💻 Офисный ноутбук</button><button data-srv="${esc(p.pc)}|custom">☑ Выбрать проверки</button></div>`:"";
   const runing=s.busy?srvLiveHTML(p):p.now&&!p.fin?`<div class="now">${esc(p.now)}</div>`:"";
   const cl=s.claude?`<div class="eta">🔑 ${esc(s.claude)}</div>`:"";   // 01.12: служебное «доступ открыт до …» — мелко, не крупным блоком
@@ -609,7 +612,7 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,lost=s.busy&&p.off,
   ${p.est&&p.fin?`<details${p.ti?"":" open"}><summary>💰 Оценка трейд-ина (текст для бота)</summary><pre>${esc(p.est)}</pre></details>`:""}
   ${p.text&&p.fin?`<details><summary>Подробно</summary><pre>${esc(p.text)}</pre></details>`:""}
   ${s.report&&p.fin?`<div class="eta">Отчёт и ролики: ${esc(s.report)}</div>`:""}
-  ${usedCheckBtn(p)}
+  ${reportBtn(p)}${usedCheckBtn(p)}
   ${!busy&&!p.off&&(p.fin||(s.runs||0)>0)?`<div class="acts"><button data-srvx="${esc(p.pc)}" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700;font-size:15px">✅ Завершить — закрыть сеанс на ПК</button></div>`:""}
   ${agBox}${dxBox(p.pc,"sa","Кнопки: остановить, позвать Claude, закрыть сеанс"+((p.cmds||[]).length?" · история команд":""),cmdsHTML(p)+acts)}</div>`}
 // 29.11 19:08 (Алмаз, EZHUB-SRV: «много написал, но не дал решения — думал, будет кнопка: стресс или переустановку предложит
@@ -1196,8 +1199,18 @@ document.addEventListener("click",e=>{
   const acp=e.target.closest("[data-agcp]");
   if(acp){const p=[...PCS.map(x=>x.agent),...DG.map(x=>x.agent)].find(a=>a&&a.task&&a.task.id===acp.dataset.agcp);
     const msg=p?`Задача: ${p.task.text}\n\n${p.task.report||""}`:"";navigator.clipboard.writeText(msg).then(()=>toast("Скопировано"),()=>prompt("Скопируй:",msg));return}
+  const rp=e.target.closest("[data-rep]");
+  if(rp){const pc=rp.dataset.rep;sheet(`<h3>📤 Отчёт клиенту — ${esc(pc)}</h3><div>Ищу, кому отправить…</div>`);
+    (async()=>{try{const b=await apiBase();const r=await fetch(b+"/api/pcs/cmd",{method:"POST",headers:{"X-Dev":DEV,"Content-Type":"application/json"},body:JSON.stringify({pc,act:"report",arg:""})});
+      const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok){sheet(`<h3>📤 Отчёт клиенту</h3><div>❌ ${esc(j.error||"не вышло")}</div><div class="row"><button class="no" data-x>Закрыть</button></div>`);return}
+      const cs=j.chats||[];
+      const li=cs.map(c=>`<button class="go" style="text-align:left;margin:4px 0;width:100%" data-go="report" data-pc="${esc(pc)}" data-arg="${esc(c.id)}"><i></i><span style="position:relative"><b>${esc(c.name)}</b> · <span style="opacity:.75">${esc(c.why||"")}</span></span></button>`).join("");
+      sheet(`<h3>📤 Отчёт клиенту — ${esc(pc)}</h3><div>Картинка: итог простыми словами и что проверили, без серийников. Уйдёт от бота в WhatsApp и будет видна в «Чатах».</div><div style="margin-top:10px">${li||"<div>Нет подходящих чатов за 3 дня — пусть клиент напишет в WhatsApp, и кнопка его покажет.</div>"}</div><div class="row"><button class="no" data-x>Отмена</button></div>`)}
+    catch(e){sheet(`<h3>📤 Отчёт клиенту</h3><div>❌ нет связи с сервером</div><div class="row"><button class="no" data-x>Закрыть</button></div>`)}})();return}
   const sv=e.target.closest("[data-srv]");
-  if(sv){const [pc,m]=sv.dataset.srv.split("|");srvSheet(pc,m);return}
+  if(sv){const [pc,m]=sv.dataset.srv.split("|");
+    if(m==="express"){sheet(`<h3>⚡ Трейд-ин: экспресс на ${esc(pc)}</h3><div>Ровно 10 минут: журнал Windows, диск, процессор и видеокарта разом, память. Ноутбук — ещё износ батареи. Без CS2 и роликов. В конце клиент видит предварительную оценку.</div><div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="servis" data-pc="${esc(pc)}" data-arg="express:n:hw"><i></i><span style="position:relative">Запустить</span></button></div>`);return}
+    srvSheet(pc,m);return}
   const ss=e.target.closest("[data-srvstop]");
   if(ss){const pc=ss.dataset.srvstop;sheet(`<h3>⏹ Остановить проверку на ${esc(pc)}?</h3><div>Текущий тест прервётся, его итог не засчитается. Сеанс останется открытым — можно выбрать заново.</div><div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="servis" data-pc="${esc(pc)}" data-arg="stop"><i></i><span style="position:relative">Остановить</span></button></div>`);return}
   const sc=e.target.closest("[data-srvc]");
