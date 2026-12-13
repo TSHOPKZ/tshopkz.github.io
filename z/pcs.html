@@ -299,7 +299,8 @@ function goApp(){if(IN)window.parent.postMessage({pcs:"close"},location.origin);
 const LS={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}}};
 const DEV=LS.get("tshop_dev");let API="";
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-async function apiBase(){if(API)return API;const j=await (await fetch("/z/api.json?"+Date.now(),{cache:"no-store"})).json();
+async function apiBase(){if(API)return API;const mem=LS.get("tshop_api");if(mem){API=mem;return API}   // 13.12: адрес сервера из приложения — без лишних 1–3 с на api.json и /ping
+  const j=await (await fetch("/z/api.json?"+Date.now(),{cache:"no-store"})).json();
   if(j.direct){try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),2500);const r=await fetch(j.direct+"/ping",{cache:"no-store",signal:c.signal});clearTimeout(tm);if(r.ok){API=j.direct;return API}}catch(e){}}
   API=j.base||"";return API}
 const ICON={done:"✅",ok:"✅",active:"▶️",running:"▶️",pending:"⏳",failed:"❌",crashed:"💥",skipped:"⏭",skip:"⏭"};
@@ -1730,11 +1731,15 @@ function tOpen(k){const L=document.getElementById("list");if(!L||!k)return;const
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-tile]");if(t){tSel(t.dataset.tile);return}
   const x=e.target.closest&&e.target.closest("[data-tilex]");if(x){tSel("",false)}});
 addEventListener("resize",()=>tLay());
-async function load(){
+// 13.12 (Алмаз: «нажимаю мастерскую — долго прогружаются данные»): прошлые данные из памяти устройства показываются сразу,
+// свежие подтягиваются фоном и тихо подменяют их
+const PCS_CK="tshop_pcs_cache";
+async function load(cj){
   if(!DEV){document.getElementById("sum").textContent="";document.getElementById("list").innerHTML=`<div class="empty">Открой сначала приложение «TSHOP Заказы» на этом устройстве и подтверди вход — потом это окно заработает.</div>`;return}
-  let GOT=0;try{const b=await apiBase();const r=await fetch(b+"/api/pcs",{headers:{"X-Dev":DEV},cache:"no-store"});
+  let GOT=0;try{let j;if(cj)j=cj;else{const b=await apiBase();const r=await fetch(b+"/api/pcs",{headers:{"X-Dev":DEV},cache:"no-store"});
     if(r.status===403){document.getElementById("list").innerHTML=`<div class="empty">Нет доступа — подтверди это устройство в приложении «TSHOP Заказы».</div>`;return}
-    const j=await r.json();GOT=1;const ps=j.pcs||[];PCS=ps;APPS=j.apps||{};NORMS=Object.assign({steps:{},test:{},test_tpl:[]},j.norms||{});SNOW=j.now||Date.now()/1000;FETCHED=Date.now();
+    const tx=await r.text();j=JSON.parse(tx);try{localStorage.setItem(PCS_CK,JSON.stringify({t:Date.now(),j:tx}))}catch(_){}}
+    GOT=1;const ps=j.pcs||[];PCS=ps;APPS=j.apps||{};NORMS=Object.assign({steps:{},test:{},test_tpl:[]},j.norms||{});SNOW=j.now||Date.now()/1000;FETCHED=Date.now();
     try{libRender(j.lib)}catch(_){}
     for(const p of ps)if(WSENT[p.pc]&&(p.wreq||SNOW-WSENT[p.pc]>90))delete WSENT[p.pc];
     if(document.getElementById("sheet").classList.contains("on"))return;   // открыт выбор — не перерисовываем под рукой
@@ -1751,7 +1756,7 @@ async function load(){
     const pk=p=>p.off&&pOK(p)&&!offBad(p)&&p.order&&p.ostage&&!["done","cancel"].includes(p.ostage)&&p.ago<3*86400;
     const on=ps.filter(p=>!p.off||isRb(p)),bad=on.filter(p=>(p.problems||[]).some(x=>x.s==="FAIL")||(p.items||[]).some(x=>(x.s||"").toUpperCase()==="FAIL")||(p.st||[]).some(s=>s[1]==="failed"||s[1]==="crashed")||(isRb(p)&&p.ago>45*60));
     const nrb=on.filter(isRb).length;
-    document.getElementById("sum").innerHTML=`в работе <i>${on.length}</i>${nrb?` (перезагружается ${nrb})`:""} · готовы <i>${on.filter(p=>p.fin).length+ps.filter(p=>pk(p)&&!on.includes(p)).length}</i> · с ошибкой <i${bad.length?' class="r"':""}>${bad.length}</i> · обновлено ${new Date().toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit",second:"2-digit"})} <button class="sadd" onclick="usvAsk()">➕ Б/у вручную</button>`;
+    document.getElementById("sum").innerHTML=`в работе <i>${on.length}</i>${nrb?` (перезагружается ${nrb})`:""} · готовы <i>${on.filter(p=>p.fin).length+ps.filter(p=>pk(p)&&!on.includes(p)).length}</i> · с ошибкой <i${bad.length?' class="r"':""}>${bad.length}</i> · ${cj?"данные на "+new Date(cj.__t||Date.now()).toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit"})+", обновляю…":"обновлено "+new Date().toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit",second:"2-digit"})} <button class="sadd" onclick="usvAsk()">➕ Б/у вручную</button>`;
     try{if(IN)window.parent.postMessage({pcs:"n",n:on.length,bad:bad.length},location.origin)}catch(_){}
     const open=new Set([...document.querySelectorAll(".c details[open]:not(.tsd):not(.agd):not(.okd):not(.dx):not(.agpw):not(.snd)")].filter(d=>!d.closest("#usv")).map(d=>d.closest(".c").querySelector(".pc").textContent));
     const tsOpen=new Map([...document.querySelectorAll(".c details.tsd")].map(d=>[d.closest(".c").querySelector(".pc").textContent,d.open]));   // свернул/развернул стресс-тест — так и остаётся
@@ -1783,6 +1788,7 @@ const JSERR={};function jsErr(e,w){try{const m=String(w||"")+": "+String(e&&(e.s
 window.addEventListener("error",e=>jsErr(e.error||e.message,"window"));window.addEventListener("unhandledrejection",e=>jsErr(e.reason,"promise"));
 // 07.12 15:06: из приложения нажали карточку б/у в колонке «На витрине» — сразу открываем её редактор
 (()=>{let n=0;try{n=+localStorage.getItem("tshop_usv")||0;localStorage.removeItem("tshop_usv")}catch(_){}if(n&&DEV)setTimeout(()=>usvOpen(n),300)})();
+try{const c=JSON.parse(localStorage.getItem(PCS_CK)||"null");if(DEV&&c&&Date.now()-c.t<6*3600e3){const cj=JSON.parse(c.j);cj.__t=c.t;load(cj)}}catch(_){}
 load();setInterval(load,10000);setInterval(()=>{if(AGRUN&&!document.hidden)load()},3000);   // 29.11: идёт задача Claude — ход обновляется раз в 3 с
 // 10.12 (Алмаз: «F5 кидает на заказы — дай кнопку обновить здесь»): ⟳ — свежие данные сразу, без перезагрузки окна
 async function rfrNow(b){b.disabled=true;b.textContent="⟳ …";try{await load()}finally{b.disabled=false;b.textContent="⟳ Обновить"}}
