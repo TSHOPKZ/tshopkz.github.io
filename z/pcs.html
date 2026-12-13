@@ -45,7 +45,7 @@ ul.it{list-style:none;padding:0;margin:8px 0;font-size:13.5px}ul.it li{display:f
 ul.it li .ic{width:18px;text-align:center;flex:none}ul.it li.ok{color:#8fd6a0}ul.it li.pl{color:#77756f}ul.it li.ru{color:#7fb6ff;font-weight:700}
 ul.it li.fa{color:#ff8c8a;font-weight:700}ul.it li.hwblink .ic{animation:pud 1s infinite}ul.hwl small{display:block;font-weight:400;font-size:12px}ul.hwl li.pl{color:#8a8a8a}ul.it li.wa{color:#f3c35c}ul.it li small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
 ul.ts{list-style:none;padding:4px 0 2px 4px;margin:4px 0 0;border-left:2px solid #2a2f39;font-size:13px;font-weight:400}ul.ts li{padding:2px 0 2px 6px}ul.ts li.ok{color:#8fd6a0}ul.ts li.fa{color:#ff8c8a;font-weight:700}ul.ts li.wa{color:#f3c35c}ul.ts li.ru{color:#7fb6ff;font-weight:700}ul.ts li.pl{color:#77756f}ul.ts li small{color:var(--mut);font-weight:400}
-details.tsd{margin-top:2px}details.tsd summary{font-size:12.5px}
+details.prv{margin-top:8px;opacity:.65;font-size:12px}details.prv summary{cursor:pointer;color:#9aa3b2}.prvi{color:#8a93a3;padding:3px 0 3px 14px;border-left:2px solid #333b48;margin:3px 0}details.tsd{margin-top:2px}details.tsd summary{font-size:12.5px}
 .ws{margin-top:8px;padding:10px 12px;border-radius:10px;background:#16263d;color:#9cc8ff;font-size:14px}.ws.late{background:#2a2312;color:#f3c35c}.ws.done{background:#173222;color:#8fd6a0}
 .ws .wsh{font-weight:600}.wsb{height:6px;background:#22344d;border-radius:4px;overflow:hidden;margin:8px 0;position:relative}.ws.late .wsb{background:#3a2f15}
 .wsb i{position:absolute;top:0;bottom:0;left:-35%;width:35%;background:var(--blue);border-radius:4px;animation:wsl 1.4s ease-in-out infinite}.ws.late .wsb i{background:var(--warn)}
@@ -1053,7 +1053,11 @@ function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
     :done===all&&all&&brk(p)?`<div class="tn"><div class="w">⚠️ Всё прошло, но тест прерывался выключением в ${hm(p.lost.t)}</div><div class="br"><i style="width:100%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span>меняли деталь — «🔁 Весь тест заново»</span></div></div>`
     :done===all&&all?`<div class="tn done"><div class="w">✅ Всё прошло</div><div class="br"><i style="width:100%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span></span></div></div>`
     :`<div class="tn"><div class="w">▶ Сейчас: ${esc(cur||now||"ждёт следующего шага")}${curPct!=null?" — "+curPct+"%":""}</div><div class="br"><i style="width:${pc}%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span>${left&&!p.off?"всего ещё ~"+lt:""}</span></div></div>`;
-  return `<div class="tl">${head}${blk("Подготовка",prep,0)}${blk("Игры клиента",ogr,0)}${blk("Стресс-тест",st,1)}${blk("Игровой тест и видео",gm,1)}</div>`}
+  return `<div class="tl">${head}${blk("Подготовка",prep,0)}${blk("Игры клиента",ogr,0)}${blk("Стресс-тест",st,1)}${blk("Игровой тест и видео",gm,1)}${prevHTML(p)}</div>`}
+// 13.12 (Алмаз, JYD8: «проверка идёт заново — старый тест свернуть вниз, это новый тест, ошибок ещё не было»): что было не в порядке
+// до «🔁 Весь тест заново» — свёрнуто серым внизу (сервер pc_live.prev_run убирает это из пунктов карточки)
+function prevHTML(p){const v=p.prev;if(!v||!(v.items||[]).length)return "";
+  return `<details class="prv"><summary>🗂 Прошлый прогон (до ${hm(v.t)}) — ${v.items.length} ${v.items.length===1?"замечание":v.items.length<5?"замечания":"замечаний"}</summary>${v.items.map(i=>`<div class="prvi"><b>${esc(i.t||"")}</b>${i.n?" — "+esc(i.n):""}</div>`).join("")}</details>`}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-tinfo]");if(!t||e.target.closest("[data-rt]"))return;
   const [pc,i]=t.dataset.tinfo.split("|"),x=(TINFO[pc]||[])[+i];if(!x)return;
   sheet(`<h3>${esc(x.t)}</h3><div style="white-space:pre-line;line-height:1.6">${esc(x.n||"подробностей нет")}</div><div class="row"><button class="no" data-x>Закрыть</button></div>`)});
