@@ -341,18 +341,38 @@ function wsHTML(p){const w=p.ws;if(!w)return "";const pc=esc(p.pc);
 const SVV={};   // вписанное в поля наряда / нового клиента — живёт между перерисовками
 document.addEventListener("input",e=>{const i=e.target;if(!i||!i.dataset)return;for(const a of ["svw","svp","svt","wnn","wnp"])if(i.dataset[a]!==undefined)SVV[a+i.dataset[a]]=i.value});
 const SVST={open:"в работе",wait:"ждём ответа на цену",ready:"готов — клиенту сообщили",done:"выдан"};
+const SVQ={};   // 13.12: предпросмотр сметы (что уйдёт клиенту) по ПК
+function svStep(on,ic,t,c){return `<span style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12px;border:1px solid ${on?c:"#2b3346"};color:${on?c:"#6b7890"};background:${on?c+"18":"transparent"}"><span style="${on?"":"filter:grayscale(1);opacity:.45"}">${ic}</span>${t}</span>`}
 function svcHTML(p,w){const v=w.svc||{};if(!v.num)return "";const pc=esc(p.pc);
-  const ans=v.answer==="yes"?" · клиент согласен ✅":v.answer==="no"?" · клиент отказался ✖":"";
-  return `<div class="wkb" style="margin-top:8px"><b>🧾 Наряд ${esc(v.num)} · ${esc(SVST[v.st]||v.st)}${ans}</b>
-  ${v.price?`<div class="eta">${esc(v.work||"ремонт")} — ${money(v.price)}</div>`:v.free?`<div class="eta">${esc(v.work||"")} — бесплатно</div>`:""}
+  const G="#5fd38a",Y="#f3c35c",R="#ff7a7a",B="#8fc6ff";
+  const ansS=v.answer==="yes"?svStep(1,"✅","клиент согласен",G):v.answer==="no"?svStep(1,"✖","отказался",R):v.sent?svStep(1,"⏳","ждём ответа",Y):svStep(0,"○","ответ клиента");
+  const payS=v.free?svStep(1,"🎁","бесплатно",G):v.paid?svStep(1,"💳","оплачено",G):v.answer==="yes"?svStep(1,"💵","оплата при получении",Y):svStep(0,"○","оплата");
+  const steps=`<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">${svStep(v.sent||v.free,"📤","смета",B)}${ansS}${payS}${svStep(v.st==="ready"||v.st==="done","✅","готов",G)}${svStep(v.st==="done","📦","выдан",G)}</div>`;
+  const quote=(v.lines||[]).length?`<div style="background:#0f1522;border:1px solid #243049;border-radius:10px;padding:10px 12px;margin:6px 0">
+    ${v.diag?`<div style="margin-bottom:6px">🔎 Нашли: <b>${esc(v.diag)}</b></div>`:""}
+    ${v.lines.map(x=>`<div style="display:flex;justify-content:space-between;gap:10px"><span>${esc(x.t)}</span><span>${money(x.p)}</span></div>`).join("")}
+    <div style="display:flex;justify-content:space-between;border-top:1px solid #243049;margin-top:6px;padding-top:6px;font-weight:700"><span>Итого</span><span>${money(v.price)}</span></div>
+    ${v.words&&v.answer?`<div class="eta" style="margin-top:6px">Клиент: «${esc(v.words)}»</div>`:""}</div>`
+    :v.price?`<div class="eta">${esc(v.work||"ремонт")} — ${money(v.price)}</div>`:v.free?`<div class="eta">${esc(v.work||"")} — бесплатно</div>`:"";
+  const pv=SVQ[p.pc];
+  const edit=v.st!=="done"&&v.st!=="ready"&&!v.paid?(pv?`<div style="background:#0d1f14;border:1px solid #2f6f45;border-radius:10px;padding:10px 12px;margin:6px 0">
+    <div class="eta" style="margin-bottom:6px">Так увидит клиент в WhatsApp:</div><div style="white-space:pre-wrap;line-height:1.45">${esc(pv)}</div>
+    <div class="acts" style="margin-top:8px"><button data-svc="${pc}|qsend" style="border-color:#2f6f45;color:#8fd6a0;font-weight:700">📤 Отправить клиенту</button><button data-svq="${pc}">✏️ Поправить</button></div></div>`
+    :`<textarea data-svw="${pc}" rows="3" placeholder="Что нашли и что делаем — своими словами, с ценами. Например: БП сгорел, замена 25 000, установка 5 000, переустановка 10 000" style="width:100%;box-sizing:border-box;margin:6px 0;resize:vertical;background:#0f1522;color:#e6ecf5;border:1px solid #2b3346;border-radius:10px;padding:9px;font:inherit">${esc(SVV["svw"+p.pc]||"")}</textarea>
+    <div class="acts"><button data-svc="${pc}|quote" style="font-weight:700">👁 Показать сообщение</button><button data-svc="${pc}|free">🎁 Бесплатно</button></div>`):"";
+  return `<div class="wkb" style="margin-top:8px"><b>🧾 Наряд ${esc(v.num)}</b>${steps}${quote}
   ${v.link?`<div class="eta">Кабинет клиента: <a href="${esc(v.link)}" target="_blank" style="color:#8fc6ff">${esc(v.link.replace("https://",""))}</a></div>`:""}
-  ${v.st!=="done"&&v.st!=="ready"?`<div class="acts"><input data-svw="${pc}" value="${esc(SVV["svw"+p.pc]||"")}" placeholder="что делаем (переустановка, чистка…)" style="flex:2;min-width:150px"><input data-svp="${pc}" value="${esc(SVV["svp"+p.pc]||"")}" inputmode="numeric" placeholder="цена" style="width:100px"></div>
-  <div class="acts"><button data-svc="${pc}|price">💰 Отправить цену</button><button data-svc="${pc}|free">🎁 Бесплатно</button></div>
-  <div class="acts"><input data-svt="${pc}" value="${esc(SVV["svt"+p.pc]||"")}" placeholder="что сделали (клиент увидит)" style="flex:1;min-width:150px"><button data-svc="${pc}|ready" style="border-color:#2f6f45;color:#8fd6a0">✅ Готов — сообщить</button></div>`:""}
+  ${edit}
+  ${v.st!=="done"&&v.st!=="ready"?`<div class="acts"><input data-svt="${pc}" value="${esc(SVV["svt"+p.pc]||"")}" placeholder="что сделали (клиент увидит)" style="flex:1;min-width:150px"><button data-svc="${pc}|ready" style="border-color:#2f6f45;color:#8fd6a0">✅ Готов — сообщить</button></div>`:""}
   ${v.st==="ready"?`<div class="acts"><button data-svc="${pc}|done" style="border-color:#2f6f45;color:#8fd6a0">📦 Выдан клиенту</button></div>`:""}</div>`}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-svq]");if(!t)return;delete SVQ[t.dataset.svq];load()});
 document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-svc]");if(!t)return;
   const [pc,sub]=t.dataset.svc.split("|"),val=a=>((document.querySelector(`[data-${a}="${CSS.escape(pc)}"]`)||{}).value||"").trim();
   const q={pc,act:"svc",sub,work:val("svw"),sum:val("svp").replace(/\D/g,""),text:val("svt")};
+  if(sub==="quote"){if(q.work.length<4){toast("Напиши, что нашли и что делаем, с ценами");return}
+    t.disabled=true;t.textContent="⏳ разбираю…";const j=await wsApi({pc,act:"svc",sub,text:q.work});t.disabled=false;
+    if(j&&j.preview){SVQ[pc]=j.preview;load()}return}
+  if(sub==="qsend"){const j=await wsApi({pc,act:"svc",sub});if(j){delete SVQ[pc];delete SVV["svw"+pc];toast(j.msg);load()}return}
   const ask={price:`Клиенту уйдёт: «${q.work} — ${q.sum} ₸. Делаем?»`,free:"Клиенту уйдёт: бесплатно, напишем, как будет готов",
     ready:"Клиенту уйдёт «Компьютер готов, можно забирать»"+(q.text?` и «Сделали: ${q.text}»`:""),done:"Отметить наряд выданным? Клиенту ничего не уйдёт"}[sub];
   if(sub==="price"&&(!q.work||!q.sum)){toast("Впиши, что делаем, и цену");return}
@@ -1686,7 +1706,7 @@ async function load(){
     for(const p of ps)if(WSENT[p.pc]&&(p.wreq||SNOW-WSENT[p.pc]>90))delete WSENT[p.pc];
     if(document.getElementById("sheet").classList.contains("on"))return;   // открыт выбор — не перерисовываем под рукой
     AGRUN=[...ps,...(j.diag||[])].some(p=>p.agent&&((p.agent.task&&["run","ask"].includes(p.agent.task.st))||p.agent.pend));
-    if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".ag textarea,[data-vans],#usv input,#usv textarea,#usv select,.wkb input,[data-wsn]")){DG=j.diag||[];return}
+    if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".ag textarea,[data-vans],#usv input,#usv textarea,#usv select,.wkb input,.wkb textarea,[data-wsn]")){DG=j.diag||[];return}
     // 07.12 04:18 (Алмаз: «фотки выгружаю — прыгает постоянно, наверх дёргается»): пока открыт редактор витрины в карточке,
     // список не перерисовываем вообще (иначе раз в 3–10 с карточки пересоздаются и страница прыгает) — обновится, когда свернёшь
     if(USV&&USVW&&USVW.classList.contains("inl")&&USVW.isConnected){DG=j.diag||[];USED=j.used||USED;return}   // 29.11: пишет задачу — не стираем
