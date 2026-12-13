@@ -116,7 +116,10 @@ let LASTT=0;
 async function call(q,ms){
   if(q&&q.act!=="init")LASTT=Date.now();
   try{const r=await tfetch(await apiBase()+"/api/sklad",{method:"POST",headers:{"Content-Type":"text/plain","X-Dev":DEV},body:JSON.stringify(q)},ms);
-    if(r.status===403){LS.set("tshop_dev","");DEV="";location.reload();return {t:"err",msg:"Нет доступа"}}
+    if(r.status===403){   // 13.12: вход стираем, только если сервер правда не знает это устройство (общий с приложением)
+      let st="err";try{st=(await (await tfetch(await apiBase()+"/api/me",{cache:"no-store",headers:{"X-Dev":DEV}})).json()).st||"err"}catch(_){}
+      if(st==="none"){LS.set("tshop_dev","");LS.set("tshop_ok","");DEV="";location.reload()}
+      return {t:"err",msg:st==="wait"?"Вход ещё не разрешён в Telegram":"Сервер не ответил — пикни ещё раз"}}
     dot(true);return await r.json()}catch(e){API="";dot(false);return {t:"err",msg:"Нет связи с сервером — пикни ещё раз"}}}
 function dot(on){const d=document.querySelector(".dot");if(d)d.classList.toggle("on",on)}
 // звук (01.12, Алмаз: «чтобы различал на слух»): записал — один короткий высокий «пик»;
@@ -756,7 +759,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 // со старой страницей и терминал так на ней и оставался; теперь к метке дописывается время.
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="08e80bb47b";
+const APPV="d46f779886";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
