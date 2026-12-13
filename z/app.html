@@ -2185,7 +2185,7 @@ function drawChat(id,keep,j){
     if(keep&&[...document.querySelectorAll("#cmsgs audio,#cmsgs video")].some(a=>!a.paused))return;   // слушает голосовое
     if($("#cdz"))DZ_OPEN=$("#cdz").open;
     if(keep&&CHAT===id&&sig===CHAT_SIG)return;CHAT_SIG=sig;
-    const box=$("#cmsgs"),stick=!box||box.scrollHeight-box.scrollTop-box.clientHeight<80,ct0=$("#ctext"),draft=ct0&&ct0.dataset.chat===String(id)?ct0.value:draftGet(id);
+    const box=$("#cmsgs"),stick=!box||box.scrollHeight-box.scrollTop-box.clientHeight<80,ct0=$("#ctext"),draft=ct0&&ct0.dataset.cid===String(id)?ct0.value:draftGet(id);
     const c=j.chat,ph=phoneOf(c.name);let lastDay="";
     if(UNR&&UNR.id===id&&!UNR.set&&j.chat.read0!==undefined){UNR.t=j.chat.read0;UNR.set=true}
     const ut=UNR&&UNR.id===id&&UNR.t?UNR.t:0,un=ut?j.msgs.filter(m=>m.w==="in"&&m.t>ut).length:0;let uDone=!un;
@@ -2252,7 +2252,7 @@ function drawChat(id,keep,j){
         <div class="cpill"><textarea id="ctext" rows="1" placeholder="Сообщение" title="«!» в начале — указание боту, «.» — заметка себе"></textarea>
         <button class="ib" data-ch="sug" title="Суфлёр: проверить черновик или предложить ответ">${IC.spark}</button><button class="ib cam2" data-ch="cam" title="Камера">${IC.cam}</button></div>
         <button class="ib" data-ch="mic" id="cmic" title="Голосовое — зажми">${IC.mic}</button><button data-ch="send" title="Отправить">${IC.send}</button></div>`;
-    const t=$("#ctext");t.dataset.chat=String(id);t.value=draft;bindInput(t);
+    const t=$("#ctext");t.dataset.cid=String(id);t.value=draft;bindInput(t);
     const b=$("#cmsgs");if(stick||!keep)b.scrollTop=b.scrollHeight;
     const ur=!keep&&b.querySelector(".unr");if(ur){b.scrollTop+=ur.getBoundingClientRect().top-b.getBoundingClientRect().top-8;CM_NEAR=false;CM_ANCH=anchorGet(b)}   // открылся на первом новом, как WhatsApp
     NEWIN=0;cdownSet(b);
@@ -2879,7 +2879,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="15ef49b108";
+const APPV="9b5e633252";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   // 13.12 (Алмаз: «обновление выходит — пишешь, соскакивает, или тёмный экран»): новая версия больше не перезагружает
   // страницу у тебя на глазах. Ставится сама, когда приложение свёрнуто или ты минуту ничего не трогаешь
