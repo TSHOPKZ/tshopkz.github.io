@@ -811,8 +811,31 @@ function pcsHTML(d){const U=d.units;if(!U||!U.length)return "";
     ${u.test?`<h5>Проверка</h5><div class="${u.test.ok?"ok":""}">${u.test.ok?"✅ ":"🔄 "}${esc(u.test.text)}</div>${u.test.nums&&u.test.nums.length?`<div class="tm">${u.test.nums.map(x=>`<div><b>${esc(x.v)}</b>${esc(x.l)}</div>`).join("")}</div>`:""}`:""}
     ${u.passport?`<a class="btn" href="${BASE}/c/${encodeURIComponent(T)}/passport.pdf?pc=${u.n}" target="_blank" rel="noopener">📄 Паспорт ${esc(u.code)} (PDF)</a>`:""}
   </div></details>`).join("")}</div>`}
+// 13.12 (Алмаз «мда», ECVG): докупка к уже купленному ПК — простой кабинет: что, оплачено, как получить, 3 статуса
+function renderAddon(d){
+  D=d;const A=d.addon,done=d.stage==="done",paid=A.steps[0].state==="done";
+  const NM=d.nm?esc(d.nm)+", ":"";
+  const ht=done?NM+(NM?"докупка выдана":"Докупка выдана"):paid?NM+(NM?"докупка оплачена":"Докупка оплачена"):NM+(NM?"ждём оплату":"Ждём оплату");
+  const hs=done?"Спасибо, что выбрали нас!":paid?(d.pickup?"Можно забирать: "+esc(d.shop.addr)+", "+esc(d.shop.hours)+".":"Отправим вместе с доставкой: "+esc(d.ship)+"."):"После оплаты подготовим к выдаче.";
+  const st=A.steps.map(s=>`<li class="${s.state}"><span class="dot">${s.state==="done"?"✓":""}</span><span class="t"><b>${esc(s.name)}</b></span><span class="at">${esc(s.at)}</span></li>`).join("");
+  const items=A.items.map(p=>`<div class="part"><span class="k">${esc(p.name)}</span><span>${esc(p.val)}</span></div>`).join("");
+  const pay=paid?`<div class="row"><span class="k">Оплачено</span><span class="ok">${money(A.paid||A.cash)}${A.how?" · "+esc(A.how):""}</span></div>`:`<div class="row"><span class="k">К оплате</span><span>${money(A.cash)}</span></div>`;
+  const rest=A.rest?`<div class="row"><span class="k">Остаток</span><span>${money(A.rest)}</span></div>`:"";
+  const how=d.pickup?`<div>${esc(d.shop.addr)}</div><div class="k">${esc(d.shop.hours)}</div><div class="btns"><a class="btn" href="https://2gis.kz/astana/search/${encodeURIComponent("Петрова 18/1")}" target="_blank" rel="noopener">📍 Открыть в 2ГИС</a></div>`
+    :`<div>${esc(d.ship)}</div>${d.dlv?`<div class="k">${esc(d.dlv)}</div>`:""}`;
+  $("#app").innerHTML=`<div class="top"><div class="logo"><b>T</b>SHOP</div><div class="code">Докупка <b>${esc(d.id)}</b></div></div>
+    <h1>${ht}</h1><p class="sub">${hs}</p>
+    <div class="card"><h3>Докупка к заказу ${esc(A.to||"")}</h3>${items}${pay}${rest}
+      ${A.parent?`<a class="btn" style="display:block;margin-top:12px" href="${esc(A.parent)}">🖥 Открыть мой компьютер ${esc(A.to)}</a>`:""}</div>
+    <div class="card"><h3>Статус</h3><ul class="steps">${st}</ul></div>
+    <div class="card"><h3>${d.pickup?"Как получить · самовывоз":"Как получить · доставка"}</h3>${how}</div>
+    <div class="card"><h3>Вопросы?</h3>${d.issueWa&&!done?`<a class="btn wa" style="display:block;margin-bottom:10px" href="${esc(d.issueWa)}" target="_blank" rel="noopener">💬 Вопрос по докупке</a>`:""}${contacts(d.shop)}</div>
+    <div class="foot">Страница обновляется сама · TSHOP — игровые компьютеры, Астана</div>`;
+  clearTimeout(timer); if(!done)timer=setTimeout(()=>load(),30000);
+}
 function render(d){
   if(d.svcOnly){renderSvc(d);return}
+  if(d.addon){renderAddon(d);return}
   D=d;
   if(d.cancel){fail(d.byClient?`Вы отменили заказ <b>${esc(d.id)}</b>. Передумаете — оформите заново на <a href="/" style="color:#ff5562">tshopkz.kz</a> или напишите нам.`:`Заказ <b>${esc(d.id)}</b> отменён. Если это ошибка — напишите нам.`);return}
   const now=d.steps.find(s=>s.state==="now");
