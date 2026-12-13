@@ -729,6 +729,7 @@ input,textarea{caret-color:var(--red,#e53946)}
 /* «↩ Отменить» под только что отправленным сообщением (06.12) */
 .pundo{display:inline-flex;align-items:center;gap:6px;margin-top:6px;border:0;border-radius:14px;background:rgba(0,0,0,.28);color:#fff;font-size:13.5px;font-weight:600;padding:5px 12px}
 .pundo b{display:inline-block;min-width:14px;text-align:center;color:#ffd279}
+.spp{display:inline-block;border-radius:20px;padding:2px 9px;font-weight:700;font-size:12px;line-height:1.5;white-space:normal}.spp.g{background:rgba(46,204,113,.16);color:#2ecc71}.spp.y{background:rgba(255,193,7,.16);color:#ffc107}.spp.b{background:rgba(80,160,255,.16);color:#6fb1ff}.spp.v{background:rgba(180,120,255,.16);color:#c39bff}.spbox{background:rgba(255,255,255,.04);border-radius:10px;padding:8px 10px;margin:0 0 8px}.spbox .row{align-items:center;gap:8px}.spb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.spb .btn{flex:1 1 auto;padding:7px 9px;font-size:13px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap"><style>/* Общее оформление всех экранов TSHOP (13.12, макет одобрен Алмазом «утверждай»).
    Один файл: сервер вставляет его в каждую страницу вместо <!--TSHOP_THEME--> (web_panel.publish_base).
@@ -1479,13 +1480,13 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
   }
   { // 🚚 Доставка
     const d=o.dlv||{};let main,sub,det;
-    if(d.text){main=esc([o.city||"",d.when||""].filter(Boolean).join(", ")||d.method||"Доставка");sub=esc((d.addr||"").slice(0,40))+" · нажми — копировать";
+    if(d.text){main=esc([o.city||"",d.when||""].filter(Boolean).join(", ")||d.method||"Доставка");sub=o.shipPay?shipPayHTML(o):esc((d.addr||"").slice(0,40))+" · нажми — копировать";
       const cp=(k,v,red)=>v?`<div class="cp${red?" red":""}" data-copy="${esc(String(v))}"><span class="k">${k}</span><b>${esc(String(v))}</b><span>📋</span></div>`:"";
-      det=`<div class="blk dlv">${d.paid?`<div class="hint" style="color:#ffc107;font-weight:700">💳 Доставку ${money(d.paid)} клиент оплатил нам — ${d.paid_how==="train"?"проводнику":"водителю"} платишь ты</div>`:""}
+      det=`<div class="blk dlv">${o.shipPay?shipPayHTML(o,1):d.paid?`<div class="hint" style="color:#ffc107;font-weight:700">💳 Доставку ${money(d.paid)} клиент оплатил нам — ${d.paid_how==="train"?"проводнику":"водителю"} платишь ты</div>`:""}
         ${cp("Адрес",d.addr)}${cp("Получатель",d.who)}${cp("Телефон",d.phone)}${cp("Когда",d.when)}${d.take?cp("Взять",money(d.take),1):""}${d.driver?cp("Водителю",money(d.driver)):""}
         <button class="btn main" style="margin-top:8px;width:100%" data-dlvcopy="${esc(o.id)}">📋 Скопировать всё для водителя</button></div>`}
-    else{main=esc(o.ship||"—");sub=o.city?esc(o.city):"";det=`<div class="blk"><div class="row"><span class="k">Получение</span><span>${esc(o.ship||"—")}</span></div>${o.shipFee?`<div class="row"><span class="k">${o.shipHow==="taxi"?"🚕 InDrive":"🚆 Поезд"}</span><span>${money(o.shipFee)} — оплачено нам</span></div>`:""}</div>`}
-    tiles.push(["dlv","🚚","Доставка",main,sub,L.dlv?"y":"",det]);
+    else{main=esc(o.ship||"—");sub=o.shipPay?shipPayHTML(o):o.city?esc(o.city):"";det=`<div class="blk"><div class="row"><span class="k">Получение</span><span>${esc(o.ship||"—")}</span></div>${o.shipPay?shipPayHTML(o,1):o.shipFee?`<div class="row"><span class="k">${o.shipHow==="taxi"?"🚕 InDrive":"🚆 Поезд"}</span><span>${money(o.shipFee)} — оплачено нам</span></div>`:""}</div>`}
+    tiles.push(["dlv","🚚","Доставка",main,sub,L.dlv||o.shipPay&&["due","unk"].includes(o.shipPay.st)&&o.stage!=="pay"?"y":"",det]);
   }
   { // 🧩 Состав
     const miss=o.parts.filter(p=>p.miss).length,n=o.parts.length;
@@ -1846,6 +1847,7 @@ document.addEventListener("click",e=>{
     const act=a.dataset.act;
     if(act==="sellform"){const bu=((orders.find(x=>x.id===SEL)||{}).shelf||{}).buyers||[];
       $("#sell").innerHTML=`<div class="blk"><h4>Покупатель</h4>${bu.length?`<div style="margin:2px 0 6px;font-size:12px;opacity:.75">Похоже, это он — нажми:</div>`+bu.map((b,i)=>`<button class="btn${b.paid||b.offered?" main":""}" style="width:100%;margin:0 0 6px;text-align:left;white-space:normal" data-act="sellpick" data-i="${i}">${b.paid?"✅":"🛒"} <b>${esc(b.client||"без имени")}</b> · ${esc(b.phone||"")}${b.kind==="order"?` · заказ ${esc(b.id)}${b.cash?" · "+money(b.cash):""}`:""}<br><span style="font-size:12px;opacity:.75">${esc(b.why||"")}</span></button>`).join("")+`<div style="margin:4px 0;font-size:12px;opacity:.75">или вручную:</div>`:""}<input class="f" id="sc" placeholder="Имя"><input class="f" id="sp" placeholder="Телефон 8 7xx xxx xx xx" inputmode="tel"><button class="btn main" style="margin-top:10px;width:100%" data-act="sell">Сохранить — ждёт оплату</button></div>`;$("#sc").focus();return}
+    if(act==="shippay"){doAct({id:SEL,act,v:a.dataset.v,noask:1});return}
     if(act==="sell"){doAct({id:SEL,act,client:$("#sc").value,phone:$("#sp").value});return}
     if(act==="sellpick"){const b=(((orders.find(x=>x.id===SEL)||{}).shelf||{}).buyers||[])[+a.dataset.i];if(!b)return;
       if(b.kind==="chat"){$("#sc").value=b.client||"";$("#sp").value=b.phone||"";$("#sp").focus();return}
@@ -1940,8 +1942,20 @@ function chShell(){chMode();if(!$("#chl"))$("#chats").innerHTML='<div id="chl" c
   document.addEventListener("dblclick",e=>{if(e.target.closest&&e.target.closest("#chxg")){localStorage.removeItem("tshop_chxw");document.documentElement.style.removeProperty("--chxw")}})})();
 // компьютер: справа — заказ клиента (кнопка следующего шага) и досье
 let XH="";
-function dlvHTML(o){const d=o&&o.dlv;if(!d||!(d.text||d.paid))return "";     // адрес для водителя — по строкам, копируется одной кнопкой
-  const paid=d.paid?`<div class="row" style="background:rgba(255,193,7,.14);border-radius:8px;padding:6px 8px;margin:4px 0"><span class="k">💳 Оплачено</span><span style="color:#ffc107;font-weight:700">клиент оплатил доставку нам — ${d.paid_how==="train"?"проводнику":"водителю"} ${money(d.paid)} платишь ты</span></div>`:"";
+function shipPayHTML(o,full){const p=o.shipPay;if(!p)return "";   // 13.12: оплачена ли доставка — прямо в «Доставке»
+  const who=p.how==="train"?"проводнику":"водителю",sm=p.sum?" · "+money(p.sum):"";
+  const T={paid:["g",`✅ Оплачено нам${sm}${full&&p.payHow?" · "+esc(p.payHow):""}`,`${who} платишь ты`],
+    due:["y",`⏳ Не оплачено${sm}`,p.inRest?"входит в остаток — взять с клиента":"входит в сумму заказа"],
+    driver:["b",`💵 Клиент платит ${who} при получении${sm}`,"нам не платит"],
+    free:["v","🎁 Бесплатно","клиент за доставку не платит"],
+    unk:["y","❔ Оплата доставки не указана","выбери ниже"]}[p.st]||["y","❔","" ];
+  const pill=`<span class="spp ${T[0]}">${T[1]}</span>`;
+  if(!full)return pill;
+  const b=(v,t)=>`<button class="btn${p.st===v&&p.manual?" main":""}" data-act="shippay" data-v="${v}">${t}</button>`;
+  return `<div class="spbox"><div class="row"><span class="k">Оплата доставки</span>${pill}</div>${T[2]?`<div class="hint">${T[2]}${p.manual?" · выбрано вручную":""}</div>`:""}
+    <div class="spb">${b("paid","✅ Оплатил нам")}${b("driver","💵 Платит "+who)}${b("free","🎁 Бесплатно")}${b("due","⏳ Не оплачено")}${p.manual?`<button class="btn" data-act="shippay" data-v="auto">↺ Как в заказе</button>`:""}</div></div>`}
+function dlvHTML(o){const d=o&&o.dlv;if(!d||!(d.text||d.paid||o.shipPay))return "";     // адрес для водителя — по строкам, копируется одной кнопкой
+  const paid=o.shipPay?shipPayHTML(o,1):d.paid?`<div class="row" style="background:rgba(255,193,7,.14);border-radius:8px;padding:6px 8px;margin:4px 0"><span class="k">💳 Оплачено</span><span style="color:#ffc107;font-weight:700">клиент оплатил доставку нам — ${d.paid_how==="train"?"проводнику":"водителю"} ${money(d.paid)} платишь ты</span></div>`:"";
   if(!d.text)return `<div class="blk dlv"><h4>🚚 Доставка</h4>${paid}</div>`;
   return `<div class="blk dlv"><h4>🚚 Доставка${d.method?" · "+esc(d.method):""}</h4>${paid}
     ${d.addr?`<div class="row"><span class="k">Адрес</span><span>${esc(d.addr)}</span></div>`:""}
@@ -2879,7 +2893,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="78f81be568";
+const APPV="1015c1300f";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   // 13.12 (Алмаз: «обновление выходит — пишешь, соскакивает, или тёмный экран»): новая версия больше не перезагружает
   // страницу у тебя на глазах. Ставится сама, когда приложение свёрнуто или ты минуту ничего не трогаешь
