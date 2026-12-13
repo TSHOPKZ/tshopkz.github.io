@@ -906,6 +906,8 @@ function wipeFlow(p,step,t){const el=Math.max(0,nowS()-(t||nowS())),m=Math.floor
 // в карточке, пока ПК не на связи и ещё 2 ч после; ответ → act lost (pc_live.lost_answer): «да» — оборванную задачу Claude
 // повторит сам, «нет» — Claude разберёт по журналам, почему ПК пропал
 function lostHTML(p){const L=p.lost;if(!L||!L.t)return "";
+  if(L.why)return `<div class="lq a">🔎 Связь пропадала в ${hm(L.t)} — по журналу Windows ${esc(L.why)}${L.ans==="no"?". Claude разбирает":""}</div>`;
+  if(L.probe)return `<div class="lq a">🔎 Связь пропадала в ${hm(L.t)} — смотрю журнал Windows, почему…</div>`;
   if(L.ans)return `<div class="lq a">${L.ans==="me"?"✋ Связь пропадала в "+hm(L.t)+" — ты отключал сам, Claude это учёл":"📴 Связь пропадала в "+hm(L.t)+" — ты не трогал, Claude разбирает почему"}</div>`;
   return `<div class="lq"><b>📴 ПК пропал со связи в ${hm(L.t)}${L.back?" (вернулся в "+hm(L.back)+")":""}. Ты отключал или перезагружал?</b>Ответ нужен Claude — чтобы не гадал, что сломалось.<div class="acts"><button data-lostq="${esc(p.pc)}|me">✋ Да, я</button><button class="dn" data-lostq="${esc(p.pc)}|no">Нет, не трогал</button></div></div>`}
 // 25.11 17:46 (Алмаз): весь список — ✅ встало (зелёным), ⏳ впереди (серым), ▶ идёт (синим), ❌ ошибка + «Для Claude» — скопировать и вставить в чат Claude
