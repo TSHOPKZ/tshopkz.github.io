@@ -278,6 +278,8 @@ code{font-size:12px;color:var(--muted);word-break:break-all}
 .sn .sm .br i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-100%);animation:snsh 2.4s infinite}
 @keyframes snsh{to{transform:translateX(100%)}}
 .sn .sm .fn{flex-basis:100%;height:118px;padding:0;background:radial-gradient(90% 120% at 60% 50%,#101a24,#0e1218)}.sn .sm .fn canvas{position:absolute;inset:0;width:100%;height:100%}.sn .sm .fn .fx{position:absolute;left:12px;top:10px;z-index:1}.sn .sm .fn b{font-size:24px}
+.sn .sm .fv{flex-basis:100%;height:176px;padding:0}.sn .sm .fv .fvw,.sn .sm .fv video{position:absolute;inset:0;width:100%;height:100%}.sn .sm .fv video{mix-blend-mode:screen;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%);object-fit:cover;object-position:78% 50%;transition:opacity 1.2s}
+.sn .sm .fv .fx{position:absolute;left:12px;top:10px;z-index:2}.sn .sm .fv b{font-size:26px}
 .sn .sm .wt b{font-size:15px;color:#8b93a1;margin-top:6px}.sn .sm .wt{border-style:dashed}
 .sn .sf{margin-top:8px;font-size:11.5px;color:#7d8593;text-align:center}
 .sn.off{opacity:.55}
@@ -854,8 +856,8 @@ function sensHTML(d){const L=d.live,S=L&&L.sens;if(!S||!["win","test"].includes(
   if(ct)T.push(snTile("","🌡","Процессор",Math.round(ct)+"°","",ct/100*100,test?"linear-gradient(90deg,#25d366,#f5a524)":"linear-gradient(90deg,#25d366,#a3e635)",cpuN));
   if(gt)T.push(snTile("","🎮","Видеокарта",Math.round(gt)+"°","",gt,"linear-gradient(90deg,#25d366,#2ec4b6)",S.gl!=null?`загружена на ${Math.round(S.gl)}%`:"норма до 85°"));
   else if(!test)T.push(`<div class="wt"><small>🎮 Видеокарта</small><b>подключится после драйвера</b></div>`);
-  // 13.12: кулер пока цифрой (Алмаз выбирает анимацию из вариантов; FanFx ниже — для нее, сейчас не рисуется)
-  if(S.fan){const r=Math.round(S.fan);T.push(snTile("","🌀","Кулер",r.toLocaleString("ru-RU"),"об/мин",r/2500*100,"linear-gradient(90deg,#6ee7a8,#60a5fa)",r>1600?"дует сильнее":"крутится тихо"))}
+  // 13.12: кулер — 3D-видео (Blender, 3 скорости, z/fan/1-3.mp4), плавный переход по оборотам; узел живёт между перерисовками (fanVid)
+  if(S.fan)T.unshift(`<div class="fv" id="snfan"></div>`);
   if(S.w)T.push(snTile("","⚡","Потребление ≈",Math.round(S.w),"Вт",S.w/650*100,"linear-gradient(90deg,#f5a524,#facc15)",test?"работает на полную":"от розетки, примерно"));
   if(S.ru&&S.rt)T.push(snTile("","🧠","Оперативка",(+S.ru).toFixed(1),"из "+Math.round(S.rt)+" ГБ",S.ru/S.rt*100,"linear-gradient(90deg,#60a5fa,#a78bfa)",test?"проверяем всю память":"занято сейчас"));
   if(S.dr!=null||S.dw!=null){const f=v=>v>=10?Math.round(v):(+v||0).toFixed(1);T.push(snTile("","💾","Диск",f(S.dr||0)+" / "+f(S.dw||0),"МБ/с",Math.min(100,((S.dr||0)+(S.dw||0))/30),"linear-gradient(90deg,#2ec4b6,#60a5fa)","чтение / запись"))}
@@ -863,7 +865,15 @@ function sensHTML(d){const L=d.live,S=L&&L.sens;if(!S||!["win","test"].includes(
   <div class="sg"><canvas id="snc"></canvas><div class="sl"><b id="snv">${S.cl!=null?Math.round(S.cl):"–"}<small>%</small></b><div>нагрузка процессора</div><em id="snw"></em></div>${S.ck?`<div class="sk">частота<b>${(+S.ck).toFixed(1)} ГГц</b></div>`:""}</div>
   <div class="sm">${T.join("")}</div><div class="sf">Цифры приходят с вашего компьютера в мастерской и обновляются сами${test?". Во время теста горячо и громко — так и задумано":""}</div></div>`}
 function snCap(v){return v<8?["отдыхает","#8b93a1"]:v<35?["спокойно работает","#25d366"]:v<75?["работает — ставим и настраиваем","#a3e635"]:["работает на полную — так и нужно","#f5a524"]}
+function fanVid(){if(SNS.fvw)return SNS.fvw;const e=document.createElement("div");e.className="fvw";
+  e.innerHTML=[1,2,3].map(i=>`<video src="fan/${i}.mp4" muted loop playsinline autoplay preload="auto" style="opacity:${i==1?1:0}"></video>`).join("")+`<div class="fx"><small>🌀 Кулер</small><b><i id="fvr" style="font-style:normal">–</i><span> об/мин</span></b><em id="fvn"></em></div>`;
+  SNS.fvw=e;return e}
+function fanSet(r){const e=fanVid(),V=e.querySelectorAll("video"),L=[900,1600,2400],w=[0,0,0];
+  if(r<=L[0])w[0]=1;else if(r>=L[2])w[2]=1;else{const i=r<L[1]?0:1,t=(r-L[i])/(L[i+1]-L[i]);w[i]=1-t;w[i+1]=t}
+  V.forEach((v,i)=>{v.style.opacity=w[i];try{v.playbackRate=Math.max(.6,Math.min(1.6,r/L[i]))}catch(_){}if(v.paused)v.play().catch(()=>{})});
+  e.querySelector("#fvr").textContent=Math.round(r).toLocaleString("ru-RU");e.querySelector("#fvn").textContent=r>1600?"дует сильнее — компьютер работает":"крутится тихо"}
 function sensStart(d){const S=d.live&&d.live.sens;if(!S)return;
+  const ph=$("#snfan");if(ph&&S.fan){ph.appendChild(fanVid());fanSet(S.fan)}
   SNS.skew=Date.now()/1000-(S.now||Date.now()/1000);SNS.v=S;
   const seen=new Set(SNS.h.map(x=>x[0]));(S.h||[]).forEach(x=>{if(!seen.has(x[0]))SNS.h.push(x)});SNS.h.sort((a,b)=>a[0]-b[0]);
   const cut=Date.now()/1000-SNS.skew-330;SNS.h=SNS.h.filter(x=>x[0]>cut);
