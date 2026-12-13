@@ -1091,21 +1091,36 @@ const pdfUrl=id=>API+"/p/"+id+".pdf?d="+encodeURIComponent(DEV);
 let LOCKED=false;
 function lockScreen(html){LOCKED=true;document.body.innerHTML=`<div style="max-width:440px;margin:60px auto;padding:24px;font-size:16px;line-height:1.5;text-align:center"><div style="font:900 italic 28px system-ui;margin-bottom:18px"><b style="color:#e53946">T</b>SHOP</div>${html}</div>`}
 function devName(){const u=navigator.userAgent;return /iPhone/.test(u)?"iPhone":/iPad/.test(u)?"iPad":/Android/.test(u)?((u.match(/Android[^;]*;\s*([^;)]+)/)||[])[1]||"Android"):/Windows/.test(u)?"Компьютер Windows":/Mac/.test(u)?"Mac":"Устройство"}
+// 13.12 (Алмаз: «иногда кабинет блокируется, кнопка в Telegram не приходит»): вход больше не стирается из-за
+// одного сбоя сервера; заявка, которую сервер потерял или которая истекла, отправляется заново сама;
+// на экране ожидания — «Прислать кнопку ещё раз».
+async function devAsk(){
+  const r=await fetch(await apiBase()+"/api/login",{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({k:KEY,name:devName()})});
+  const j=await r.json();if(!r.ok){if(r.status===403){LS.set("tshop_pk","");KEY=""}throw {msg:j.error||"Нет доступа"}}
+  DEV=j.token;LS.set("tshop_dev",DEV);LS.set("tshop_ok","");return DEV}
+async function devMe(){const j=await (await fetch(await apiBase()+"/api/me",{cache:"no-store",headers:H()})).json();return j}
 async function login(){
   if(!KEY&&!DEV&&!window.__ask){
     lockScreen(`🔒 Панель заказов TSHOP<br><br><button id="askDev" style="background:#e53946;color:#fff;border:0;border-radius:12px;padding:14px 18px;font-weight:800;width:100%">🔐 Запросить вход через Telegram</button><br><br><span style="color:#9a9eab;font-size:14px">Бот заказов пришлёт вам «Разрешить вход?». Без подтверждения заказы не откроются.</span>`);
     await new Promise(r=>document.getElementById("askDev").onclick=r);window.__ask=1;
   }
+  let fresh=false;
   if(!DEV){
-    try{const r=await fetch(await apiBase()+"/api/login",{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({k:KEY,name:devName()})});
-      const j=await r.json();if(!r.ok){LS.set("tshop_pk","");KEY="";lockScreen("🔒 "+(j.error||"Нет доступа"));return false}
-      DEV=j.token;LS.set("tshop_dev",DEV)}catch(e){API="";lockScreen("Нет связи с сервером — повторю через минуту…");setTimeout(()=>location.reload(),60000);return false}
+    try{await devAsk();fresh=true}
+    catch(e){if(e&&e.msg){lockScreen("🔒 "+e.msg);return false}API="";lockScreen("Нет связи с сервером — повторю через минуту…");setTimeout(()=>location.reload(),60000);return false}
   }
-  if(LS.get("tshop_ok")==="1")return true;      // 06.12: уже подтверждённое устройство — сразу к заказам и чатам
-  for(let i=0;i<200;i++){
-    try{const j=await (await fetch(await apiBase()+"/api/me",{cache:"no-store",headers:H()})).json();if(j.ok){LS.set("tshop_ok","1");return true}}catch(e){API="";LS.set("tshop_api","")}
-    lockScreen("🔐 Подтвердите вход в Telegram — бот заказов прислал кнопку <b>«✅ Разрешить»</b>.<br><br><span style='color:#9a9eab;font-size:14px'>Так заказы видит только тот, кому вы разрешили. Страница откроется сама.</span>");
-    await new Promise(r=>setTimeout(r,3000));
+  if(!fresh&&LS.get("tshop_ok")==="1")return true;      // 06.12: уже подтверждённое устройство — сразу к заказам и чатам
+  let again=false,sent=Date.now(),auto=fresh?1:0;   // сама — не больше одной новой заявки (после «Запретить» не засыпаем бота)
+  for(let i=0;i<400;i++){
+    let net=false;
+    try{const j=await devMe();net=true;if(j.ok){LS.set("tshop_ok","1");return true}
+      // сервер этого устройства не знает (заявка истекла / потерялась) — просим кнопку заново, сами
+      if((j.st==="none"&&auto<1)||again){if(!again)auto++;again=false;try{await devAsk();sent=Date.now()}catch(e){if(e&&e.msg){lockScreen("🔒 "+e.msg);return false}}}
+    }catch(e){API="";LS.set("tshop_api","")}
+    const ago=Math.round((Date.now()-sent)/60000);
+    lockScreen(net?"🔐 Подтвердите вход в Telegram — бот заказов прислал кнопку <b>«✅ Разрешить»</b>"+(ago?` (${ago} мин назад)`:"")+".<br><br><span style='color:#9a9eab;font-size:14px'>Так заказы видит только тот, кому вы разрешили. Страница откроется сама.</span><br><br><button id='askAgain' style='background:#2a2f3a;color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:700;width:100%'>🔁 Кнопка не пришла — прислать ещё раз</button>"
+      :"⏳ Подключаюсь к серверу…<br><br><span style='color:#9a9eab;font-size:14px'>Сервер обновляется или нет интернета — пробую каждые 3 секунды.</span>");
+    await new Promise(r=>{const t=setTimeout(r,3000),b=document.getElementById("askAgain");if(b)b.onclick=()=>{again=true;b.textContent="Отправляю…";clearTimeout(t);r()}});
   }
   return false;
 }
@@ -1116,7 +1131,11 @@ async function load(){
   const first=!BOOTED;BOOTED=true;const pc=first?loadChats():null;
   try{
     const r=await fetch(await apiBase()+"/api/orders",{cache:"no-store",headers:H()});
-    if(r.status===403){LS.set("tshop_dev","");LS.set("tshop_ok","");LS.set("tshop_snap","");DEV="";READY=false;lockScreen("⛔ Доступ этого устройства отключён. Откройте ссылку из бота заказов и разрешите вход заново.");return}
+    if(r.status===403){   // 13.12: сначала переспрашиваем сервер — вход стираем, только если он правда этого устройства не знает
+      let st="err";try{st=(await devMe()).st||"err"}catch(_){}
+      if(st==="ok"||st==="err"){if(first)BOOTED=false;$("#upd").textContent="сервер не ответил — повторю";setTimeout(load,4000);return}
+      LS.set("tshop_ok","");READY=false;if(st==="none"){LS.set("tshop_dev","");LS.set("tshop_snap","");DEV=""}
+      location.reload();return}
     D=await r.json();
     // 10.12 (Алмаз: «ПК в работе» → «Чат» показывал доску вместо чата и заказа): ошибка в отрисовке больше не мешает
     // открыть заказ/чат по ссылке и не выдаёт себя за «нет связи» — текст ошибки виден и уходит в журнал сервера (jsErr)
@@ -2800,7 +2819,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="de7dcab60e";
+const APPV="004bcd18ae";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);if(m&&m[1]!==APPV&&!m[1].startsWith("__")&&!SEL&&!document.querySelector(".ask")&&LS.get("tshop_vtry_app")!==m[1]){
