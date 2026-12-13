@@ -535,7 +535,7 @@ details.rv{padding:3px 0;border-top:1px solid var(--line)}details.rv summary{cur
 .tile .tm{font-size:15px;font-weight:800;line-height:1.2;max-width:100%;overflow-wrap:anywhere}.tile .ts{font-size:11.5px;color:var(--muted);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile .tch{position:absolute;right:9px;top:10px;color:var(--dim);font-style:normal;font-size:16px}
 .tile.c-r{border-color:var(--red);background:rgba(229,57,70,.10)}.tile.c-r .tm{color:var(--red2)}
-.tile.c-y{border-color:var(--yellow);background:rgba(242,179,61,.09)}.tile.c-y .tm{color:var(--yellow)}
+.tile.c-y{border-color:var(--yellow);background:rgba(242,179,61,.09)}.tile.c-b{border-color:#6fb1ff;background:rgba(80,160,255,.08)}.tile.c-b .tm{color:#6fb1ff}.tile.c-y .tm{color:var(--yellow)}
 .tile.c-g{border-color:var(--green);background:rgba(47,191,113,.08)}.tile.c-g .tm{color:var(--green)}
 .tile .nb{margin-top:5px;font-size:11px;font-weight:800;color:#fff;background:var(--red);border-radius:99px;padding:2px 8px}
 .tile .vb{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.tile .vbb{font-size:12px;font-weight:700;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 8px;white-space:nowrap;cursor:pointer}.tile .vbb.main{background:var(--red);border-color:var(--red);color:#fff}
@@ -1486,7 +1486,10 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
         ${cp("Адрес",d.addr)}${cp("Получатель",d.who)}${cp("Телефон",d.phone)}${cp("Когда",d.when)}${d.take?cp("Взять",money(d.take),1):""}${d.driver?cp("Водителю",money(d.driver)):""}
         <button class="btn main" style="margin-top:8px;width:100%" data-dlvcopy="${esc(o.id)}">📋 Скопировать всё для водителя</button></div>`}
     else{main=esc(o.ship||"—");sub=o.shipPay?shipPayHTML(o):o.city?esc(o.city):"";det=`<div class="blk"><div class="row"><span class="k">Получение</span><span>${esc(o.ship||"—")}</span></div>${o.shipPay?shipPayHTML(o,1):o.shipFee?`<div class="row"><span class="k">${o.shipHow==="taxi"?"🚕 InDrive":"🚆 Поезд"}</span><span>${money(o.shipFee)} — оплачено нам</span></div>`:""}</div>`}
-    tiles.push(["dlv","🚚","Доставка",main,sub,L.dlv||o.shipPay&&["due","unk"].includes(o.shipPay.st)&&o.stage!=="pay"?"y":"",det]);
+    // 13.12 (Алмаз: «оранжевый — это оплачено?»): цвет плитки = только оплата доставки; новый адрес — словами
+    const sp=o.shipPay&&o.stage!=="pay"&&o.stage!=="cancel"?o.shipPay.st:"";
+    if(L.dlv)sub=(sub?sub+" ":"")+`<span class="spp y">🆕 адрес</span>`;
+    tiles.push(["dlv","🚚","Доставка",main,sub,{paid:"g",free:"g",driver:"b",due:"y",unk:"y"}[sp]||"",det]);
   }
   { // 🧩 Состав
     const miss=o.parts.filter(p=>p.miss).length,n=o.parts.length;
@@ -1950,7 +1953,7 @@ function shipPayHTML(o,full){const p=o.shipPay;if(!p)return "";   // 13.12: оп
     free:["v","🎁 Бесплатно","клиент за доставку не платит"],
     unk:["y","❔ Оплата доставки не указана","выбери ниже"]}[p.st]||["y","❔","" ];
   const pill=`<span class="spp ${T[0]}">${T[1]}</span>`;
-  if(!full)return pill;
+  if(!full)return `<span class="spp ${T[0]}">${{paid:"✅ оплачено",due:"⏳ не оплачено",driver:"💵 платит "+who,free:"🎁 бесплатно",unk:"❔ оплата?"}[p.st]||""}${sm}</span>`;
   const b=(v,t)=>`<button class="btn${p.st===v&&p.manual?" main":""}" data-act="shippay" data-v="${v}">${t}</button>`;
   return `<div class="spbox"><div class="row"><span class="k">Оплата доставки</span>${pill}</div>${T[2]?`<div class="hint">${T[2]}${p.manual?" · выбрано вручную":""}</div>`:""}
     <div class="spb">${b("paid","✅ Оплатил нам")}${b("driver","💵 Платит "+who)}${b("free","🎁 Бесплатно")}${b("due","⏳ Не оплачено")}${p.manual?`<button class="btn" data-act="shippay" data-v="auto">↺ Как в заказе</button>`:""}</div></div>`}
@@ -2893,7 +2896,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="1015c1300f";
+const APPV="c82c9005b9";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   // 13.12 (Алмаз: «обновление выходит — пишешь, соскакивает, или тёмный экран»): новая версия больше не перезагружает
   // страницу у тебя на глазах. Ставится сама, когда приложение свёрнуто или ты минуту ничего не трогаешь
