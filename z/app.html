@@ -31,6 +31,32 @@ header{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;
 .rfr{background:none;border:1px solid var(--line);color:var(--dim);border-radius:10px;width:34px;height:34px;font-size:18px;line-height:1;cursor:pointer;flex:none}
 .rfr.spin{animation:rfspin .7s linear infinite}@keyframes rfspin{to{transform:rotate(360deg)}}
 .tabs{display:none}
+/* 13.12: плитки «💰 Сегодня / 📅 Месяц» — продажи (sales_view.py), раскрываются на месте */
+.sales{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px 0;max-width:820px}
+.sales:empty{display:none}
+.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;min-width:0}
+.st.on{grid-column:1/-1;border-color:var(--green);cursor:default}
+.st .k{font-size:12px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px}
+.st .v{font-size:22px;font-weight:700;margin:4px 0 2px;white-space:nowrap}
+.st .s{font-size:12px;color:var(--muted)}.st .p{font-size:13px;color:var(--green);font-weight:600;margin-top:4px}
+.st .nav{margin-left:auto;display:flex;gap:6px}.st .nav button,.st .x{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:4px 10px;font-size:14px}
+.srow{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.srow .tm{font-size:12px;color:var(--dim);width:38px;flex:none}.srow .md{flex:1;min-width:0}
+.srow .md b{font-size:14px}.srow .md .d{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .sm{text-align:right;flex:none}.srow .sm b{font-size:14px;display:block}.srow .sm i{font-style:normal;font-size:12px;color:var(--green)}
+.srow .sm i.neg{color:var(--red2)}
+.srow .sc{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:15px;flex:none}
+.srow .sc.off{opacity:.25;pointer-events:none}
+.spl{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;margin-left:4px;font-weight:600;background:#1c2b47;color:#8ab4ff}
+.spl.g{background:#1d3a2b;color:#6fe0a0}.spl.y{background:#3d3218;color:#f2c25f}.spl.r{background:#40202a;color:#ff8a95}
+.stot{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);padding:6px 0 0}
+.stot b{color:var(--text);white-space:nowrap}.sbox{border-top:1px solid var(--line);margin-top:6px;padding-top:4px}
+.sday{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;cursor:pointer}
+.sday span{color:var(--muted);white-space:nowrap}.sday i{font-style:normal;color:var(--green);font-size:13px}.sday.on{color:var(--green)}
+.sdrows{padding:0 0 4px 10px;border-left:2px solid var(--green);margin-bottom:6px}
+.sbar{height:6px;border-radius:4px;background:var(--card2);margin:8px 0 4px;overflow:hidden}.sbar div{height:100%;background:var(--green)}
+.snote{font-size:11px;color:var(--dim);margin-top:8px}
+@media (max-width:760px){.sales{padding:10px 12px 0;max-width:none}}
 .xchip{display:none}
 @media (max-width:760px){.xchip{display:inline-block;background:var(--card);border:1px solid var(--line);color:var(--muted)}.xchip.on{border-color:var(--red);color:var(--red2)}}
 .board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:10px;padding:14px;overflow-x:auto;min-height:calc(100vh - 62px);align-items:start}
@@ -771,6 +797,7 @@ input,textarea{caret-color:var(--red)}
   <button class="hbtn" id="doneBtn">✅ <span class="t">Выданные</span></button>
   <span class="upd" id="upd"></span>
 </header>
+<div class="sales" id="sales"></div>
 <div class="tabs" id="tabs"></div>
 <main class="board" id="board"></main>
 <div class="need" id="need"></div>
@@ -1098,7 +1125,7 @@ let API="",KEY="",DEV="";
 const LS={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
 // 01.12: приложение внутри окна «ПК в работе» (панель «Чат / Заказ» справа) — без своих вкладок
 const SOLO=new URLSearchParams(location.search).has("solo");if(SOLO){document.documentElement.classList.add("solo");
-  const st=document.createElement("style");st.textContent=".solo #gtabs,.solo .tabbar{display:none!important}.solo .side{width:100vw!important;border-left:0}.solo #board,.solo #tabs{visibility:hidden}.solo body:not(.sideopen):not(.chatson)::after{content:'⏳ Открываю…';position:fixed;top:40%;left:0;right:0;text-align:center;color:#8696a0;font-size:15px}";document.head.appendChild(st)}
+  const st=document.createElement("style");st.textContent=".solo #gtabs,.solo .tabbar{display:none!important}.solo .side{width:100vw!important;border-left:0}.solo #board,.solo #tabs,.solo #sales{visibility:hidden}.solo body:not(.sideopen):not(.chatson)::after{content:'⏳ Открываю…';position:fixed;top:40%;left:0;right:0;text-align:center;color:#8696a0;font-size:15px}";document.head.appendChild(st)}
 {const k=new URLSearchParams(location.search).get("k");if(k){LS.set("tshop_pk",k);history.replaceState(null,"",location.pathname)}}
 KEY=LS.get("tshop_pk");DEV=LS.get("tshop_dev");
 // 06.12 (Алмаз: «зашёл — сообщение через 2 секунды пролетает»): адрес сервера помним в телефоне и берём сразу,
@@ -1176,6 +1203,7 @@ async function load(){
     try{if(!CHAT_OPEN)render();else NEED_RENDER=true}catch(e){jsErr(e,"render")}      // под открытыми «Чатами» доску не перерисовываем — иначе экран подпрыгивает
     if(first){await pc;try{hashChat()}catch(e){jsErr(e,"hashChat")}botCount();if(location.hash==="#bot")openBot();else if(["#pcs","#content","#buy","#proofs","#site","#ti"].includes(location.hash))goNav(location.hash.slice(1));else if(location.hash.startsWith("#ti:")){try{localStorage.setItem("tshop_ti_focus",location.hash.slice(4))}catch(_){}goNav("ti")}else if(location.hash==="#chats"&&!CHAT_OPEN)goNav("chats")}
     try{hashOrder()}catch(e){jsErr(e,"hashOrder")}   // ссылка из Telegram-темы (#order:КОД) и пуш (#КОД, master_push)
+    salesTick();
     snapSave();
     $("#upd").textContent="обновлено "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
   }catch(e){if(first)BOOTED=false;API="";LS.set("tshop_api","");$("#upd").textContent="нет связи — повторю"}
@@ -1336,6 +1364,64 @@ function openUsed(n){LS.set("tshop_usv",String(n));const w=$("#pcsw");if(w)w.rem
 // Блок меняется, только если правда изменился; набранный текст, курсор, фокус и прокрутка остаются на месте.
 function editing(){const a=document.activeElement;return !!(a&&a!==document.body&&(a.matches("input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select,[contenteditable]")))}
 function fieldKey(el,i){return el.id||el.name||(el.dataset&&(el.dataset.k||el.dataset.f))||((el.placeholder||el.tagName)+"#"+i)}
+// ===== 13.12: продажи сегодня / за месяц (Алмаз: «сколько продаж сегодня, детализация, от кого — чат; и за месяц») =====
+const SD={},SL={t:0};let SDAY="",SOPEN="",SDOPEN="",SMON="";
+const MONTHS=["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"];
+const MONG=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const sM=v=>Number(v||0).toLocaleString("ru-RU").replace(/[,\u00a0]/g," ");
+const sMln=v=>v>=1e6?(Math.round(v/1e4)/100).toString().replace(".",",")+" млн":sM(v);
+function sDate(d){const p=d.split("-");return +p[2]+" "+MONG[+p[1]-1]}
+function sShift(d,n){const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}
+function sMShift(m,n){let y=+m.slice(0,4),k=+m.slice(5,7)-1+n;y+=Math.floor(k/12);k=((k%12)+12)%12;return y+"-"+String(k+1).padStart(2,"0")}
+async function salesLoad(m,force){
+  m=m||"";const key=m||"cur";if(!force&&SD[key]&&Date.now()-(SD[key]._t||0)<60000)return SD[key];
+  try{const r=await fetch(await apiBase()+"/api/sales"+(m?"?m="+m:""),{cache:"no-store",headers:H()});if(!r.ok)return SD[key];
+    const j=await r.json();j._t=Date.now();SD[key]=j;SD[j.m]=j;if(!m){if(!SDAY||SDAY===SL.today)SDAY=j.today;SL.today=j.today;if(!SMON)SMON=j.m}}catch(_){}
+  return SD[key]}
+async function salesTick(){await salesLoad("");try{renderSales()}catch(e){jsErr(e,"sales")}}
+function sDayData(d){const j=SD[d.slice(0,7)];if(!j)return null;return j.days.find(x=>x.d===d)||{d,n:0,sum:0,net:0,rows:[],byhow:[]}}
+function sKindPill(r){if(r.kind==="shelf")return'<span class="spl g">витрина</span>';if(r.kind==="addon")return'<span class="spl">докупка</span>';
+  if(r.kind==="upgrade")return'<span class="spl">апгрейд</span>';if(r.kind==="shop")return`<span class="spl">${esc(r.id)}</span>`;
+  return r.build?`<span class="spl">№${r.build}</span>`:""}
+function sRow(r){const t=new Date(r.t*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Almaty"});
+  const sub=[r.kind==="shop"?esc(r.title):esc(r.id),esc(r.how||"способ не указан")];
+  if(r.qty>1)sub.push(r.qty+" шт");if(r.rest)sub.push("внесено "+sM(r.got)+", остаток "+sM(r.rest));
+  const net=r.net==null?'<i>прибыль ?</i>':`<i${r.net<0?' class="neg"':""}>${r.net<0?"−":"+"}${sM(Math.abs(r.net))}</i>`;
+  return`<div class="srow" data-sid="${esc(r.kind==="shop"?"":r.id)}"><div class="tm">${t}</div><div class="md"><b>${esc(r.client||"—")}</b>${sKindPill(r)}${r.rest?'<span class="spl y">аванс</span>':""}<div class="d">${sub.join(" · ")}</div></div>
+<div class="sm"><b>${sM(r.sum)}</b>${net}</div><button class="sc${r.chat?"":" off"}" ${r.chat?`data-openchat="${esc(r.chat)}"`:""} title="Переписка">💬</button></div>`}
+function sHow(bh){return(bh||[]).length?`<div class="sbox">${bh.map(x=>`<div class="stot"><span>${esc(x[0])} · ${x[1]}</span><b>${sM(x[2])} ₸</b></div>`).join("")}</div>`:""}
+function renderSales(){
+  const box=$("#sales");if(!box)return;const cur=SD.cur;if(!cur){swapHTML(box,"");return}
+  const td=sDayData(SDAY)||{n:0,sum:0,net:0,rows:[],byhow:[]},isT=SDAY===cur.today;
+  const mj=SD[SMON]||cur,mn=MONTHS[+mj.m.slice(5)-1],mt=mj.tot;
+  const dlab=isT?"Сегодня":SDAY===sShift(cur.today,-1)?"Вчера":sDate(SDAY);
+  const pr=n=>n%10===1&&n%100!==11?"продажа":[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?"продажи":"продаж";
+  let a,b;
+  if(SOPEN==="d"){
+    a=`<div class="st on"><div class="k">💰 ${dlab}${isT?", "+sDate(SDAY):""}<span class="nav"><button data-sday="-1">‹</button>${isT?"":'<button data-sday="1">›</button>'}<button data-sopen="">✕</button></span></div>
+<div class="v">${sM(td.sum)} ₸</div><div class="s">${td.n} ${pr(td.n)}${td.n?` · чистыми ≈ <b style="color:var(--green)">${sM(td.net)} ₸</b>`:""}</div>
+${td.rows.length?td.rows.map(sRow).join(""):'<div class="snote">Оплат за этот день нет.</div>'}${sHow(td.byhow)}
+<div class="snote">Строка — открыть заказ, 💬 — переписка. Продажа — подтверждённая оплата (чек Kaspi, безнал, отметка «оплачено»). Прибыль — оценка по закупу.</div></div>`;
+  }else a=`<div class="st" data-sopen="d"><div class="k">💰 ${dlab}</div><div class="v">${sM(td.sum)} ₸</div><div class="s">${td.n} ${pr(td.n)}</div>${td.n?`<div class="p">чистыми ≈ ${sMln(td.net)}</div>`:""}</div>`;
+  if(SOPEN==="m"){
+    const pv=mj.prev&&mj.prev.sum?mj.prev:null,pct=pv?Math.round((mt.sum-pv.sum)*100/pv.sum):0;
+    const K=mj.kinds||{},kn=[["build","сборки"],["shelf","витрина"],["addon","докупки"],["upgrade","апгрейды"],["shop","магазин"]].filter(x=>K[x[0]]).map(x=>x[1]+" "+K[x[0]]).join(" · ");
+    const days=mj.days.map(d=>`<div class="sday${SDOPEN===d.d?" on":""}" data-sdd="${d.d}"><b>${sDate(d.d)}${d.d===cur.today?", сегодня":""}</b><span>${d.n} · ${sM(d.sum)} <i>+${sM(d.net)}</i></span></div>${SDOPEN===d.d?`<div class="sdrows">${d.rows.map(sRow).join("")}</div>`:""}`).join("");
+    b=`<div class="st on"><div class="k">📅 ${mn[0].toUpperCase()+mn.slice(1)} ${mj.m.slice(0,4)}<span class="nav"><button data-smon="-1">‹</button>${mj.cur?"":'<button data-smon="1">›</button>'}<button data-sopen="">✕</button></span></div>
+<div class="v">${sM(mt.sum)} ₸</div><div class="s">${mt.n} ${pr(mt.n)}${mt.n?` · средний чек ${sM(mt.avg)} · чистыми ≈ <b style="color:var(--green)">${sM(mt.net)} ₸</b> (${String(mt.pct).replace(".",",")}%)`:""}</div>
+${pv?`<div class="sbar"><div style="width:${Math.min(100,Math.round(mt.sum*100/Math.max(mt.sum,pv.sum)))}%"></div></div><div class="s">${MONTHS[+pv.m.slice(5)-1]} за то же число: ${sMln(pv.sum)} · <b style="color:${pct>=0?"var(--green)":"var(--red2)"}">${pct>=0?"+":""}${pct}%</b></div>`:""}
+${sHow(mt.byhow)}${kn?`<div class="stot"><span>${kn}</span></div>`:""}
+<div style="margin-top:8px">${days||'<div class="snote">Оплат в этом месяце нет.</div>'}</div>
+<div class="snote">Нажми день — раскроется список продаж.${mt.unk?` У ${mt.unk} закуп не посчитан — прибыль занижена.`:""}</div></div>`;
+  }else b=`<div class="st" data-sopen="m"><div class="k">📅 ${mn[0].toUpperCase()+mn.slice(1)}</div><div class="v">${sMln(mt.sum)} ₸</div><div class="s">${mt.n} ${pr(mt.n)}</div>${mt.n?`<div class="p">чистыми ≈ ${sMln(mt.net)}</div>`:""}</div>`;
+  swapHTML(box,SOPEN==="m"?b+a:a+b)}
+async function salesClick(e){
+  const o=e.target.closest("[data-sopen]");if(o){SOPEN=o.dataset.sopen;SDOPEN="";if(!SOPEN){SDAY=SD.cur.today;SMON=SD.cur.m}renderSales();return true}
+  const d=e.target.closest("[data-sday]");if(d){const n=sShift(SDAY,+d.dataset.sday);if(n>SD.cur.today)return true;SDAY=n;await salesLoad(n.slice(0,7)===SD.cur.m?"":n.slice(0,7));renderSales();return true}
+  const m=e.target.closest("[data-smon]");if(m){const n=sMShift(SMON,+m.dataset.smon);if(n>SD.cur.m)return true;SMON=n;SDOPEN="";await salesLoad(n===SD.cur.m?"":n);renderSales();return true}
+  const dd=e.target.closest("[data-sdd]");if(dd){SDOPEN=SDOPEN===dd.dataset.sdd?"":dd.dataset.sdd;renderSales();return true}
+  const r=e.target.closest(".srow");if(r&&!e.target.closest("[data-openchat]")){const ord=r.dataset.sid&&D.orders.find(x=>x.id===r.dataset.sid);if(ord)side(ord);return true}
+  return false}
 function swapHTML(box,html){if(!box)return false;if(box.__h===html)return false;
   const fs=[...box.querySelectorAll("input:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),textarea")],vals={};
   fs.forEach((el,i)=>{if(el.value!==el.defaultValue)vals[fieldKey(el,i)]=el.value});
@@ -1834,6 +1920,7 @@ let LASTBTN=null;
 document.addEventListener("pointerdown",e=>{LASTBTN=e.target.closest&&e.target.closest("button")},true);
 function refreshChat(){if(!CHAT)return;CHAT_SIG="";if(OC_BUSY){setTimeout(refreshChat,250);return}openChat(CHAT,true)}
 document.addEventListener("click",e=>{
+  if(e.target.closest("#sales")){salesClick(e);if(!e.target.closest("[data-openchat]"))return}
   const ul=e.target.closest("[data-ulbl]");if(ul){usedLabel(+ul.dataset.ulbl,ul);return}
   const us=e.target.closest("[data-ustory]");if(us){usedStory(+us.dataset.ustory,us);return}
   const uc=e.target.closest(".ucard");if(uc){openUsed(+uc.dataset.used);return}
@@ -2896,7 +2983,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="c82c9005b9";
+const APPV="e2fa0e85b9";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   // 13.12 (Алмаз: «обновление выходит — пишешь, соскакивает, или тёмный экран»): новая версия больше не перезагружает
   // страницу у тебя на глазах. Ставится сама, когда приложение свёрнуто или ты минуту ничего не трогаешь
