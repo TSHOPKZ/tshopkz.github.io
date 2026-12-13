@@ -318,7 +318,10 @@ function wsHTML(p){const w=p.ws;if(!w)return "";const pc=esc(p.pc);
     return `<details class="wkb"${sg.length||r?" open":""}><summary>🧰 Чьё это и зачем?${sg.length?` · похоже на ${esc(sg[0].name||"клиента")}`:""} — пока не выберешь, клиенту ничего не уходит</summary>
     ${sg.length?`<div class="eta">Похожие по чатам и заказам — только подсказка:</div>${sg.map(x=>wsRow(p,x)).join("")}`:`<div class="eta">По чатам и заказам похожих не нашёл — найди клиента:</div>`}
     <div class="acts"><input data-wsq="${pc}" placeholder="🔍 имя, номер или код заказа" style="flex:1;min-width:160px"><button data-wss="${pc}">Найти</button></div>
-    ${r?(r.length?r.map(x=>wsRow(p,x)).join(""):`<div class="eta">Не нашёл</div>`):""}</details>${p.fin?`<div class="acts"><button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button></div>`:""}`}
+    ${r?(r.length?r.map(x=>wsRow(p,x)).join(""):`<div class="eta">Не нашёл</div>`):""}
+    <div class="eta" style="margin-top:8px">➕ Новый клиент — не писал нам: имя и номер, первое сообщение бот отправит сам</div>
+    <div class="acts"><input data-wnn="${pc}" placeholder="Имя" style="flex:1;min-width:110px"><input data-wnp="${pc}" placeholder="Номер 8 7…" inputmode="tel" style="flex:1;min-width:130px"></div>
+    <div class="acts"><button data-wnew="${pc}|fix">🛠 Ремонт</button><button data-wnew="${pc}|buy">💵 Выкуп</button></div></details>${p.fin?`<div class="acts"><button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button></div>`:""}`}
   const S={test:"⏳ Идёт проверка — клиенту ушло «начали проверку»",eval:"✅ Проверка готова — клиенту ушло «смотрим отчёт». Предложи сумму ↓",
     offer:`📨 Клиенту предложено ${money(w.sum)} — ждём ответа (бот запишет «да» сам)`,yes:`✅ Клиент согласился на ${money(w.sum)}${w.goal==="ti"?" — зачёт в заказе":" — выдай деньги"}`,
     no:`✖ Клиент не согласен на ${money(w.sum)} — реши сам (можно предложить другую сумму)`,done:"✅ Диагностика закончена — клиенту ушло «смотрим результат», итог напиши сам"};
@@ -346,7 +349,7 @@ async function wsApi(q){try{const b=await apiBase();const r=await fetch(b+"/api/
   const j=await r.json().catch(()=>({}));if(!(r.ok&&j.ok)){toast("❌ "+(j.error||"не вышло"));return null}return j}catch(e){toast("❌ нет связи с сервером");return null}}
 // 12.12 (Алмаз: «обновляет страницу — моя оценка обнуляется»): вписанная сумма живёт между перерисовками
 const WSNV={};document.addEventListener("input",e=>{const i=e.target;if(i&&i.dataset&&i.dataset.wsn!==undefined)WSNV[i.dataset.wsn]=i.value});
-document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-wsb],[data-wss],[data-wso],[data-wsn2],[data-wsx],[data-wsd]");if(!t)return;
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-wsb],[data-wnew],[data-wss],[data-wso],[data-wsn2],[data-wsx],[data-wsd]");if(!t)return;
   if(t.dataset.wsd){const pc=t.dataset.wsd,sum=((document.querySelector(`[data-wsn="${CSS.escape(pc)}"]`)||{}).value||"").replace(/\D/g,"");
     if(!sum||+sum<1000){toast("Впиши сумму, о которой договорились");return}
     if(!confirm(`Договорились лично на ${money(+sum)}? Сразу запишу в заказ (зачёт) и техника пойдёт на витрину б/у. Клиенту — короткое «приняли».`))return;
@@ -354,6 +357,11 @@ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.c
   if(t.dataset.wsb){const [pc,chat,oid,goal,name]=t.dataset.wsb.split("|");
     if(!confirm(`${WSG[goal]}: ${name}${oid?" · заказ "+oid:""}?\nКлиенту сразу уйдёт «начали проверку».`))return;
     const j=await wsApi({pc,act:"bind",chat,oid,goal,name});if(j){delete WSR[pc];toast(j.msg);load()}return}
+  if(t.dataset.wnew){const [pc,goal]=t.dataset.wnew.split("|"),nm=((document.querySelector(`[data-wnn="${CSS.escape(pc)}"]`)||{}).value||"").trim(),
+      ph=((document.querySelector(`[data-wnp="${CSS.escape(pc)}"]`)||{}).value||"").trim();
+    if(!nm||ph.replace(/\D/g,"").length<10){toast("Впиши имя и номер");return}
+    if(!confirm(`${WSG[goal]}: ${nm}, ${ph}?\nКлиент нам ещё не писал — бот сам отправит «есть новости по вашему компьютеру, ответьте». Ответит — уйдёт «начали проверку» и дальше всё как обычно.`))return;
+    const j=await wsApi({pc,act:"bind",chat:"",phone:ph,goal,name:nm});if(j){delete WSR[pc];toast(j.msg);load()}return}
   if(t.dataset.wss){const pc=t.dataset.wss,q=(document.querySelector(`[data-wsq="${CSS.escape(pc)}"]`)||{}).value||"";
     const j=await wsApi({pc,act:"search",q});if(j){WSR[pc]=j.rows||[];load()}return}
   if(t.dataset.wso||t.dataset.wsn2){let pc,sum;if(t.dataset.wso)[pc,sum]=t.dataset.wso.split("|");else{pc=t.dataset.wsn2;sum=((document.querySelector(`[data-wsn="${CSS.escape(pc)}"]`)||{}).value||"").replace(/\D/g,"")}
