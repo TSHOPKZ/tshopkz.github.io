@@ -4,7 +4,7 @@
 <style>
 /* 11.12.2026 (Алмаз: «отчёт целиком и красиво, как карточка: детали, диски, оценка, что клиент сказал про диски, фото»).
    Данные — GET /api/ti (tradein_remote.view), цена — POST /api/ti {act:"send",id,z,c,note} → бот пишет клиенту. */
-:root{--bg:#0f1115;--card:#181b21;--line:#272b33;--tx:#e9e7e2;--mut:#8f8d87;--ok:#3fb950;--warn:#e3a52f;--bad:#f0524f;--acc:#e03c3c;--blue:#4a9eff}
+:root{--bg:#0f1013;--card:#1e2027;--line:#2c2f39;--tx:#e9e7e2;--mut:#8f8d87;--ok:#3fb950;--warn:#e3a52f;--bad:#f0524f;--acc:#e03c3c;--blue:#4a9eff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header b{font-size:18px}header .sum{color:var(--mut);font-size:14px}
@@ -38,7 +38,29 @@ button:disabled{opacity:.5}
 details.old>summary{cursor:pointer;list-style:none}details.old>summary::-webkit-details-marker{display:none}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a3942;color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:9;max-width:90vw}
 #big{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:8;align-items:center;justify-content:center}#big img{max-width:96vw;max-height:92vh;border-radius:10px}
-</style></head><body data-tab="ti">
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap"><style>/* Общее оформление всех экранов TSHOP (13.12, макет одобрен Алмазом «утверждай»).
+   Один файл: сервер вставляет его в каждую страницу вместо <!--TSHOP_THEME--> (web_panel.publish_base).
+   Поменял тут — поменялось в приложении, кабинете клиента, терминале и всех окнах поверх приложения. */
+:root{
+  --bg:#0f1013;--panel:#17181d;--card:#1e2027;--card2:#252831;--line:#2c2f39;
+  --text:#ecedf0;--muted:#9a9eab;--dim:#6b7080;
+  --red:#e53946;--red2:#ff5562;--green:#2fbf71;--yellow:#f2b33d;--blue:#4c8dff;
+  /* те же цвета под старыми именами окон «ПК в работе», «Бот», «Контент», «Закупщик», «Пруфы», «Оценки» */
+  --tx:#ecedf0;--mut:#9a9eab;--ok:#2fbf71;--warn:#f2b33d;--bad:#ff5562;--acc:#e53946;
+  --tshop-font:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+/* один шрифт — как на сайте и в постах; моноширинный (серийники, код) не трогаем */
+*:not(code):not(pre):not(kbd):not(samp):not(.mono):not(.sn){font-family:var(--tshop-font)!important}
+/* ощущение приложения: без синих вспышек при нажатии, без «резинки» страницы */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+input,textarea{caret-color:var(--red)}
+/* на компьютере: обычная стрелка над кнопками и карточками, курсор мигает только в полях ввода */
+@media (pointer:fine){body{cursor:default}
+  button,label,summary,[role=button]{-webkit-user-select:none;user-select:none}
+  a,button,label,summary,[role=button],[data-act],[data-tile]{cursor:pointer}}
+*{scrollbar-width:thin;scrollbar-color:#374248 transparent}
+</style>
+</head><body data-tab="ti">
 <script>
 (function(){if(/[?&]bar=1/.test(location.search))return;
 const IN_=window.top!==window,cur=document.body.dataset.tab||"";
@@ -49,7 +71,7 @@ document.body.prepend(n);
 n.onclick=e=>{const b=e.target.closest("[data-t]");if(!b||b.dataset.t===cur)return;
   if(IN_)window.parent.postMessage({nav:b.dataset.t},location.origin);else location.href="/z/app.html#"+b.dataset.t};
 const s=document.createElement("style");
-s.textContent="#tnav{position:sticky;top:0;z-index:6;display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#0b0d11;border-bottom:1px solid #272b33;scrollbar-width:none}#tnav::-webkit-scrollbar{display:none}#tnav button{flex:none;font:600 13.5px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#c9c7c2;background:#1a1d24;border:1px solid #272b33;border-radius:10px;padding:6px 10px;cursor:pointer}@media(min-width:700px){#tnav{justify-content:center}}#tnav button.on{background:#e03c3c;border-color:#e03c3c;color:#fff}";
+s.textContent="#tnav{position:sticky;top:0;z-index:6;display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#0b0d11;border-bottom:1px solid #2c2f39;scrollbar-width:none}#tnav::-webkit-scrollbar{display:none}#tnav button{flex:none;font:600 13.5px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#c9c7c2;background:#1a1d24;border:1px solid #2c2f39;border-radius:10px;padding:6px 10px;cursor:pointer}@media(min-width:700px){#tnav{justify-content:center}}#tnav button.on{background:#e03c3c;border-color:#e03c3c;color:#fff}";
 document.head.appendChild(s);
 const fix=()=>{const h=n.offsetHeight;document.querySelectorAll("header").forEach(x=>{if(getComputedStyle(x).position==="sticky")x.style.top=h+"px"})};
 fix();addEventListener("resize",fix)})();
