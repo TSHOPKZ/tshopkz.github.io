@@ -978,7 +978,7 @@ function canRetest(p){return (p.caps||[]).includes("retest")&&verOk(p,[2026,12,2
 // 02.12 (Q4AK, Алмаз: «я бы ещё раньше остановил тест»): «⏹ Остановить тест» — пока идёт стресс-тест и ПК умеет stoptest
 const testRun=p=>!!((p.test||{}).run||testRows(p).some(x=>x.s==="RUN"));
 const HOT_RE=/горяч|перегрев|троттл/i;
-const hotRows=p=>testRows(p).filter(x=>(x.s==="WARN"||x.s==="FAIL")&&HOT_RE.test(x.n||""));
+const hotRows=p=>testRows(p).filter(x=>(x.s==="WARN"||x.s==="FAIL")&&HOT_RE.test(String(x.n||"").replace(/частоту ниже базовой[^·]*/gi,"")));   // 13.12: лимит мощности ≠ перегрев
 function canStop(p){return (p.caps||[]).includes("stoptest")&&testRun(p)&&!hasHold(p)&&!p.off&&!p.gone&&!(p.cmds||[]).some(c=>c.act==="stoptest"&&(c.st==="new"||c.st==="run")&&Date.now()/1000-c.t<900)}
 const stopBtn=(p,hot)=>canStop(p)?`<button class="dn" data-act="stoptest" data-pc="${esc(p.pc)}"${hot?' data-arg="hot"':""}>⏹ Остановить тест</button>`:"";
 const isXmpHold=h=>!!h&&/XMP|EXPO/i.test(String(h.why||""));
