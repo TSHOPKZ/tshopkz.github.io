@@ -184,6 +184,7 @@ function render(){
           +(r.model?`<span class="sn">✏️ ${esc(r.model)}</span>`:"")+(!r.got.length&&!r.boxed?`<button class="nsb" data-model="${esc(r.k)}">✏️ ${r.model?"модель":"вписать модель"}</button>`:"")
           +(!ok&&!ns&&!r.nosn&&!r.opt&&n<r.need&&!o.free?`<button class="nsb" data-snkb="${esc(r.k)}">⌨️ S/N</button><button class="nsb" data-snph="${esc(r.k)}">📷 S/N</button>`:"")   // 12.12: штрихкод S/N испорчен — вписать или сфоткать
           +(ns?`<button class="nsb on" data-nosn="${esc(r.k)}">без S/N ✕</button>`:(!ok&&!ns&&!r.opt&&!n?`<button class="nsb${r.bind?" red":""}" data-nosn="${esc(r.k)}">без S/N</button>`:""))+`</span></div>`}).join("")}</div>`
+      if((o.pack||[]).length)CHK+=`<div class="chk">${o.pack.map(x=>`<div class="cr${x.ok?" done":""}"><span class="ic">${x.ok?"✅":"📦"}</span><span class="nm">${esc(x.name)}</span><span class="vl">${esc(x.val)}</span><span class="sns">${x.ok?"":`<span class="sn">без S/N — пикни наклейку TSX или «Положил»</span>`}<button class="nsb${x.ok?" on":""}" data-lpack="${esc(x.key)}">${x.ok?"Положил ✕":"Положил"}</button></span></div>`).join("")}</div>`;   // 13.12 TB52: адаптер Wi-Fi с листа — без серийника, но виден
       if((o.late||[]).length)CHK+=`<h4>🛒 Докупка после листа</h4><div class="chk">${o.late.map(x=>`<div class="cr${x.ok?" done":""}"><span class="ic">${x.ok?"✅":"⬜"}</span><span class="nm">${esc(x.name)}</span><span class="vl">${esc(x.val)}</span><span class="sns">${x.sn&&!x.ok?`<span class="sn">пикни коробку и S/N</span>`:""}${x.bi?"":`<button class="nsb${x.ok?" on":""}" data-lpack="${esc(x.key)}">${x.ok?"Положил ✕":"Положил"}</button>`}</span></div>`).join("")}</div>`;
       if(o.wifi_mb)CHK+=`<div class="cr done"><span class="ic">📶</span><span class="nm">Wi-Fi</span><span class="vl">встроен в плату ✓ — адаптер не пикать</span></div>`;
     }else{
@@ -781,7 +782,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 // со старой страницей и терминал так на ней и оставался; теперь к метке дописывается время.
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="b0e5b93d8f";
+const APPV="e6d751e2b4";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
