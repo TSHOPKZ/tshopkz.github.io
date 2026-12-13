@@ -313,6 +313,9 @@ const money=n=>fmt(n)+" ₸";const WSR={},WSG={ti:"♻️ Trade-in",buy:"💵 В
 function wsRow(p,x){const pc=esc(p.pc),nm=esc(x.name||x.phone||"клиент"),b=(g,t)=>`<button data-wsb="${pc}|${esc(x.chat)}|${esc(x.oid||"")}|${g}|${nm}">${t}</button>`;
   return `<div class="wkr"><div><b>${nm}</b>${x.oid?` · заказ ${esc(x.oid)}`:""}${(x.hit||[]).length?` · <span style="color:#8fd6a0">совпало: ${esc(x.hit.join(", "))}</span>`:""}<br><small>${esc(x.why||"")}</small></div>
   <div class="acts">${x.oid?b("ti","♻️ Trade-in в "+esc(x.oid)):""}${b("buy","💵 Выкуп")}${b("fix","🛠 Ремонт")}</div></div>`}
+// 13.12 (Алмаз: «Сервис old»): «old» — это «ПК не из заказа», не название; номер наряда — S-0001
+function svcT(p){const w=p.ws||{};const sid=(w.svc&&w.svc.num)||(/^S\d+$/.test(p.svc)?p.svc.slice(0,1)+"-"+p.svc.slice(1):"");
+  return "🛠 Ремонт"+(w.name?" · "+esc(w.name):"")+(sid?" · наряд "+esc(sid):"")}
 function wsHTML(p){const w=p.ws;if(!w)return "";const pc=esc(p.pc);
   if(!w.bound){const sg=w.sug||[],r=WSR[p.pc];
     return `<details class="wkb"${sg.length||r?" open":""}><summary>🧰 Чьё это и зачем?${sg.length?` · похоже на ${esc(sg[0].name||"клиента")}`:""} — пока не выберешь, клиенту ничего не уходит</summary>
@@ -328,7 +331,7 @@ function wsHTML(p){const w=p.ws;if(!w)return "";const pc=esc(p.pc);
   const can=(w.goal==="ti"||w.goal==="buy")&&w.st!=="yes";
   const sug=w.lo?`<button data-wso="${pc}|${w.lo}" style="border-color:#2f6f45;color:#8fd6a0">✅ Предложить ${money(w.lo)}</button>`:"";
   return `<div class="wkb nx"><b>🧰 ${esc(WSG[w.goal]||w.gl)} · ${esc(w.name||"клиент")}${w.oid?` · заказ ${esc(w.oid)}`:""}</b>
-  <div>${esc(w.what)}</div><div class="now">${S[w.st]||""}</div>
+  <div>${esc(w.what)}</div>${(w.specs||[]).length?`<div class="eta" style="line-height:1.5">${w.specs.map(x=>`${esc(x[0])}: <b>${esc(x[1])}</b>`).join("<br>")}</div>`:""}<div class="now">${S[w.st]||""}</div>
   ${can&&w.st!=="test"&&!p.ti?`${w.lo?`<div class="eta">По таблице ${w.goal==="ti"?"в зачёт":"деньгами"}: ${money(w.lo)}–${money(w.hi)}</div>`:""}
   <div class="acts">${sug}<input data-wsn="${pc}" value="${esc(WSNV[pc]||"")}" inputmode="numeric" placeholder="своя сумма" style="width:120px"><button data-wsn2="${pc}">Предложить</button></div>`:""}
   ${w.est&&!p.ti?`<details><summary>💰 Оценка по таблице</summary><pre>${esc(w.est)}</pre></details>`:""}
@@ -815,7 +818,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   const {W,wq,wst,rb}=cst(p);
   const acst=(p.acc_chk||{}).st;
   const cls=acst==="fail"&&!wst?"bad":acst==="run"&&!wst&&!p.off?"":wst==="wiped"?"ok":wst==="wipefail"?"bad":wst==="wsent"?(nowS()-wq>WSLATE?"warn":""):rb?(p.ago>45*60?"bad":p.ago>25*60?"warn":"rb"):p.off&&!wst&&!(pOK(p)&&!fail)?"off":hasHold(p)?"warn":fail?"bad":p.fin?"ok":warn?"warn":"";
-  const who=p.order?`<a href="#" onclick="goOrder('${esc(p.order)}');return false" style="color:inherit">${p.unit?(p.unit.n?`<b style="font-size:1.25em">${esc(p.unit.code)}</b> · ПК ${p.unit.n} из ${p.unit.q}`:`Заказ ${esc(p.order)} · <span style="color:#f3c35c">номер ПК не определён</span>`):`Заказ ${esc(p.order)}`}</a>`:p.used?`♻️ Б/у ${esc(p.used.l)} на витрину`:p.svc?(p.svc==="trade"?"💰 Трейд-ин / выкуп":`Сервис ${esc(p.svc)}`):"Без заказа";
+  const who=p.order?`<a href="#" onclick="goOrder('${esc(p.order)}');return false" style="color:inherit">${p.unit?(p.unit.n?`<b style="font-size:1.25em">${esc(p.unit.code)}</b> · ПК ${p.unit.n} из ${p.unit.q}`:`Заказ ${esc(p.order)} · <span style="color:#f3c35c">номер ПК не определён</span>`):`Заказ ${esc(p.order)}`}</a>`:p.used?`♻️ Б/у ${esc(p.used.l)} на витрину`:p.svc?(p.svc==="trade"?"💰 Трейд-ин / выкуп":svcT(p)):"Без заказа";
   let b=[];
   if(wst==="wiped")b.push(`<span class="badge g">${p.off?"почищен · отключён":"почищен · можно отдавать"}</span>`);
   else if(wst==="wipestart")b.push(`<span class="badge y">чистится…</span>`);
@@ -1387,7 +1390,7 @@ function agList(){const out=[],seen=new Set();
     out.push({k:p.pc,t:"🛠 Сервис",a:p.agent,cw:p.off?0:(p.srv.claude?2:1),q:!!p.srv.busy,hw:[p.cpu,p.gpu].filter(Boolean).join(" · ")})}
   for(const p of PCS){const a=p.agent,t=a&&a.task;if(p.kind==="check"||p.kind==="bind"||!a||seen.has(agKey(p.pc)))continue;
     if(!(agBusy(a)||(t&&t.report&&t.st!=="ok"&&nowS()-(t.t1||0)<1200)))continue;seen.add(agKey(p.pc));
-    out.push({k:p.pc,t:p.order?"Заказ "+p.order:p.used?"♻️ Б/у "+p.used.l:p.svc?(p.svc==="trade"?"💰 Трейд-ин":"Сервис "+p.svc):"Без заказа",a,cw:p.off?0:1,q:!!(p.test||{}).run,hw:[p.cpu,p.gpu].filter(Boolean).join(" · "),prep:1})}
+    out.push({k:p.pc,t:p.order?"Заказ "+p.order:p.used?"♻️ Б/у "+p.used.l:p.svc?(p.svc==="trade"?"💰 Трейд-ин":svcT(p)):"Без заказа",a,cw:p.off?0:1,q:!!(p.test||{}).run,hw:[p.cpu,p.gpu].filter(Boolean).join(" · "),prep:1})}
   for(const x of DG){if(!(x.shop&&x.agent)||seen.has(agKey(x.pc))||PCS.some(p=>p.srv&&!p.off&&agKey(p.pc)===agKey(x.pc)))continue;
     seen.add(agKey(x.pc));out.push({k:x.pc,t:"🛠 Окно мастерской",a:x.agent,cw:1,hw:x.hw||""})}
   return out}
