@@ -320,7 +320,7 @@ function wsHTML(p){const w=p.ws;if(!w)return "";const pc=esc(p.pc);
     <div class="acts"><input data-wsq="${pc}" placeholder="🔍 имя, номер или код заказа" style="flex:1;min-width:160px"><button data-wss="${pc}">Найти</button></div>
     ${r?(r.length?r.map(x=>wsRow(p,x)).join(""):`<div class="eta">Не нашёл</div>`):""}
     <div class="eta" style="margin-top:8px">➕ Новый клиент — не писал нам: имя и номер, первое сообщение бот отправит сам</div>
-    <div class="acts"><input data-wnn="${pc}" placeholder="Имя" style="flex:1;min-width:110px"><input data-wnp="${pc}" placeholder="Номер 8 7…" inputmode="tel" style="flex:1;min-width:130px"></div>
+    <div class="acts"><input data-wnn="${pc}" value="${esc(SVV["wnn"+p.pc]||"")}" placeholder="Имя" style="flex:1;min-width:110px"><input data-wnp="${pc}" value="${esc(SVV["wnp"+p.pc]||"")}" placeholder="Номер 8 7…" inputmode="tel" style="flex:1;min-width:130px"></div>
     <div class="acts"><button data-wnew="${pc}|fix">🛠 Ремонт</button><button data-wnew="${pc}|buy">💵 Выкуп</button></div></details>${p.fin?`<div class="acts"><button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button></div>`:""}`}
   const S={test:"⏳ Идёт проверка — клиенту ушло «начали проверку»",eval:"✅ Проверка готова — клиенту ушло «смотрим отчёт». Предложи сумму ↓",
     offer:`📨 Клиенту предложено ${money(w.sum)} — ждём ответа (бот запишет «да» сам)`,yes:`✅ Клиент согласился на ${money(w.sum)}${w.goal==="ti"?" — зачёт в заказе":" — выдай деньги"}`,
@@ -332,7 +332,28 @@ function wsHTML(p){const w=p.ws;if(!w)return "";const pc=esc(p.pc);
   ${can&&w.st!=="test"&&!p.ti?`${w.lo?`<div class="eta">По таблице ${w.goal==="ti"?"в зачёт":"деньгами"}: ${money(w.lo)}–${money(w.hi)}</div>`:""}
   <div class="acts">${sug}<input data-wsn="${pc}" value="${esc(WSNV[pc]||"")}" inputmode="numeric" placeholder="своя сумма" style="width:120px"><button data-wsn2="${pc}">Предложить</button></div>`:""}
   ${w.est&&!p.ti?`<details><summary>💰 Оценка по таблице</summary><pre>${esc(w.est)}</pre></details>`:""}
+  ${svcHTML(p,w)}
   <div class="acts">${w.chat?`<button onclick="goChat('${esc(w.chat)}','${esc(w.oid||"")}')" style="border-color:#4a9eff;color:#cfe3ff;font-weight:700">💬 Открыть чат</button>`:""}${p.fin?`<button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button>`:""}<button class="dn" data-wsx="${pc}">✂️ Отвязать клиента</button></div></div>`}
+// 13.12 (Алмаз: «чтобы все статусы он мог отслеживать»): «🛠 Ремонт» заводит наряд — кабинет клиента, цена, «Готов», «Выдан»
+const SVV={};   // вписанное в поля наряда / нового клиента — живёт между перерисовками
+document.addEventListener("input",e=>{const i=e.target;if(!i||!i.dataset)return;for(const a of ["svw","svp","svt","wnn","wnp"])if(i.dataset[a]!==undefined)SVV[a+i.dataset[a]]=i.value});
+const SVST={open:"в работе",wait:"ждём ответа на цену",ready:"готов — клиенту сообщили",done:"выдан"};
+function svcHTML(p,w){const v=w.svc||{};if(!v.num)return "";const pc=esc(p.pc);
+  const ans=v.answer==="yes"?" · клиент согласен ✅":v.answer==="no"?" · клиент отказался ✖":"";
+  return `<div class="wkb" style="margin-top:8px"><b>🧾 Наряд ${esc(v.num)} · ${esc(SVST[v.st]||v.st)}${ans}</b>
+  ${v.price?`<div class="eta">${esc(v.work||"ремонт")} — ${money(v.price)}</div>`:v.free?`<div class="eta">${esc(v.work||"")} — бесплатно</div>`:""}
+  ${v.link?`<div class="eta">Кабинет клиента: <a href="${esc(v.link)}" target="_blank" style="color:#8fc6ff">${esc(v.link.replace("https://",""))}</a></div>`:""}
+  ${v.st!=="done"&&v.st!=="ready"?`<div class="acts"><input data-svw="${pc}" value="${esc(SVV["svw"+p.pc]||"")}" placeholder="что делаем (переустановка, чистка…)" style="flex:2;min-width:150px"><input data-svp="${pc}" value="${esc(SVV["svp"+p.pc]||"")}" inputmode="numeric" placeholder="цена" style="width:100px"></div>
+  <div class="acts"><button data-svc="${pc}|price">💰 Отправить цену</button><button data-svc="${pc}|free">🎁 Бесплатно</button></div>
+  <div class="acts"><input data-svt="${pc}" value="${esc(SVV["svt"+p.pc]||"")}" placeholder="что сделали (клиент увидит)" style="flex:1;min-width:150px"><button data-svc="${pc}|ready" style="border-color:#2f6f45;color:#8fd6a0">✅ Готов — сообщить</button></div>`:""}
+  ${v.st==="ready"?`<div class="acts"><button data-svc="${pc}|done" style="border-color:#2f6f45;color:#8fd6a0">📦 Выдан клиенту</button></div>`:""}</div>`}
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-svc]");if(!t)return;
+  const [pc,sub]=t.dataset.svc.split("|"),val=a=>((document.querySelector(`[data-${a}="${CSS.escape(pc)}"]`)||{}).value||"").trim();
+  const q={pc,act:"svc",sub,work:val("svw"),sum:val("svp").replace(/\D/g,""),text:val("svt")};
+  const ask={price:`Клиенту уйдёт: «${q.work} — ${q.sum} ₸. Делаем?»`,free:"Клиенту уйдёт: бесплатно, напишем, как будет готов",
+    ready:"Клиенту уйдёт «Компьютер готов, можно забирать»"+(q.text?` и «Сделали: ${q.text}»`:""),done:"Отметить наряд выданным? Клиенту ничего не уйдёт"}[sub];
+  if(sub==="price"&&(!q.work||!q.sum)){toast("Впиши, что делаем, и цену");return}
+  if(!confirm(ask))return;const j=await wsApi(q);if(j){for(const a of ["svw","svp","svt"])delete SVV[a+pc];toast(j.msg);load()}});
 // 11.12 (Алмаз: «как клиенту показать, что с компом реально всё нормально?»): превью картинки по паспорту → «📤 Отправить клиенту»
 function wsRepShow(pc,j){let o=document.getElementById("wsrep");if(o)o.remove();o=document.createElement("div");o.id="wsrep";
   o.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);overflow:auto;padding:14px;text-align:center";
@@ -361,7 +382,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.c
       ph=((document.querySelector(`[data-wnp="${CSS.escape(pc)}"]`)||{}).value||"").trim();
     if(!nm||ph.replace(/\D/g,"").length<10){toast("Впиши имя и номер");return}
     if(!confirm(`${WSG[goal]}: ${nm}, ${ph}?\nКлиент нам ещё не писал — бот сам отправит «есть новости по вашему компьютеру, ответьте». Ответит — уйдёт «начали проверку» и дальше всё как обычно.`))return;
-    const j=await wsApi({pc,act:"bind",chat:"",phone:ph,goal,name:nm});if(j){delete WSR[pc];toast(j.msg);load()}return}
+    const j=await wsApi({pc,act:"bind",chat:"",phone:ph,goal,name:nm});if(j){delete WSR[pc];delete SVV["wnn"+pc];delete SVV["wnp"+pc];toast(j.msg);load()}return}
   if(t.dataset.wss){const pc=t.dataset.wss,q=(document.querySelector(`[data-wsq="${CSS.escape(pc)}"]`)||{}).value||"";
     const j=await wsApi({pc,act:"search",q});if(j){WSR[pc]=j.rows||[];load()}return}
   if(t.dataset.wso||t.dataset.wsn2){let pc,sum;if(t.dataset.wso)[pc,sum]=t.dataset.wso.split("|");else{pc=t.dataset.wsn2;sum=((document.querySelector(`[data-wsn="${CSS.escape(pc)}"]`)||{}).value||"").replace(/\D/g,"")}
