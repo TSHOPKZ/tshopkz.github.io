@@ -53,7 +53,7 @@ details.prv{margin-top:8px;opacity:.65;font-size:12px}details.prv summary{cursor
 .spin{display:inline-block;width:12px;height:12px;border:2px solid #9cc8ff55;border-top-color:#9cc8ff;border-radius:50%;animation:spn .8s linear infinite;vertical-align:-1px;margin-right:4px}@keyframes spn{to{transform:rotate(360deg)}}
 .wss{display:flex;gap:5px;flex-wrap:wrap;font-size:12.5px;align-items:center}.wss span{padding:2px 8px;border-radius:12px;background:#1f2a3a;color:var(--mut)}.wss span.on{background:#2a4b75;color:#fff;font-weight:700}.wss span.ok{color:#8fd6a0}
 .wss b{color:var(--mut);font-weight:400}.ws .wsn{margin-top:6px;font-size:13px}.ws button{margin:8px 6px 0 0;background:#232833;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:13px;cursor:pointer}
-.wkb{margin:8px 0;padding:9px 11px;border-radius:10px;background:#1b2435;border:1px solid #2c3a55;font-size:14px}.wkb summary{cursor:pointer;color:#9cc8ff;font-weight:600}.wkr{padding:7px 0;border-top:1px solid #2c3a55}.wkr small{color:#8a97ad}.wkb input{background:#0f1622;color:#fff;border:1px solid #3d5a8a;border-radius:8px;padding:6px 8px;font-size:14px}
+.wkb{margin:8px 0;padding:9px 11px;border-radius:10px;background:#1b2435;border:1px solid #2c3a55;font-size:14px}.wk5 button{font-weight:600}.wk5 button.on{border-color:#5b8def;background:#1f3357;color:#fff}.wkb summary{cursor:pointer;color:#9cc8ff;font-weight:600}.wkr{padding:7px 0;border-top:1px solid #2c3a55}.wkr small{color:#8a97ad}.wkb input{background:#0f1622;color:#fff;border:1px solid #3d5a8a;border-radius:8px;padding:6px 8px;font-size:14px}
 .nx{margin:8px 0;padding:9px 11px;border-radius:10px;background:#1b2435;border:1px solid #2c3a55;font-size:14px}.nx>b{display:block;color:#9cc8ff;margin-bottom:4px}
 .nx div{display:flex;gap:8px;align-items:center;padding:3px 0}.nx div span{flex:1}.nx button{flex:none;background:#2a3f63;color:#fff;border:1px solid #3d5a8a;border-radius:8px;padding:5px 10px;font-size:13px;cursor:pointer}
 /* 29.11 21:45 живой статус прогона сервисного меню (srvLive) */
@@ -309,22 +309,28 @@ function txt(h){return String(h||"").replace(/<br\s*\/?>/g,"\n").replace(/<[^>]+
 const MODEN={warranty:"🛠 Гарантия / сервис",tradein:"💰 Трейд-ин / выкуп",quick:"⚡ Быстрая проверка"};
 // 08.12 (Алмаз, XSY6: «устройство пришло — кроме меня никто не знает, что с ним; бот видит характеристики, смотрит чаты
 // и заказы и предлагает мне, я выбираю»): «🧰 Чьё и зачем» — клиент и цель, дальше клиенту пишет сам (workshop.py)
-const money=n=>fmt(n)+" ₸";const WSR={},WSG={ti:"♻️ Trade-in",buy:"💵 Выкуп",fix:"🛠 Ремонт"};
-function wsRow(p,x){const pc=esc(p.pc),nm=esc(x.name||x.phone||"клиент"),b=(g,t)=>`<button data-wsb="${pc}|${esc(x.chat)}|${esc(x.oid||"")}|${g}|${nm}">${t}</button>`;
+const money=n=>fmt(n)+" ₸";const WSM={},WSR={},WSG={ti:"♻️ Trade-in",buy:"💵 Выкуп",fix:"🛠 Ремонт"};
+function wsRow(p,x,g){const pc=esc(p.pc),nm=esc(x.name||x.phone||"клиент"),b=(g,t)=>`<button data-wsb="${pc}|${esc(x.chat)}|${esc(x.oid||"")}|${g}|${nm}">${t}</button>`;
   return `<div class="wkr"><div><b>${nm}</b>${x.oid?` · заказ ${esc(x.oid)}`:""}${(x.hit||[]).length?` · <span style="color:#8fd6a0">совпало: ${esc(x.hit.join(", "))}</span>`:""}<br><small>${esc(x.why||"")}</small></div>
-  <div class="acts">${x.oid?b("ti","♻️ Trade-in в "+esc(x.oid)):""}${b("buy","💵 Выкуп")}${b("fix","🛠 Ремонт")}</div></div>`}
+  <div class="acts">${x.oid&&g!=="fix"?b("ti","♻️ Trade-in в "+esc(x.oid)):""}${!g||g==="buy"?b("buy","💵 Выкуп"):""}${!g||g==="fix"?b("fix","🛠 Ремонт"):""}</div></div>`}
 // 13.12 (Алмаз: «Сервис old»): «old» — это «ПК не из заказа», не название; номер наряда — S-0001
 function svcT(p){const w=p.ws||{};const sid=(w.svc&&w.svc.num)||(/^S\d+$/.test(p.svc)?p.svc.slice(0,1)+"-"+p.svc.slice(1):"");
   return "🛠 Ремонт"+(w.name?" · "+esc(w.name):"")+(sid?" · наряд "+esc(sid):"")}
-function wsHTML(p){const w=p.ws;if(!w)return "";const pc=esc(p.pc);
-  if(!w.bound){const sg=w.sug||[],r=WSR[p.pc];
-    return `<details class="wkb"${sg.length||r?" open":""}><summary>🧰 Чьё это и зачем?${sg.length?` · похоже на ${esc(sg[0].name||"клиента")}`:""} — пока не выберешь, клиенту ничего не уходит</summary>
-    ${sg.length?`<div class="eta">Похожие по чатам и заказам — только подсказка:</div>${sg.map(x=>wsRow(p,x)).join("")}`:`<div class="eta">По чатам и заказам похожих не нашёл — найди клиента:</div>`}
+function wsHTML(p){const w=p.ws||(p.kind==="check"?{}:null);if(!w)return "";const pc=esc(p.pc);
+  // 13.12 (Алмаз: «слишком много списка — должно быть несколько кнопок: б/у на витрину, новый на витрину, привязать к заказу,
+  // сервис и трейд-ин»): сначала 5 кнопок, список похожих клиентов и поиск — только после выбора, по этой цели
+  if(!w.bound){const sg=w.sug||[],r=WSR[p.pc],g=WSM[p.pc]||"",chk=p.kind==="check";
+    const B=(k,t,x)=>`<button data-wgoal="${pc}|${k}"${g===k?' class="on"':""}${x||""}>${t}</button>`;
+    const btns=`<div class="acts wk5">${chk&&!p.used&&!p.order?`<button data-sell="${pc}">♻️ Б/у на витрину</button><button data-wshelf="${pc}">🆕 Новый на витрину</button>`:""}${B("ord","🔗 Привязать к заказу")}${B("fix","🛠 Сервис / ремонт")}${B("buy","💰 Трейд-ин / выкуп")}</div>`;
+    const rows=a=>a.map(x=>wsRow(p,x,g)).join("");
+    const sgf=g==="ord"?sg.filter(x=>x.oid):sg;
+    const H={ord:"Заказ клиента, в который идёт этот ПК (trade-in в заказ):",fix:"Чей это ПК? Клиенту уйдёт «приняли в сервис»:",buy:"Кто сдаёт? Клиенту уйдёт «начали проверку»:"};
+    const panel=!g?"":`<div class="eta" style="margin-top:6px">${H[g]}</div>${sgf.length?`<details${sgf.length<=3?" open":""}><summary style="font-weight:400;color:#8a97ad">похожие по чатам и заказам — ${sgf.length} (только подсказка)</summary>${rows(sgf.slice(0,6))}</details>`:""}
     <div class="acts"><input data-wsq="${pc}" placeholder="🔍 имя, номер или код заказа" style="flex:1;min-width:160px"><button data-wss="${pc}">Найти</button></div>
-    ${r?(r.length?r.map(x=>wsRow(p,x)).join(""):`<div class="eta">Не нашёл</div>`):""}
-    <div class="eta" style="margin-top:8px">➕ Новый клиент — не писал нам: имя и номер, первое сообщение бот отправит сам</div>
-    <div class="acts"><input data-wnn="${pc}" value="${esc(SVV["wnn"+p.pc]||"")}" placeholder="Имя" style="flex:1;min-width:110px"><input data-wnp="${pc}" value="${esc(SVV["wnp"+p.pc]||"")}" placeholder="Номер 8 7…" inputmode="tel" style="flex:1;min-width:130px"></div>
-    <div class="acts"><button data-wnew="${pc}|fix">🛠 Ремонт</button><button data-wnew="${pc}|buy">💵 Выкуп</button></div></details>${p.fin&&p.kind!=="check"?`<div class="acts"><button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button></div>`:""}`}
+    ${r?(r.length?rows(g==="ord"?r.filter(x=>x.oid):r):`<div class="eta">Не нашёл</div>`):""}
+    ${g==="ord"?"":`<div class="eta" style="margin-top:8px">➕ Новый клиент — не писал нам: имя и номер, первое сообщение бот отправит сам</div>
+    <div class="acts"><input data-wnn="${pc}" value="${esc(SVV["wnn"+p.pc]||"")}" placeholder="Имя" style="flex:1;min-width:110px"><input data-wnp="${pc}" value="${esc(SVV["wnp"+p.pc]||"")}" placeholder="Номер 8 7…" inputmode="tel" style="flex:1;min-width:130px"><button data-wnew="${pc}|${g}">✅ ${g==="fix"?"Ремонт":"Выкуп"}</button></div>`}`;
+    return `<div class="wkb"><b style="color:#9cc8ff">🧰 Что это за ПК?</b> <small style="color:#8a97ad">— пока не выберешь, клиенту ничего не уходит</small>${btns}${panel}</div>${p.fin&&p.kind!=="check"?`<div class="acts"><button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button></div>`:""}`}
   const S={test:"⏳ Идёт проверка — клиенту ушло «начали проверку»",eval:"✅ Проверка готова — клиенту ушло «смотрим отчёт». Предложи сумму ↓",
     offer:`📨 Клиенту предложено ${money(w.sum)} — ждём ответа (бот запишет «да» сам)`,yes:`✅ Клиент согласился на ${money(w.sum)}${w.goal==="ti"?" — зачёт в заказе":" — выдай деньги"}`,
     no:`✖ Клиент не согласен на ${money(w.sum)} — реши сам (можно предложить другую сумму)`,done:"✅ Диагностика закончена — клиенту ушло «смотрим результат», итог напиши сам"};
@@ -413,6 +419,12 @@ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.c
     if(!confirm(`Клиенту уйдёт оценка ${money(+sum)} и вопрос «устраивает?». Отправить?`))return;
     const j=await wsApi({pc,act:"offer",sum});if(j){delete WSNV[pc];toast(j.msg);load()}return}
   if(t.dataset.wsx){if(!confirm("Отвязать клиента? Больше ничего не уйдёт."))return;const j=await wsApi({pc:t.dataset.wsx,act:"unbind"});if(j){toast(j.msg);load()}}});
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-wgoal],[data-wshelf]");if(!t)return;
+  if(t.dataset.wgoal){const [pc,g]=t.dataset.wgoal.split("|");WSM[pc]=WSM[pc]===g?"":g;delete WSR[pc];load();return}
+  const pc=t.dataset.wshelf;
+  sheet(`<h3>🆕 ${esc(pc)} — новый ПК на витрину?</h3><div>Заведу витрину <b>со своим номером</b>: процессор, видеокарту, плату, память и диск беру с этого ПК. Блок питания, корпус и кулер допишешь в заказе («📝 Изменить состав»).<br><br>Дальше лучше <b>загрузить ПК по сети</b>: чистая Windows, игры, полный тест и ролик — ПК сам узнает свою витрину по серийникам. После теста — «🌐 На сайт» в карточке витрины, продался — снимется.</div><div class="row"><button class="no" data-x>Отмена</button><button class="go" data-wshelfgo="${esc(pc)}"><i></i><span style="position:relative">✅ Завести витрину</span></button></div>`)});
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-wshelfgo]");if(!t)return;
+  const j=await wsApi({pc:t.dataset.wshelfgo,act:"newshelf"});const x=document.querySelector("[data-x]");if(x)x.click();if(j){toast(j.msg);load()}});
 document.addEventListener("keydown",e=>{const i=e.target.closest&&e.target.closest("[data-wsq]");if(i&&e.key==="Enter"){const b=document.querySelector(`[data-wss="${CSS.escape(i.dataset.wsq)}"]`);if(b)b.click()}});
 function checkCard(p){
   const bad=(p.items||[]).filter(x=>x.s==="FAIL"),w=(p.items||[]).filter(x=>x.s==="WARN"),ok=(p.items||[]).filter(x=>x.s==="OK");
@@ -441,7 +453,8 @@ function checkCard(p){
 // 13.12 (Алмаз: «кнопка «Отправить клиенту» — отчёт в WhatsApp»): картинка отчёта клиенту, только у законченной проверки
 function reportBtn(p){if(!p.fin||!(p.items||[]).length)return "";
   return `<div class="acts"><button data-rep="${esc(p.pc)}" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">📤 Отправить клиенту — отчёт в WhatsApp</button></div>`}
-function usedCheckBtn(p){if(p.used)return uBlock(p);if(p.off)return "";
+function usedCheckBtn(p){if(p.used)return uBlock(p);if(p.off)return "";if(p.kind==="check"&&!p.order&&!(p.ws&&p.ws.bound))return "";   // 13.12: б/у — в «🧰 Что это за ПК?»
+
   return `<div class="acts"><button data-act="tovit" data-pc="${esc(p.pc)}" style="border-color:#2f6f45;color:#8fd6a0">♻️ На витрину б/у</button></div>`}
 // 28.11 (Алмаз: «заказ тут не вышел — винда установилась, написано „без заказа“, привязать можно только на компе»): новый ПК,
 // пока ждёт выбора заказа (~3 мин после Windows), сам в окно не пишет — сервер показывает его по вопросу «какой заказ?» (pc_bind)
@@ -657,7 +670,7 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,lost=s.busy&&p.off,
   const cls=lost?"bad":p.off?"off":busy?"":p.fin?(bad.length?"bad":w.length?"warn":"ok"):"";
   const st=lost?`<span class="badge r">связь пропала во время проверки</span>`:p.off?`<span class="badge">нет связи · ${ago(p.ago)}</span>`:busy?`<span class="badge">идёт проверка</span>`:p.fin?`<span class="badge ${bad.length?"r":w.length?"y":"g"}">${esc(p.verdict||"готово")}</span>`:`<span class="badge">ждёт выбора</span>`;
   const li=(a,ic,c)=>a.map(x=>`<li class="${c}"><span class="ic">${ic}</span><span>${esc(x.t)}</span>${c==="fa"?`<button class="cp" data-cpc="${esc(p.pc)}">📋 Для Claude</button>`:""}</li>`).join("");
-  const pick=!busy&&!p.off?`${p.used?"":`<div class="acts"><button data-sell="${esc(p.pc)}" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">♻️ На продажу / витрину б/у — всё само</button></div>`}<div class="need">${p.fin?"Ещё проверить? ":"Что проверяем? "}(или галочками на самом ПК)</div><div class="acts">
+  const pick=!busy&&!p.off?`<div class="need">${p.fin?"Ещё проверить? ":"Что проверяем? "}(или галочками на самом ПК)</div><div class="acts">
     <button data-srv="${esc(p.pc)}|express" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">⚡ Трейд-ин: экспресс 10 мин</button><button data-srv="${esc(p.pc)}|warranty">🛡 Гарантия</button><button data-srv="${esc(p.pc)}|tradein">🔄 Трейд-ин</button>
     <button data-srv="${esc(p.pc)}|upgrade">⬆ Апгрейд: было / стало</button><button data-srv="${esc(p.pc)}|sale">🏷 Продажа: всё</button><button data-srv="${esc(p.pc)}|office">💻 Офисный ноутбук</button><button data-srv="${esc(p.pc)}|custom">☑ Выбрать проверки</button></div>`:"";
   const runing=s.busy?srvLiveHTML(p):p.now&&!p.fin?`<div class="now">${esc(p.now)}</div>`:"";
