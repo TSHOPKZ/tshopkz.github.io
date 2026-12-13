@@ -928,6 +928,8 @@ function wipeFlow(p,step,t){const el=Math.max(0,nowS()-(t||nowS())),m=Math.floor
 // 09.12 (Алмаз: «если связи нет — пусть спросит, отключал ли я; отвечу сразу — чтобы у Claude был контекст»): вопрос
 // в карточке, пока ПК не на связи и ещё 2 ч после; ответ → act lost (pc_live.lost_answer): «да» — оборванную задачу Claude
 // повторит сам, «нет» — Claude разберёт по журналам, почему ПК пропал
+// 13.12 (QKJ6C0E, Алмаз: «вырубился посреди теста, я блок поменял, он продолжил»): ПК выключался за последние 12 ч — «Всё прошло» с оговоркой
+function brk(p){const L=p.lost;return !!(p.fin&&L&&L.t&&(SNOW||Date.now()/1000)-L.t<12*3600&&(!p.wipe))}
 function lostHTML(p){const L=p.lost;if(!L||!L.t)return "";
   if(L.why)return `<div class="lq a">🔎 Связь пропадала в ${hm(L.t)} — по журналу Windows ${esc(L.why)}${L.ans==="no"?". Claude разбирает":""}</div>`;
   if(L.probe)return `<div class="lq a">🔎 Связь пропадала в ${hm(L.t)} — смотрю журнал Windows, почему…</div>`;
@@ -1011,7 +1013,7 @@ function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
     else if(s==="RUN"){const ri=runInfo(x.t,test?((p.tr0||{})[nk(x.t)]||p.cur0):p.cur0,test?1:0,test?x.n:p.cur);pct=ri.pct;
       const m=ri.txt.match(/ещё ~?(\S+) мин/);ex=pct+"%";left+=m?(+m[1]||1):1;cur=tShort(tl,tIco(tl)[1]);curPct=pct}
     else if(s==="FAIL"||s==="STOP"){if(!bad){bad=tShort(tl,tIco(tl)[1]);badSelf=!test&&!p.fin&&/^(game|order_games|nvapp|vcpp|directx|chrome|steam|onlyoffice|faceit|sevenzip|vlc)/.test(x.k||"")}}
-    else{const m=normMin(x.t,test?1:0);left+=m;ex=p.fin&&s!=="SKIP"?"не начат":"~"+fm(m)+" мин"}
+    else if(s!=="OK"&&s!=="WARN"){const m=normMin(x.t,test?1:0);left+=m;ex=p.fin&&s!=="SKIP"?"не начат":"~"+fm(m)+" мин"}   // 13.12 (QKJ6C0E): у пройденных было «не начат»
     // 10.12: пока подготовка идёт, сбойная плитка жёлтая (Claude чинит сам), не красная
     return {h:tileHTML(p,tl,(s==="FAIL"||s==="STOP")&&!p.fin&&!p.off?"WARN":s,ex,add(x.t,x.n),pct),s,x,lb:tShort(tl,tIco(tl)[1]),tl,ex,pct}};
   // 10.12 04:04 (Алмаз: «программы — в одну плитку, с ними почти не бывает проблем; игры клиента — каждая отдельно с галочкой»)
@@ -1048,6 +1050,7 @@ function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
   // 10.12 (Алмаз: «реально путает — стоит или идёт?»): пока ПК на связи и подготовка не закончена — одно состояние «идёт», без красного
   const run=!p.fin&&!p.off,hd=bad&&!run;
   const head=hd?`<div class="tn bad"><div class="w">⛔ Остановилось: ${esc(bad)} — нужна проверка</div><div class="br"><i style="width:${pc}%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span>ждёт решения</span></div></div>`
+    :done===all&&all&&brk(p)?`<div class="tn"><div class="w">⚠️ Всё прошло, но тест прерывался выключением в ${hm(p.lost.t)}</div><div class="br"><i style="width:100%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span>меняли деталь — «🔁 Весь тест заново»</span></div></div>`
     :done===all&&all?`<div class="tn done"><div class="w">✅ Всё прошло</div><div class="br"><i style="width:100%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span></span></div></div>`
     :`<div class="tn"><div class="w">▶ Сейчас: ${esc(cur||now||"ждёт следующего шага")}${curPct!=null?" — "+curPct+"%":""}</div><div class="br"><i style="width:${pc}%"></i></div><div class="e"><span>готово ${done} из ${all}</span><span>${left&&!p.off?"всего ещё ~"+lt:""}</span></div></div>`;
   return `<div class="tl">${head}${blk("Подготовка",prep,0)}${blk("Игры клиента",ogr,0)}${blk("Стресс-тест",st,1)}${blk("Игровой тест и видео",gm,1)}</div>`}
@@ -1180,6 +1183,7 @@ function nextList(p,wst){
       L.push(["🎯",vOnly?"Железо проверено, не хватает ролика теста — переснять игру и ролик (~25 мин, ПК не трогать)":"Игровой тест не прошёл — запустить заново (~25 мин)",btn("gametest","🎯 Игровой тест")]);
       L.push(["🆘","Второй раз не вышло — у строки теста «🆘 Позвать Claude» (заявка), или «📋 Для Claude» и вставь мне в чат"]);
     }else if(bad)L.push(["🔁","Ошибка — у красной строки: «🔁 Допроверить» (только этот этап) или «🆘 Позвать Claude». ПК не выключай"]);
+    else if(brk(p))L.push(["🔁",`Тест прерывался выключением в ${hm(p.lost.t)}. Меняли деталь — прогони «Весь тест заново» (~1 ч), потом чисти`,btn("fulltest","🔁 Весь тест заново")]);
     else if(p.order)L.push(["🧹","Готов. Почисти к выдаче, потом «Выдан» в заказе",btn("wipe","🧹 Почистить")]);
     else L.push(["🧹","Готов. Отдаёшь без заказа — почисти",btn("rush","🧹 Почистить")]);
     if(!p.order&&!p.svc)L.push(["🔗","Это чей-то заказ или сервис — привяжи, паспорт и ролики уйдут туда",btn("bind","🔗 Привязать")]);
