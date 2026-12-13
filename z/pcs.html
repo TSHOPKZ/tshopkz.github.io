@@ -1007,7 +1007,7 @@ function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
   const ogr=og.map(g=>{const s=g.s||"WAIT";all++;if(s==="OK")done++;
     return {h:tileHTML(p,g.n,s,s==="RUN"?"качается…":s==="WAIT"?(p.fin?"не стоит":"впереди"):s==="FAIL"?"не стоит":"",add(g.n,s==="FAIL"?"Игры нет на ПК — 🎮 Игры или Claude поставит":""),null,"🎮"),s,x:{t:g.n,s,n:"Игры нет на ПК"}}});
   // 10.12 (89QY, Алмаз: «пишет бенчмарк готов, а видео нету»): ролика нет — бенчмарк не зелёный
-  const noVid=!!((p.gs||{}).v)||((p.acc_chk||{}).items||[]).some(i=>/Ролик теста|Бенчмарк/i.test(i.t||"")&&String(i.s)==="fail"),fixB=x=>(noVid&&/бенчмарк/i.test(x.t||"")&&(x.s||"").toUpperCase()==="OK")?Object.assign({},x,{s:"WARN",n:"Нет ролика бенчмарка — «🎯 Игровой тест» переснимет только его. "+(x.n||"")}):x;
+  const noVid=(!!((p.gs||{}).v)&&!((p.bench||[]).length))||((p.acc_chk||{}).items||[]).some(i=>/Ролик теста|Бенчмарк/i.test(i.t||"")&&String(i.s)==="fail"),fixB=x=>(noVid&&/бенчмарк/i.test(x.t||"")&&(x.s||"").toUpperCase()==="OK")?Object.assign({},x,{s:"WARN",n:"Нет ролика бенчмарка — «🎯 Игровой тест» переснимет только его. "+(x.n||"")}):x;
   // 11.12 (Алмаз, 36NK: «где бенчмарк? плитка должна быть серой, после прогона — галочка»): ПК шлёт строку бенчмарка только когда он начался — до этого показываем «ждёт»
   const bots=tpl.some(x=>/CS2 с ботами/i.test(x.t||"")),hasB=tpl.some(x=>/бенчмарк/i.test(x.t||""));
   const tpl2=bots&&!hasB&&!p.office?tpl.concat([(p.fin||p.off)?{t:"Игра: CS2, бенчмарк Dust2 (FPS для клиента)",s:"WARN",n:"Бенчмарк не запускался — «🎯 Игровой тест» → «Только бенчмарк и ролик»"}:{t:"Игра: CS2, бенчмарк Dust2 (FPS для клиента)",s:"WAIT"}]):tpl;
