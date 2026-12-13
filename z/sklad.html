@@ -46,6 +46,9 @@ body.nofoc #nofoc{display:block}
 .log{margin-top:14px}.log h4{margin:0 0 6px;font-size:13px;color:#9a9eab;font-weight:600}
 .li{display:flex;gap:8px;align-items:center;background:#16181d;border-radius:10px;padding:8px 10px;margin-bottom:5px;font-size:14px}
 .li .x{margin-left:auto;background:#262932;border:0;color:#ff9aa2;border-radius:8px;padding:6px 8px;font-size:13px}
+.qi{display:flex;gap:7px;align-items:center;border-radius:9px;padding:5px 9px;margin:3px 0;font-size:13px;background:#1d2027;color:#aeb3bf}
+.qi b{font-weight:700;white-space:nowrap}.qi .qm{margin-left:auto;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:55%}
+.qi.q-ok,.qi.q-info{background:#123d25;color:#d6f5e2}.qi.q-warn{background:#4a3a10;color:#fbe7a8}.qi.q-bad{background:#4a1418;color:#ffd1d5}.qi.q-retry{background:#2a2410;color:#f5d76e}
 .li.undone{opacity:.4;text-decoration:line-through}
 .muted{color:#9a9eab;font-size:13px}
 .chk{margin-top:6px}.cr{display:flex;align-items:center;gap:6px;width:100%;background:#16181d;color:#dfe2ea;border:1px solid #2a2d36;border-radius:8px;padding:5px 7px;margin-bottom:3px;font-size:13px;min-height:34px}
@@ -135,14 +138,24 @@ async function login(){
   }
   return false}
 let LASTT=0;
+// 14.12 (Алмаз: «терминал подвисает — чтобы сразу принимал, а на сервер отправлял сам»): пик идёт с ключом sid;
+// нет связи / сервер не ответил — тот же запрос повторяется сам (сервер второй раз его не выполняет — sklad_web.act_once)
+let SIDN=0;const SIDP=Math.random().toString(36).slice(2,8);
 async function call(q,ms){
+  if(q&&(q.act==="scan"||q.act==="multi")&&!q.sid){q.sid=SIDP+"-"+Date.now().toString(36)+"-"+(++SIDN);
+    for(let i=0;;i++){const j=await call1(q,ms||30000);
+      if(!(j&&j.net)||i>=12)return j;
+      qMark("retry","нет связи — повторяю ("+(i+1)+")");await new Promise(r=>setTimeout(r,Math.min(1000*2**Math.min(i,3),8000)))}}
+  return call1(q,ms)}
+async function call1(q,ms){
   if(q&&q.act!=="init")LASTT=Date.now();
   try{const r=await tfetch(await apiBase()+"/api/sklad",{method:"POST",headers:{"Content-Type":"text/plain","X-Dev":DEV},body:JSON.stringify(q)},ms);
     if(r.status===403){   // 13.12: вход стираем, только если сервер правда не знает это устройство (общий с приложением)
       let st="err";try{st=(await (await tfetch(await apiBase()+"/api/me",{cache:"no-store",headers:{"X-Dev":DEV}})).json()).st||"err"}catch(_){}
       if(st==="none"){LS.set("tshop_dev","");LS.set("tshop_ok","");DEV="";location.reload()}
       return {t:"err",msg:st==="wait"?"Вход ещё не разрешён в Telegram":"Сервер не ответил — пикни ещё раз"}}
-    dot(true);return await r.json()}catch(e){API="";dot(false);return {t:"err",msg:"Нет связи с сервером — пикни ещё раз"}}}
+    if(!r.ok){dot(false);return {t:"err",net:1,msg:"Сервер не ответил — пикни ещё раз"}}
+    dot(true);return await r.json()}catch(e){API="";dot(false);return {t:"err",net:1,msg:"Нет связи с сервером — пикни ещё раз"}}}
 function dot(on){const d=document.querySelector(".dot");if(d)d.classList.toggle("on",on)}
 // звук (01.12, Алмаз: «чтобы различал на слух»): записал — один короткий высокий «пик»;
 // уже есть в базе — два быстрых средних «пи-пи»; новый / не знаю, что это / ждёт выбора — три вверх «пи-пи-пи?»;
@@ -205,7 +218,7 @@ function render(){
   let app=document.getElementById("app");
   if(!document.getElementById("scan")){app.innerHTML=`<div id="hd"></div>
   <input id="scan" autocomplete="off" autocapitalize="characters" spellcheck="false">
-  <div id="nofoc">👆 Нажми на поле — без этого сканер не пишет</div>
+  <div id="nofoc">👆 Нажми на поле — без этого сканер не пишет</div><div id="qw"></div>
   <div class="row" style="align-items:center"><span id="raw" class="muted" style="flex:1"></span><button class="link" data-a="kb" id="kbb"></button></div>
   <div id="res" class="res"></div><div id="chkw"></div><div id="extra"></div>
   <div class="log" id="logw"><h4>Сейчас</h4><div id="log"></div></div>`}
@@ -381,10 +394,10 @@ function cntBump(dn,dnew,dfl){if(!INIT.count){refresh().then(render);return}cons
 function drawLog(){const el=document.getElementById("log");if(!el)return;
   el.innerHTML=LOG.length?LOG.slice(0,15).map((l,i)=>`<div class="li${l.undone?" undone":""}"><span>${l.ic}</span><span>${esc(l.text)}</span>${l.undo&&!l.undone?`<button class="x" data-undo="${i}">↩️</button>`:""}</div>`).join("")
     :`<div class="muted">Пока пусто</div>`}
-function show(kind,title,text){const r=document.getElementById("res");if(!r)return;r.className="res show "+kind;r.innerHTML=(title?`<div class="t">${esc(title)}</div>`:"")+esc(text||"").replace(/\n/g,"<br>")}
+function show(kind,title,text){if(CURQ&&!/^⏳/.test(title||"")){CURQ.k=kind;CURQ.m=(title||"")+(text&&!title?text:"")}const r=document.getElementById("res");if(!r)return;r.className="res show "+kind;r.innerHTML=(title?`<div class="t">${esc(title)}</div>`:"")+esc(text||"").replace(/\n/g,"<br>")}
 function focusScan(){const s=document.getElementById("scan");if(s&&!document.activeElement?.matches("#price,#phone,#cost,#model,#rname,#who,#sell,#esfq,#rmaq,.sin"))s.focus()}
 function logAdd(ic,text,undo){LOG.unshift({ic,text,undo});drawLog()}
-let BUSY_SCAN=false,LASTRAW="";
+let LASTRAW="";
 // 29.11: несколько кодов за раз — Multicode терминала (разделитель | ; , таб или перенос) и фото наклеек
 const MULTI_SEP=/[|;,\t\r\n]+/;let PEND=[];
 // 30.11: коробки нет в базах — модель и артикул с наклейки подставляются в поиск, серийники ждут выбора модели
@@ -416,19 +429,36 @@ function cartHTML(){
 async function refreshSales(){const j=await call({act:"sale_recent"});if(j.recent){INIT.sales=j.recent;drawExtra()}}
 document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.ci!=null){const x=CART[+t.dataset.ci];if(x){const v=+t.value.replace(/\D/g,"")||0;if(PAY==="inst")x.inst_m=v;else{x.cash=v;x.inst_m=null}
     const el=document.getElementById("stot");if(el)el.textContent=money(cartSum())}}});
-async function onScan(code){
+// 14.12: очередь пиков. Раньше, пока сервер думал над прошлым пиком, новый пик терялся. Теперь каждый пик сразу
+// встаёт серой строкой «⏳ проверяю», уходит на сервер по очереди (по порядку — следующий пик зависит от ответа на
+// прошлый: коробка → серийники), итог — зелёная / жёлтая / красная строка (красная — со звуком «не то»).
+var QUEUE=[],QHIST=[],CURQ=null,QRUN=false,QLAST={c:"",t:0};
+function onScan(code){code=String(code||"").trim();if(code.length<4)return;
+  const now=Date.now();if(code===QLAST.c&&now-QLAST.t<700)return;QLAST={c:code,t:now};   // один пик сканера пришёл двумя путями
+  const it={c:code,k:"wait",m:"",t:now};QUEUE.push(it);QHIST.unshift(it);QHIST=QHIST.slice(0,8);drawQ();qRun()}
+async function qRun(){if(QRUN)return;QRUN=true;
+  try{while(QUEUE.length){const it=QUEUE.shift();CURQ=it;it.k="run";drawQ();
+      try{await onScanNow(it.c)}catch(e){it.k="bad";it.m="ошибка страницы: "+String(e).slice(0,80)}
+      if(it.k==="run"||it.k==="retry")it.k="ok";CURQ=null;drawQ()}}
+  finally{QRUN=false;CURQ=null}}
+function qMark(k,m){if(CURQ){CURQ.k=k;CURQ.m=m;drawQ()}}
+function drawQ(){const el=document.getElementById("qw");if(!el)return;
+  const ic={wait:"⏳",run:"⏳",retry:"🔄",ok:"✅",info:"✅",warn:"⚠️",bad:"⛔"};
+  el.innerHTML=QHIST.slice(0,QUEUE.length+5).map(x=>`<div class="qi q-${x.k}"><span>${ic[x.k]||"•"}</span><b>${esc(x.c.length>34?x.c.slice(0,32)+"…":x.c)}</b><span class="qm">${esc(x.k==="wait"?"в очереди":x.k==="run"?"проверяю…":(x.m||"").replace(/^[✅⛔⚠️🔁📦🆕🔖 ]+/u,"").slice(0,60))}</span></div>`).join("")
+    +(QUEUE.length?`<div class="muted" style="font-size:12px">Ещё в очереди: ${QUEUE.length} — пикай дальше, ничего не потеряется</div>`:"")}
+async function onScanNow(code){
   const parts=String(code||"").split(MULTI_SEP).map(x=>x.trim()).filter(x=>x.length>=4);
-  if(parts.length>1&&(S.mode==="in"||S.mode==="count")){if(BUSY_SCAN)return;BUSY_SCAN=true;try{await onMulti(parts)}finally{BUSY_SCAN=false}return}
-  if(S.mode==="auto"&&parts.length>1){if(BUSY_SCAN)return;BUSY_SCAN=true;try{const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+parts.join(" | ");
-      const j=await call({act:"multi",mode:"auto",codes:parts});await onWhat(j)}finally{BUSY_SCAN=false}return}
-  if(S.mode==="rma"&&parts.length>1){if(BUSY_SCAN)return;BUSY_SCAN=true;try{const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+parts.join(" | ");
-      const j=await call({act:"multi",mode:"rma",codes:parts,pend:RMA&&!RMA.pkey?RMA.sn:"",cur:RMA&&RMA.pkey&&!RMA.sn?RMA.pkey:""});await onRma(j)}finally{BUSY_SCAN=false}return}
-  if(parts.length>1&&S.mode==="sale"&&!/receipt\.kaspi\.kz/i.test(code)){if(BUSY_SCAN)return;BUSY_SCAN=true;try{const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+parts.join(" | ");
-      const j=await call({act:"multi",mode:"sale",codes:parts});if(j.t==="sale_item")cartAdd(j);else{sound(sndOf(j));show("bad","⛔ "+(j.msg||"Ошибка"),"")}drawExtra();focusScan()}finally{BUSY_SCAN=false}return}
-  if(parts.length>1&&(S.mode==="out"||S.mode==="up")){if(BUSY_SCAN)return;BUSY_SCAN=true;try{await onMultiOut(parts)}finally{BUSY_SCAN=false}return}
-  code=code.replace(/[\r\n\t]/g,"").trim();if(!code||BUSY_SCAN)return;
+  if(parts.length>1&&(S.mode==="in"||S.mode==="count")){try{await onMulti(parts)}finally{}return}
+  if(S.mode==="auto"&&parts.length>1){try{const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+parts.join(" | ");
+      const j=await call({act:"multi",mode:"auto",codes:parts});await onWhat(j)}finally{}return}
+  if(S.mode==="rma"&&parts.length>1){try{const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+parts.join(" | ");
+      const j=await call({act:"multi",mode:"rma",codes:parts,pend:RMA&&!RMA.pkey?RMA.sn:"",cur:RMA&&RMA.pkey&&!RMA.sn?RMA.pkey:""});await onRma(j)}finally{}return}
+  if(parts.length>1&&S.mode==="sale"&&!/receipt\.kaspi\.kz/i.test(code)){try{const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+parts.join(" | ");
+      const j=await call({act:"multi",mode:"sale",codes:parts});if(j.t==="sale_item")cartAdd(j);else{sound(sndOf(j));show("bad","⛔ "+(j.msg||"Ошибка"),"")}drawExtra();focusScan()}finally{}return}
+  if(parts.length>1&&(S.mode==="out"||S.mode==="up")){try{await onMultiOut(parts)}finally{}return}
+  code=code.replace(/[\r\n\t]/g,"").trim();if(!code)return;
   LASTRAW=code;const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+code;
-  show("info","⏳ "+code,"Проверяю…");BUSY_SCAN=true;try{await onScan2(code)}finally{BUSY_SCAN=false}}
+  show("info","⏳ "+code,"Проверяю…");await onScan2(code)}
 // 29.11: Multicode в «Сборке» — серийник|EAN|P/N одним пиком: коробка сверяется, серийник ложится в её строку
 async function onWhat(j){
   if(j.t==="order"){const o=j.order;CARD=null;S.mode=o.up?"up":"out";S.order=o.id;S.pickOrd=0;if(o.id!==(ORDER&&ORDER.id))UNIT=0;if(j.unit)UNIT=j.unit;SLOT=j.slot||"";SLOTNAME=j.slot_name||"";ORDER=o;save();render();beep(true);show("info","📋 Заказ "+o.id+(o.client?" · "+o.client:""),j.msg);return}
@@ -782,7 +812,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 // со старой страницей и терминал так на ней и оставался; теперь к метке дописывается время.
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="e6d751e2b4";
+const APPV="7b159725ab";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
