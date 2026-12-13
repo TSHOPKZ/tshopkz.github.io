@@ -670,9 +670,14 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,lost=s.busy&&p.off,
   const cls=lost?"bad":p.off?"off":busy?"":p.fin?(bad.length?"bad":w.length?"warn":"ok"):"";
   const st=lost?`<span class="badge r">связь пропала во время проверки</span>`:p.off?`<span class="badge">нет связи · ${ago(p.ago)}</span>`:busy?`<span class="badge">идёт проверка</span>`:p.fin?`<span class="badge ${bad.length?"r":w.length?"y":"g"}">${esc(p.verdict||"готово")}</span>`:`<span class="badge">ждёт выбора</span>`;
   const li=(a,ic,c)=>a.map(x=>`<li class="${c}"><span class="ic">${ic}</span><span>${esc(x.t)}</span>${c==="fa"?`<button class="cp" data-cpc="${esc(p.pc)}">📋 Для Claude</button>`:""}</li>`).join("");
-  const pick=!busy&&!p.off?`<div class="need">${p.fin?"Ещё проверить? ":"Что проверяем? "}(или галочками на самом ПК)</div><div class="acts">
-    <button data-srv="${esc(p.pc)}|express" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">⚡ Трейд-ин: экспресс 10 мин</button><button data-srv="${esc(p.pc)}|warranty">🛡 Гарантия</button><button data-srv="${esc(p.pc)}|tradein">🔄 Трейд-ин</button>
-    <button data-srv="${esc(p.pc)}|upgrade">⬆ Апгрейд: было / стало</button><button data-srv="${esc(p.pc)}|sale">🏷 Продажа: всё</button><button data-srv="${esc(p.pc)}|office">💻 Офисный ноутбук</button><button data-srv="${esc(p.pc)}|custom">☑ Выбрать проверки</button></div>`:"";
+  // 13.12 (Алмаз: «кнопки дублируются, почему он сам выбрал — зелёный горит»): сначала «🧰 Что это за ПК?», проверки — только под выбранную цель,
+  // ничего не подсвечено заранее; «Продажа: всё» = «♻️ Б/у на витрину» — убрана
+  const wg=(p.ws&&p.ws.bound)?({fix:"fix",ti:"buy",buy:"buy"}[p.ws.goal]||""):(WSM[p.pc]||"");
+  const SB=(k,t)=>`<button data-srv="${esc(p.pc)}|${k}">${t}</button>`;
+  const CK={fix:[["warranty","🛡 Гарантия: что сломалось"],["upgrade","⬆ Апгрейд: было / стало"],["custom","☑ Выбрать проверки"]],
+    buy:[["express","⚡ Экспресс 10 мин"],["tradein","🔄 Полная проверка ~50 мин"],["office","💻 Офисный ноутбук"],["custom","☑ Выбрать проверки"]]};
+  CK.ord=CK.buy;
+  const pick=!busy&&!p.off&&CK[wg]?`<div class="need">${p.fin?"Ещё проверить? ":"Какую проверку запустить? "}(или галочками на самом ПК)</div><div class="acts">${CK[wg].map(x=>SB(...x)).join("")}</div>`:"";
   const runing=s.busy?srvLiveHTML(p):p.now&&!p.fin?`<div class="now">${esc(p.now)}</div>`:"";
   const cl=s.claude?`<div class="eta">🔑 ${esc(s.claude)}</div>`:"";   // 01.12: служебное «доступ открыт до …» — мелко, не крупным блоком
   const pu=lost?puHTML("bad","Связь пропала во время проверки","ПК завис, выключился или пропал интернет — глянь на экран ПК")
@@ -680,7 +685,7 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,lost=s.busy&&p.off,
     :agPulse(p)||(busy?puHTML("go","Идёт проверка"+(s.mode?" · "+(SRVM[s.mode]||""):""),"ничего не делать — ход и время ниже")
     :p.fin&&(bad.length||w.length)?puHTML(bad.length?"bad":"you",`${bad.length?"Проблема":"Замечание"}: ${esc((bad[0]||w[0]).t)}${bad.length+w.length>1?` и ещё ${bad.length+w.length-1}`:""}`,"что делать — в «🧠 Вывод Claude» ниже",fixBtn(p,bad.length+w.length))
     :p.fin?puHTML("done","Проверка пройдена"+(p.verdict?": "+esc(p.verdict):""),agDone(p).replace(/^ · /,""))
-    :puHTML("you","Ждёт тебя: выбери, что проверить","нажми кнопку ниже (или галочки на самом ПК) — пока не выберешь, ничего не происходит"));
+    :puHTML("you","Ждёт тебя: что это за ПК?","нажми одну из кнопок ниже — потом выберешь проверку; пока не выберешь, ничего не происходит"));
   // мини-чат Claude: идёт задача / свежий отчёт — открыт; иначе свёрнут одной строкой (готовые скрипты и поле задачи — внутри)
   const ag=p.agent,agt=ag&&ag.task,agLive=agBusy(ag)||(agt&&agt.report&&agt.st!=="ok"&&nowS()-(agt.t1||0)<1200);
   const agBody=SIDE()&&agShown(p.pc)?agStub(p.pc):agentHTML(ag,p.pc,p.off?0:(s.claude?2:1),s.busy);
@@ -690,8 +695,7 @@ function servisCard(p){const s=p.srv||{},busy=s.busy&&!p.off,lost=s.busy&&p.off,
   ${srvHw(p)}${rtiHTML(p)}${tiHTML(p)}
   ${pu}
   ${s.warn?`<div class="need" style="background:#3a1d1d;color:#ffb3b0">${esc(s.warn)}</div>`:""}
-  ${runing}${pick}${cl}
-  ${wsHTML(p)}
+  ${runing}${wsHTML(p)}${pick}${cl}
   ${p.own&&p.fin?`<div class="now" style="font-weight:600">${esc(p.own)}</div>`:""}
   ${(s.cmp||[]).length?`<div class="nx"><b>📈 Было / стало</b>${s.cmp.map(x=>`<div><span>${esc(x)}</span></div>`).join("")}</div>`:""}
   ${p.fin?`<ul class="it">${li(bad,"❌","fa")}${li(w,"⚠️","wa")}${li(ok,"✅","ok")}</ul>`:""}
