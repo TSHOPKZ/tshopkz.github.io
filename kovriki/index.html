@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Большие коврики 90×40 — 3 000 ₸ · TSHOP</title>
+<meta name="description" content="Большие коврики на весь стол 90×40 см, 3 мм, резиновая основа. Все рисунки в наличии — Астана, TSHOP.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TSHOP.KZ">
+<meta property="og:title" content="Большие коврики 90×40 — 3 000 ₸ · TSHOP">
+<meta property="og:description" content="Все рисунки в наличии. Выберите и напишите нам в WhatsApp.">
+<meta property="og:url" content="https://tshopkz.kz/kovriki">
+<meta property="og:image" content="https://tshopkz.kz/img/mat/dragon.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="theme-color" content="#0f1013">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0f1013;color:#eee}
+header{padding:20px 16px 8px;max-width:1100px;margin:0 auto}
+h1{margin:0 0 6px;font-size:24px}
+.sub{color:#aaa;font-size:15px;line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding:12px 16px 30px;max-width:1100px;margin:0 auto}
+.c{background:#1e2027;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.c img{width:100%;aspect-ratio:9/4;object-fit:cover;background:#111;display:block;cursor:zoom-in}
+.b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.n{font-weight:600;font-size:16px}
+.s{color:#9a9ca5;font-size:13px}
+.p{font-size:18px;font-weight:700}
+.l{color:#7bd389;font-size:13px}
+.w{margin-top:auto;display:block;text-align:center;background:#e53946;color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-weight:600}
+.home{color:#aaa;font-size:14px}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:9}
+#zoom img{max-width:96vw;max-height:92vh}
+.empty{padding:20px 16px;color:#aaa;max-width:1100px;margin:0 auto}
+</style>
+</head>
+<body>
+<header>
+<h1>Большие коврики на весь стол</h1>
+<div class="sub">90×40 см · 3 мм · резиновая основа · <b>3 000 ₸</b>.<br>Показаны только рисунки, которые есть в наличии. Выберите — и напишите нам, положим в заказ или заберёте в магазине (Астана, Петрова 18/1).</div>
+<p><a class="home" href="/">← tshopkz.kz</a></p>
+</header>
+<div class="grid" id="g"></div>
+<div class="empty" id="e" hidden>Загружаю…</div>
+<div id="zoom"><img alt=""></div>
+<script>
+const WA="77008998343";
+const g=document.getElementById("g"),e=document.getElementById("e"),z=document.getElementById("zoom");
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+z.onclick=()=>z.style.display="none";
+fetch("/prices.json?"+Date.now()).then(r=>r.json()).then(d=>{
+  const m=(d.extras||[]).filter(x=>x.cat==="Коврики"&&x.img);
+  if(!m.length){e.hidden=false;e.textContent="Сейчас все рисунки разобрали — напишите нам в WhatsApp, подскажем, когда будут.";return}
+  g.innerHTML=m.map((x,i)=>{const nm=x.name.replace(/^Коврик XL\s*/,"");
+    const t=encodeURIComponent("Здравствуйте! Хочу коврик «"+nm+"»");
+    return `<div class="c"><img loading="lazy" src="/${esc(x.img)}" alt="${esc(nm)}" data-z="/${esc(x.img)}">
+    <div class="b"><div class="n">${i+1}. ${esc(nm)}</div><div class="s">${esc(x.spec)}</div>
+    <div class="p">${(x.price||3000).toLocaleString("ru-RU")} ₸</div>
+    ${x.left&&x.left<=5?`<div class="l">Осталось ${x.left} шт.</div>`:""}
+    <a class="w" href="https://wa.me/${WA}?text=${t}">Хочу этот</a></div></div>`}).join("");
+  g.querySelectorAll("img[data-z]").forEach(im=>im.onclick=()=>{z.querySelector("img").src=im.dataset.z;z.style.display="flex"});
+}).catch(()=>{e.hidden=false;e.textContent="Не загрузилось — обновите страницу."});
+</script>
+</body>
+</html>
