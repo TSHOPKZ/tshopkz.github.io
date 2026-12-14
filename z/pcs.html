@@ -250,11 +250,11 @@ header .rfr{background:#22262e;border:1px solid #30353f;color:#e6e8ec;border-rad
 
 /* 14.12 крупный вид ПК в карточке */
 .wh{background:radial-gradient(120% 90% at 0 0,#2a0f14 0,#13151b 55%);border:1px solid #ffffff14;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.hh{display:flex;gap:18px;align-items:center}.hr{position:relative;width:200px;height:200px;flex:none}.hr svg{width:100%;height:100%;transform:rotate(-90deg)}
+.whb{display:flex;flex-direction:column;gap:14px;min-width:0}.hh{display:flex;gap:18px;align-items:center}.hr{position:relative;width:200px;height:200px;flex:none}.hr svg{width:100%;height:100%;transform:rotate(-90deg)}
 .hbg{fill:none;stroke:#ffffff12;stroke-width:14}.hfg{fill:none;stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset 1s;filter:drop-shadow(0 0 8px #ff3b4a88)}
 .ho{fill:none;stroke:#ffffff18;stroke-width:2;stroke-dasharray:4 10;transform-origin:100px 100px;animation:hrot 14s linear infinite}@keyframes hrot{to{transform:rotate(360deg)}}
 .hn{position:absolute;inset:0;display:grid;place-items:center;font-size:64px;font-weight:800;letter-spacing:-2px}.hn sup{font-size:24px;position:absolute;margin:-30px 0 0 120px}
-.hm{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}.hnow{font-size:22px;font-weight:700;line-height:1.25}.hnow.bad{color:#ff8a87}.hnow.ok{color:#7ee29a}
+.hm{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}.hnow{font-size:22px;font-weight:700;line-height:1.25;min-height:1.25em}.hnow.bad{color:#ff8a87}.hnow.ok{color:#7ee29a}
 .heta{font-size:16px;color:#b9c0cc}.heta b{color:#fff}
 .hst{display:flex;gap:6px;flex-wrap:wrap}.hs{display:flex;align-items:center;gap:6px;background:#1c1f27;border:1px solid #ffffff10;border-radius:20px;padding:5px 11px 5px 5px;font-size:13.5px}
 .hs i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:#2a2e38;color:#8a93a3}
@@ -274,7 +274,7 @@ header .rfr{background:#22262e;border:1px solid #30353f;color:#e6e8ec;border-rad
 #wvfs{position:fixed;inset:0;z-index:60;background:#000}#wvfs .wvs{position:absolute;inset:0;border:0;border-radius:0;aspect-ratio:auto}
 #wvfx{position:fixed;top:12px;right:12px;z-index:62;background:#000c;border:1px solid #fff4;color:#fff;border-radius:10px;padding:8px 14px;font-size:15px}
 body.wvfon #wins{z-index:61}body.wvfon{overflow:hidden}
-@media(max-width:760px){.wh{padding:12px;gap:10px}.hh{gap:12px}.hr{width:120px;height:120px}.hn{font-size:38px}.hn sup{font-size:15px;margin:-18px 0 0 72px}.hnow{font-size:17px}.heta{font-size:14px}
+@media(max-width:760px){.wh{padding:12px;gap:10px}.whb{gap:10px}.hh{gap:12px}.hr{width:120px;height:120px}.hn{font-size:38px}.hn sup{font-size:15px;margin:-18px 0 0 72px}.hnow{font-size:17px}.heta{font-size:14px}
  .hts{grid-template-columns:1fr 1fr;gap:8px}.ht b{font-size:32px}.hs span{font-size:12.5px}
  .hh{display:grid;grid-template-columns:110px 1fr;column-gap:12px;row-gap:8px;align-items:center}.hr{width:110px;height:110px;grid-row:1/3}.hn{font-size:34px}.hn sup{margin:-16px 0 0 64px}
  .hm{display:contents}.hnow{grid-column:2;align-self:end}.heta{grid-column:2;align-self:start}.hst,.hpl,.hfull{grid-column:1/-1}
@@ -1855,7 +1855,8 @@ function tLay(){const L=document.getElementById("list");if(!L||!L.classList.cont
 function tSel(k,on){const L=document.getElementById("list");if(!L)return;TSEL=on===false?"":on===true?k:(TSEL===k?"":k);try{localStorage.setItem("tshop_pcsel",TSEL)}catch(_){}
   L.querySelectorAll(":scope > .tpc").forEach(t=>t.classList.toggle("sel",t.dataset.tile===TSEL));
   L.querySelectorAll(":scope > .cw:not(.one)").forEach(w=>w.classList.toggle("sel",w.dataset.k===TSEL));tLay();
-  const w=TSEL&&L.querySelector(`:scope > .cw[data-k="${CSS.escape(TSEL)}"]`);if(w){const t=L.querySelector(`:scope > .tpc[data-tile="${CSS.escape(TSEL)}"]`)||w;setTimeout(()=>{   // плитка ушла под шапку — прокрутить ровно до неё, иначе не дёргаем
+  const w=TSEL&&L.querySelector(`:scope > .cw[data-k="${CSS.escape(TSEL)}"]`);if(w){try{w.animate([{opacity:0,transform:"translateY(-6px)"},{opacity:1,transform:"none"}],{duration:250,easing:"ease"})}catch(_){}   // 15.12: появление — только по нажатию, не при каждом обновлении списка
+const t=L.querySelector(`:scope > .tpc[data-tile="${CSS.escape(TSEL)}"]`)||w;setTimeout(()=>{   // плитка ушла под шапку — прокрутить ровно до неё, иначе не дёргаем
     const hh=[...document.querySelectorAll("#tnav,header")].reduce((h,e)=>getComputedStyle(e).position==="sticky"||getComputedStyle(e).position==="fixed"?h+e.offsetHeight:h,0),r=t.getBoundingClientRect();
     if(r.top<hh+4)window.scrollBy({top:r.top-hh-8,behavior:"smooth"})},30)}
   try{agSide()}catch(_){}}
@@ -1882,9 +1883,26 @@ function wvOn(p){return !p.off&&WV.ok!==false&&WV.ui[p.pc]&&snNow()-(WV.t[p.pc]|
 function wvUi(pc,ui,t){const first=!WV.ui[pc];WV.ui[pc]=ui;WV.t[pc]=t||snNow();
   if(WV.ok===null){WV.ok=0;apiBase().then(b=>fetch(b+"/api/pcs/uiwin?d="+encodeURIComponent(DEV),{cache:"no-store"})).then(r=>{WV.ok=r.ok;if(r.ok)load()}).catch(()=>{WV.ok=null});return}
   const f=WV.f[pc];if(f&&f.contentWindow)try{f.contentWindow.postMessage({ui},"*")}catch(_){}
-  document.querySelectorAll(`[data-wh="${CSS.escape(pc)}"]`).forEach(h=>{const x=heroHTML(pc);if(h._h!==x){h._h=x;h.innerHTML=x}});
+  whSet(pc);
   if(first&&WV.ok)load()}
 addEventListener("message",e=>{if(!e.data||!e.data.uiReady)return;for(const [pc,f] of Object.entries(WV.f))if(f.contentWindow===e.source&&WV.ui[pc])try{f.contentWindow.postMessage({ui:WV.ui[pc]},"*")}catch(_){}});
+// 15.12 Алмаз: «окно прыгает каждую секунду» — карточку крупного вида НЕ перерисовываем:
+// один постоянный узел на ПК (переживает обновление списка), числа и полоски меняются на месте (whMorph),
+// анимации кольца и огня не перезапускаются.
+const WH={};
+function whMorph(a,b){if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b.cloneNode(true));return}
+  if(a.nodeType===3){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
+  if(a.nodeType!==1)return;
+  for(const at of [...a.attributes])if(!b.hasAttribute(at.name))a.removeAttribute(at.name);
+  for(const at of [...b.attributes])if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);
+  const A=[...a.childNodes],B=[...b.childNodes];
+  for(let i=0;i<B.length;i++){if(i<A.length)whMorph(A[i],B[i]);else a.appendChild(B[i].cloneNode(true))}
+  for(let i=B.length;i<A.length;i++)A[i].remove()}
+function whSet(pc){let n=WH[pc];const x=heroHTML(pc);
+  if(!n){n=WH[pc]=document.createElement("div");n.className="whb";n.innerHTML=x;n._h=x}
+  else if(n._h!==x){const t=document.createElement("div");t.innerHTML=x;whMorph(n,Object.assign(t,{className:"whb"}));n._h=x}
+  return n}
+function whMount(){document.querySelectorAll("[data-wh]").forEach(h=>{const n=whSet(h.dataset.wh);if(n.parentNode!==h){h.innerHTML="";h.appendChild(n)}})}
 function wvPlace(){let H=document.getElementById("wins");if(!H){H=document.createElement("div");H.id="wins";document.body.appendChild(H)}
   const seen=new Set();
   document.querySelectorAll("[data-wvs]").forEach(sl=>{const pc=sl.dataset.wvs,r=sl.getBoundingClientRect();if(!r.width||!r.height)return;seen.add(pc);
@@ -1950,7 +1968,7 @@ function wvHTML(p,wst){const o=p.oinfo||{},pc=p.pc,bt=(a,ic,t,c,x)=>`<button dat
     p.order?B(A("tibind"),"b","💰","Это трейд-ин","ПК клиента в зачёт"):B(A("tibind"),"b","💰","Трейд-ин клиента","ПК клиента в зачёт")];
   const big=busy?"":`<div class="wvg">${bg.join("")}</div>`;
   const tiles=busy?"":`<div class="wva">${canStop(p)?bt("stoptest","⏹","Стоп тест","dn",hotRows(p).length?' data-arg="hot"':""):""}${resumeBtn(p).replace(/>([^<]+)<\/button>$/,(m,t)=>`><span class="i">${t.slice(0,2)}</span><b>${t.slice(2).trim()}</b></button>`)}${p.office?"":bt("gametest","🎯","Игровой тест")}${(p.games||[]).length?bt("games","🎮","Игры"):""}${bt("app","📦","Программа")}${p.fin?bt("fulltest","🔁","Весь тест заново"):""}${bt("reboot","🔄","Перезагрузить","dn")}${bt("off","⏻","Выключить","dn")}${p.order?bt("unbind","✂️","Отвязать","dn m"):""}</div>`;
-  return `<div class="wv${p.order?"":" wvx"}"><div class="wh" data-wh="${esc(pc)}">${heroHTML(pc)}</div><div class="wvr"><div class="wvin">${lk}<div class="wvi">${inf}${p.order?"":`<div class="wvw">${rtiHTML(p)}${tiHTML(p)}${wsHTML(p)}</div>`}</div>${big}</div></div></div>${tiles}`}
+  return `<div class="wv${p.order?"":" wvx"}"><div class="wh" data-wh="${esc(pc)}"></div><div class="wvr"><div class="wvin">${lk}<div class="wvi">${inf}${p.order?"":`<div class="wvw">${rtiHTML(p)}${tiHTML(p)}${wsHTML(p)}</div>`}</div>${big}</div></div></div>${tiles}`}
 function snBox(pc){return `<div class="psn" data-psn="${esc(pc)}" hidden><div class="psh"><div><b class="psb">–<small>%</small></b><div class="psc"></div></div><div class="psl"><span class="lg" style="background:#f5a524"></span>процессор<br><span class="lg" style="background:#2ec4b6"></span>видеокарта<div class="psa"></div></div></div><canvas></canvas><div class="pst"></div></div>`}
 function snStart(){if(!window.EventSource||!DEV||(SN.es&&SN.es.readyState!==2))return;if(SN.fail&&Date.now()-SN.fail<30000)return;
   apiBase().then(b=>{if(SN.es&&SN.es.readyState!==2)return;let es;try{es=new EventSource(b+"/api/pcs/sens?d="+encodeURIComponent(DEV))}catch(_){return}SN.es=es;
@@ -2049,7 +2067,7 @@ async function load(cj){
       +diagBlock();
     usvPlace();   // сразу, до замеров высоты ниже (agSide) — иначе страница на миг короче и прыгает наверх
     document.querySelectorAll(".c").forEach(c=>{const k=c.querySelector(".pc").textContent;if(open.has(k)){const d=c.querySelector("details:not(.tsd):not(.agd):not(.okd):not(.dx):not(.agpw):not(.snd)");if(d)d.open=true}if(okOpen.has(k))c.querySelectorAll("details.okd").forEach(d=>{if(okOpen.get(k).has(d.dataset.ok))d.open=true});if(tsOpen.has(k)){const d=c.querySelector("details.tsd");if(d)d.open=tsOpen.get(k)}});
-    tLay();agSide();agBar();usvPlace();scrollBack(keep);document.querySelectorAll(".wvin").forEach(n=>{const v=wvSc.get(n.closest(".c").querySelector(".pc").textContent);if(v)n.scrollTop=v});wvPlace();
+    tLay();agSide();agBar();usvPlace();whMount();scrollBack(keep);document.querySelectorAll(".wvin").forEach(n=>{const v=wvSc.get(n.closest(".c").querySelector(".pc").textContent);if(v)n.scrollTop=v});wvPlace();
   }catch(e){if(GOT){jsErr(e,"load");document.getElementById("sum").textContent="⚠️ ошибка страницы (данные пришли): "+String(e&&e.message||e).slice(0,140);return}
     document.getElementById("sum").textContent="нет связи с сервером, пробую ещё…";API=""}}
 // 10.12 (Алмаз: «нет связи с сервером», хотя данные обновлялись): ошибка в отрисовке была без текста и выдавала себя за обрыв связи —
@@ -2090,7 +2108,7 @@ function libRender(L){const el=document.getElementById("lib");if(!el)return;
 <style>/* 12.12 плитки ПК с кольцом */
 main.tm{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
 @media(max-width:600px){main.tm{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
-main.tm>:not(.tpc){grid-column:1/-1;order:999999}main.tm>.cw{display:none;min-width:0}main.tm>.cw.sel{display:block;animation:tlop .25s ease both}
+main.tm>:not(.tpc){grid-column:1/-1;order:999999}main.tm>.cw{display:none;min-width:0}main.tm>.cw.sel{display:block}
 @keyframes tlop{from{opacity:0;transform:translateY(-6px)}}
 main.tm>.cw.sel>.c{border-color:var(--blue)}
 .tpc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px 10px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:0;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .12s}
