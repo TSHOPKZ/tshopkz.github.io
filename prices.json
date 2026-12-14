@@ -1,5 +1,5 @@
 {
- "updated": "14.12.2026 16:01",
+ "updated": "14.12.2026 16:31",
  "builds": [
   {
    "number": 1046,
@@ -1077,7 +1077,7 @@
    "installment": 300000,
    "monthly": 12500,
    "ready": 0,
-   "left": 2,
+   "left": 3,
    "options": [
     {
      "id": "case",
@@ -34757,20 +34757,6 @@
    "img": "img/dev/0c3e9c172d769b.jpg"
   },
   {
-   "title": "APPLE MacBook Air 13-inch",
-   "cpu": "Apple M5",
-   "gpu": "Встроенная графика",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "",
-   "no_os": false,
-   "gaming": false,
-   "cash": 695000,
-   "installment": 820000,
-   "monthly": 34200,
-   "img": "img/dev/c8155e122373ca.jpg"
-  },
-  {
    "title": "ASUS Zenbook 14 UX3480AA-U1559W",
    "cpu": "Core U5 325",
    "gpu": "Встроенная графика",
@@ -34825,6 +34811,20 @@
    "installment": 844000,
    "monthly": 35200,
    "img": "img/dev/51f8d861623118.jpg"
+  },
+  {
+   "title": "APPLE MacBook Air 13-inch",
+   "cpu": "Apple M5",
+   "gpu": "Встроенная графика",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "",
+   "no_os": false,
+   "gaming": false,
+   "cash": 715000,
+   "installment": 844000,
+   "monthly": 35200,
+   "img": "img/dev/c8155e122373ca.jpg"
   },
   {
    "title": "MSI Cyborg 15 C2WE-061XKZ",
