@@ -135,6 +135,7 @@ img,video{display:block;max-width:100%}
 .delta.p{background:rgba(242,179,61,.15);color:var(--yellow)}.delta.m{background:rgba(47,191,113,.15);color:var(--green)}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 .opts{margin-top:14px;display:grid;gap:8px}
+.opt.lk{background:var(--panel);border-style:dashed}.opt.lk .ico{opacity:.75}.opt.lk .ar{color:var(--dim)}
 .opt{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;width:100%;text-align:left}
 .opt .k{font-size:12px;color:var(--muted)}.opt .v{font-weight:600;font-size:15px}
 .opt .ar{margin-left:auto;flex:none;font-size:12px;color:var(--dim);display:flex;align-items:center;gap:4px}
@@ -587,7 +588,16 @@ function openBuild(n){
   opts();$('#sb1').scrollTop=0;open('#sh1');$('#bar').classList.add('on');
   $('#big')._v=null;$('#bsum')._v=null;upd();requestAnimationFrame(()=>pill($('#pseg')));setTimeout(drawFps,350);
 }
-function opts(ch){$('#opts').innerHTML=(B.options||[]).map(o=>{const c=sel[o.id]!=null;return`<button class="opt${o.id===ch?' ch':''}" data-o="${o.id}"><span class="ico">${ICON[o.id]||ICON[o.id.replace('k_','')]||'•'}</span><span><span class="k">${esc(o.title.replace(/ \(.*\)/,''))}</span><br><span class="v">${esc(cur(o))}</span>${c?`<div class="chg">было: ${esc(o.current||'нет')}</div>`:''}</span><span class="ar">${o.items.length} вар. <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M9 6l6 6-6 6"/></svg></span></button>`}).join('')}
+const ORD=['cpu','mb','cool','ram','gpu','ssd','ssd2','psu','case','wifi','lan','k_mon','mon','k_kb','kb','k_combo','k_ms','ms','k_hp','hp','k_mat','mat'];
+const LNAME={cpu:'Процессор',mb:'Материнская плата',cool:'Охлаждение процессора'};
+function opts(ch){const L=B.options||[],has=new Set(L.map(o=>o.id));
+  // процессор и плата не меняются, если их нет в вариантах; тогда и кулер под эту платформу закреплён
+  const lock=[];if(!has.has('cpu')&&B.cpu)lock.push(['cpu',B.cpu]);if(!has.has('mb')&&B.mb)lock.push(['mb',B.mb]);
+  const lockCool=!has.has('cpu')&&has.has('cool');if(lockCool){const c=L.find(o=>o.id==='cool');lock.push(['cool',c.current||cur(c)])}
+  const rows=[...lock.map(([id,v])=>({id,lk:1,v})),...L.filter(o=>!(lockCool&&o.id==='cool'))];
+  const ix=id=>{const i=ORD.indexOf(id);return i<0?99:i};rows.sort((x,y)=>ix(x.id)-ix(y.id));
+  $('#opts').innerHTML=rows.map(o=>{if(o.lk)return`<button class="opt lk" data-lk="${o.id}"><span class="ico">${ICON[o.id]||'•'}</span><span><span class="k">${LNAME[o.id]}</span><br><span class="v">${esc(o.v)}</span></span><span class="ar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> не меняется</span></button>`;
+  const c=sel[o.id]!=null;return`<button class="opt${o.id===ch?' ch':''}" data-o="${o.id}"><span class="ico">${ICON[o.id]||ICON[o.id.replace('k_','')]||'•'}</span><span><span class="k">${esc(o.title.replace(/ \(.*\)/,''))}</span><br><span class="v">${esc(cur(o))}</span>${c?`<div class="chg">было: ${esc(o.current||'нет')}</div>`:''}</span><span class="ar">${o.items.length} вар. <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M9 6l6 6-6 6"/></svg></span></button>`}).join('')}
 function upd(d){const p=price(),v=mode==='cash'?p.cash:p.inst;count($('#big'),v);count($('#bsum'),v);
   $('#bsubt').innerHTML=mode==='cash'?`или в рассрочку ${fmt(p.inst)} · ${fmt(p.mo)}/мес`:`${fmt(p.mo)} в месяц · 24 месяца`;
   $('#bsub').textContent=mode==='cash'?'наличными · Kaspi '+fmt(p.mo)+'/мес':'Kaspi 0-0-24 · '+fmt(p.mo)+'/мес';
@@ -597,6 +607,7 @@ $('#sb1').addEventListener('click',e=>{if(e.target.closest('[data-x=close]'))ret
   if(e.target.closest('#gmore')){buzz();GMORE=!GMORE;drawFps();return}
   if(e.target.closest('[data-x=reset]')){buzz();const old=price().cash;sel={};opts();$('#note').innerHTML='';upd(price().cash-old);drawFps();toast('Вернули как в сборке');return}
   if(e.target.closest('[data-x=cmpadd]')){buzz();cmpToggle(B.number,true);close('#sh1');setTimeout(()=>{toast(CMP.length>1?'Готово — жмите «Сравнить»':'Выберите вторую сборку — значок ⚖ на плитке');$('#tabs').scrollIntoView({behavior:'smooth'})},400);return}
+  const lk=e.target.closest('.opt.lk');if(lk){buzz();lk.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:280});toast(lk.dataset.lk==='mb'&&(B.options||[]).some(o=>o.id==='cpu')?'Плата в этой сборке не меняется':'В этой сборке процессор, плата и кулер подобраны вместе и не меняются');return}
   const o=e.target.closest('.opt');if(o){buzz();pick(o.dataset.o)}});
 function pick(id){const o=B.options.find(x=>x.id===id),s=sel[id];
   const row=(lab,d,sub,img,i,on)=>{const bad=badWhy(o,i<0?null:i);return`<button class="oi${on?' on':''}${bad&&!on?' off':''}" data-i="${i}"${bad?` data-bad="${esc(bad)}"`:''}>${img?`<img src="${R}${esc(img)}" alt="" loading="lazy">`:''}<span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" stroke="#fff" stroke-width="3.5" fill="none"><path d="M5 12l5 5 9-10"/></svg></span><span>${esc(lab)}${sub?`<small>${esc(sub)}</small>`:''}${hints(o,i<0?null:i)}</span><span class="d ${d>0?'p':d<0?'m':''}">${d?(d>0?'+':'−')+fmt(Math.abs(d)):'как в сборке'}</span></button>`};
@@ -648,7 +659,7 @@ function compare(){let[a,b]=CMP.map(n=>D.builds.find(x=>x.number===n));if(!a||!b
   <div class="ct">${G.map(t=>`<div class="r" style="grid-template-columns:22px 1fr"><span style="color:var(--green)">✓</span><span>${t}</span></div>`).join('')}</div>
   <div class="h3" style="margin-top:16px">Как пойдут игры</div><div class="gnote" style="margin-top:0">Красная — №${a.number}, синяя — №${b.number}</div>
   ${gm.map(n=>{const x=la.find(z=>z.n===n),y=lb.find(z=>z.n===n);return`<div class="cg"><div class="l"><b>${GSH[n]||n}</b><span>${word(x)} · <span style="color:#8fb6ff">${word(y)}</span></span></div><div class="trk"><i style="transform:scaleX(0)" data-w="${x.w}"></i></div><div class="trk"><i class="b" style="transform:scaleX(0)" data-w="${y.w}"></i></div></div>`}).join('')}
-  <details class="faq" style="margin-top:14px"><summary>Состав подробно (для тех, кто разбирается)</summary><div class="ct" style="margin:0 10px 10px">${R2('Процессор',a.cpu,b.cpu)}${R2('Видеокарта',a.gpu,b.gpu)}${R2('Память',a.ram,b.ram)}${R2('Диск',a.ssd,b.ssd)}${R2('Плата',a.mb,b.mb)}${R2('Kaspi в месяц',fmt(a.monthly),fmt(b.monthly))}${R2('CS2, наш замер',meas(a.cpu,a.gpu)?meas(a.cpu,a.gpu)[0]+' FPS ✓':'не замеряли',meas(b.cpu,b.gpu)?meas(b.cpu,b.gpu)[0]+' FPS ✓':'не замеряли')}</div></details>
+  <details class="faq" style="margin-top:14px"><summary>Состав подробно (для тех, кто разбирается)</summary><div class="ct" style="margin:0 10px 10px">${R2('Процессор',a.cpu,b.cpu)}${R2('Плата',a.mb,b.mb)}${R2('Память',a.ram,b.ram)}${R2('Видеокарта',a.gpu,b.gpu)}${R2('Диск',a.ssd,b.ssd)}${R2('Kaspi в месяц',fmt(a.monthly),fmt(b.monthly))}${R2('CS2, наш замер',meas(a.cpu,a.gpu)?meas(a.cpu,a.gpu)[0]+' FPS ✓':'не замеряли',meas(b.cpu,b.gpu)?meas(b.cpu,b.gpu)[0]+' FPS ✓':'не замеряли')}</div></details>
   <div class="row2"><button class="btn2 tap" data-ob="${a.number}">Открыть №${a.number}</button><button class="btn2 tap" data-ob="${b.number}">Открыть №${b.number}</button></div>`;
   open('#sh2');$('#sb2').scrollTop=0;setTimeout(()=>document.querySelectorAll('#sb2 .trk i').forEach(i=>i.style.transform=`scaleX(${i.dataset.w})`),400)}
 $('#trgo').onclick=()=>{buzz();compare()};
