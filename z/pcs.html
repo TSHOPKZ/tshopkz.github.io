@@ -480,7 +480,7 @@ function hwList(p){const r=[["⚙️",p.cpu],["🎮",p.gpu],["🧩",p.ram]].filt
 function bindCard(p){const ch=p.chosen,hw=[p.cpu,p.gpu,p.ram,p.mb].filter(Boolean).map(esc).join(" · ")+(p.disk?diskList(p.disk):"");
   const badge=ch?`<span class="badge g">выбран ${BSN[ch]||"заказ "+esc(ch)}</span>`:`<span class="badge y">ждёт заказ · ${ago(Math.max(0,SNOW-(p.since||p.t)))}</span>`;
   const body=ch?`<div class="now">✅ ${BSN[ch]?"Выбран "+BSN[ch]:"Привязан к заказу "+esc(ch)} — ПК подхватит в течение минуты, дальше здесь появится ход установки</div>`
-    :`<div class="nx"><b>👉 Что дальше</b><div>🔗 <span>Windows установилась. Серийники с пиком не совпали — выбери, какой это заказ. Не выберешь за ~3 мин — установка пойдёт дальше без заказа (привязать можно и потом, здесь же)</span><button data-act="bind" data-pc="${esc(p.pc)}">🔗 Привязать</button></div></div>`;
+    :`<div class="nx"><b>👉 Что дальше</b><div>🔗 <span>Windows установилась. Серийники с пиком не совпали — выбери, какой это заказ. Не выберешь за ~3 мин — установка пойдёт дальше без заказа (привязать можно и потом, здесь же)</span><button data-act="bind" data-pc="${esc(p.pc)}">🔗 Привязать</button> <button data-act="tibind" data-pc="${esc(p.pc)}">💰 Трейд-ин клиента</button></div></div>`;
   return `<div class="c${ch?"":" warn"}"><div class="top"><span class="ord">🖥 Включился по сети</span><span class="pc">${esc(p.pc)}</span>${badge}</div>
   ${hw?`<div class="hw">${hw}</div>`:""}${body}</div>`}
 // 11.12 (Алмаз: «идёт установка Windows — чтобы он в системе отобразился и я мог сразу привязку сделать, а когда Windows
@@ -1272,8 +1272,8 @@ function nextHTML(p,wst){const L=nextList(p,wst);if(!L.length)return "";
   return `<div class="nx"><b>👉 Что дальше</b>${L.map(x=>`<div>${x[0]} <span>${x[1]}</span>${x[2]||""}</div>`).join("")}</div>`}
 function actsHTML(p){const b=(a,t,c)=>`<button data-act="${a}" data-pc="${esc(p.pc)}"${c?` class="${c}"`:""}>${t}</button>`;
   // 13.12 (Алмаз: «кнопки небольшие, только нужные»): главные — сразу, остальное — под «⋯ Ещё»
-  const main=`${stopBtn(p,hotRows(p).length)}${resumeBtn(p)}${p.order?`<button onclick="goOrder('${esc(p.order)}')" style="border-color:#2f6f45;color:#8fd6a0">📦 Заказ ${esc(p.order)}</button>`:p.svc?"":b("bind","🔗 Привязать к заказу")}${p.order&&p.fin?b("wipe","🧹 Почистить к выдаче","dn"):b("rush",p.fin?"🧹 Почистить к выдаче":"⚡ Срочно отдать","dn")}${(p.games||[]).length?b("games","🎮 Игры"):""}${b("app","📦 Программа")}${p.office?"":b("gametest","🎯 Игровой тест")}`;
-  const more=`${p.order?b("bind","🔁 Сменить заказ")+b("unbind","✂️ Отвязать","dn"):""}${!p.order&&!p.used&&(!p.svc||p.svc==="trade")?b("tovit","♻️ На витрину б/у"):""}${p.fin?b("fulltest","🔁 Весь тест заново"):""}${b("reboot","🔄 Перезагрузить","dn")}${b("off","⏻ Выключить","dn")}`;
+  const main=`${stopBtn(p,hotRows(p).length)}${resumeBtn(p)}${p.order?`<button onclick="goOrder('${esc(p.order)}')" style="border-color:#2f6f45;color:#8fd6a0">📦 Заказ ${esc(p.order)}</button>`:p.svc&&p.svc!=="trade"?"":(p.svc?"":b("bind","🔗 Привязать к заказу"))+b("tibind","💰 Трейд-ин клиента")}${p.order&&p.fin?b("wipe","🧹 Почистить к выдаче","dn"):b("rush",p.fin?"🧹 Почистить к выдаче":"⚡ Срочно отдать","dn")}${(p.games||[]).length?b("games","🎮 Игры"):""}${b("app","📦 Программа")}${p.office?"":b("gametest","🎯 Игровой тест")}`;
+  const more=`${p.order?b("bind","🔁 Сменить заказ")+b("tibind","💰 Это трейд-ин клиента")+b("unbind","✂️ Отвязать","dn"):""}${!p.order&&!p.used&&(!p.svc||p.svc==="trade")?b("tovit","♻️ На витрину б/у"):""}${p.fin?b("fulltest","🔁 Весь тест заново"):""}${b("reboot","🔄 Перезагрузить","dn")}${b("off","⏻ Выключить","dn")}`;
   return `<div class="acts">${main}</div>${dxBox(p.pc,"more","⋯ Ещё",`<div class="acts am">${more}</div>`)}`}
 // 30.11 (Алмаз: «видео теста в Телеге смотреть неудобно — открыл, посмотрел, нажал «Отправить клиенту»): ролик в карточке ПК.
 // Плеер — поверх окна (не в карточке: она перерисовывается и сбивала бы видео). Отправка — тот же act benchsend, что в заказе
@@ -1409,7 +1409,9 @@ document.addEventListener("click",e=>{
     if(act==="games")arg=[...document.querySelectorAll("#sbox input:checked")].map(i=>i.value).join(",");
     if(act==="servis"&&!arg){const ks=[...document.querySelectorAll("#sbox input[name=sk]:checked")].map(i=>i.value);if(!ks.length){toast("Отметь хотя бы одну проверку");return}
       arg=(go.dataset.smode==="office"?"sale":(go.dataset.smode||"custom"))+":"+((document.querySelector("#sbox input[name=sm]:checked")||{}).value||"n")+":"+ks.join(",")}
-    if(act==="app"||act==="bind"){const i=document.querySelector("#sbox input:checked");arg=i?i.value:""}
+    if(act==="app"){const i=document.querySelector("#sbox input:checked");arg=i?i.value:""}
+    if(act==="bind"){const i=document.querySelector("#sbox input[name=bo]:checked");arg=i?i.value:"";
+      if((document.getElementById("tiw")||{}).checked){if(!/^[A-Z0-9]{4}$/.test(arg)){toast("Выбери заказ клиента");return}send(pc,"svc","trade:"+arg);return}}
     if(act==="bind"&&arg==="__svc"){send(pc,"svc","");return}
     if(act==="bind"&&arg==="__trade"){send(pc,"svc","trade");return}
     if(act==="bind"&&arg==="__used"){send(pc,"svc","used");return}
@@ -1420,7 +1422,7 @@ document.addEventListener("click",e=>{
     if((act==="games"||act==="app"||act==="bind")&&!arg){toast("Выбери из списка");return}
     send(pc,act,arg);return}
   const a=e.target.closest("[data-act]");if(!a)return;
-  const pc=a.dataset.pc,act=a.dataset.act,p=PCS.find(x=>x.pc===pc)||{};
+  const pc=a.dataset.pc,TI=a.dataset.act==="tibind",act=TI?"bind":a.dataset.act,p=PCS.find(x=>x.pc===pc)||{};
   const who=p.order?"заказ "+esc(p.order):p.svc?"сервис "+esc(p.svc):esc(pc);
   const HOLD=["wipe","off","reboot","unbind","rush","pedrop"].includes(act);
   const foot=t=>`<div class="row"><button class="no" data-x>Отмена</button><button class="go${HOLD?" hold":""}" data-go="${act}" data-pc="${esc(pc)}"><i></i><span style="position:relative">${HOLD?"Зажми и держи: ":""}${t}</span></button></div>`;
@@ -1443,7 +1445,10 @@ document.addEventListener("click",e=>{
       +(p.shelf||[]).map(x=>`<label><input type="radio" name="bo" value="s${x.n}"><span><b>🆕 Новый на витрину: сборка №${x.n}</b> · <span style="color:#6fd68a">похож по железу</span>, без клиента</span></label>`).join("")
       +`<label><input type="radio" name="bo" value="sfree"><span><b>🆕 Новый на витрину — свой номер</b> · ПК в одном экземпляре: состав с ПК, потом «🌐 На сайт» новым номером</span></label>`
       +`<label><input type="radio" name="bo" value="__newshelf"><span><b>🆕 Новый на витрину</b> · сборка № <input id="shn" inputmode="numeric" maxlength="5" placeholder="1041" style="width:70px" onfocus="this.closest('label').querySelector('input[type=radio]').checked=true"> · без клиента, тест с играми, на витрину без уборки</span></label>`;
-    sheet(`<h3>${p.order?"🔁 Сменить заказ "+esc(p.order)+" на":"🔗 Привязать "+esc(pc)+" к заказу"}</h3>${os_.length?os_.map((o,i)=>`<label><input type="radio" name="bo" value="${esc(o.id)}"><span><b>${esc(o.id)}</b> · ${esc(o.c||"—")} · ${esc(o.t)} · ${SN[o.st]||o.st}${o.sim>=5?` <span style="color:#6fd68a">✅ похож: ${esc(o.why)}</span>`:""}${o.pc?` <span style="color:#f3c35c">· уже есть другой ПК</span>`:""}</span></label>`).join(""):"<div>Заказов в работе нет</div>"}${svcRows}<div style="color:var(--mut);font-size:13px;margin-top:8px">Игры, этапы и паспорт пойдут в выбранный заказ. Если тест уже закончен — паспорт пересоберётся.</div>${foot(p.order?"Сменить":"Привязать")}`);return}
+    // 14.12 (M7AU, Алмаз: «сделай кнопку трейд-ин и клиента подвязать»): устройство клиента на оценку — к его заказу, не как ПК заказа
+    const tiAll=(p.orders||[]),tiRow=(!pc.startsWith("PE-")&&(tiAll.length||TI))?`<label style="border:1px solid #8a5cf6;border-radius:10px;padding:8px;margin:6px 0"><input type="checkbox" id="tiw"${TI?" checked":""}><span><b>💰 Это устройство клиента на трейд-ин</b> · отметь и выбери ниже заказ этого клиента — ПК встанет трейд-ином к нему (без XMP, со сборкой не сверяю), а не ПК заказа</span></label>`:"";
+    if(TI){sheet(`<h3>💰 ${esc(pc)} — трейд-ин какого клиента?</h3>${tiRow}${tiAll.length?tiAll.map(o=>`<label><input type="radio" name="bo" value="${esc(o.id)}"><span><b>${esc(o.id)}</b> · ${esc(o.c||"—")} · ${esc(o.t)} · ${SN[o.st]||o.st}</span></label>`).join(""):"<div>Заказов в работе нет — тогда «💰 Трейд-ин / выкуп» без заказа</div>"}${foot("Трейд-ин клиента")}`);return}
+    sheet(`<h3>${p.order?"🔁 Сменить заказ "+esc(p.order)+" на":"🔗 Привязать "+esc(pc)+" к заказу"}</h3>${tiRow}${os_.length?os_.map((o,i)=>`<label><input type="radio" name="bo" value="${esc(o.id)}"><span><b>${esc(o.id)}</b> · ${esc(o.c||"—")} · ${esc(o.t)} · ${SN[o.st]||o.st}${o.sim>=5?` <span style="color:#6fd68a">✅ похож: ${esc(o.why)}</span>`:""}${o.pc?` <span style="color:#f3c35c">· уже есть другой ПК</span>`:""}</span></label>`).join(""):"<div>Заказов в работе нет</div>"}${svcRows}<div style="color:var(--mut);font-size:13px;margin-top:8px">Игры, этапы и паспорт пойдут в выбранный заказ. Если тест уже закончен — паспорт пересоберётся.</div>${foot(p.order?"Сменить":"Привязать")}`);return}
   if(act==="app"){
     // 25.11 18:08 (Алмаз): только то, что этому ПК нужно — без уже установленного, без того, что поставится само, NVIDIA App — только с картой NVIDIA
     const it=p.items||[],okk=new Set(it.filter(x=>(x.s||"").toUpperCase()==="OK").map(x=>x.k)),bad=new Set(it.filter(x=>/FAIL|WARN/i.test(x.s||"")).map(x=>x.k));
