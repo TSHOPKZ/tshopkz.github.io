@@ -183,11 +183,106 @@ img,video{display:block;max-width:100%}
 .mrow .x{flex:1}.mrow b{display:block;font-size:15px}.mrow span{font-size:12px;color:var(--muted)}
 .mrow .p{text-align:right;font-weight:800}
 .mlist{display:grid;gap:8px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,.mrow{opacity:1;transform:none}}
+/* FPS */
+.fps{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+.fps .hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fps .hd b{font-size:17px}
+.mini{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;flex:none}
+.mini button{padding:6px 11px;border-radius:9px;font-size:13px;color:var(--muted);font-weight:600;transition:all .25s var(--ease)}
+.mini button.on{background:var(--card2);color:#fff}
+.gr{margin-top:12px}
+.gr .l{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;gap:8px}
+.gr .l span{color:var(--muted);font-size:13px;text-align:right}
+.gr .l span b{color:var(--text);font-weight:700}
+.trk{height:8px;border-radius:9px;background:var(--bg);margin-top:6px;overflow:hidden}
+.trk i{display:block;height:100%;border-radius:9px;transform-origin:left;transition:transform .9s var(--ease);background:linear-gradient(90deg,#b8862a,var(--yellow))}
+.trk i.hi{background:linear-gradient(90deg,#1f9d5c,var(--green))}.trk i.lo{background:linear-gradient(90deg,#a3242f,var(--red2))}
+.trk i.b{background:linear-gradient(90deg,#2f63c4,var(--blue))}
+.up{font-size:12px;font-weight:700;margin-left:4px;animation:pop .5s var(--spring);display:inline-block}.up.p{color:var(--green)}.up.m{color:var(--red2)}
+.meas{display:flex;gap:12px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(47,191,113,.1);border:1px solid rgba(47,191,113,.3);font-size:13px;color:var(--muted)}
+.meas .ok{flex:none;width:34px;height:34px;border-radius:50%;background:var(--green);color:#06210f;display:grid;place-items:center;font-weight:900}
+.meas b{color:var(--text);font-size:15px}.meas big{display:block;font-size:22px;font-weight:800;color:var(--green);line-height:1.1}
+.est{margin-top:12px;font-size:13px;color:var(--muted);padding:9px 12px;border-radius:12px;background:var(--bg)}
+.hz{margin-top:12px;font-size:14px;padding:10px 12px;border-radius:12px;background:rgba(76,141,255,.1);color:#cfe0ff}
+.gnote{font-size:12px;color:var(--dim);margin-top:10px}
+.lnk{color:var(--red2);font-weight:600;font-size:14px;margin-top:10px;padding:4px 0}
+.cf{font-size:12px;color:var(--muted);margin-top:4px}.cf b{color:var(--green);font-weight:700}
+/* подсказки при замене */
+.gtip{font-size:14px;color:#cfd3dc;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0 4px}
+.hint{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.hint em{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:99px;background:var(--card2);color:var(--muted)}
+.hint em.g{background:rgba(47,191,113,.14);color:var(--green)}.hint em.y{background:rgba(242,179,61,.14);color:var(--yellow)}
+.hint em.r{background:rgba(229,57,70,.14);color:var(--red2)}.hint em.b{background:rgba(76,141,255,.14);color:#8fb6ff}
+.oi.off{opacity:.42}
+.note{margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(76,141,255,.1);border:1px solid rgba(76,141,255,.35);font-size:14px;line-height:1.5;animation:pop .5s var(--spring)}
+.note b{color:#fff}
+.chg{font-size:12px;color:var(--yellow);margin-top:2px}
+.ready{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:#cfe0ff}
+.ready i{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:pulse 2s infinite}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.btn2{padding:13px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px}
+/* сравнение */
+.cmpb{position:absolute;right:10px;bottom:12px;z-index:3;width:34px;height:34px;border-radius:11px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;transition:all .3s var(--spring)}
+.cmpb.on{background:var(--blue);border-color:var(--blue);transform:scale(1.08)}
+.tray{position:fixed;left:50%;bottom:calc(86px + var(--sb));z-index:51;transform:translate(-50%,calc(100% + 130px));opacity:0;display:flex;align-items:center;gap:10px;padding:7px 7px 7px 14px;border-radius:18px;background:#1d3566;border:1px solid var(--blue);box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .45s var(--spring),opacity .3s;white-space:nowrap;font-size:14px;font-weight:600}
+.tray.on{transform:translate(-50%,0);opacity:1}
+.tray button{padding:9px 14px;border-radius:12px;background:var(--blue);font-weight:700}
+.tray button.x{background:none;padding:9px 6px;color:#9fb8e8}
+.cmph{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.cmph>div{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left}
+.cmph img{aspect-ratio:1;object-fit:cover;width:100%}
+.cmph .t{padding:8px 10px 10px}.cmph .t b{display:block;font-size:18px;font-weight:800}.cmph .t span{font-size:12px;color:var(--muted)}
+.cmph .a{border-color:var(--red)}.cmph .bb{border-color:var(--blue)}
+.ct{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.ct .r{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:9px 12px;border-top:1px solid var(--line);font-size:14px}
+.ct .r:first-child{border-top:0}.ct .k{grid-column:1/3;font-size:11.5px;color:var(--dim);margin-bottom:-6px}
+.ct .r.df>span:not(.k){color:#fff;font-weight:600}
+.cg{margin-top:10px}.cg .l{display:flex;justify-content:space-between;font-size:14px}
+.cg .l span{font-size:12px;color:var(--muted)}
+.cg .trk{height:6px;margin-top:4px}
+.verd{margin-top:14px;padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(229,57,70,.14),rgba(76,141,255,.14));border:1px solid var(--line);font-size:15px;line-height:1.5}
+.verd b{color:#fff}
+/* подбор */
+.qch{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.qch .chip{padding:11px 15px;font-size:15px}
+.res{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;margin-top:10px;text-align:left;width:100%;opacity:0;transform:translateY(14px);animation:rin .5s var(--spring) forwards}
+@keyframes rin{to{opacity:1;transform:none}}
+.res img{flex:none;width:78px;height:96px;border-radius:12px;object-fit:cover}
+.res .x{flex:1}.res b{font-size:16px}.res .why{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.res .why i{font-style:normal;color:var(--green)}
+.best{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--red);margin-left:6px;vertical-align:2px}
+/* главная: замеры, отзывы, доставка, вопросы */
+.mlab{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 14px 14px}
+.mb{display:block;width:100%;text-align:left;padding:10px 0 4px}
+.mb .l{display:flex;justify-content:space-between;font-size:14px;gap:8px}.mb .l span{color:var(--muted);font-size:12.5px}
+.mb .l b.v{font-variant-numeric:tabular-nums;color:var(--green)}
+.mb .trk{height:10px}
+.cap{font-size:12.5px;color:var(--dim);margin-top:8px}
+.revs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.revs::-webkit-scrollbar{display:none}
+.rv{flex:0 0 150px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.rv img{width:150px;height:240px;object-fit:cover;background:var(--card2)}
+.rv span{display:block;font-size:12.5px;padding:8px 10px 10px;line-height:1.3}.rv small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
+.dl{display:grid;gap:8px}
+.dl>div{display:flex;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:14px}
+.dl span{color:var(--muted);text-align:right}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:8px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:14px 44px 14px 14px;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:16px;top:10px;font-size:22px;color:var(--muted);transition:transform .35s var(--spring)}
+.faq details[open] summary::after{transform:rotate(45deg);color:var(--red2)}
+.faq p{padding:0 14px 14px;color:var(--muted);font-size:14px;animation:fd .35s var(--ease)}
+@keyframes fd{from{opacity:0;transform:translateY(-6px)}}
+.nf{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#2a1418,#1e2027);border:1px solid #4a2228;border-radius:20px;padding:16px;margin-top:16px;text-align:left;width:100%}
+.nf b{display:block;font-size:16px}.nf span{font-size:13px;color:var(--muted)}
+.rev{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--spring)}.rev.in{opacity:1;transform:none}
+.lite .top,.lite .tabs,.lite .nav,.lite .bar,.lite .live{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.lite .top,.lite .tabs{background:var(--bg)}.lite .nav,.lite .bar{background:var(--panel)}
+@media (prefers-reduced-motion:reduce){.rev,.res{opacity:1;transform:none}*{animation:none!important;transition:none!important}.card,.mrow{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="mock">Макет нового сайта · цены и фото настоящие · заказы отсюда не отправляются</div>
+<div class="mock">Макет нового сайта · цены, фото и замеры настоящие · заказы отсюда не отправляются</div>
 <header class="top" id="top"><div class="wrap">
   <div class="logo"><b>T</b>SHOP</div>
   <div class="open" id="open"><i></i><span>Открыто до 20:00</span></div>
@@ -204,7 +299,7 @@ img,video{display:block;max-width:100%}
     <div class="shint" id="shint">Красная цифра на фото в посте — здесь цена на сегодня</div>
     <div class="acts">
       <button class="act g tap" data-x="wa"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.9A8 8 0 1 1 21 12z"/></svg></span><span><b>Спросить</b><small>в WhatsApp</small></span></button>
-      <button class="act r tap" data-x="quiz"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><span><b>Подбор</b><small>за 2 шага</small></span></button>
+      <button class="act r tap" data-x="quiz"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><span><b>Подбор</b><small>игры и бюджет</small></span></button>
       <button class="act y tap" data-x="ti"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><span><b>Трейд-ин</b><small>сдать старый</small></span></button>
     </div>
   </section>
@@ -219,6 +314,13 @@ img,video{display:block;max-width:100%}
   <div class="grid" id="grid"></div>
   <div class="mlist" id="mlist" hidden></div>
   <button class="more tap" id="more" hidden>Показать ещё</button>
+  <button class="nf tap" data-x="quiz"><span class="ico" style="background:rgba(229,57,70,.18)">🎯</span><span><b>Не знаете, какую выбрать?</b><span>Скажите игры, монитор и бюджет — подберём 3 сборки и объясним почему</span></span></button>
+
+  <section class="sec rev" id="lab">
+    <h2>Замерили у нас в мастерской</h2>
+    <div class="sub" style="margin:-6px 0 12px">Каждый ПК перед выдачей проходит тест в CS2 с записью видео. Это средние кадры наших же компьютеров — не обещания из интернета.</div>
+    <div class="mlab" id="mlab"></div>
+  </section>
 
   <section class="sec" id="how">
     <h2>Как купить</h2>
@@ -229,9 +331,35 @@ img,video{display:block;max-width:100%}
       <div class="stp"><span class="n">4</span><div><b>Забираете или доставка</b><span>По Астане бесплатно, в другие города — поездом или InDrive</span></div></div>
     </div>
   </section>
-  <section class="sec">
+  <section class="sec rev">
+    <h2>Покупатели</h2>
+    <div class="revs" id="revs"></div>
+  </section>
+  <section class="sec rev">
+    <h2>Доставка</h2>
+    <div class="dl">
+      <div><b>По Астане</b><span>бесплатно, вечером 19–22 ч или самовывоз</span></div>
+      <div><b>Караганда</b><span>машиной до двери · 4 000 ₸</span></div>
+      <div><b>Кокшетау</b><span>5 000 ₸</span></div>
+      <div><b>Павлодар, Петропавловск</b><span>7 000 ₸</span></div>
+      <div><b>Костанай</b><span>8 000 ₸</span></div>
+      <div><b>Алматы, Семей, Усть-Каменогорск</b><span>10 000 ₸</span></div>
+      <div><b>Другие города</b><span>поездом · 7 000 ₸, с монитором 12 000 ₸</span></div>
+    </div>
+    <div class="cap">Цена за системный блок, с монитором — дороже. Едет в заводской коробке с пенопластом. Повредили в дороге — чиним по гарантии сами.</div>
+  </section>
+  <section class="sec rev">
     <h2>Почему у нас</h2>
     <div class="facts"><div class="fact"><b>1000+</b><span>ПК с 2018</span></div><div class="fact"><b>1 год</b><span>гарантия на всё</span></div><div class="fact"><b>CS2</b><span>тест и видео FPS</span></div></div>
+  </section>
+  <section class="sec rev faq">
+    <h2>Частые вопросы</h2>
+    <details><summary>Сколько ждать компьютер?</summary><p>Оплатили до 13:00 и всё есть в наличии — обычно забираете вечером того же дня. Позже — на следующий день. Когда заказов много, на карточке сборки пишем точную дату.</p></details>
+    <details><summary>Можно поменять детали?</summary><p>Да. Нажмите на любую деталь в сборке — увидите варианты, цену и что это даст в играх. Если для детали нужна другая плата или блок питания, мы поменяем их сами и скажем, почему.</p></details>
+    <details><summary>Как понять, что меня не обманут?</summary><p>После оплаты у вас личный кабинет: видео вашего ПК, ход установки, температуры и FPS на тесте. Можно посмотреть пример кабинета заранее.</p></details>
+    <details><summary>Есть рассрочка?</summary><p>Kaspi 0-0-24 или 0-0-12 — в зависимости от акции. Платёж в месяц написан на каждой сборке. Можно оплатить аванс 10% — остальное при получении.</p></details>
+    <details><summary>Что если сломается?</summary><p>Гарантия 1 год на всё, что продаём. Многие проблемы решаем удалённо: ссылка на проверку придёт в WhatsApp.</p></details>
+    <details><summary>Можно сдать старый ПК?</summary><p>Да, в зачёт или за деньги. Точная оценка — программой за 2 минуты (tshopkz.kz/pc), примерная — по фото в WhatsApp.</p></details>
   </section>
   <footer class="foot">TSHOP · Астана, Петрова 18/1 · ежедневно 12:00–20:00<br>@tshopkz · WhatsApp +7 700 899 83 43</footer>
 </main>
@@ -243,6 +371,7 @@ img,video{display:block;max-width:100%}
   <button data-n="my"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v13H4z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>Мой заказ</button>
 </nav>
 
+<div class="tray" id="tray"><span id="trt">Сравнить</span><button class="x" data-x="cmpx">✕</button><button id="trgo">Сравнить</button></div>
 <div class="dim" id="dim"></div>
 <div class="sheet" id="sh1"><div class="grab"><i></i></div><div class="sb" id="sb1"></div></div>
 <div class="sheet" id="sh2" style="z-index:63;max-height:80vh"><div class="grab"><i></i></div><div class="sb" id="sb2" style="padding-bottom:calc(24px + var(--sb))"></div></div>
@@ -254,10 +383,43 @@ img,video{display:block;max-width:100%}
 const $=s=>document.querySelector(s),R='../';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ')+' ₸';
+const LITE=!!((navigator.connection&&navigator.connection.saveData)||(navigator.deviceMemory&&navigator.deviceMemory<=2));if(LITE)document.documentElement.classList.add('lite');
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
 let D={builds:[],extras:[]},V={},U=[],tab='block',chip='all',shown=12;
-const ICON={cpu:'🧠',gpu:'🎮',ram:'⚡',ssd:'💾',ssd2:'💾',mb:'🔌',psu:'🔋',cool:'❄️',case:'🖥',wifi:'📶',lan:'🔗',mon:'🖥',kb:'⌨️',ms:'🖱',hp:'🎧'};
+const ICON={k_mon:'🖥',k_kb:'⌨️',k_ms:'🖱',k_hp:'🎧',k_mat:'⬛',k_combo:'⌨️',cpu:'🧠',gpu:'🎮',ram:'⚡',ssd:'💾',ssd2:'💾',mb:'🔌',psu:'🔋',cool:'❄️',case:'🖥',wifi:'📶',lan:'🔗',mon:'🖥',kb:'⌨️',ms:'🖱',hp:'🎧'};
 const short=s=>String(s||'').replace('Ryzen 5 ','R5 ').replace('Ryzen 7 ','R7 ').replace('Ryzen 9 ','R9 ').replace(/ \d+GB$/,'');
+/* ===== FPS — та же формула, что на сайте (index.html: GPU_IDX, CPU_IDX, GAMES, gameFps, gameLevels) ===== */
+const GPU_IDX=[[/5080/,240],[/9070\s?XT/,195],[/9060\s?XT/,118],[/5070\s?Ti/,205],[/5070/,160],[/5060\s?Ti\s?16/,124],[/5060\s?Ti/,120],[/5060/,100],[/5050/,82],[/4060\s?Ti/,100],[/4060/,83],[/3070/,102],[/3060\s?Ti/,88],[/2060\s?S/,60],[/2060/,52],[/3050/,45]];
+const CPU_IDX=[[/9800X3D/,112],[/7800X3D/,100],[/14900K/,95],[/14700K\b/,90],[/14700F/,86],[/14600K/,85],[/13700F/,84],[/13600K/,82],[/9600X/,82],[/12700KF/,80],[/7700\b/,80],[/7500F/,76],[/14400F/,72],[/12600KF/,72],[/8700F/,70],[/13400F/,68],[/8400F/,62],[/14100/,60],[/5700/,58],[/13100F/,58],[/12100/,55],[/11400F/,56],[/10400F/,50]];
+const idx=(t,s,d)=>{for(const[r,v] of t)if(r.test(s||''))return v;return d};
+const GAMES=[["CS2",3.0,6.5,[1.35,1.15,1,0.85],600,0,1],["Valorant",5,9.5,[1.3,1.15,1,0.9],900,0,1],["Dota 2",2.3,3.4,[1.5,1.25,1,0.85],350,0,0.98],["PUBG",1.3,2.7,[1.8,1.4,1,0.8],260,1,0.94],["GTA V",1.5,2.1,[1.6,1.3,1,0.8],260,0,0.97],["Warzone",1.0,2.5,[1.7,1.35,1,0.8],200,1,0.88],["Apex Legends",1.7,3.0,[1.5,1.25,1,0.85],300,0,0.95],["Escape from Tarkov",0.85,1.5,[1.5,1.25,1,0.85],160,1,0.78],["Cyberpunk 2077",0.72,2.1,[1.7,1.35,1,0.75],160,1,0.95],["ARC Raiders",1.05,2.0,[1.6,1.3,1,0.85],200,1,0.93],["Rust",1.2,1.5,[1.5,1.25,1,0.85],160,1,0.85],["Call of Duty: MW4",1.0,2.4,[1.7,1.35,1,0.8],220,1,0.9],["S.T.A.L.K.E.R. 2",0.68,1.4,[1.7,1.35,1,0.8],160,1,0.9]];
+function ramF(ram,m16){const r=ram||'',sz=+((r.match(/(\d+)\s?GB/)||[])[1]||32),one=/\(1×/.test(r);const cap=sz>=32?1:sz>=16?m16:Math.pow(m16,3)*0.8;return cap*(one?(/DDR5/.test(r)?0.94:0.87):1)}
+const CPU_P=[1.06,1.02,1,0.96];
+function gameFps(cpu,gpu,o,ram){const g=idx(GPU_IDX,gpu,100),c=idx(CPU_IDX,cpu,70),rm=o.r==='qhd'?0.68:1;
+  return GAMES.map(([n,gk,ck,pm,mx,dl,m16])=>{const G1=g*gk*pm[o.p]*rm,C1=c*ck*CPU_P[o.p]*ramF(ram,m16);return{n,mx,f:Math.pow(Math.pow(G1,-4)+Math.pow(C1,-4),-0.25),gb:G1<C1}})}
+const ESPORT=new Set(['CS2','Valorant','Dota 2','Apex Legends']),ES_CAP={'CS2':500,'Valorant':600,'Dota 2':300,'Apex Legends':300};
+const GSH={'Escape from Tarkov':'Tarkov','Cyberpunk 2077':'Cyberpunk','Call of Duty: MW4':'CoD MW4','Apex Legends':'Apex','S.T.A.L.K.E.R. 2':'STALKER 2'};
+const GTOP=['CS2','Dota 2','PUBG','GTA V','Cyberpunk 2077'];
+const fpsDn=v=>{const st=v>=300?20:10;return Math.floor(v/st)*st};
+function fpsLabel(n,med,low){const cap=ES_CAP[n]||500,lo=fpsDn(med),hi=Math.max(fpsDn(low),lo+10);return lo>=cap?`${cap}+ FPS`:hi>=cap?`${lo}+ FPS`:`${lo}–${hi} FPS`}
+const hzFor=m=>m>=230?'240':m>=185?'200':m>=135?'144–165':m>=105?'120':m>=58?'60–75':'';
+const SET_N=['низкие','средние','высокие','ультра'];
+// уровень для каждой игры: киберспорт — кадры на низких, остальное — самые высокие настройки, где ≥60 кадров
+function levels(cpu,gpu,ram,res){const by=[0,1,2,3].map(p=>gameFps(cpu,gpu,{p,r:res},ram));
+  return GAMES.map(([n,,,,mx],k)=>{const f=by.map(a=>a[k].f),gb=by[2][k].gb;
+    if(ESPORT.has(n)){const m=f[0],r=m<55?'меньше 60 FPS':fpsLabel(n,m*0.93,m*1.07);return{n,m,es:1,gb,t:'кибер · '+r,w:Math.min(1,m/(ES_CAP[n]*1.1)),c:m>=120?'hi':m>=55?'':'lo',v:m}}
+    const fr=v=>{const lo=Math.floor(v*0.95/10)*10,hi=Math.max(lo+10,Math.ceil(v*1.08/10)*10);return lo>=mx?`${mx}+ FPS`:hi>=mx?`${lo}+ FPS`:`${lo}–${hi} FPS`};
+    let p=3;while(p>=0&&f[p]<64)p--;
+    if(p>=0)return{n,p,gb,t:`${SET_N[p]} · ${fr(f[p])}`,w:(p+1)/4*Math.min(1,.75+f[p]/mx),c:p>=2?'hi':'',v:f[2]};
+    return{n,p:-1,gb,t:`низкие · ${f[0]>=30?fr(f[0]):'меньше 30 FPS'}`,w:.12,c:'lo',v:f[2]}})}
+// общая скорость в играх (среднее по всем играм, высокие, Full HD)
+const perf=(c,g,r)=>Math.exp(gameFps(c,g,{p:2,r:'fhd'},r).reduce((s,x)=>s+Math.log(x.f),0)/GAMES.length);
+/* настоящие замеры мастерской: бенчмарк CS2 Dust2, 1280×960, низкие — средний FPS, 1% худших, сколько ПК (паспорта tshop-logs) */
+const MEAS={'7500F|5060':[494,167,5],'7800X3D|5060':[734,247,1],'14400F|5060':[359,132,3],'14400F|5060Ti':[410,149,5],'14400F|3060Ti':[396,150,3],'14400F|2060':[308,135,1],'7800X3D|9060XT':[547,257,2],'7800X3D|5070':[710,271,2],'7800X3D|9070XT':[747,271,1],'7800X3D|5060Ti':[578,240,1],'7800X3D|3070':[580,248,1],'7500F|9060XT':[438,166,1],'8400F|5060':[365,140,1],'8400F|3060Ti':[353,150,1],'13400F|5060':[351,137,1],'11400F|2060':[260,116,4],'12600KF|3070Ti':[394,164,1],'14900K|5060Ti':[484,182,2]};
+const ck=s=>(String(s||'').match(/\d{4,5}X3D|\d{4,5}[A-Z]{0,2}/)||[''])[0];
+const gk=s=>{const m=String(s||'').match(/(\d{4})\s?(Ti|XT|S\b)?/);return m?m[1]+(m[2]||''):''};
+const meas=(c,g)=>MEAS[ck(c)+'|'+gk(g)];
+function cs2Line(b){const m=meas(b.cpu,b.gpu);if(m)return`🎮 CS2 <b>${m[0]} FPS ✓</b> замер`;const L=levels(b.cpu,b.gpu,b.ram,'fhd')[0];return`🎮 CS2 ${L.t.replace('кибер · ','')}`}
 
 /* ripple на всём, что нажимается */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.tap,.card,.opt,.oi,.pt,.chip');if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement('span');d.className='rip';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(d);setTimeout(()=>d.remove(),650)},{passive:true});
@@ -284,12 +446,12 @@ function list(){
 }
 let io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -20px'});
 let vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().then(()=>v.classList.add('pl')).catch(()=>{})}else v.pause()}),{threshold:.5});
-function cardB(b,i){const v=V[b.number]&&V[b.number].loop;return`<div class="card" data-b="${b.number}" style="transition-delay:${(i%4)*60}ms"><div class="ph"><img loading="lazy" src="${R}img/${b.number}.jpg" alt="">${v?`<video muted playsinline loop preload="none" data-src="${R}img/${esc(v)}"></video><span class="live"><i></i>видео</span>`:''}<span class="num">${b.number}</span></div><div class="cb"><h3>${esc(short(b.cpu))} · ${esc(short(b.gpu))}</h3><div class="s">${esc(b.ram.replace(/ \(.*\)/,''))} · ${esc(b.ssd)}${b.type==='kit'?' · монитор, клава, мышь':''}</div><div class="pr">${fmt(b.cash)}</div><div class="mo">Kaspi <b>${fmt(b.monthly).replace(' ₸','')} ₸/мес</b></div><span class="st${b.in_stock?'':' o'}"><i></i>${b.in_stock?(b.ready?'Готов сегодня':'В наличии'):'Под заказ'}</span></div></div>`}
+function cardB(b,i){const v=V[b.number]&&V[b.number].loop;return`<div class="card" data-b="${b.number}" style="transition-delay:${(i%4)*60}ms"><div class="ph"><img loading="lazy" src="${R}img/${b.number}.jpg" alt="">${v?`<video muted playsinline loop preload="none" data-src="${R}img/${esc(v)}"></video><span class="live"><i></i>видео</span>`:''}<span class="num">${b.number}</span></div><div class="cb"><h3>${esc(short(b.cpu))} · ${esc(short(b.gpu))}</h3><div class="s">${esc(b.ram.replace(/ \(.*\)/,''))} · ${esc(b.ssd)}${b.type==='kit'?' · монитор, клава, мышь':''}</div><div class="pr">${fmt(b.cash)}</div><div class="mo">Kaspi <b>${fmt(b.monthly).replace(' ₸','')} ₸/мес</b></div><div class="cf">${cs2Line(b)}</div><span class="st${b.in_stock?'':' o'}"><i></i>${b.in_stock?(b.ready?'Готов сегодня':'В наличии'):'Под заказ'}</span><button class="cmpb${CMP.includes(b.number)?' on':''}" data-cmp="${b.number}" aria-label="Сравнить"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zm14 0l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg></button></div></div>`}
 function cardU(u,i){return`<div class="card" data-u="${u.id}" style="transition-delay:${(i%4)*60}ms"><div class="ph"><img loading="lazy" src="${R}${esc(u.photos&&u.photos[0]||'')}" alt=""><span class="num" style="background:#5b6170">Б-${String(u.id).padStart(2,'0')}</span></div><div class="cb"><h3>${esc(u.title)}</h3><div class="s">${esc((u.specs||[]).slice(1,3).map(s=>s[1]).join(' · '))}</div><div class="pr">${fmt(u.cash)}</div><div class="mo">Гарантия <b>${u.warranty||30} дней</b></div><span class="st" style="background:rgba(76,141,255,.12);color:var(--blue)"><i></i>Б/у · проверен</span></div></div>`}
 function render(anim=true){
   const L=list(),g=$('#grid'),m=$('#mlist');$('#cnt').textContent='Найдено: '+L.length;
   if(tab==='mon'){g.hidden=true;m.hidden=false;m.innerHTML=L.slice(0,shown).map(e=>`<div class="mrow"><img loading="lazy" src="${e.img?R+esc(e.img):''}" alt=""><div class="x"><b>${esc(e.name)}</b><span>${esc(e.spec||e.cat)}</span></div><div class="p">${fmt(e.price)}<br><span>${fmt(e.monthly)}/мес</span></div></div>`).join('');m.querySelectorAll('.mrow').forEach(e=>io.observe(e))}
-  else{m.hidden=true;g.hidden=false;g.innerHTML=L.slice(0,shown).map(tab==='used'?cardU:cardB).join('');g.querySelectorAll('.card').forEach(c=>io.observe(c));g.querySelectorAll('video').forEach(v=>vio.observe(v))}
+  else{m.hidden=true;g.hidden=false;g.innerHTML=L.slice(0,shown).map(tab==='used'?cardU:cardB).join('');g.querySelectorAll('.card').forEach(c=>io.observe(c));if(!LITE)g.querySelectorAll('video').forEach(v=>vio.observe(v))}
   $('#more').hidden=L.length<=shown;
 }
 function skel(){$('#grid').innerHTML=Array(6).fill('<div class="skel"></div>').join('')}
@@ -321,41 +483,149 @@ document.querySelectorAll('.sheet').forEach(s=>{let y0=null,dy=0;const sb=s.quer
 function count(el,to){const fr=el._v??to,t0=performance.now();el._v=to;(function f(t){const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);el.textContent=fmt(fr+(to-fr)*e);if(k<1)requestAnimationFrame(f)})(t0)}
 
 /* карточка сборки */
-let B=null,sel={},mode='cash';
+let B=null,sel={},mode='cash',RES='fhd',GMORE=false,PW={};
+const GT={cpu:'Процессор — «мозг» компьютера. В CS2 и Dota он влияет сильно, в тяжёлых играх главное — видеокарта.',
+  gpu:'Видеокарта — главное для FPS. Чем мощнее, тем выше настройки и разрешение. Ниже у каждой — насколько изменятся кадры у этой сборки.',
+  ram:'Оперативная память: 16 ГБ хватает для игр, 32 ГБ — для тяжёлых игр, стрима и браузера рядом. Две планки быстрее одной.',
+  ssd:'Диск: одна большая игра сейчас весит 70–150 ГБ, Windows — около 40 ГБ.',ssd2:'Второй диск — дополнительное место под игры и файлы.',
+  mb:'Материнская плата соединяет всё. На FPS не влияет — меняют ради Wi-Fi или под горячий процессор (это мы делаем сами).',
+  psu:'Блок питания. Мы сами следим, чтобы мощности хватало на видеокарту и процессор.',
+  cool:'Кулер охлаждает процессор. Мощнее — тише и холоднее, на FPS почти не влияет.',case:'Корпус — внешний вид и продув. На FPS не влияет.',
+  wifi:'Wi-Fi — если к компьютеру не дотянуть кабель от роутера.',lan:'Кабель от роутера к компьютеру — интернет стабильнее, чем по Wi-Fi.',
+  k_mon:'Монитор. Для CS2 и шутеров важна частота: 144–240 Гц. Для красивых игр — 2K.',k_kb:'Клавиатура.',k_ms:'Мышь.',k_hp:'Наушники.'};
+const G=()=>Object.fromEntries((B.options||[]).map(o=>[o.id,o]));
+const itm=(o,i)=>i==null||i<0?null:o.items[i];
+function curParts(s=sel){const g=G(),L=(id,d)=>g[id]&&s[id]!=null?g[id].items[s[id]].label:d;return{cpu:L('cpu',B.cpu),gpu:L('gpu',B.gpu),ram:L('ram',B.ram)}}
 function price(){let c=B.cash;for(const o of B.options||[]){const s=sel[o.id];if(s!=null)c+=o.items[s].delta}const k=B.installment/B.cash,inst=Math.ceil(c*k/1000)*1000;return{cash:c,inst,mo:Math.ceil(inst/24/100)*100}}
 function cur(o){const s=sel[o.id];return s==null?o.current:o.items[s].label}
+const is5=(s=sel)=>{const g=G(),r=g.ram&&itm(g.ram,s.ram);return!!(r&&r.ddr5)};
+function psuNeed(s=sel){const g=G(),gp=g.gpu&&itm(g.gpu,s.gpu),c=g.cpu&&itm(g.cpu,s.cpu);return Math.max(gp?(gp.psu||0):(g.psu&&g.psu.min||0),c&&c.need&&c.need.psu||0)}
+const watt=(s=sel)=>{const g=G();return g.psu?(itm(g.psu,s.psu)?.watt||g.psu.watt||0):0};
+function readyTxt(b){const q=D.queue||{};if(!b.in_stock)return'Детали привезём за 2–3 дня, соберём и напишем';if(q.date)return'Сейчас много заказов — будет готов к '+q.date;
+  const h=new Date(Date.now()+(5*60+new Date().getTimezoneOffset())*60000).getHours();return h<13?'Оплатите до 13:00 — заберёте сегодня вечером':'Будет готов завтра'}
+/* что сломается при выборе: показываем в списке и не даём выбрать */
+function badWhy(o,i){const g=G(),it=itm(o,i),lab=it?it.label:o.current;
+  if(o.id==='psu'){const w=it?it.watt:o.watt,n=psuNeed();if(w&&n&&w<n)return'мало для видеокарты — нужно от '+n+'W'}
+  if(o.id==='mb'){const c=g.cpu&&itm(g.cpu,sel.cpu);if(c&&c.need&&c.need.mb&&!lab.startsWith(c.need.mb))return'не держит этот процессор'}
+  return''}
+const hideIt=(o,i)=>o.id==='mb'&&G().ram&&(itm(o,i)?.ddr===5)!==is5();
+/* подсказки простыми словами у каждого варианта */
+function hints(o,i){const g=G(),it=itm(o,i),lab=it?it.label:o.current,T=[],cp=curParts();
+  if(['cpu','gpu','ram'].includes(o.id)){const alt={...cp,[o.id]:it?lab:B[o.id]},gn=perf(alt.cpu,alt.gpu,alt.ram)/perf(cp.cpu,cp.gpu,cp.ram)-1,pc=Math.round(gn*100);
+    const on=(sel[o.id]??-1)===(i??-1);
+    if(!on){if(Math.abs(pc)>=3)T.push([pc>0?'g':'r',(pc>0?'▲ ':'▼ ')+Math.abs(pc)+'% FPS в играх']);
+      else if(it&&it.delta-(itm(o,sel[o.id])?.delta||0)>15000)T.push(['y','FPS почти не изменится — '+(o.id==='cpu'?'упор в видеокарту':o.id==='gpu'?'упор в процессор':'для игр хватает и так')]);}
+    if(o.id==='gpu'){const L=levels(cp.cpu,lab,cp.ram,'qhd'),cy=L.find(x=>x.n==='Cyberpunk 2077'),Lf=levels(cp.cpu,lab,cp.ram,'fhd'),cyf=Lf.find(x=>x.n==='Cyberpunk 2077');
+      T.push(['b',cy.p>=2?'тянет 2K на высоких':cyf.p>=2?'Full HD на высоких':cyf.p>=1?'Full HD, средние':'Full HD, низкие']);
+      if(/16GB/.test(lab))T.push(['','16 ГБ видеопамяти — запас на новые игры']);
+      const ps=it?(it.psu||0):0;if(ps>watt())T.push(['y','блок питания поменяем на '+ps+'W сами'])}
+    if(o.id==='cpu'&&it&&it.need)T.push(['y','горячий — плату'+(it.need.psu?', блок питания':'')+' и кулер подберём сами']);
+    if(o.id==='ram'){if(it&&it.ddr5&&!is5())T.push(['y','DDR5 — плату поменяем на такую же под DDR5']);if(/\(1×/.test(lab))T.push(['','одна планка — потом можно докупить вторую']);if(/64GB/.test(lab))T.push(['','для монтажа и работы, играм столько не нужно'])}}
+  if(o.id==='psu'){const w=it?it.watt:o.watt,n=psuNeed();if(w>=n)T.push(w>=n+200?['','с большим запасом']:['g','хватает с запасом'])}
+  if(o.id==='mb'){if(/wi-?fi/i.test(lab))T.push(['b','есть Wi-Fi и Bluetooth']);T.push(['','на FPS не влияет'])}
+  if(o.id==='ssd'||o.id==='ssd2'){const tb=/(\d+)\s?TB/i.test(lab)?+RegExp.$1:/(\d+)\s?GB/i.test(lab)?RegExp.$1/1000:0;if(tb)T.push(['','≈ '+Math.max(2,Math.round(tb*1000/100))+' больших игр'])}
+  if(o.id==='cool')T.push(/водян|360|240/i.test(lab+(it?.sub||''))?['b','тише и холоднее, для горячих процессоров']:['','на FPS не влияет']);
+  if(o.id==='case')T.push(['','внешний вид и продув']);
+  const bw=badWhy(o,i);if(bw)T.unshift(['r',bw]);
+  return T.length?`<span class="hint">${T.map(([c,t])=>`<em class="${c}">${esc(t)}</em>`).join('')}</span>`:''}
+/* сами чиним совместимость, как на сайте: горячий процессор → плата/кулер/БП, DDR5 → плата под DDR5, видеокарта → БП */
+function resolve(ch){const g=G(),was={...sel};
+  const c=g.cpu&&itm(g.cpu,sel.cpu),n=c&&c.need;
+  if(ch==='cpu'&&n){if(n.mb&&g.mb&&!cur(g.mb).startsWith(n.mb)){const k=g.mb.items.findIndex(x=>x.label.startsWith(n.mb)&&(x.ddr===5)===is5());if(k>=0)sel.mb=k}
+    if(n.cool&&g.cool&&sel.cool==null&&g.cool.items.length)sel.cool=0}
+  if(g.ram&&g.mb){const w5=is5(),m=itm(g.mb,sel.mb);if(w5!==!!(m&&m.ddr===5)){const base=(m?m.label:g.mb.current).replace(/ DDR5$/,'');
+    if(w5){let k=g.mb.items.findIndex(x=>x.ddr===5&&x.label===base+' DDR5');if(k<0)k=g.mb.items.findIndex(x=>x.ddr===5);if(k>=0)sel.mb=k}
+    else{const k=g.mb.items.findIndex(x=>!x.ddr&&x.label===base);if(k>=0)sel.mb=k;else delete sel.mb}}}
+  if(g.psu){const nd=psuNeed();if(watt()<nd){let b=-1;g.psu.items.forEach((x,k)=>{if(x.watt>=nd&&(b<0||x.delta<g.psu.items[b].delta))b=k});if(b>=0)sel.psu=b}}
+  const WHY={mb:ch==='ram'?'плата {x} — под память DDR5':'плата {x} — простая не держит питание такого процессора',cool:'кулер {x} — этот процессор греется сильнее',psu:'блок питания {x} — '+(ch==='cpu'?'процессор потребляет больше':'видеокарте нужно больше мощности')};
+  return['mb','cool','psu'].filter(id=>id!==ch&&g[id]&&was[id]!==sel[id]).map(id=>{const it=itm(g[id],sel[id]);return'• '+WHY[id].replace('{x}','<b>'+esc(cur(g[id]))+'</b>')+(it&&it.delta?' ('+(it.delta>0?'+':'−')+fmt(Math.abs(it.delta))+')':'')})}
+/* блок «Как пойдут игры» */
+function fpsHTML(){const cp=curParts(),now=levels(cp.cpu,cp.gpu,cp.ram,RES),base=levels(B.cpu,B.gpu,B.ram,RES),chd=cp.cpu!==B.cpu||cp.gpu!==B.gpu||cp.ram!==B.ram,m=meas(cp.cpu,cp.gpu);
+  const order=[...GTOP,...GAMES.map(x=>x[0]).filter(n=>!GTOP.includes(n))],list=(GMORE?order:GTOP).map(n=>now.find(x=>x.n===n));
+  const row=x=>{const k=now.indexOf(x),d=Math.round((x.v/base[k].v-1)*100);return`<div class="gr"><div class="l"><b>${GSH[x.n]||x.n}</b><span>${x.t.replace(/(\d[\d–+]* FPS)/,'<b>$1</b>')}${chd&&Math.abs(d)>=3?`<em class="up ${d>0?'p':'m'}">${d>0?'▲':'▼'}${Math.abs(d)}%</em>`:''}</span></div><div class="trk"><i class="${x.c}" data-g="${esc(x.n)}" style="transform:scaleX(${PW[x.n]??0})" data-w="${x.w.toFixed(3)}"></i></div></div>`};
+  const cs=now[0],gb=now.filter(x=>!x.es).filter(x=>x.gb).length>=4;
+  return`<div class="hd"><b>Как пойдут игры</b><div class="mini" id="res"><button data-r="fhd" class="${RES==='fhd'?'on':''}">Full HD</button><button data-r="qhd" class="${RES==='qhd'?'on':''}">2K</button></div></div>
+  ${m?`<div class="meas"><span class="ok">✓</span><div><big>${m[0]} FPS в CS2</big>замерили на ${m[2]>1?m[2]+' таких же ПК':'таком же ПК'} у нас перед выдачей<br><small>бенчмарк Dust2, 1280×960, низкие · 1% худших кадров — ${m[1]}</small></div></div>`:`<div class="est">Такую связку мы ещё не замеряли — ниже оценка по нашей формуле. Замер с видео сделаем на вашем ПК перед выдачей.</div>`}
+  ${list.map(row).join('')}
+  <button class="lnk" id="gmore">${GMORE?'Свернуть ▴':'Ещё '+(GAMES.length-GTOP.length)+' игр ▾'}</button>
+  <div class="hz">🖥 Монитор: в CS2 кадров хватит на <b>${hzFor(cs.m)||'60'} Гц</b>${RES==='fhd'?'':' (в 2K)'}. ${gb?'Хотите больше кадров в тяжёлых играх — мощнее нужна видеокарта.':'В тяжёлых играх упор в процессор.'}</div>
+  <div class="gnote">${chd?'С вашими заменами. ':''}Кибер — низкие настройки, так играют в CS2, Dota и Valorant. Остальное — самые высокие настройки, где идёт от 60 кадров. Цифры примерные, кроме замера ✓.</div>`}
+function drawFps(){const b=$('#fpsb');if(!b)return;b.innerHTML=fpsHTML();requestAnimationFrame(()=>requestAnimationFrame(()=>b.querySelectorAll('.trk i').forEach(i=>{i.style.transform=`scaleX(${i.dataset.w})`;PW[i.dataset.g]=+i.dataset.w})))}
 function openBuild(n){
-  B=D.builds.find(b=>b.number===n);if(!B)return;sel={};mode='cash';
+  B=D.builds.find(b=>b.number===n);if(!B)return;sel={};mode='cash';PW={};GMORE=false;
   const v=V[n];
   const imgs=[`${R}img/${n}.jpg`];for(let i=2;i<=6;i++)imgs.push(`${R}img/${n}_${i}.jpg`);
   $('#sb1').innerHTML=`<button class="sx tap" data-x="close"><svg width="18" height="18" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.5" fill="none"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="gal" id="gal">${v&&v.loop?`<video muted playsinline loop autoplay src="${R}img/${esc(v.loop)}" poster="${R}img/${esc(v.lposter||'')}"></video>`:''}${imgs.map(s=>`<img src="${s}" alt="" onerror="this.remove();window.dotsUp&&dotsUp()">`).join('')}</div>
   <div class="dots" id="dots"></div>
   <div class="bh"><span class="num" style="position:static;box-shadow:none">${n}</span><h2>${esc(short(B.cpu))} + ${esc(B.gpu)}</h2></div>
-  <div class="sub" style="margin-top:6px">${B.in_stock?'● В наличии в Астане':'Под заказ 2–3 дня'} · гарантия 1 год${B.kit?' · '+esc(B.kit):''}</div>
+  <div class="sub" style="margin-top:6px">${B.in_stock?'● Детали в наличии в Астане':'Под заказ 2–3 дня'} · гарантия 1 год${B.kit?' · '+esc(B.kit):''}</div>
+  <div class="ready"><i></i><span>${readyTxt(B)}</span></div>
   <div class="pay"><div class="seg" id="pseg"><span class="pill"></span><button class="on" data-m="cash">Наличные / QR</button><button data-m="inst">Kaspi 0-0-24</button></div>
     <div class="big" id="big"></div><div class="sub" id="bsubt"></div></div>
+  <div class="fps" id="fpsb"></div>
   <div class="h3" style="margin-top:20px">Состав — нажмите, чтобы поменять</div>
-  <div class="opts" id="opts"></div>
-  <div class="pay" style="margin-top:14px"><b>Что входит</b><div class="sub" style="margin-top:6px">Сборка, Windows и драйверы, игры по списку, стресс-тест и видео FPS в CS2. За ходом сборки следите в личном кабинете.</div></div>`;
+  <div class="sub">У каждого варианта подскажем, что он даст. Совместимость проверяем сами.</div>
+  <div class="opts" id="opts"></div><div id="note"></div>
+  <div class="row2"><button class="btn2 tap" data-x="cmpadd">⚖ Сравнить с другой</button><button class="btn2 tap" data-x="reset">↺ Как было</button></div>
+  <div class="pay" style="margin-top:14px"><b>Что входит</b><div class="sub" style="margin-top:6px">Сборка, Windows и драйверы, игры по вашему списку, стресс-тест и видео FPS в CS2. За ходом сборки следите в личном кабинете — видео вашего ПК, температуры, тест.</div></div>`;
   window.dotsUp=()=>{const g=$('#gal');if(!g)return;$('#dots').innerHTML=[...g.children].map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')};dotsUp();
   $('#gal').addEventListener('scroll',e=>{const g=e.target,i=Math.round(g.scrollLeft/g.clientWidth);document.querySelectorAll('#dots i').forEach((d,j)=>d.classList.toggle('on',i===j))},{passive:true});
   $('#pseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;buzz();$('#pseg .on').classList.remove('on');b.classList.add('on');pill($('#pseg'));mode=b.dataset.m;upd()});
   opts();$('#sb1').scrollTop=0;open('#sh1');$('#bar').classList.add('on');
-  $('#big')._v=null;$('#bsum')._v=null;upd();requestAnimationFrame(()=>pill($('#pseg')));
+  $('#big')._v=null;$('#bsum')._v=null;upd();requestAnimationFrame(()=>pill($('#pseg')));setTimeout(drawFps,350);
 }
-function opts(ch){$('#opts').innerHTML=(B.options||[]).map(o=>`<button class="opt${o.id===ch?' ch':''}" data-o="${o.id}"><span class="ico">${ICON[o.id]||'•'}</span><span><span class="k">${esc(o.title.replace(/ \(.*\)/,''))}</span><br><span class="v">${esc(cur(o))}</span></span><span class="ar">${o.items.length} вар. <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M9 6l6 6-6 6"/></svg></span></button>`).join('')}
+function opts(ch){$('#opts').innerHTML=(B.options||[]).map(o=>{const c=sel[o.id]!=null;return`<button class="opt${o.id===ch?' ch':''}" data-o="${o.id}"><span class="ico">${ICON[o.id]||ICON[o.id.replace('k_','')]||'•'}</span><span><span class="k">${esc(o.title.replace(/ \(.*\)/,''))}</span><br><span class="v">${esc(cur(o))}</span>${c?`<div class="chg">было: ${esc(o.current||'нет')}</div>`:''}</span><span class="ar">${o.items.length} вар. <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M9 6l6 6-6 6"/></svg></span></button>`}).join('')}
 function upd(d){const p=price(),v=mode==='cash'?p.cash:p.inst;count($('#big'),v);count($('#bsum'),v);
   $('#bsubt').innerHTML=mode==='cash'?`или в рассрочку ${fmt(p.inst)} · ${fmt(p.mo)}/мес`:`${fmt(p.mo)} в месяц · 24 месяца`;
   $('#bsub').textContent=mode==='cash'?'наличными · Kaspi '+fmt(p.mo)+'/мес':'Kaspi 0-0-24 · '+fmt(p.mo)+'/мес';
   if(d){const x=document.createElement('span');x.className='delta '+(d>0?'p':'m');x.textContent=(d>0?'+':'−')+fmt(Math.abs(d));x.style.margin='6px 0 0';$('#big').after(x);setTimeout(()=>x.remove(),2200)}}
-$('#sb1').addEventListener('click',e=>{if(e.target.closest('[data-x=close]'))return close('#sh1');const o=e.target.closest('.opt');if(o){buzz();pick(o.dataset.o)}});
+$('#sb1').addEventListener('click',e=>{if(e.target.closest('[data-x=close]'))return close('#sh1');
+  const r=e.target.closest('#res button');if(r){buzz();RES=r.dataset.r;drawFps();return}
+  if(e.target.closest('#gmore')){buzz();GMORE=!GMORE;drawFps();return}
+  if(e.target.closest('[data-x=reset]')){buzz();const old=price().cash;sel={};opts();$('#note').innerHTML='';upd(price().cash-old);drawFps();toast('Вернули как в сборке');return}
+  if(e.target.closest('[data-x=cmpadd]')){buzz();cmpToggle(B.number,true);close('#sh1');setTimeout(()=>{toast(CMP.length>1?'Готово — жмите «Сравнить»':'Выберите вторую сборку — значок ⚖ на плитке');$('#tabs').scrollIntoView({behavior:'smooth'})},400);return}
+  const o=e.target.closest('.opt');if(o){buzz();pick(o.dataset.o)}});
 function pick(id){const o=B.options.find(x=>x.id===id),s=sel[id];
-  const row=(lab,d,sub,img,i,on)=>`<button class="oi${on?' on':''}" data-i="${i}">${img?`<img src="${R}${esc(img)}" alt="">`:''}<span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" stroke="#fff" stroke-width="3.5" fill="none"><path d="M5 12l5 5 9-10"/></svg></span><span>${esc(lab)}${sub?`<small>${esc(sub)}</small>`:''}</span><span class="d ${d>0?'p':d<0?'m':''}">${d?(d>0?'+':'−')+fmt(Math.abs(d)):'сейчас'}</span></button>`;
-  $('#sb2').innerHTML=`<div class="h3">${esc(o.title)}</div><div class="sub">Цена сборки пересчитается сразу</div><div class="ol">${row(o.current,0,'как в сборке','', -1,s==null)}${o.items.map((it,i)=>row(it.label,it.delta,it.sub,it.img,i,s===i)).join('')}</div>`;
-  $('#sb2').onclick=e=>{const b=e.target.closest('.oi');if(!b)return;buzz();$('#sb2 .on')?.classList.remove('on');b.classList.add('on');const i=+b.dataset.i,old=price().cash;if(i<0)delete sel[id];else sel[id]=i;
-    setTimeout(()=>{close('#sh2');opts(id);const nw=price();upd(nw.cash-old);if(nw.cash!==old)toast((nw.cash>old?'+':'−')+fmt(Math.abs(nw.cash-old))+' к сборке')},260)};
+  const row=(lab,d,sub,img,i,on)=>{const bad=badWhy(o,i<0?null:i);return`<button class="oi${on?' on':''}${bad&&!on?' off':''}" data-i="${i}"${bad?` data-bad="${esc(bad)}"`:''}>${img?`<img src="${R}${esc(img)}" alt="" loading="lazy">`:''}<span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" stroke="#fff" stroke-width="3.5" fill="none"><path d="M5 12l5 5 9-10"/></svg></span><span>${esc(lab)}${sub?`<small>${esc(sub)}</small>`:''}${hints(o,i<0?null:i)}</span><span class="d ${d>0?'p':d<0?'m':''}">${d?(d>0?'+':'−')+fmt(Math.abs(d)):'как в сборке'}</span></button>`};
+  const base=itm(o,s)?.delta||0;
+  $('#sb2').innerHTML=`<div class="h3">${esc(o.title.replace(/ \(.*\)/,''))}</div>${GT[id]?`<div class="gtip">💡 ${GT[id]}</div>`:''}<div class="ol">${hideIt(o,-1)?'':row(o.current||'Не нужен',0,'как в сборке','',-1,s==null)}${o.items.map((it,i)=>hideIt(o,i)?'':row(it.label,it.delta,it.sub,it.img,i,s===i)).join('')}</div><div class="sub" style="margin-top:10px">Цена — разница к сборке. Пересчитаем всё сразу.</div>`;
+  $('#sb2').onclick=e=>{const b=e.target.closest('.oi');if(!b)return;buzz();if(b.dataset.bad&&!b.classList.contains('on')){toast('⚠ '+b.dataset.bad);b.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:280});return}
+    $('#sb2 .on')?.classList.remove('on');b.classList.add('on');const i=+b.dataset.i,old=price().cash;if(i<0)delete sel[id];else sel[id]=i;const notes=resolve(id);
+    setTimeout(()=>{close('#sh2');opts(id);const nw=price();upd(nw.cash-old);drawFps();
+      $('#note').innerHTML=notes.length?`<div class="note">🔧 Чтобы всё работало, мы сами поменяли:<br>${notes.join('<br>')}<br>Доплата уже в цене.</div>`:'';
+      if(!notes.length&&nw.cash!==old)toast((nw.cash>old?'+':'−')+fmt(Math.abs(nw.cash-old))+' к сборке');else if(notes.length)toast('🔧 Подобрали совместимые детали')},260)};
   open('#sh2')}
+
+/* сравнение двух сборок */
+let CMP=[];
+function cmpToggle(n,force){const i=CMP.indexOf(n);if(i>=0&&!force)CMP.splice(i,1);else if(i<0){if(CMP.length>=2)CMP.shift();CMP.push(n)}
+  cmpUI()}
+function cmpUI(){document.querySelectorAll('.cmpb').forEach(b=>b.classList.toggle('on',CMP.includes(+b.dataset.cmp)));
+  $('#tray').classList.toggle('on',CMP.length>0);if(!CMP.length)return;$('#trt').textContent=CMP.length>1?`⚖ №${CMP[0]} и №${CMP[1]}`:`⚖ №${CMP[0]} — выберите ещё одну`;$('#trgo').hidden=CMP.length<2}
+function compare(){const[a,b]=CMP.map(n=>D.builds.find(x=>x.number===n));if(!a||!b)return;
+  const pa=perf(a.cpu,a.gpu,a.ram),pb=perf(b.cpu,b.gpu,b.ram),la=levels(a.cpu,a.gpu,a.ram,'fhd'),lb=levels(b.cpu,b.gpu,b.ram,'fhd');
+  const ma=meas(a.cpu,a.gpu),mb=meas(b.cpu,b.gpu),f=pb>=pa?b:a,s=f===a?b:a,pct=Math.round((Math.max(pa,pb)/Math.min(pa,pb)-1)*100),dp=Math.abs(a.cash-b.cash);
+  const both240=la[0].m>=230&&lb[0].m>=230;
+  let v;if(pct<5)v=`По играм почти одинаковые (разница около ${pct}%). <b>№${a.cash<=b.cash?a.number:b.number}</b> дешевле на ${fmt(dp)} — берите его, если остальное устраивает.`;
+  else if(f.cash>s.cash)v=`<b>№${f.number}</b> быстрее в играх ${pct>=90?'примерно <b>в '+(1+pct/100).toFixed(1).replace('.',',')+' раза</b>':'примерно на <b>'+pct+'%</b>'} и дороже на <b>${fmt(dp)}</b>. ${both240?'В CS2 обе выдают больше 240 кадров — на обычном мониторе разницы не увидите. Разница будет в тяжёлых играх (Cyberpunk, Warzone) и на 2K-мониторе.':'Если монитор 144 Гц и выше или играете в тяжёлые игры — разницу почувствуете.'}`;
+  else v=`<b>№${f.number}</b> и быстрее (на ${pct}%), и дешевле на ${fmt(dp)} — выгоднее.`;
+  const R2=(k,x,y)=>`<div class="r${x!==y?' df':''}"><span class="k">${k}</span><span>${esc(x)}</span><span>${esc(y)}</span></div>`;
+  const gm=['CS2','Dota 2','PUBG','GTA V','Warzone','Cyberpunk 2077'];
+  $('#sb2').innerHTML=`<div class="h3">Сравнение</div>
+  <div class="cmph"><div class="a"><img src="${R}img/${a.number}.jpg" alt=""><div class="t"><b>№${a.number}</b><span>${fmt(a.cash)}</span></div></div><div class="bb"><img src="${R}img/${b.number}.jpg" alt=""><div class="t"><b>№${b.number}</b><span>${fmt(b.cash)}</span></div></div></div>
+  <div class="verd">💡 ${v}</div>
+  <div class="ct">${R2('Цена',fmt(a.cash),fmt(b.cash))}${R2('Kaspi в месяц',fmt(a.monthly),fmt(b.monthly))}${R2('Процессор',a.cpu,b.cpu)}${R2('Видеокарта',a.gpu,b.gpu)}${R2('Память',a.ram,b.ram)}${R2('Диск',a.ssd,b.ssd)}${R2('Плата',a.mb,b.mb)}${R2('Наличие',a.in_stock?'в наличии':'под заказ',b.in_stock?'в наличии':'под заказ')}${R2('CS2, замер у нас',ma?ma[0]+' FPS ✓':'не замеряли',mb?mb[0]+' FPS ✓':'не замеряли')}</div>
+  <div class="h3" style="margin-top:16px">Игры, Full HD</div>
+  ${gm.map(n=>{const x=la.find(z=>z.n===n),y=lb.find(z=>z.n===n);return`<div class="cg"><div class="l"><b>${GSH[n]||n}</b><span>${x.t.replace('кибер · ','')} · ${y.t.replace('кибер · ','')}</span></div><div class="trk"><i style="transform:scaleX(0)" data-w="${x.w}"></i></div><div class="trk"><i class="b" style="transform:scaleX(0)" data-w="${y.w}"></i></div></div>`}).join('')}
+  <div class="gnote">Красная полоса — №${a.number}, синяя — №${b.number}. Цифры примерные, ✓ — наш замер.</div>
+  <div class="row2"><button class="btn2 tap" data-ob="${a.number}">Открыть №${a.number}</button><button class="btn2 tap" data-ob="${b.number}">Открыть №${b.number}</button></div>`;
+  open('#sh2');$('#sb2').scrollTop=0;setTimeout(()=>document.querySelectorAll('#sb2 .trk i').forEach(i=>i.style.transform=`scaleX(${i.dataset.w})`),400)}
+$('#trgo').onclick=()=>{buzz();compare()};
+document.addEventListener('click',e=>{const c=e.target.closest('.cmpb');if(c){e.stopPropagation();buzz();cmpToggle(+c.dataset.cmp);return}
+  if(e.target.closest('[data-x=cmpx]')){CMP=[];cmpUI();return}
+  const ob=e.target.closest('[data-ob]');if(ob){buzz();const n=+ob.dataset.ob;if($('#sh2').classList.contains('on')){close('#sh2');setTimeout(()=>openBuild(n),380)}else openBuild(n)}},true);
+
 
 /* б/у */
 function openUsed(id){const u=U.find(x=>x.id===id);if(!u)return;B=null;
@@ -371,7 +641,7 @@ function order(step=1){const p=B?price():{cash:+$('#bsum')._v,inst:0};
   const prog=`<div class="prog">${[1,2,3].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
   if(step===1)$('#sb2').innerHTML=`${prog}<div class="h3">Как удобнее оплатить?</div><div class="ptiles">${[['kaspi','Kaspi Gold / QR',fmt(p.cash)],['inst','Рассрочка 0-0-24',p.inst?fmt(Math.ceil(p.inst/24/100)*100)+'/мес':'—'],['dep','Аванс 10%',fmt(Math.ceil(p.cash*.1/1000)*1000)+' сейчас'],['cash','Наличными','в магазине']].map(([k,t,s])=>`<button class="pt tap${st.how===k?' on':''}" data-h="${k}"><b>${t}</b><span>${s}</span></button>`).join('')}</div><button class="cta w tap" style="margin-top:16px" data-s="2">Дальше</button>`;
   if(step===2)$('#sb2').innerHTML=`${prog}<div class="h3">Куда написать?</div><label class="fld"><span>Имя</span><input id="o_n" autocomplete="name" placeholder="Как к вам обращаться"></label><label class="fld"><span>WhatsApp</span><input id="o_p" inputmode="tel" placeholder="+7 7__ ___ __ __"></label><label class="fld"><span>Город</span><select id="o_c"><option>Астана</option><option>Алматы</option><option>Караганда</option><option>Другой город</option></select></label><button class="cta w tap" style="margin-top:16px" data-s="3">Оформить заказ</button>`;
-  if(step===3)$('#sb2').innerHTML=`${prog}<div class="done"><svg viewBox="0 0 100 100" fill="none" stroke="var(--green)" stroke-width="6" stroke-linecap="round"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-30"/></svg><div class="h3" style="margin-top:14px">Заказ принят!</div><div class="sub">Сейчас напишем в WhatsApp. Ссылка на личный кабинет придёт там же.</div><div class="sub" style="margin-top:10px;color:var(--yellow)">(это макет — на самом деле ничего не отправлено)</div><button class="cta w tap" style="margin-top:18px" data-x="cab">Посмотреть, какой будет кабинет</button></div>`;
+  if(step===3)$('#sb2').innerHTML=`${prog}<div class="done"><svg viewBox="0 0 100 100" fill="none" stroke="var(--green)" stroke-width="6" stroke-linecap="round"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-30"/></svg><div class="h3" style="margin-top:14px">Заказ принят!</div><div class="sub">Сейчас напишем в WhatsApp. Ссылка на личный кабинет придёт там же.</div>${B?`<div class="ready" style="justify-content:center"><i></i><span>${readyTxt(B)}</span></div>`:''}<div class="sub" style="margin-top:10px;color:var(--yellow)">(это макет — на самом деле ничего не отправлено)</div><button class="cta w tap" style="margin-top:18px" data-x="cab">Посмотреть, какой будет кабинет</button></div>`;
   if(!$('#sh2').classList.contains('on'))open('#sh2')}
 $('#bgo').onclick=()=>{buzz();order(1)};
 $('#sb2').addEventListener('click',e=>{const h=e.target.closest('[data-h]');if(h){buzz();st.how=h.dataset.h;document.querySelectorAll('#sb2 .pt').forEach(x=>x.classList.toggle('on',x===h));return}
@@ -381,16 +651,54 @@ $('#sb2').addEventListener('click',e=>{const h=e.target.closest('[data-h]');if(h
 /* нижняя панель и кнопки-действия */
 function act(x){buzz();
   if(x==='wa'){toast('Откроется WhatsApp — в макете не открываем');return}
-  if(x==='quiz'){$('#sb2').innerHTML=`<div class="h3">Подбор за 2 шага</div><div class="sub">Во что играете?</div><div class="ptiles">${['CS2 / Valorant','GTA V / Warzone','Cyberpunk, тяжёлые','Работа и учёба'].map((t,i)=>`<button class="pt tap" data-qz="${i}"><b>${t}</b></button>`).join('')}</div>`;open('#sh2');return}
+  if(x==='quiz'){quiz(1);return}
   if(x==='ti'){$('#sb2').innerHTML=`<div class="h3">Трейд-ин</div><div class="sub">Сдайте старый ПК или ноутбук в зачёт нового. Точная оценка — программой за 2 минуты.</div><div class="ptiles"><button class="pt tap"><b>💻 Оценить программой</b><span>tshopkz.kz/pc</span></button><button class="pt tap"><b>📷 По фото</b><span>в WhatsApp</span></button></div>`;open('#sh2');return}
   if(x==='my'){$('#sb2').innerHTML=`<div class="h3">Мой заказ</div><div class="sub">Введите код заказа из WhatsApp — откроется ваш кабинет: этапы, видео ПК, тест.</div><label class="fld"><span>Код заказа</span><input id="mc" placeholder="Например, 7KMR" style="text-transform:uppercase"></label><button class="cta w tap" style="margin-top:16px" data-x="cab">Открыть кабинет</button><div class="sub" style="margin-top:10px;text-align:center">В макете откроется пример кабинета</div>`;open('#sh2');return}}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-x]');if(a&&['wa','quiz','ti'].includes(a.dataset.x))act(a.dataset.x)});
-$('#sb2').addEventListener('click',e=>{const z=e.target.closest('[data-qz]');if(!z)return;const lim=[400000,600000,2e6,350000][+z.dataset.qz];close('#sh2');setTimeout(()=>{tab='block';chip=lim<=400000?'400':lim<=600000?'700':'999';chips();render();$('#tabs').scrollIntoView({behavior:'smooth'});toast('Подобрали под вашу задачу')},350)});
+/* подбор: игры → монитор → бюджет → 3 сборки с объяснением */
+let QZ={g:[],mon:'',bud:0};
+const QG=[['CS2','CS2 / Valorant'],['Dota 2','Dota 2'],['PUBG','PUBG / Warzone'],['GTA V','GTA V'],['Cyberpunk 2077','Cyberpunk, новинки'],['work','Учёба, работа']];
+const QM=[['60','Обычный 60 Гц'],['144','144–165 Гц'],['240','240 Гц'],['2k','2K-монитор'],['?','Пока нет / не знаю']];
+const QB=[[350000,'до 350 тыс'],[500000,'до 500 тыс'],[700000,'до 700 тыс'],[1000000,'до 1 млн'],[1e12,'не важно']];
+function qfit(b){const res=QZ.mon==='2k'?'qhd':'fhd',L=levels(b.cpu,b.gpu,b.ram,res),hz={'60':60,'144':140,'240':230,'2k':140,'?':140}[QZ.mon],np=QZ.mon==='60'||QZ.mon==='?'?1:2;
+  const W=QZ.g.filter(g=>g!=='work').map(g=>{const x=L.find(z=>z.n===g),ok=x.es?x.m>=hz:x.p>=np;
+    return{ok,t:`${GSH[g]||g} — ${x.t.replace('кибер · ','')}${x.es&&ok&&hzFor(x.m)?', хватит на '+hzFor(x.m)+' Гц':''}`}});return{ok:W.every(w=>w.ok),W}}
+function quiz(step){const prog=`<div class="prog">${[1,2,3].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
+  const ch=(k,v,t,on)=>`<button class="chip${on?' on':''}" data-q${k}="${v}">${t}</button>`;
+  if(step===1)$('#sb2').innerHTML=`${prog}<div class="h3">Во что играете?</div><div class="sub">Можно несколько</div><div class="qch">${QG.map(([v,t])=>ch('g',v,t,QZ.g.includes(v))).join('')}</div><button class="cta w tap" style="margin-top:18px" data-qs="2">Дальше</button>`;
+  if(step===2)$('#sb2').innerHTML=`${prog}<div class="h3">Какой монитор?</div><div class="sub">От него зависит, сколько кадров нужно</div><div class="qch">${QM.map(([v,t])=>ch('m',v,t,QZ.mon===v)).join('')}</div>`;
+  if(step===3)$('#sb2').innerHTML=`${prog}<div class="h3">Бюджет?</div><div class="sub">Наличными. В рассрочку Kaspi — платёж в месяц покажем у каждой</div><div class="qch">${QB.map(([v,t])=>ch('b',v,t+(v<1e11?` <small style="opacity:.7">≈ ${fmt(Math.ceil(v*1.18/24/1000)*1000)}/мес</small>`:''),QZ.bud===v)).join('')}</div>`;
+  if(step===4){const work=QZ.g.length===1&&QZ.g[0]==='work',all=D.builds.filter(b=>b.type==='block'),inB=all.filter(b=>b.cash<=QZ.bud);
+    let pick,miss='';
+    if(work)pick=inB.sort((a,b)=>(b.in_stock-a.in_stock)||a.cash-b.cash).slice(0,3).map(b=>({b,f:{ok:1,W:[{ok:1,t:'Для учёбы и работы с большим запасом, можно и поиграть'}]}}));
+    else{const F=inB.map(b=>({b,f:qfit(b)}));pick=F.filter(x=>x.f.ok).sort((a,b)=>(b.b.in_stock-a.b.in_stock)||a.b.cash-b.b.cash).slice(0,3);
+      if(pick.length<3)pick=pick.concat(F.filter(x=>!x.f.ok).sort((a,b)=>perf(b.b.cpu,b.b.gpu,b.b.ram)-perf(a.b.cpu,a.b.gpu,a.b.ram)).slice(0,3-pick.length));
+      if(!pick.some(x=>x.f.ok)){const c=all.map(b=>({b,f:qfit(b)})).filter(x=>x.f.ok).sort((a,b)=>a.b.cash-b.b.cash)[0];if(c)miss=`<div class="note">Чтобы всё шло так, как хотите, нужна <b>№${c.b.number} за ${fmt(c.b.cash)}</b> (${fmt(c.b.monthly)}/мес в рассрочку). В ваш бюджет — лучшее из возможного, ниже честно написано, где будет похуже.</div>`}}
+    $('#sb2').innerHTML=`${prog}<div class="h3">${pick.length?'Подобрали':'В этот бюджет сборок нет'}</div><div class="sub">${pick.length?'Нажмите, чтобы открыть, поменять детали и заказать':'Напишите в WhatsApp — соберём под вашу сумму'}</div>${miss}
+    ${pick.map((x,i)=>`<button class="res tap" data-ob="${x.b.number}" style="animation-delay:${i*90}ms"><img src="${R}img/${x.b.number}.jpg" alt=""><span class="x"><b>№${x.b.number}</b>${i===0&&x.f.ok?'<span class="best">лучший вариант</span>':''}<br><b style="font-size:15px">${fmt(x.b.cash)}</b> <span class="sub" style="font-size:12px">· ${fmt(x.b.monthly)}/мес</span><div class="why">${esc(short(x.b.cpu))} + ${esc(short(x.b.gpu))}<br>${x.f.W.map(w=>`${w.ok?'<i>✓</i>':'<i style="color:var(--yellow)">~</i>'} ${esc(w.t)}`).join('<br>')}</div></span></button>`).join('')}
+    <button class="btn2 tap" style="width:100%;margin-top:12px" data-qs="1">↺ Подобрать заново</button>`}
+  if(!$('#sh2').classList.contains('on'))open('#sh2');$('#sb2').scrollTop=0}
+$('#sb2').addEventListener('click',e=>{const t=e.target.closest('[data-qg],[data-qm],[data-qb],[data-qs]');if(!t)return;buzz();
+  if(t.dataset.qg){const v=t.dataset.qg,i=QZ.g.indexOf(v);if(i>=0)QZ.g.splice(i,1);else QZ.g.push(v);t.classList.toggle('on');return}
+  if(t.dataset.qm){QZ.mon=t.dataset.qm;t.classList.add('on');setTimeout(()=>quiz(3),220);return}
+  if(t.dataset.qb){QZ.bud=+t.dataset.qb;t.classList.add('on');setTimeout(()=>quiz(4),220);return}
+  if(t.dataset.qs==='2'&&!QZ.g.length){toast('Выберите хотя бы одно');return}quiz(+t.dataset.qs)});
+
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#nav .on').classList.remove('on');b.classList.add('on');const n=b.dataset.n;if(n==='cat'){buzz();$('#tabs').scrollIntoView({behavior:'smooth'})}else act(n);setTimeout(()=>{if(!stack.length){$('#nav .on').classList.remove('on');$('#nav [data-n=cat]').classList.add('on')}},1500)});
 
 /* данные — те же файлы, что у настоящего сайта */
+/* главная: замеры мастерской, отзывы, плавное появление секций */
+const REVS=[[2,'Ночная доставка, комплект в рассрочку','август 2026'],[9,'Доставка в Экибастуз — подарок сыну','сентябрь 2026'],[4,'Комплект в подарок жене','август 2026'],[11,'Награда сыну от отца — полный сетап','сентябрь 2026'],[1,'4-й компьютер для одной семьи','август 2026'],[10,'Комплект под ключ','сентябрь 2026'],[3,'Отзыв через 3 месяца: «работает хорошо»','март 2025'],[12,'Настроили и установили игры','сентябрь 2026'],[5,'Подарок себе вместо компьютерного клуба','сентябрь 2026'],[6,'Спецзаказ для обучения ИИ','август 2026'],[7,'Подарок мужу','апрель 2024'],[8,'Игровой ПК на Новый год','декабрь 2021']];
+function home(){
+  const rows=Object.entries(MEAS).map(([k,m])=>{const bs=D.builds.filter(b=>b.type==='block'&&ck(b.cpu)+'|'+gk(b.gpu)===k).sort((a,b)=>a.cash-b.cash);return bs.length?{b:bs[0],m}:null}).filter(Boolean).sort((a,b)=>b.m[0]-a.m[0]);
+  $('#mlab').innerHTML=rows.map(({b,m})=>`<button class="mb" data-ob="${b.number}"><div class="l"><b>${esc(short(b.cpu))} + ${esc(b.gpu.replace(/ \d+GB$/,''))}</b><b class="v" data-n="${m[0]}">0 FPS</b></div><div class="trk"><i class="hi" style="transform:scaleX(0)" data-w="${(m[0]/800).toFixed(3)}"></i></div><div class="l"><span>как в сборке №${b.number} — от ${fmt(b.cash)}</span><span>${m[2]>1?'замерили '+m[2]+' ПК':'1 замер'}</span></div></button>`).join('')+
+    `<div class="cap">CS2, бенчмарк Dust2, 1280×960, низкие настройки — так играют в киберспорт. Средний FPS наших компьютеров перед выдачей. Нажмите — откроется сборка.</div>`;
+  $('#revs').innerHTML=REVS.map(([n,t,d])=>`<figure class="rv"><img src="${R}img/rev/t/${n}.jpg" alt="" loading="lazy"><span>${esc(t)}<small>${esc(d)}</small></span></figure>`).join('');
+  const ro=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const s=e.target;s.classList.add('in');ro.unobserve(s);
+    if(s.id==='lab')s.querySelectorAll('.mb').forEach((r,i)=>setTimeout(()=>{r.querySelector('.trk i').style.transform=`scaleX(${r.querySelector('.trk i').dataset.w})`;const v=r.querySelector('.v'),to=+v.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900),x=1-Math.pow(1-k,3);v.textContent=Math.round(to*x)+' FPS';if(k<1)requestAnimationFrame(f)})(t0)},i*90))}),{rootMargin:'0px 0px -60px'});
+  document.querySelectorAll('.rev').forEach(s=>ro.observe(s))}
 skel();chips();requestAnimationFrame(()=>pill($('#seg')));
-Promise.all([fetch(R+'prices.json').then(r=>r.json()),fetch(R+'img/video.json').then(r=>r.json()).catch(()=>({})),fetch(R+'used.json').then(r=>r.json()).catch(()=>({items:[]}))]).then(([p,v,u])=>{D=p;V=v;U=u.items||[];render();
+Promise.all([fetch(R+'prices.json').then(r=>r.json()),fetch(R+'img/video.json').then(r=>r.json()).catch(()=>({})),fetch(R+'used.json').then(r=>r.json()).catch(()=>({items:[]}))]).then(([p,v,u])=>{D=p;V=v;U=u.items||[];render();home();
   const h=location.hash.slice(1);if(/^\d+$/.test(h))setTimeout(()=>openBuild(+h),300)});
 document.fonts&&document.fonts.ready.then(()=>document.querySelectorAll('.seg').forEach(pill));
 }
