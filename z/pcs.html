@@ -362,8 +362,9 @@ function wsHTML(p){const w=p.ws||(p.kind==="check"?{}:null);if(!w)return "";cons
     const panel=!g?"":`<div class="eta" style="margin-top:6px">${H[g]}</div>${sgf.length?`<details${sgf.length<=3?" open":""}><summary style="font-weight:400;color:#8a97ad">похожие по чатам и заказам — ${sgf.length} (только подсказка)</summary>${rows(sgf.slice(0,6))}</details>`:""}
     <div class="acts"><input data-wsq="${pc}" placeholder="🔍 имя, номер или код заказа" style="flex:1;min-width:160px"><button data-wss="${pc}">Найти</button></div>
     ${r?(r.length?rows(g==="ord"?r.filter(x=>x.oid):r):`<div class="eta">Не нашёл</div>`):""}
-    ${g==="ord"?"":`<div class="eta" style="margin-top:8px">➕ Новый клиент — не писал нам: имя и номер, первое сообщение бот отправит сам</div>
-    <div class="acts"><input data-wnn="${pc}" value="${esc(SVV["wnn"+p.pc]||"")}" placeholder="Имя" style="flex:1;min-width:110px"><input data-wnp="${pc}" value="${esc(SVV["wnp"+p.pc]||"")}" placeholder="Номер 8 7…" inputmode="tel" style="flex:1;min-width:130px"><button data-wnew="${pc}|${g}">✅ ${g==="fix"?"Ремонт":"Выкуп"}</button></div>`}`;
+    ${g==="ord"?"":`<details style="margin-top:8px"><summary class="eta">➕ Новый клиент — не писал нам</summary><div class="eta">Имя и номер, первое сообщение бот отправит сам</div>
+    <div class="acts"><input data-wnn="${pc}" value="${esc(SVV["wnn"+p.pc]||"")}" placeholder="Имя" style="flex:1;min-width:110px"><input data-wnp="${pc}" value="${esc(SVV["wnp"+p.pc]||"")}" placeholder="Номер 8 7…" inputmode="tel" style="flex:1;min-width:130px"><button data-wnew="${pc}|${g}">✅ ${g==="fix"?"Ремонт":"Выкуп"}</button></div></details>`}`;
+    if(p.ti_of)return `<details class="wkb"><summary style="color:#9cc8ff">➕ Другой клиент или цель</summary>${btns}${panel}</details>`;
     return `<div class="wkb"><b style="color:#9cc8ff">🧰 Что это за ПК?</b> <small style="color:#8a97ad">— пока не выберешь, клиенту ничего не уходит</small>${btns}${panel}</div>${p.fin&&p.kind!=="check"?`<div class="acts"><button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button></div>`:""}`}
   const S={test:"⏳ Идёт проверка — клиенту ушло «начали проверку»",eval:"✅ Проверка готова — клиенту ушло «смотрим отчёт». Предложи сумму ↓",
     offer:`📨 Клиенту предложено ${money(w.sum)} — ждём ответа (бот запишет «да» сам)`,yes:`✅ Клиент согласился на ${money(w.sum)}${w.goal==="ti"?" — зачёт в заказе":" — выдай деньги"}`,
@@ -433,7 +434,7 @@ async function wsApi(q){try{const b=await apiBase();const r=await fetch(b+"/api/
   const j=await r.json().catch(()=>({}));if(!(r.ok&&j.ok)){toast("❌ "+(j.error||"не вышло"));return null}return j}catch(e){toast("❌ нет связи с сервером");return null}}
 // 12.12 (Алмаз: «обновляет страницу — моя оценка обнуляется»): вписанная сумма живёт между перерисовками
 const WSNV={};document.addEventListener("input",e=>{const i=e.target;if(i&&i.dataset&&i.dataset.wsn!==undefined)WSNV[i.dataset.wsn]=i.value});
-document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-wsb],[data-wnew],[data-wss],[data-wso],[data-wsn2],[data-wsx],[data-wsd]");if(!t)return;
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-wsb],[data-wnew],[data-wss],[data-wso],[data-wsn2],[data-wsx],[data-wsd],[data-tio]");if(!t)return;
   if(t.dataset.wsd){const pc=t.dataset.wsd,sum=((document.querySelector(`[data-wsn="${CSS.escape(pc)}"]`)||{}).value||"").replace(/\D/g,"");
     if(!sum||+sum<1000){toast("Впиши сумму, о которой договорились");return}
     if(!confirm(`Договорились лично на ${money(+sum)}? Сразу запишу в заказ (зачёт) и техника пойдёт на витрину б/у. Клиенту — короткое «приняли».`))return;
@@ -448,6 +449,10 @@ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.c
     const j=await wsApi({pc,act:"bind",chat:"",phone:ph,goal,name:nm});if(j){delete WSR[pc];delete SVV["wnn"+pc];delete SVV["wnp"+pc];toast(j.msg);load()}return}
   if(t.dataset.wss){const pc=t.dataset.wss,q=(document.querySelector(`[data-wsq="${CSS.escape(pc)}"]`)||{}).value||"";
     const j=await wsApi({pc,act:"search",q});if(j){WSR[pc]=j.rows||[];load()}return}
+  if(t.dataset.tio){const [pc,oid]=t.dataset.tio.split("|"),sum=((document.querySelector(`[data-wsn="${CSS.escape(pc)}"]`)||{}).value||"").replace(/\D/g,"");
+    if(!sum||+sum<1000){toast("Впиши сумму");return}
+    if(!confirm(`Клиенту уйдёт оценка ${money(+sum)} и вопрос «устраивает?». Отправить?`))return;
+    t.disabled=true;const j=await wsApi({pc,act:"tioffer",oid,sum});if(j){delete WSNV[pc];toast(j.msg);load()}else t.disabled=false;return}
   if(t.dataset.wso||t.dataset.wsn2){let pc,sum;if(t.dataset.wso)[pc,sum]=t.dataset.wso.split("|");else{pc=t.dataset.wsn2;sum=((document.querySelector(`[data-wsn="${CSS.escape(pc)}"]`)||{}).value||"").replace(/\D/g,"")}
     if(!sum||+sum<1000){toast("Впиши сумму");return}
     if(!confirm(`Клиенту уйдёт оценка ${money(+sum)} и вопрос «устраивает?». Отправить?`))return;
@@ -649,6 +654,9 @@ function rtiHTML(p){const r=p.rti;if(!r||!r.rows)return"";const bad=r.bad>0,gone
   <div class="eta">Удалённая оценка ${esc(r.sid)}${d?" · "+d:""} · нашёл ${esc(r.how||"")}</div><ul class="it" style="margin:6px 0">${li}</ul></div>`}
 // 11.12 (Алмаз: «поле, чтобы я оценку писал и клиенту приходило уведомление»): своя сумма → клиенту в WhatsApp (workshop.offer)
 function tiSend(p,t){const w=p.ws,pc=esc(p.pc);
+  if((!w||!w.bound)&&p.ti_of){const who=esc(p.ti_who||"клиенту");   // 14.12: уже знаем, чей трейд-ин — сразу сумма и «Отправить»
+    return `<div class="acts" style="margin-top:6px;flex-wrap:wrap"><input data-wsn="${pc}" value="${esc(WSNV[pc]||"")}" inputmode="numeric" placeholder="твоя оценка, ₸" style="width:150px;font-size:16px"><button data-tio="${pc}|${esc(p.ti_of)}" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">📤 Отправить клиенту</button></div>
+    <div class="eta">${who} (заказ ${esc(p.ti_of)}) получит в WhatsApp сумму и вопрос «устраивает?». Заказ уже оплачен — это выкуп деньгами, иначе — зачёт.</div>`}
   if(!w||!w.bound)return `<div class="eta" style="color:#f3c35c">Чтобы отправить оценку клиенту — выбери ниже, чей это ПК (🧰 «Чьё это и зачем?»: выкуп или trade-in)</div>`;
   if(w.goal!=="ti"&&w.goal!=="buy")return "";
   if(w.st==="yes")return `<div class="now">✅ Клиент согласился на ${money(w.sum)}</div>`;
