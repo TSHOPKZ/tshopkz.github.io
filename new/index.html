@@ -492,7 +492,7 @@ document.querySelectorAll('.sheet').forEach(s=>{let y0=null,dy=0;const sb=s.quer
   s.addEventListener('touchend',()=>{if(y0==null)return;s.classList.remove('drag');if(dy>110)close('#'+s.id);else s.style.transform='';y0=null},{passive:true})});
 
 /* плавный счётчик суммы */
-function count(el,to){const fr=el._v??to,t0=performance.now();el._v=to;(function f(t){const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);el.textContent=fmt(fr+(to-fr)*e);if(k<1)requestAnimationFrame(f)})(t0)}
+function count(el,to){const fr=el._v??to,t0=performance.now();el._v=to;(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/450)),e=1-Math.pow(1-k,3);el.textContent=fmt(fr+(to-fr)*e);if(k<1)requestAnimationFrame(f)})(t0)}
 
 /* карточка сборки */
 let B=null,sel={},mode='cash',RES='fhd',GMORE=false,PW={};
@@ -803,7 +803,7 @@ function home(){
     `<div class="cap">CS2, бенчмарк Dust2, 1280×960, низкие настройки — так играют в киберспорт. Средний FPS наших компьютеров перед выдачей. Нажмите — откроется сборка.</div>`;
   $('#revs').innerHTML=REVS.map(([n,t,d])=>`<figure class="rv"><img src="${R}img/rev/t/${n}.jpg" alt="" loading="lazy"><span>${esc(t)}<small>${esc(d)}</small></span></figure>`).join('');
   const ro=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const s=e.target;s.classList.add('in');ro.unobserve(s);
-    if(s.id==='lab')s.querySelectorAll('.mb').forEach((r,i)=>setTimeout(()=>{r.querySelector('.trk i').style.transform=`scaleX(${r.querySelector('.trk i').dataset.w})`;const v=r.querySelector('.v'),to=+v.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900),x=1-Math.pow(1-k,3);v.textContent=Math.round(to*x)+' FPS';if(k<1)requestAnimationFrame(f)})(t0)},i*90))}),{rootMargin:'0px 0px -60px'});
+    if(s.id==='lab')s.querySelectorAll('.mb').forEach((r,i)=>setTimeout(()=>{r.querySelector('.trk i').style.transform=`scaleX(${r.querySelector('.trk i').dataset.w})`;const v=r.querySelector('.v'),to=+v.dataset.n,t0=performance.now();(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/900)),x=1-Math.pow(1-k,3);v.textContent=Math.round(to*x)+' FPS';if(k<1)requestAnimationFrame(f)})(t0)},i*90))}),{rootMargin:'0px 0px -60px'});
   document.querySelectorAll('.rev').forEach(s=>ro.observe(s))}
 skel();chips();requestAnimationFrame(()=>pill($('#seg')));
 Promise.all([fetch(R+'prices.json').then(r=>r.json()),fetch(R+'img/video.json').then(r=>r.json()).catch(()=>({})),fetch(R+'used.json').then(r=>r.json()).catch(()=>({items:[]})),fetch(R+'index.html').then(r=>r.text()).catch(()=>'')]).then(([p,v,u,ix])=>{try{const m=ix.match(/KASPI_PLAN=(\[[^;]*\]);/);if(m){const d=new Date(Date.now()+5*3600e3).toISOString().slice(0,10),pl=JSON.parse(m[1]).find(([a,b])=>d>=a&&d<=b);KMO=pl?pl[2]:12}}catch(e){}D=p;V=v;U=u.items||[];render();home();
