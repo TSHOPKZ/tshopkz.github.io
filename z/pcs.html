@@ -1857,10 +1857,12 @@ function wvPlace(){let H=document.getElementById("wins");if(!H){H=document.creat
     let w=H.querySelector(`[data-wf="${CSS.escape(pc)}"]`);
     if(!w){w=document.createElement("div");w.className="wf";w.dataset.wf=pc;const f=document.createElement("iframe");f.setAttribute("scrolling","no");f.tabIndex=-1;
       apiBase().then(b=>{f.src=b+"/api/pcs/uiwin?d="+encodeURIComponent(DEV)+"#demo"});w.appendChild(f);H.appendChild(w);WV.f[pc]=f}
-    const L=r.left+scrollX,T=r.top+scrollY;w.style.cssText=`display:block;left:${L}px;top:${T}px;width:${r.width}px;height:${r.height}px`;
-    const f=w.firstChild;f.style.transform=`scale(${r.width/WVW})`});
-  H.querySelectorAll(".wf").forEach(w=>{if(!seen.has(w.dataset.wf))w.style.display="none"})}
-setInterval(()=>{if(!document.hidden)wvPlace()},400);addEventListener("resize",wvPlace);
+    const L=r.left+scrollX,T=r.top+scrollY,css=`display:block;left:${L}px;top:${T}px;width:${r.width}px;height:${r.height}px`;
+    if(w._css!==css){w._css=css;w.style.cssText=css;w.firstChild.style.transform=`scale(${r.width/WVW})`}});
+  H.querySelectorAll(".wf").forEach(w=>{if(!seen.has(w.dataset.wf)&&w._css!=="none"){w._css="none";w.style.display="none"}})}
+// 14.12 (Алмаз: «окно прыгает каждые несколько секунд»): раньше окно догоняло карточку раз в 0,4 с — после перерисовки
+// списка (раз в 10 с) оно на миг висело не на месте. Теперь — каждый кадр, и только если место правда сдвинулось
+(function wvLoop(){if(!document.hidden)try{wvPlace()}catch(_){}requestAnimationFrame(wvLoop)})();addEventListener("resize",wvPlace);
 function wvHTML(p,wst){const o=p.oinfo||{},pc=p.pc,bt=(a,ic,t,c,x)=>`<button data-act="${a}" data-pc="${esc(pc)}"${c?` class="${c}"`:""}${x||""}><span class="i">${ic}</span><b>${t}</b></button>`;
   const R=(ic,b,sm)=>b?`<div class="r"><i>${ic}</i><div><b>${b}</b>${sm?`<small>${sm}</small>`:""}</div></div>`:"",money=n=>Number(n||0).toLocaleString("ru-RU");
   let inf="";
@@ -1957,7 +1959,7 @@ async function load(cj){
     // 08.12 00:01 (Алмаз, видео: «тяну вниз добавить фото — постоянно сбрасывает наверх»): пока палец на экране или страница ещё
     // едет по инерции — не перерисовываем, догоним через секунду; после перерисовки возвращаем ту же карточку на то же место экрана
     if(Date.now()-TOUCH_T<1500||TOUCHING){clearTimeout(LOAD_LATER);LOAD_LATER=setTimeout(load,1200);DG=j.diag||[];return}
-    const keep=scrollKeep();
+    const keep=scrollKeep(),wvSc=new Map([...document.querySelectorAll(".wvin")].map(n=>[n.closest(".c").querySelector(".pc").textContent,n.scrollTop]));   // 14.12: правая колонка карточки не прыгает наверх
     const isRb=p=>p.off&&!pOK(p)&&!p.wipe&&p.ago<3600&&p.kind!=="check";
     const pk=p=>p.off&&pOK(p)&&!offBad(p)&&p.order&&p.ostage&&!["done","cancel"].includes(p.ostage)&&p.ago<3*86400;
     const on=ps.filter(p=>!p.off||isRb(p)),bad=on.filter(p=>(p.problems||[]).some(x=>x.s==="FAIL")||(p.items||[]).some(x=>(x.s||"").toUpperCase()==="FAIL")||(p.st||[]).some(s=>s[1]==="failed"||s[1]==="crashed")||(isRb(p)&&p.ago>45*60));
@@ -1984,7 +1986,7 @@ async function load(cj){
       +diagBlock();
     usvPlace();   // сразу, до замеров высоты ниже (agSide) — иначе страница на миг короче и прыгает наверх
     document.querySelectorAll(".c").forEach(c=>{const k=c.querySelector(".pc").textContent;if(open.has(k)){const d=c.querySelector("details:not(.tsd):not(.agd):not(.okd):not(.dx):not(.agpw):not(.snd)");if(d)d.open=true}if(okOpen.has(k))c.querySelectorAll("details.okd").forEach(d=>{if(okOpen.get(k).has(d.dataset.ok))d.open=true});if(tsOpen.has(k)){const d=c.querySelector("details.tsd");if(d)d.open=tsOpen.get(k)}});
-    tLay();agSide();agBar();usvPlace();scrollBack(keep);
+    tLay();agSide();agBar();usvPlace();scrollBack(keep);document.querySelectorAll(".wvin").forEach(n=>{const v=wvSc.get(n.closest(".c").querySelector(".pc").textContent);if(v)n.scrollTop=v});wvPlace();
   }catch(e){if(GOT){jsErr(e,"load");document.getElementById("sum").textContent="⚠️ ошибка страницы (данные пришли): "+String(e&&e.message||e).slice(0,140);return}
     document.getElementById("sum").textContent="нет связи с сервером, пробую ещё…";API=""}}
 // 10.12 (Алмаз: «нет связи с сервером», хотя данные обновлялись): ошибка в отрисовке была без текста и выдавала себя за обрыв связи —
