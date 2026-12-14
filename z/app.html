@@ -416,6 +416,7 @@ select.f{background:var(--card2);border:1px solid var(--line);border-radius:8px;
 .cdown{position:absolute;right:14px;bottom:150px;width:42px;height:42px;border-radius:50%;border:0;background:#202c33;color:#e9edef;font-size:24px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.4);z-index:3}
 .cdown[hidden]{display:none}
 .chats .mg{transition:none;will-change:transform}
+.chats .mg img.iwait,.chats .mg img.ibad{min-width:220px;min-height:150px;background:#2a3942;color:#8696a0;font-size:13px}
 .chats .mg img{cursor:zoom-in;width:auto;max-width:min(320px,100%);max-height:340px;object-fit:cover}   /* как в WhatsApp: превью, полностью — по нажатию */
 .chats .mg video{max-width:min(320px,100%);max-height:340px;border-radius:8px;display:block}
 @media (pointer:coarse){.chats .mg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
@@ -2455,6 +2456,15 @@ const mi=(k,label,cls)=>`<button data-mm="${k}"${cls?` class="${cls}"`:""}><svg 
 // «⬇️ Сохранить». На iPhone — лист «Поделиться» (Сохранить видео / Instagram), на компьютере — обычная загрузка.
 // Телефон разрешает лист только сразу после нажатия: большое видео сначала качается, потом «📤 Нажми ещё раз».
 const MEDIA_F={};
+// 15.12 (Амирлан, UWAG: Алмаз видел только «Сохранить фото» без картинки): чат открыли в ту же секунду, когда сервер
+// перезапускался, — запрос фото не прошёл, браузер сам не повторяет, картинка оставалась пустой навсегда. Теперь
+// не загрузилось — серый прямоугольник «📷 загружаю…», повтор через 1,5–30 с; не вышло — «нажми, чтобы загрузить».
+function imgRetry(im,now){const n=now?0:+(im.dataset.rt||0);if(!now&&n>=6){im.classList.remove("iwait");im.classList.add("ibad");im.alt="📷 Фото не загрузилось — нажми";return}
+  im.dataset.rt=n+1;im.classList.remove("ibad");im.classList.add("iwait");im.alt="📷 загружаю фото…";
+  setTimeout(()=>{const u=im.src.replace(/[&?]r=\d+$/,"");im.src=u+(u.includes("?")?"&":"?")+"r="+Date.now()%100000},now?0:[1500,3000,6000,12000,20000,30000][n])}
+document.addEventListener("error",e=>{const im=e.target;if(im&&im.tagName==="IMG"&&/\/api\/chatmedia\//.test(im.src||""))imgRetry(im)},true);
+document.addEventListener("load",e=>{const im=e.target;if(im&&im.tagName==="IMG"&&im.dataset.rt){im.classList.remove("iwait","ibad");delete im.dataset.rt}},true);
+window.addEventListener("online",()=>document.querySelectorAll(".chats .mg img.ibad").forEach(im=>imgRetry(im,true)));
 function dlHTML(url,kind){if(!url||!url.includes("/api/chatmedia/"))return"";
   return `<div><button class="dlb" data-dl="${esc(url)}" data-dk="${kind}">⬇️ Сохранить ${kind}</button></div>`}
 function dlName(url,kind){const m=url.match(/\/api\/chatmedia\/([^?]+)/),n=m?m[1]:"";const ext=(n.split(".").pop()||(kind==="видео"?"mp4":"jpg")).toLowerCase();
@@ -2658,7 +2668,7 @@ function patchMsgs(msgs){     // меняем в ленте только то, �
   if(near){if(added)b.scrollTop=b.scrollHeight}else anchorSet(b,a);cdownSet(b)}
 // 06.12: поменялись только галочки/подпись — правим их на месте, фото и видео не пересоздаются (раньше фото грузилось заново и лента прыгала)
 function morph(o,n){
-  if(o.nodeType!==n.nodeType||o.nodeName!==n.nodeName||(o.nodeType===1&&/^(IMG|VIDEO|AUDIO|IFRAME)$/.test(o.nodeName)&&o.getAttribute("src")!==n.getAttribute("src"))){o.replaceWith(n);return}
+  if(o.nodeType!==n.nodeType||o.nodeName!==n.nodeName||(o.nodeType===1&&/^(IMG|VIDEO|AUDIO|IFRAME)$/.test(o.nodeName)&&(o.getAttribute("src")||"").replace(/[&?]r=\d+$/,"")!==n.getAttribute("src"))){o.replaceWith(n);return}
   if(o.nodeType!==1){if(o.nodeValue!==n.nodeValue)o.nodeValue=n.nodeValue;return}
   if(o.outerHTML===n.outerHTML)return;
   if(/^(IMG|VIDEO|AUDIO)$/.test(o.nodeName))return;            // тот же файл — не трогаем
@@ -2841,7 +2851,7 @@ document.addEventListener("click",async e=>{
   const dc=e.target.closest("[data-dlvcopy]");if(dc){const o=(D.orders||[]).find(x=>x.id===dc.dataset.dlvcopy);
     if(o&&o.dlv&&o.dlv.text)navigator.clipboard.writeText(o.dlv.text).then(()=>toast("📋 Скопировано — вставь водителю"),()=>prompt("Скопируй:",o.dlv.text));return}
   const ci=e.target.closest("[data-chat]");if(ci){openChat(ci.dataset.chat);return}
-  const im=e.target.closest(".chats .mg img");if(im){viewImg(im.src);return}       // фото — на весь экран
+  const im=e.target.closest(".chats .mg img");if(im){if(im.classList.contains("ibad")){imgRetry(im,true);return}viewImg(im.src);return}       // фото — на весь экран
   const mn=e.target.closest("[data-mm]");if(mn){msgMenuDo(mn.dataset.mm);return}
   const at=e.target.closest("[data-at]");if(at){attachDo(at.dataset.at);return}     // кнопки листа 📎 — раньше, чем «закрыть лист»
   if(e.target.closest(".mm-bg")){if(!e.target.closest("textarea,input,.mm div"))closeMenus();return}
@@ -2983,7 +2993,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="e2fa0e85b9";
+const APPV="e69abf4d7b";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   // 13.12 (Алмаз: «обновление выходит — пишешь, соскакивает, или тёмный экран»): новая версия больше не перезагружает
   // страницу у тебя на глазах. Ставится сама, когда приложение свёрнуто или ты минуту ничего не трогаешь
