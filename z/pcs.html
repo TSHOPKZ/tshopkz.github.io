@@ -233,7 +233,7 @@ header .rfr{background:#22262e;border:1px solid #30353f;color:#e6e8ec;border-rad
 .wvi i{font-style:normal;width:26px;height:26px;border-radius:8px;background:#232733;display:grid;place-items:center;font-size:14px;flex:none}
 .wvi b{font-size:14px;display:block}.wvi small{font-size:11.5px;color:var(--mut)}.wvi .ok{color:#7ee29a}.wvi .rd{color:#ff9b98}
 .wvl{display:flex;gap:8px;margin-bottom:8px}.wvl button{flex:1;border:1px solid #2f6f45;background:#16241b;color:#9fe6b4;border-radius:10px;padding:5px;font-weight:600}
-.wvr{position:relative;min-width:0}.wvin{position:absolute;inset:0;display:flex;flex-direction:column;overflow:auto}.wvin .wvi{flex:1;overflow:auto;min-height:0}.wvg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;flex:none}
+.wvr{position:relative;min-width:0}.wvin{position:absolute;inset:0;display:flex;flex-direction:column;overflow:auto}.wvin .wvi{flex:1;overflow:auto;min-height:0}.wvw{padding:2px 0 6px}.wvw .acts{flex-wrap:wrap}.wvg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;flex:none}
 .wvg .big{border-radius:12px;padding:10px 12px;min-height:78px;position:relative;overflow:hidden;text-align:left;font:inherit;cursor:pointer}
 .wvg .big span{font-size:20px}.wvg .big b{display:block;font-size:14px;margin-top:2px}.wvg .big small{font-size:11px;opacity:.75}
 .wvg .big.y{background:linear-gradient(135deg,#3a2a10,#251a0c);border:1px solid #7a5a1e;color:#f8c66a}
@@ -1877,7 +1877,7 @@ function wvHTML(p,wst){const o=p.oinfo||{},pc=p.pc,bt=(a,ic,t,c,x)=>`<button dat
     p.order?B(A("tibind"),"b","💰","Это трейд-ин","ПК клиента в зачёт"):B(A("tibind"),"b","💰","Трейд-ин клиента","ПК клиента в зачёт")];
   const big=busy?"":`<div class="wvg">${bg.join("")}</div>`;
   const tiles=busy?"":`<div class="wva">${canStop(p)?bt("stoptest","⏹","Стоп тест","dn",hotRows(p).length?' data-arg="hot"':""):""}${resumeBtn(p).replace(/>([^<]+)<\/button>$/,(m,t)=>`><span class="i">${t.slice(0,2)}</span><b>${t.slice(2).trim()}</b></button>`)}${p.office?"":bt("gametest","🎯","Игровой тест")}${(p.games||[]).length?bt("games","🎮","Игры"):""}${bt("app","📦","Программа")}${p.fin?bt("fulltest","🔁","Весь тест заново"):""}${bt("reboot","🔄","Перезагрузить","dn")}${bt("off","⏻","Выключить","dn")}${p.order?bt("unbind","✂️","Отвязать","dn m"):""}</div>`;
-  return `<div class="wv"><div class="wvs" data-wvs="${esc(pc)}"><span class="lab">🖥 экран ПК · живое</span></div><div class="wvr"><div class="wvin">${lk}<div class="wvi">${inf}</div>${big}</div></div></div>${tiles}`}
+  return `<div class="wv"><div class="wvs" data-wvs="${esc(pc)}"><span class="lab">🖥 экран ПК · живое</span></div><div class="wvr"><div class="wvin">${lk}<div class="wvi">${inf}${p.order?"":`<div class="wvw">${rtiHTML(p)}${tiHTML(p)}${wsHTML(p)}</div>`}</div>${big}</div></div></div>${tiles}`}
 function snBox(pc){return `<div class="psn" data-psn="${esc(pc)}" hidden><div class="psh"><div><b class="psb">–<small>%</small></b><div class="psc"></div></div><div class="psl"><span class="lg" style="background:#f5a524"></span>процессор<br><span class="lg" style="background:#2ec4b6"></span>видеокарта<div class="psa"></div></div></div><canvas></canvas><div class="pst"></div></div>`}
 function snStart(){if(!window.EventSource||!DEV||(SN.es&&SN.es.readyState!==2))return;if(SN.fail&&Date.now()-SN.fail<30000)return;
   apiBase().then(b=>{if(SN.es&&SN.es.readyState!==2)return;let es;try{es=new EventSource(b+"/api/pcs/sens?d="+encodeURIComponent(DEV))}catch(_){return}SN.es=es;
