@@ -966,8 +966,12 @@ function wipeFlow(p,step,t){const el=Math.max(0,nowS()-(t||nowS())),m=Math.floor
 // в карточке, пока ПК не на связи и ещё 2 ч после; ответ → act lost (pc_live.lost_answer): «да» — оборванную задачу Claude
 // повторит сам, «нет» — Claude разберёт по журналам, почему ПК пропал
 // 13.12 (QKJ6C0E, Алмаз: «вырубился посреди теста, я блок поменял, он продолжил»): ПК выключался за последние 12 ч — «Всё прошло» с оговоркой
-function brk(p){const L=p.lost;return !!(p.fin&&L&&L.t&&(SNOW||Date.now()/1000)-L.t<12*3600&&(!p.wipe))}
+function brk(p){const L=p.lost;return !!(p.fin&&L&&L.t&&!L.sys&&(SNOW||Date.now()/1000)-L.t<12*3600&&(!p.wipe))}
 function lostHTML(p){const L=p.lost;if(!L||!L.t)return "";
+  // 14.12 (SCQD): ПК ушёл со связи сам по плану (BIOS за XMP, проверка памяти) — не спрашиваем, а пишем, что было
+  if(L.sys){const mins=L.back?Math.max(1,Math.round((L.back-L.t)/60)):Math.max(1,Math.round(((SNOW||Date.now()/1000)-L.t)/60));
+    const xm=L.sk==="xmp"?(L.xmp==="on"?" · ✅ XMP/EXPO включён":L.xmp==="off"?" · ⚠️ XMP/EXPO так и не включили — тест идёт на заниженной частоте памяти (в BIOS: Del → XMP/EXPO → F10)":L.xmp==="wait"?" · ⏸ тест ждёт: включи XMP/EXPO в BIOS (Del → XMP/EXPO → F10) или «▶ Продолжить так»":!L.back?" · ПК ждёт в BIOS: включи XMP/EXPO и F10 (MSI — Del при включении)":""):"";
+    return `<div class="lq a">🔧 В ${hm(L.t)} ${esc(L.sys)} — ${L.back?"был вне сети "+mins+" мин, вернулся в "+hm(L.back):"вне сети уже "+mins+" мин"}. Ты не нужен, это не сбой${xm}</div>`}
   if(L.why)return `<div class="lq a">🔎 Связь пропадала в ${hm(L.t)} — по журналу Windows ${esc(L.why)}${L.ans==="no"?". Claude разбирает":""}</div>`;
   if(L.probe)return `<div class="lq a">🔎 Связь пропадала в ${hm(L.t)} — смотрю журнал Windows, почему…</div>`;
   if(L.ans)return `<div class="lq a">${L.ans==="me"?"✋ Связь пропадала в "+hm(L.t)+" — ты отключал сам, Claude это учёл":"📴 Связь пропадала в "+hm(L.t)+" — ты не трогал, Claude разбирает почему"}</div>`;
