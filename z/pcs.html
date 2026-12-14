@@ -500,7 +500,7 @@ function peCard(p){const st=p.stage,ci=PEK.indexOf(st),ch=p.chosen,hit=p.hit;
     :ch?`<div class="now">✅ Выбрано заранее: ${lab(ch)} — когда запустится Windows, привяжется сам <button class="cp" data-act="bind" data-pc="${esc(p.pc)}">🔁 Сменить</button></div>`
     :`<div class="nx"><b>👉 Можно привязать уже сейчас</b><div>🔗 <span>Выбери заказ — Windows запустится и ПК подхватит его сам, без вопроса «какой заказ?».</span><button data-act="bind" data-pc="${esc(p.pc)}">🔗 Привязать заранее</button></div></div>`;
   return `<div class="c${bad?" warn":""}"><div class="top"><span class="ord">🪟 Ставится Windows</span><span class="pc">${esc(p.pc)}</span>${badge}</div>
-  ${hw?`<div class="hw">${hw}</div>`:""}${head}<details class="dx pe"><summary>Этапы установки</summary>${steps}</details>${bind}</div>`}
+  ${hw?`<div class="hw">${hw}</div>`:""}${head}<details class="dx pe"><summary>Этапы установки</summary>${steps}</details>${bind}<div class="acts" style="margin-top:6px"><button data-act="pedrop" data-pc="${esc(p.pc)}" title="ПК уже нет — убрать плитку">🗑 Убрать</button></div></div>`}
 // 28.11 (Алмаз: «файл запускаю на компе — гарантия, трейд-ин, апгрейд; выбираю у себя на мониторе, что гонять; можно подключить Claude»):
 // сервисное меню TEST\SERVIS.ps1 (проект «Виндовс») — kind=check с полем srv; выбор — в листе (карточка перерисовывается раз в 10 с)
 const SRVM={express:"⚡ Трейд-ин: экспресс 10 мин",warranty:"🛡 Гарантия",tradein:"🔄 Трейд-ин",upgrade:"⬆ Апгрейд: было / стало",sale:"🏷 Продажа: всё",custom:"☑ Свой выбор",office:"💻 Продажа: офисный ноутбук"};
@@ -1418,7 +1418,7 @@ document.addEventListener("click",e=>{
   const a=e.target.closest("[data-act]");if(!a)return;
   const pc=a.dataset.pc,act=a.dataset.act,p=PCS.find(x=>x.pc===pc)||{};
   const who=p.order?"заказ "+esc(p.order):p.svc?"сервис "+esc(p.svc):esc(pc);
-  const HOLD=["wipe","off","reboot","unbind","rush"].includes(act);
+  const HOLD=["wipe","off","reboot","unbind","rush","pedrop"].includes(act);
   const foot=t=>`<div class="row"><button class="no" data-x>Отмена</button><button class="go${HOLD?" hold":""}" data-go="${act}" data-pc="${esc(pc)}"><i></i><span style="position:relative">${HOLD?"Зажми и держи: ":""}${t}</span></button></div>`;
   // 02.12: «⏹ Остановить тест» / «🔁 Допроверить» на паузе — с «✅ Да»
   const yes=(t,arg)=>`<div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="${act}" data-pc="${esc(pc)}"${arg?` data-arg="${arg}"`:""}><i></i><span style="position:relative">✅ Да, ${t}</span></button></div>`;
@@ -1454,6 +1454,7 @@ document.addEventListener("click",e=>{
     wipe:["🧹 Почистить к выдаче",`Заказ ${esc(p.order)}: удалим всё наше — тест, RustDesk, агента, вход в Steam и браузер. После этого к ПК больше не подключиться (и из этого окна он пропадёт). Паспорт и ярлыки останутся.`,"Почистить"],
     unbind:["✂️ Отвязать",`Отвязать ${esc(pc)} от заказа ${esc(p.order)}? Установка пойдёт дальше без заказа, железо ПК уберу из этого заказа. Потом можно привязать к нужному.`,"Отвязать"],
     reboot:["🔄 Перезагрузить",`Перезагрузить ${who}? Если идёт тест или копирование — ПК откажется сам.`,"Перезагрузить"],
+    pedrop:["🗑 Убрать плитку",`ПК ${esc(pc)} уже нет (выключили, загрузили с диска)? Плитка пропадёт. Сам ПК это не трогает; загрузится по сети снова — плитка появится сама. Без вести 20 мин она и так пропадает.`,"Убрать"],
     off:["⏻ Выключить",`Выключить ${who}? Если идёт тест или копирование — ПК откажется сам.`,"Выключить"]}[act];
   sheet(`<h3>${q[0]}</h3><div>${q[1]}</div>${foot(q[2])}`)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close_()});
