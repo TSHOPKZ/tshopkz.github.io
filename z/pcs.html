@@ -223,6 +223,28 @@ body.agbon #usv.inl .fb{bottom:70px}
 #usv .fb button{flex:1 1 auto;border-radius:11px;padding:11px 12px;font:600 15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer;border:1px solid #3a4150;background:#232833;color:var(--tx)}
 #usv .fb .go{background:#2f9e4a;border-color:#3fb950;color:#fff}#usv .fb .so{background:#7a4b00;border-color:#e3a52f;color:#fff}#usv .fb button:disabled{opacity:.55}
 header .rfr{background:#22262e;border:1px solid #30353f;color:#e6e8ec;border-radius:8px;padding:5px 10px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}header .rfr:disabled{opacity:.5}
+.wv{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;margin:8px 0}
+.wvs{position:relative;aspect-ratio:16/9;border-radius:14px;border:1px solid #ffffff14;background:#0b0c10;overflow:hidden;box-shadow:0 12px 34px #0007}
+.wvs .lab{position:absolute;right:8px;top:8px;z-index:2;font-size:11px;background:#000a;padding:2px 7px;border-radius:7px;color:#cfd3da;pointer-events:none}
+#wins{position:absolute;left:0;top:0;width:0;height:0;z-index:1}#wins .wf{position:absolute;overflow:hidden;border-radius:14px;display:none;pointer-events:none}
+#wins iframe{width:1920px;height:1080px;border:0;transform-origin:0 0;background:#0b0c10}
+.wvi{background:#171920;border:1px solid var(--line);border-radius:12px;padding:3px 10px}
+.wvi .r{display:flex;gap:9px;align-items:center;padding:5px 0;border-bottom:1px solid #ffffff0d}.wvi .r:last-child{border:0}
+.wvi i{font-style:normal;width:26px;height:26px;border-radius:8px;background:#232733;display:grid;place-items:center;font-size:14px;flex:none}
+.wvi b{font-size:13.5px;display:block}.wvi small{font-size:11.5px;color:var(--mut)}.wvi .ok{color:#7ee29a}.wvi .rd{color:#ff9b98}
+.wvl{display:flex;gap:8px;margin-top:8px}.wvl button{flex:1;border:1px solid #2f6f45;background:#16241b;color:#9fe6b4;border-radius:10px;padding:7px;font-weight:600}
+.wvg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.wvg .big{border-radius:12px;padding:9px 10px;position:relative;overflow:hidden;text-align:left;font:inherit;cursor:pointer}
+.wvg .big span{font-size:20px}.wvg .big b{display:block;font-size:14px;margin-top:2px}.wvg .big small{font-size:11px;opacity:.75}
+.wvg .big.y{background:linear-gradient(135deg,#3a2a10,#251a0c);border:1px solid #7a5a1e;color:#f8c66a}
+.wvg .big.r{background:linear-gradient(135deg,#3d1a1c,#25101a);border:1px solid #7a2c33;color:#ffb3b1}
+.wvg .big::before{content:"";position:absolute;left:-40%;top:0;width:40%;height:100%;background:linear-gradient(90deg,#fff0,#ffffff14,#fff0);animation:wvsh 3.5s infinite}
+@keyframes wvsh{to{left:140%}}
+.wva{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px;margin:4px 0 8px}
+.wva button{background:#1a1d25;border:1px solid var(--line);border-radius:11px;padding:7px 4px;text-align:center;cursor:pointer;color:var(--tx);font:inherit;transition:.15s}
+.wva button:hover{border-color:#4a9eff;transform:translateY(-1px)}.wva .i{font-size:17px;display:block}.wva b{font-size:11.5px;font-weight:600;display:block;margin-top:2px}
+.wva button.v{border-color:#4b3a8a;background:#1d1a30;color:#cdbfff}.wva button.m{opacity:.6}
+@media(max-width:760px){.wv{grid-template-columns:1fr}.wva{grid-template-columns:repeat(3,1fr)}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap"><style>/* Общее оформление всех экранов TSHOP (13.12, макет одобрен Алмазом «утверждай»).
    Один файл: сервер вставляет его в каждую страницу вместо <!--TSHOP_THEME--> (web_panel.publish_base).
    Поменял тут — поменялось в приложении, кабинете клиента, терминале и всех окнах поверх приложения. */
@@ -906,6 +928,11 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   const bad=(p.problems||[]).filter(x=>x.s==="FAIL"),w=(p.problems||[]).filter(x=>x.s==="WARN");
   TL=tilesHTML(p,now);
   const pr=(a,c)=>a.length?`<div class="pr ${c}">${a.map(x=>`<div><b>${esc(x.t)}</b>${x.n?" — "+esc(x.n):""}</div>`).join("")}</div>`:"";
+  if(wvOn(p))return `<div class="c ${cls}"><div class="top"><span class="ord">${who}</span><span class="pc">${esc(p.pc)}</span>${b.join("")}</div>
+  ${uBlock(p)}${wvHTML(p,wst)}${lostHTML(p)}${HASGM[p.pc]?"":benchPc(p)}
+  <div class="cbt">${prepAgent(p,wst)}
+  ${wst==="wipestart"?wipeFlow(p,2,W.t||wq):wst==="wsent"?wipeFlow(p,1,wq):""}</div>
+  ${dxBox(p.pc,"wvx","Подробно: что сейчас, этапы, датчики, паспорт",`${cardPulse(p,wst,wq,rb,rb?"":now)}${snBox(p.pc)}${passPc(p)}<div class="cl">${TL}${pcwBox(p)}${revBox(p)}${dxBox(p.pc,"it",itemsTitle(p,nx),itemsHTML(p,now,rb)||(st?`<ul class="st">${st}</ul>`:""))}${(p.items||[]).length?"":pr(bad,"")+pr(w,"w")}</div>${hw?`<div class="hw">${hw}</div>`:""}${(p.cmds||[]).length?dxBox(p.pc,"ac","История команд",cmdsHTML(p)):""}`)}</div>`;
   return `<div class="c ${cls}"><div class="top"><span class="ord">${who}</span><span class="pc">${esc(p.pc)}</span>${b.join("")}</div>
   ${custHTML(p)}
   ${hw?`<div class="hw">${hw}</div>`:""}
@@ -1804,11 +1831,52 @@ addEventListener("resize",()=>tLay());
 // Плитка: линия нагрузки + 🌡/⚡; карточка: график процессор/видеокарта + 6 плиток. ПК молчит дольше 30 с — «🧊 молчит».
 // Узлы перерисовываются списком раз в 10 с — поэтому рисуем по data-атрибутам каждый кадр, данные живут в SN отдельно.
 const SN={d:{},skew:0,es:null,fail:0,raf:0};
+// 14.12 (Алмаз «Гоу», макет okno-v-kartochke v2): в карточке — то же окно, что на мониторе ПК (кольцо, этапы, полоска теста, дуги с огнём),
+// справа — клиент (сумма, оплата, доставка, игры, просьба, подарок, докупки) и две большие кнопки, ниже — плитки кнопок.
+// Окно — страница самого ПК (TSHOP_UI.ps1 $UiHtml), сервер отдаёт её как /api/pcs/uiwin; состояние приходит живьём в /api/pcs/sens (поле ui)
+// и уходит в окно postMessage. iframe живёт вне #list (#wins) и лишь накладывается на место в карточке — иначе перезагружался бы каждые 10 с.
+const WV={ui:{},t:{},f:{},ok:null};
+function wvOn(p){return !p.off&&WV.ok!==false&&WV.ui[p.pc]&&snNow()-(WV.t[p.pc]||0)<90}
+function wvUi(pc,ui,t){const first=!WV.ui[pc];WV.ui[pc]=ui;WV.t[pc]=t||snNow();
+  if(WV.ok===null){WV.ok=0;apiBase().then(b=>fetch(b+"/api/pcs/uiwin?d="+encodeURIComponent(DEV),{cache:"no-store"})).then(r=>{WV.ok=r.ok;if(r.ok)load()}).catch(()=>{WV.ok=null});return}
+  const f=WV.f[pc];if(f&&f.contentWindow)try{f.contentWindow.postMessage({ui},"*")}catch(_){}
+  if(first&&WV.ok)load()}
+addEventListener("message",e=>{if(!e.data||!e.data.uiReady)return;for(const [pc,f] of Object.entries(WV.f))if(f.contentWindow===e.source&&WV.ui[pc])try{f.contentWindow.postMessage({ui:WV.ui[pc]},"*")}catch(_){}});
+function wvPlace(){let H=document.getElementById("wins");if(!H){H=document.createElement("div");H.id="wins";document.body.appendChild(H)}
+  const seen=new Set();
+  document.querySelectorAll("[data-wvs]").forEach(sl=>{const pc=sl.dataset.wvs,r=sl.getBoundingClientRect();if(!r.width||!r.height)return;seen.add(pc);
+    let w=H.querySelector(`[data-wf="${CSS.escape(pc)}"]`);
+    if(!w){w=document.createElement("div");w.className="wf";w.dataset.wf=pc;const f=document.createElement("iframe");f.setAttribute("scrolling","no");f.tabIndex=-1;
+      apiBase().then(b=>{f.src=b+"/api/pcs/uiwin?d="+encodeURIComponent(DEV)+"#demo"});w.appendChild(f);H.appendChild(w);WV.f[pc]=f}
+    const L=r.left+scrollX,T=r.top+scrollY;w.style.cssText=`display:block;left:${L}px;top:${T}px;width:${r.width}px;height:${r.height}px`;
+    const f=w.firstChild;f.style.transform=`scale(${r.width/1920})`});
+  H.querySelectorAll(".wf").forEach(w=>{if(!seen.has(w.dataset.wf))w.style.display="none"})}
+setInterval(()=>{if(!document.hidden)wvPlace()},400);addEventListener("resize",wvPlace);
+function wvHTML(p,wst){const o=p.oinfo||{},pc=p.pc,bt=(a,ic,t,c,x)=>`<button data-act="${a}" data-pc="${esc(pc)}"${c?` class="${c}"`:""}${x||""}><span class="i">${ic}</span><b>${t}</b></button>`;
+  const R=(ic,b,sm)=>b?`<div class="r"><i>${ic}</i><div><b>${b}</b>${sm?`<small>${sm}</small>`:""}</div></div>`:"",money=n=>Number(n||0).toLocaleString("ru-RU");
+  let inf="";
+  if(p.order&&o.shelf)inf=R("🛍","Витрина",o.shelf>1?"сборка №"+o.shelf+" · без клиента":"без клиента");
+  else if(p.order){
+    inf+=R("👤",esc(o.client||"Клиент"),esc(o.phone||""));
+    inf+=R("🖥",o.build?"Сборка №"+o.build:esc(o.title||"Заказ "+p.order),esc([p.cpu,p.gpu].filter(Boolean).join(" · ")));
+    if(o.cash){const pay=o.rest?`<span class="ok">${o.got?"внесено "+money(o.got):"аванс"}${o.how?" "+esc(o.how):""}</span> · <span class="rd">остаток ${money(o.rest)}</span>`:o.got?`<span class="ok">оплачено${o.how?" · "+esc(o.how):""}</span>`:`<span class="rd">не оплачено</span>`;
+      inf+=R("💰",money(o.inst&&/рассроч/i.test(o.how||"")?o.inst:o.cash)+" ₸",pay)}
+    inf+=R(/Самовывоз/.test(o.ship||"")?"🏠":"🚚",esc(o.ship||""),esc([o.when,o.addr].filter(Boolean).join(" · ")));
+    const g=p.ogames||[];if(g.length){const ok=g.filter(x=>x.s==="OK").length;inf+=R("🎮",esc(g.map(x=>x.n.split(" · ")[0]).slice(0,4).join(" · ")),`игры клиента · ${ok} из ${g.length} стоят`)}
+    (p.pcw||[]).slice(-2).forEach(x=>{const M={ok:"сделано Claude",warn:"нужен ты",fail:"не вышло",sent:"Claude делает",new:"ещё не передано"};inf+=R("🛠","Просьба: "+esc(x.text),`<span class="${x.st==="ok"?"ok":x.st==="warn"||x.st==="fail"?"rd":""}">${M[x.st]||esc(x.st)}</span>`)});
+    if(o.gift||(o.late||[]).length)inf+=R(o.gift?"🎁":"🛒",o.gift?esc(o.gift)+" в подарок":"Докупка",(o.late||[]).length?`<span class="rd">не положено: ${esc(o.late.join(", "))}</span>`:"");
+  }else inf=R("🖥",p.used?"Б/у "+esc(p.used.l)+" на витрину":p.svc==="trade"?"Трейд-ин / выкуп":p.svc?"Сервис":"Без заказа",esc([p.cpu,p.gpu,p.ram].filter(Boolean).join(" · ")));
+  const lk=p.order?`<div class="wvl">${o.chat?`<button onclick="goChat('${esc(o.chat)}','${esc(p.order)}')">💬 Чат</button>`:""}<button onclick="goOrder('${esc(p.order)}')">📦 Заказ</button></div>`:"";
+  const busy=wst==="wipestart"||wst==="wiped"||wst==="wsent";
+  const big=busy?"":`<div class="wvg">${p.fin?"":`<button class="big y" data-act="rush" data-pc="${esc(pc)}"><span>⚡</span><b>Срочно отдать</b><small>стоп тест, чистка</small></button>`}${p.order&&p.fin?`<button class="big r" data-act="wipe" data-pc="${esc(pc)}"><span>🧹</span><b>Почистить к выдаче</b><small>можно отдавать после</small></button>`:p.fin?`<button class="big r" data-act="rush" data-pc="${esc(pc)}"><span>🧹</span><b>Почистить к выдаче</b><small>можно отдавать после</small></button>`:""}</div>`;
+  const tiles=busy?"":`<div class="wva">${stopBtn(p,hotRows(p).length)}${resumeBtn(p)}${p.office?"":bt("gametest","🎯","Игровой тест")}<button class="v" data-agfixall="${esc(pc)}"><span class="i">🤖</span><b>Claude, исправь</b></button>${(p.games||[]).length?bt("games","🎮","Игры"):""}${bt("app","📦","Программа")}${p.fin?bt("fulltest","🔁","Весь тест заново"):""}${bt("reboot","🔄","Перезагрузить","dn")}${bt("off","⏻","Выключить","dn")}${p.order?bt("bind","🔗","Сменить заказ","m")+bt("unbind","✂️","Отвязать","dn m"):(p.svc&&p.svc!=="trade"?"":bt("bind","🔗","Привязать"))+bt("tibind","💰","Трейд-ин клиента")}</div>`;
+  return `<div class="wv"><div class="wvs" data-wvs="${esc(pc)}"><span class="lab">🖥 экран ПК · живое</span></div><div class="wvr"><div class="wvi">${inf}</div>${lk}${big}</div></div>${tiles}`}
 function snBox(pc){return `<div class="psn" data-psn="${esc(pc)}" hidden><div class="psh"><div><b class="psb">–<small>%</small></b><div class="psc"></div></div><div class="psl"><span class="lg" style="background:#f5a524"></span>процессор<br><span class="lg" style="background:#2ec4b6"></span>видеокарта<div class="psa"></div></div></div><canvas></canvas><div class="pst"></div></div>`}
 function snStart(){if(!window.EventSource||!DEV||(SN.es&&SN.es.readyState!==2))return;if(SN.fail&&Date.now()-SN.fail<30000)return;
   apiBase().then(b=>{if(SN.es&&SN.es.readyState!==2)return;let es;try{es=new EventSource(b+"/api/pcs/sens?d="+encodeURIComponent(DEV))}catch(_){return}SN.es=es;
     es.onmessage=ev=>{let j;try{j=JSON.parse(ev.data)}catch(_){return}SN.skew=Date.now()/1000-(j.now||Date.now()/1000);
-      for(const [pc,m] of Object.entries(j.pcs||{})){const e=SN.d[pc]||(SN.d[pc]={h:[]});const h=m.h||[];delete m.h;e.v=m;e.t=m.t;
+      for(const [pc,m] of Object.entries(j.pcs||{})){if(m.ui){wvUi(pc,m.ui,m.t);delete m.ui;if(Object.keys(m).length<2)continue}
+        const e=SN.d[pc]||(SN.d[pc]={h:[]});const h=m.h||[];delete m.h;e.v=m;e.t=m.t;
         const last=e.h.length?e.h[e.h.length-1][0]:0;h.forEach(x=>{if(x[0]>last)e.h.push(x)});const cut=m.t-330;if(e.h.length&&e.h[0][0]<cut)e.h=e.h.filter(x=>x[0]>cut)}
       snText();if(!SN.raf)SN.raf=requestAnimationFrame(snDraw)};
     es.onerror=()=>{if(es.readyState===2){SN.es=null;SN.fail=Date.now()}}})}
