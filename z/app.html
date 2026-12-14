@@ -1269,6 +1269,7 @@ function cardHTML(o){
   const b=[];
   if(o.payCheck)b.push(`<span class="b yel">⚠️ проверить оплату</span>`);
   if(o.rest)b.push(`<span class="b yel">💰 остаток ${money(o.rest)}</span>`);
+  if(o.buyout&&o.buyout.due)b.push(`<span class="b red">💵 отдать клиенту ${money(o.buyout.due)}</span>`);   // 14.12: выкуп
   if(o.gift&&o.stage!=="done"&&o.stage!=="cancel")b.push(`<span class="b nb">🎁 ${esc(o.gift)}</span>`);
   if(o.tiWait&&o.stage!=="cancel")b.push(`<span class="b yel">♻️ трейд-ин — впиши зачёт</span>`);   // 06.12
   else if(o.ti&&o.ti.over)b.push(`<span class="b red">↩️ вернуть ${money(o.ti.over)}</span>`);
@@ -1534,8 +1535,11 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
       ${o.pay&&!(o.rcpt&&(o.rcpt.paid||o.rcpt.files&&o.rcpt.files.length))&&!(o.rcpt&&o.rcpt.kind&&/уточнить/i.test(o.pay))?`<div class="row"><span class="k">Способ</span><span>${esc(o.pay)}</span></div>`:""}
       ${o.shipFee?`<div class="row"><span class="k">${o.shipHow==="taxi"?"🚕 InDrive":"🚆 Поезд"}</span><span style="color:#ffc107;font-weight:700">${money(o.shipFee)} — клиент оплатил нам, ${o.shipHow==="taxi"?"водителю":"проводнику"} платишь ты</span></div>`:""}
       ${o.payCheck?`<div class="hint">⚠️ Оплачено по квитанции ${esc(o.payCheck.bank||"")} ${money(o.payCheck.sum)} · ${esc(o.payCheck.when||"")} — сверь поступление в Kaspi Pay</div>`:""}
-      ${o.rest?`<button class="btn main" style="margin-top:8px;width:100%" data-act="restpaid">💰 Остаток ${money(o.rest)} получен</button>`:""}</div>
+      ${o.rest?`<button class="btn main" style="margin-top:8px;width:100%" data-act="restpaid">💰 Остаток ${money(o.rest)} получен</button>`:""}
+      ${o.buyout?`<div class="row"><span class="k">💵 Выкуп</span><span>${esc(o.buyout.what||"")} — ${o.buyout.due?`<b style="color:#ff6b6b">отдать клиенту ${money(o.buyout.due)}</b>`:`<span style="color:#5ad17a">${money(o.buyout.sum)} выплачено</span>`}</span></div>
+        ${o.buyout.due?`<button class="btn main" style="margin-top:8px;width:100%" data-act="buyoutpaid">✅ Выплатил ${money(o.buyout.due)}</button>`:""}`:""}</div>
       ${rcptHTML(o)}${tiHTML(o)}${shelfHTML(o)}`;
+    if(o.buyout&&o.buyout.due){sub=`💵 отдать клиенту ${money(o.buyout.due)}`+(sub?" · "+sub:"");if(c!=="r")c="y"}   // 14.12: выкуп
     tiles.push(["pay","💰","Оплата",main,sub,c,det]);
   }
   let CHG="",CHGN=0;   // 13.12 (Алмаз): «Докупки» и «Изменения» — внутри «Состава», плитка подсвечивается
@@ -1819,6 +1823,7 @@ document.addEventListener("click",async e=>{
 // закрыть плеер: шаг «bench» в истории снимает popstate (закроет плеер и больше ничего), иначе — сразу
 function benchBack(){if(history.state&&history.state.v==="bench")history.back();else closeBench()}
 const ASK={
+  buyoutpaid:o=>["Отдал деньги за выкуп?",`${esc(o.client||o.id)}: ${money(o.buyout.due)} за ${esc(o.buyout.what||"технику")} — отметится как выплачено.`,"💵 Да, отдал"],
   shelfsite:o=>["Выложить на сайт новой сборкой?",`${esc(o.id)}: появится на tshopkz.kz под новым номером, по цене витрины, с пометкой «Уже собран».`,"🌐 Выложить"],
   shelfsiteoff:o=>["Снять сборку с сайта?",`№${o.shelf&&o.shelf.site&&o.shelf.site.on}: пропадёт с сайта, ПК останется на витрине.`,"🙈 Снять"],
   benchskip:o=>["Не отправлять это видео?",`${esc(o.client||o.id)}: ни клиенту, ни в контент не уйдёт. Передумаешь — кнопка «📤 Всё-таки отправить» в заказе.`,"🚫 Не отправлять"],
@@ -1858,14 +1863,16 @@ function handBox(o){const late=new Set(((o.late||{}).items||[]).map(x=>x.key));
   return L}
 function handRender(o){const w=$("#handw");if(!w)return;const mode=w.dataset.mode,LI=((o.late||{}).items||[]),H0=HAND[o.id]||(HAND[o.id]={});
   const items=mode==="test"?LI.filter(x=>!x.ok||H0["L"+x.key]):LI,box=mode==="test"?[]:handBox(o);
-  const left=(mode==="ready"&&o.rest?1:0)+items.filter(x=>!x.ok).length+box.filter(b=>!H0[b[0]]).length;
+  const bo=mode==="ready"&&o.buyout&&o.buyout.due?o.buyout:null;   // 14.12: выкуп — отдать деньги при выдаче
+  const left=(mode==="ready"&&o.rest?1:0)+(bo?1:0)+items.filter(x=>!x.ok).length+box.filter(b=>!H0[b[0]]).length;
   const dt=t=>t?new Date(t*1000).toLocaleString("ru-RU",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit",timeZone:"Asia/Almaty"}).replace(","," "):"";
   w.querySelector(".hb").innerHTML=`<div class="hh">📦 ${mode==="test"?"Перед «Тест пройден»":"Выдача"} · ${o.id}${o.client?" · "+esc(o.client):""}<button class="hx" data-hand="x">✕</button></div>
     <div class="hd">${mode==="test"?"После листа в заказ добавили — положи или поставь, потом тест.":"Всё свежее из заказа, не со старого листа."}</div>
     ${mode==="ready"&&o.rest?`<div class="hrest" data-hand="rest"><div><b>💰 ВЗЯТЬ ОСТАТОК: ${money(o.rest)}</b><small>аванс ${money(o.prepaid)} получен${o.restI?` · в рассрочку ${money(o.restI)}`:""} · нажми, когда взял</small></div><i class="hc"></i></div>`:""}
+    ${bo?`<div class="hrest" data-hand="buyout"><div><b>💵 ОТДАТЬ КЛИЕНТУ: ${money(bo.due)}</b><small>выкуп: ${esc(bo.what||"")} · нажми, когда отдал</small></div><i class="hc"></i></div>`:""}
     ${items.length?`<div class="hs">Докупил после листа</div>`+items.map(x=>`<div class="hi${x.ok?" ok":""}" data-pack="${esc(x.key)}" data-oid="${o.id}" data-on="${x.ok?0:1}"><i class="hc"></i><div><b>${x.was?"Замена: ":""}${esc(x.val)}</b> <em class="tg r">новое</em><small>${esc(x.name)}${x.was?" · было "+esc(x.was):""}${x.src?" · "+esc(x.src):""}${x.t?" "+dt(x.t):""}</small></div></div>`).join(""):""}
     ${box.length?`<div class="hs">В коробку</div>`+box.map(b=>`<div class="hi${H0[b[0]]?" ok":""}" data-hbox="${b[0]}"><i class="hc"></i><div><b>${b[1]}</b></div></div>`).join(""):""}
-    ${mode==="ready"&&!items.length&&!box.length&&!o.rest?`<div class="hd">Отдать нечего, кроме компьютера.</div>`:""}
+    ${mode==="ready"&&!items.length&&!box.length&&!o.rest&&!bo?`<div class="hd">Отдать нечего, кроме компьютера.</div>`:""}
     <button class="hgo${left?"":" on"}" data-hand="go">${mode==="test"?"✅ Дальше — тест пройден":"✅ Выдан"}${left?` — отметь всё выше (осталось ${left})`:""}</button>
     ${left?`<button class="hforce" data-hand="force"><i></i><span>${mode==="ready"&&o.rest?"Без остатка «Выдан» не ставится":(mode==="test"?"Дальше всё равно (зажать 2 сек)":"Выдать всё равно (зажать 2 сек)")}</span></button>`:""}`;
   w.dataset.left=left}
@@ -1881,6 +1888,7 @@ function openHand(o,mode){return new Promise(res=>{const old=$("#handw");if(old)
     if(e.target===w||e.target.closest('[data-hand="x"]')){HANDRES(false);return}
     const hb=e.target.closest("[data-hbox]");if(hb){const H0=HAND[o.id]||(HAND[o.id]={});H0[hb.dataset.hbox]=!H0[hb.dataset.hbox];handRender(ob());return}
     if(e.target.closest('[data-hand="rest"]')){await doAct({id:o.id,act:"restpaid"});handRender(ob());return}
+    if(e.target.closest('[data-hand="buyout"]')){await doAct({id:o.id,act:"buyoutpaid"});handRender(ob());return}
     if(e.target.closest('[data-hand="go"]')){if(+w.dataset.left){toast("Отметь всё в списке — или зажми «Выдать всё равно»");return}HANDRES(true)}})})}
 async function doAct(body,confirmText){
   let o=D.orders.find(x=>x.id===body.id);
@@ -2993,7 +3001,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="e69abf4d7b";
+const APPV="617814beb2";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   // 13.12 (Алмаз: «обновление выходит — пишешь, соскакивает, или тёмный экран»): новая версия больше не перезагружает
   // страницу у тебя на глазах. Ставится сама, когда приложение свёрнуто или ты минуту ничего не трогаешь
