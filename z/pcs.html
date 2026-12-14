@@ -912,6 +912,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   ${uBlock(p)}
   ${p.order?"":wsHTML(p)}
   ${cardPulse(p,wst,wq,rb,rb?"":now)}
+  ${p.off?"":snBox(p.pc)}
   ${lostHTML(p)}
   ${TL?"":`<div class="bar"><i style="width:${Math.max(2,Math.min(100,p.pct||0))}%"></i></div>`}
   <div class="cb"><div class="ct">${passPc(p)}${HASGM[p.pc]?"":benchPc(p)}</div>
@@ -1768,7 +1769,7 @@ function tileOne(p,i){const T=tState(p),k=p.pc,col={run:"#3ddc84",ok:"#3ddc84",e
   const dl=-((Date.now()%2200)/1000).toFixed(2);   // огонёк не прыгает в начало при каждом обновлении
   const bot=p.agent&&agBusy(p.agent)?`<span class="tcl" title="Claude работает на этом ПК">🤖</span>`:"";
   const kd=tKind(p),gn=tGone(p),tag=kd==="tr"?`<div class="ttag">💰 ТРЕЙД-ИН</div>`:kd==="sv"?`<div class="ttag">🛠 СЕРВИС</div>`:"";
-  return `<div class="tpc t${T.st}${k===TSEL?" sel":""}${kd?" k"+kd:""}${gn?" tgone":""}" data-tile="${esc(k)}" data-g="${gn?1:0}" style="order:${2*i}" title="${esc(p.pc)}">${tag}${gn?`<span class="tpw" title="выключен">⏻</span>`:`<span class="tlv" title="на связи"></span>`}${bot}<div class="trg"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="#262a33" stroke-width="6"/><circle class="tarc" cx="32" cy="32" r="27" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${TC.toFixed(1)}" stroke-dashoffset="${(TC*(1-from/100)).toFixed(1)}" data-off="${(TC*(1-pct/100)).toFixed(1)}"/>${T.st==="run"?`<circle class="tcm" style="animation-delay:${dl}s" cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 ${TC.toFixed(0)}"/>`:""}</svg><b>${mid}</b></div><div class="tnm">${esc(tName(p))}</div><div class="tst">${esc(T.s||"")}</div></div>`}
+  return `<div class="tpc t${T.st}${k===TSEL?" sel":""}${kd?" k"+kd:""}${gn?" tgone":""}" data-tile="${esc(k)}" data-g="${gn?1:0}" style="order:${2*i}" title="${esc(p.pc)}">${tag}${gn?`<span class="tpw" title="выключен">⏻</span>`:`<span class="tlv" title="на связи"></span>`}${bot}<div class="trg"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="#262a33" stroke-width="6"/><circle class="tarc" cx="32" cy="32" r="27" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${TC.toFixed(1)}" stroke-dashoffset="${(TC*(1-from/100)).toFixed(1)}" data-off="${(TC*(1-pct/100)).toFixed(1)}"/>${T.st==="run"?`<circle class="tcm" style="animation-delay:${dl}s" cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 ${TC.toFixed(0)}"/>`:""}</svg><b>${mid}</b></div><div class="tnm">${esc(tName(p))}</div><div class="tst">${esc(T.s||"")}</div>${gn?"":`<div class="tsn" data-tsn="${esc(k)}" hidden><canvas></canvas><div class="tsv"></div></div>`}</div>`}
 function tilesGrid(live){if(TSEL&&!live.some(p=>p.pc===TSEL))TSEL="";
   const one=live.length===1,nOn=live.filter(p=>!tGone(p)).length,nOff=live.length-nOn;
   live=[...live.filter(p=>!tGone(p)),...live.filter(tGone)];
@@ -1797,6 +1798,64 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 addEventListener("resize",()=>tLay());
 // 13.12 (Алмаз: «нажимаю мастерскую — долго прогружаются данные»): прошлые данные из памяти устройства показываются сразу,
 // свежие подтягиваются фоном и тихо подменяют их
+
+// 14.12 (Алмаз: «датчики, загрузку — и мне в мастерскую, чтобы видел, что клиентский компьютер живой»; макет одобрен 14.12 «выкатывай»):
+// живой канал GET /api/pcs/sens (pc_sens.stream_all) — те же цифры, что в окне на ПК и в кабинете клиента, раз в ~2 с.
+// Плитка: линия нагрузки + 🌡/⚡; карточка: график процессор/видеокарта + 6 плиток. ПК молчит дольше 30 с — «🧊 молчит».
+// Узлы перерисовываются списком раз в 10 с — поэтому рисуем по data-атрибутам каждый кадр, данные живут в SN отдельно.
+const SN={d:{},skew:0,es:null,fail:0,raf:0};
+function snBox(pc){return `<div class="psn" data-psn="${esc(pc)}" hidden><div class="psh"><div><b class="psb">–<small>%</small></b><div class="psc"></div></div><div class="psl"><span class="lg" style="background:#f5a524"></span>процессор<br><span class="lg" style="background:#2ec4b6"></span>видеокарта<div class="psa"></div></div></div><canvas></canvas><div class="pst"></div></div>`}
+function snStart(){if(!window.EventSource||!DEV||(SN.es&&SN.es.readyState!==2))return;if(SN.fail&&Date.now()-SN.fail<30000)return;
+  apiBase().then(b=>{if(SN.es&&SN.es.readyState!==2)return;let es;try{es=new EventSource(b+"/api/pcs/sens?d="+encodeURIComponent(DEV))}catch(_){return}SN.es=es;
+    es.onmessage=ev=>{let j;try{j=JSON.parse(ev.data)}catch(_){return}SN.skew=Date.now()/1000-(j.now||Date.now()/1000);
+      for(const [pc,m] of Object.entries(j.pcs||{})){const e=SN.d[pc]||(SN.d[pc]={h:[]});const h=m.h||[];delete m.h;e.v=m;e.t=m.t;
+        const last=e.h.length?e.h[e.h.length-1][0]:0;h.forEach(x=>{if(x[0]>last)e.h.push(x)});const cut=m.t-330;if(e.h.length&&e.h[0][0]<cut)e.h=e.h.filter(x=>x[0]>cut)}
+      snText();if(!SN.raf)SN.raf=requestAnimationFrame(snDraw)};
+    es.onerror=()=>{if(es.readyState===2){SN.es=null;SN.fail=Date.now()}}})}
+setInterval(()=>{if(!document.hidden)snStart()},5000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(SN.es){SN.es.close();SN.es=null}}else snStart()});
+function snNow(){return Date.now()/1000-SN.skew}
+function snQuiet(e){return snNow()-(e.t||0)}
+function snCol(v,warn,bad){return v>=bad?"#ff5a5a":v>=warn?"#f5a524":"#25d366"}
+function snP(ic,nm,val,unit,pct,bg,note,cls){return `<div class="snp ${cls||""}"><div class="sph">${ic} ${nm}</div><b>${val}${unit?`<span> ${unit}</span>`:""}</b>${pct!=null?`<u><i style="width:${Math.max(3,Math.min(100,pct)).toFixed(0)}%;background:${bg}"></i></u>`:""}<small>${note||""}</small></div>`}
+function snText(){
+  document.querySelectorAll("[data-tsn]").forEach(n=>{const e=SN.d[n.dataset.tsn];if(!e||!e.v){n.hidden=true;return}n.hidden=false;const v=e.v,q=snQuiet(e),o=n.querySelector(".tsv");
+    n.classList.toggle("q",q>30);
+    o.innerHTML=q>30?`🧊 молчит ${q<90?Math.round(q)+" с":Math.round(q/60)+" мин"}`:[v.ct?`<span style="color:${snCol(v.ct,85,95)}">🌡 ${Math.round(v.ct)}°</span>`:"",v.cl!=null?`<span>⚡ ${Math.round(v.cl)}%</span>`:""].join("")});
+  document.querySelectorAll("[data-psn]").forEach(n=>{const e=SN.d[n.dataset.psn];if(!e||!e.v){n.hidden=true;return}n.hidden=false;const v=e.v,q=snQuiet(e);
+    n.classList.toggle("q",q>30);
+    n.querySelector(".psa").innerHTML=q>30?`<span class="r">🧊 молчит ${q<90?Math.round(q)+" с":Math.round(q/60)+" мин"}</span>`:`<span class="g"><i></i>живой · ${Math.max(0,Math.round(q))} с назад</span>`;
+    const T=[];
+    if(v.ct)T.push(snP("🧠","Процессор",Math.round(v.ct)+"°",v.ck?"· "+(+v.ck).toFixed(1)+" ГГц":"",v.ct,"linear-gradient(90deg,#25d366,"+snCol(v.ct,85,95)+")",v.ct>=95?"горячо — выше нормы":"норма до 95°",v.ct>=95?"bad":v.ct>=85?"hot":""));
+    if(v.gt)T.push(snP("🎮","Видеокарта",Math.round(v.gt)+"°",v.gl!=null?"· "+Math.round(v.gl)+"%":"",v.gt,"linear-gradient(90deg,#25d366,#2ec4b6)",v.gt>=85?"горячо — выше нормы":"норма до 85°",v.gt>=88?"bad":v.gt>=82?"hot":""));
+    if(v.fan)T.push(snP("🌀","Кулер",Math.round(v.fan).toLocaleString("ru-RU"),"об/мин",v.fan/30,"#60a5fa",v.fan>1600?"дует сильнее":"крутится тихо"));
+    if(v.ru&&v.rt)T.push(snP("🧩","Оперативка",(+v.ru).toFixed(1),"из "+Math.round(v.rt)+" ГБ",v.ru/v.rt*100,"linear-gradient(90deg,#60a5fa,#a78bfa)","занято"));
+    if(v.dr!=null||v.dw!=null){const f=x=>x>=10?Math.round(x):(+x||0).toFixed(1);T.push(snP("💾","Диск",f(v.dr||0)+" / "+f(v.dw||0),"МБ/с",Math.min(100,((v.dr||0)+(v.dw||0))/30),"#2ec4b6","чтение / запись"))}
+    if(v.w)T.push(snP("⚡","Питание ≈",Math.round(v.w),"Вт",v.w/650*100,"linear-gradient(90deg,#f5a524,#facc15)",v.test?"тест — на полную":"примерно, от розетки"));
+    n.querySelector(".pst").innerHTML=T.join("")})}
+setInterval(snText,1000);
+try{new MutationObserver(()=>{if(Object.keys(SN.d).length)snText()}).observe(document.getElementById("list"),{childList:true})}catch(_){}
+function snLine(g,H,i,w,top,bot,now,col,glow){const span=300,x=t=>w-(now-t)/span*w,y=v=>bot-(bot-top)*Math.max(0,Math.min(100,v))/100;
+  const pts=[];for(const p of H){if(p[i]==null||p[0]>now)continue;pts.push([x(p[0]),y(p[i])])}if(pts.length<2)return;
+  g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k],m=(a[0]+b[0])/2;g.bezierCurveTo(m,a[1],m,b[1],b[0],b[1])}
+  g.strokeStyle=col;g.lineWidth=glow?2.4:1.8;g.shadowColor=col;g.shadowBlur=glow?10:5;g.stroke();g.shadowBlur=0;
+  if(!glow){g.lineTo(pts[pts.length-1][0],bot);g.lineTo(pts[0][0],bot);g.closePath();g.fillStyle=col+"22";g.fill()}
+  return pts[pts.length-1]}
+function snCv(c){const r=c.getBoundingClientRect(),k=devicePixelRatio||1;if(!r.width)return null;if(c.width!==Math.round(r.width*k)){c.width=Math.round(r.width*k);c.height=Math.round(r.height*k)}
+  const g=c.getContext("2d");g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,r.width,r.height);return [g,r.width,r.height]}
+function snDraw(){SN.raf=requestAnimationFrame(snDraw);if(document.hidden)return;const now=snNow()-2.6;
+  document.querySelectorAll("[data-tsn]:not([hidden]) canvas").forEach(c=>{const e=SN.d[c.parentNode.dataset.tsn];if(!e)return;const z=snCv(c);if(!z)return;const [g,w,h]=z;
+    const q=snQuiet(e)>30,cl=e.v&&e.v.cl||0;snLine(g,e.h,1,w,3,h-1,q?e.t:now,q?"#6b7078":cl>=75?"#f5a524":"#25d366",0)});
+  document.querySelectorAll("[data-psn]:not([hidden]) canvas").forEach(c=>{const n=c.parentNode,e=SN.d[n.dataset.psn];if(!e)return;const z=snCv(c);if(!z)return;const [g,w,h]=z;
+    g.strokeStyle="rgba(255,255,255,.06)";g.lineWidth=1;for(let i=0;i<=4;i++){const yy=4+(h-8)*i/4;g.beginPath();g.moveTo(0,yy);g.lineTo(w,yy);g.stroke()}
+    const q=snQuiet(e)>30,t=q?e.t:now,beat=1+.35*Math.abs(Math.sin(performance.now()/420));let cur=null;
+    [[2,"#2ec4b6"],[1,"#f5a524"]].forEach(([i,col])=>{const hp=snLine(g,e.h,i,w,4,h-4,t,q?"#6b7078":col,1);if(!hp)return;if(i===1)cur=e.h.length?e.h[e.h.length-1][1]:null;
+      if(!q){g.beginPath();g.arc(hp[0]-3,hp[1],5*beat,0,7);g.fillStyle=col+"55";g.fill();g.beginPath();g.arc(hp[0]-3,hp[1],3.3,0,7);g.fillStyle="#fff";g.fill()}});
+    const v=e.v||{},cl=v.cl!=null?v.cl:cur,b=n.querySelector(".psb"),cp=n.querySelector(".psc");
+    if(b)b.innerHTML=(cl==null?"–":Math.round(cl))+"<small>%</small>";
+    if(cp){const [tx,cc]=q?["ПК не присылает цифры — завис или перезагружается","#ff8a8a"]:cl<8?["процессор отдыхает","#8b93a1"]:cl<35?["спокойно работает","#25d366"]:cl<75?["работает — ставит и настраивает","#a3e635"]:["на полную"+(v.test?" — идёт тест":""),"#f5a524"];cp.textContent=tx;cp.style.color=cc}});
+}
+snStart();
 const PCS_CK="tshop_pcs_cache";
 async function load(cj){
   if(!DEV){document.getElementById("sum").textContent="";document.getElementById("list").innerHTML=`<div class="empty">Открой сначала приложение «TSHOP Заказы» на этом устройстве и подтверди вход — потом это окно заработает.</div>`;return}
@@ -1906,6 +1965,17 @@ main.tm>.cw.sel>.c{border-color:var(--blue)}
 .tok .trg b{color:#3ddc84;font-size:26px}.terr .trg b{color:#ff6b6b;font-size:26px}.twait .trg b{font-size:24px}
 .terr .trg{animation:tlpr 1.4s ease-out infinite}@keyframes tlpr{0%{box-shadow:0 0 0 0 rgba(255,90,90,.5)}100%{box-shadow:0 0 0 12px rgba(255,90,90,0)}}
 .twait .trg{animation:tlpy 1.6s ease-out infinite}@keyframes tlpy{0%{box-shadow:0 0 0 0 rgba(245,197,66,.45)}100%{box-shadow:0 0 0 12px rgba(245,197,66,0)}}
+.tsn{width:100%;margin-top:5px}.tsn canvas{width:100%;height:24px;display:block}.tsv{display:flex;justify-content:center;gap:7px;font-size:11.5px;font-weight:700;margin-top:2px;white-space:nowrap}.tsn.q .tsv{color:#ff8a8a}
+.psn{margin:10px 0;background:radial-gradient(120% 90% at 0 0,#14241c 0,#14161b 60%);border:1px solid #23402f;border-radius:12px;padding:10px 12px}.psn.q{border-color:#5a2a2a;background:#1d1517}
+.psh{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}.psb{font-size:30px;font-weight:800;line-height:1}.psb small{font-size:14px;color:var(--mut);margin-left:2px}.psc{font-size:12.5px;margin-top:2px}
+.psl{font-size:11.5px;color:var(--mut);text-align:right;line-height:1.5}.psl .lg{display:inline-block;width:10px;height:3px;border-radius:2px;margin:0 4px 2px 0;vertical-align:middle}
+.psa{margin-top:2px;font-size:12px}.psa .g{color:#7ee29a}.psa .g i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#25d366;margin-right:5px;animation:tlv 1.6s infinite}.psa .r{color:#ff8a8a;font-weight:700}
+.psn canvas{width:100%;height:80px;display:block;margin-top:6px}
+.pst{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}@media(max-width:360px){.pst{grid-template-columns:1fr 1fr}}
+.snp{border:1px solid var(--line);border-radius:11px;padding:7px 8px;background:#20232b;min-width:0}.sph{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snp b{display:block;font-size:18px;margin-top:1px;white-space:nowrap}.snp b span{font-size:11.5px;color:var(--mut);font-weight:500}
+.snp u{display:block;height:5px;background:#2a2d36;border-radius:3px;margin-top:4px;overflow:hidden}.snp u i{display:block;height:100%;transition:width .6s}
+.snp small{display:block;font-size:11px;color:var(--mut);margin-top:3px}.snp.hot{border-color:#7a5a1e;background:#2a2114}.snp.hot small{color:#f5a524;font-weight:700}.snp.bad{border-color:#7a2e2e;background:#2a1717}.snp.bad small{color:#ff8a8a;font-weight:700}
 .tnm{font-weight:800;font-size:14px;margin-top:8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tst{font-size:11.5px;color:var(--mut);margin-top:2px;line-height:1.25;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .terr .tst{color:#ff8a8a}.twait .tst{color:#f5c542}.tok .tst{color:#7ddc9c}.tcl{position:absolute;top:6px;right:7px;font-size:12px}
