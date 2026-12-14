@@ -1,5 +1,5 @@
 {
- "updated": "14.12.2026 17:12",
+ "updated": "14.12.2026 17:32",
  "builds": [
   {
    "number": 1046,
@@ -46,7 +46,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 72000
+       "delta": 71000
       }
      ]
     },
@@ -1478,7 +1478,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 72000
+       "delta": 71000
       }
      ]
     },
@@ -1906,7 +1906,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 72000
+       "delta": 71000
       }
      ]
     },
@@ -2774,7 +2774,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 72000
+       "delta": 71000
       }
      ]
     },
@@ -4135,7 +4135,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 72000
+       "delta": 71000
       }
      ]
     },
@@ -4547,7 +4547,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 72000
+       "delta": 71000
       }
      ]
     },
@@ -9126,7 +9126,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 72000
+       "delta": 71000
       }
      ]
     },
@@ -9546,7 +9546,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 72000
+       "delta": 71000
       }
      ]
     },
@@ -9918,7 +9918,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 72000
+       "delta": 71000
       }
      ]
     },
@@ -11832,7 +11832,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 72000
+       "delta": 71000
       }
      ]
     },
@@ -18969,7 +18969,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 72000
+       "delta": 71000
       }
      ]
     },
@@ -26018,7 +26018,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 72000
+       "delta": 71000
       }
      ]
     },
@@ -26760,7 +26760,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 72000
+       "delta": 71000
       }
      ]
     },
@@ -28718,7 +28718,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 72000
+       "delta": 71000
       }
      ]
     },
@@ -30430,7 +30430,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 72000
+       "delta": 71000
       }
      ]
     },
@@ -33330,6 +33330,15 @@
   },
   {
    "cat": "Мониторы",
+   "name": "SAMSUNG LS24DG302EIXCI",
+   "spec": "24″ · Full HD · VA · 180 Гц",
+   "price": 68000,
+   "installment": 79000,
+   "monthly": 3300,
+   "order": true
+  },
+  {
+   "cat": "Мониторы",
    "name": "AOC 27G42E",
    "spec": "27″ · IPS · 180 Гц",
    "price": 70000,
@@ -33357,6 +33366,15 @@
    "monthly": 3500,
    "order": true,
    "img": "img/dev/b9e9fcec65f20b.jpg"
+  },
+  {
+   "cat": "Мониторы",
+   "name": "SAMSUNG LS27DG302EIXCI",
+   "spec": "27″ · Full HD · VA · 180 Гц",
+   "price": 81000,
+   "installment": 94000,
+   "monthly": 4000,
+   "order": true
   },
   {
    "cat": "Мониторы",
@@ -33417,6 +33435,16 @@
    "monthly": 5300,
    "order": true,
    "img": "img/dev/8e34d79bdc3cc3.jpg"
+  },
+  {
+   "cat": "Мониторы",
+   "name": "SAMSUNG LS27HG400EIXCI",
+   "spec": "27″ · Full HD · IPS · 300 Гц",
+   "price": 111000,
+   "installment": 128000,
+   "monthly": 5400,
+   "order": true,
+   "img": "img/dev/69329a3642e963.jpg"
   },
   {
    "cat": "Мониторы",
@@ -33559,6 +33587,15 @@
   },
   {
    "cat": "Мониторы",
+   "name": "SAMSUNG LS27FG502SIXCI",
+   "spec": "27″ · 2K QHD 2560×1440 · OLED · 180 Гц",
+   "price": 221000,
+   "installment": 255000,
+   "monthly": 10700,
+   "order": true
+  },
+  {
+   "cat": "Мониторы",
    "name": "MSI MAG 272URDF E16",
    "spec": "27″ · 4K UHD · Rapid IPS · 320 Гц",
    "price": 224000,
@@ -33576,6 +33613,15 @@
    "monthly": 12400,
    "order": true,
    "img": "img/dev/4967eb270748fe.jpg"
+  },
+  {
+   "cat": "Мониторы",
+   "name": "SAMSUNG LS27DG600SIXCI",
+   "spec": "27″ · 2K QHD 2560×1440 · OLED · 360 Гц",
+   "price": 382000,
+   "installment": 440000,
+   "monthly": 18400,
+   "order": true
   },
   {
    "cat": "Мониторы",
@@ -33606,6 +33652,15 @@
    "monthly": 24000,
    "order": true,
    "img": "img/dev/83c977d056cf8c.jpg"
+  },
+  {
+   "cat": "Мониторы",
+   "name": "SAMSUNG Odyssey",
+   "spec": "27″ · 4K UHD · OLED · 240 Гц",
+   "price": 531000,
+   "installment": 611000,
+   "monthly": 25500,
+   "order": true
   },
   {
    "cat": "Мониторы",
@@ -35842,20 +35897,6 @@
    "img": "img/dev/b4dfd976e2e029.jpg"
   },
   {
-   "title": "MSI Raider 16 HX B2WI-057XKZ",
-   "cpu": "Core Ultra 7 251HX",
-   "gpu": "RTX 5080",
-   "ram": "16GB",
-   "ssd": "1TB",
-   "screen": "16″ 240 Гц",
-   "no_os": true,
-   "gaming": true,
-   "cash": 1745000,
-   "installment": 2058000,
-   "monthly": 85800,
-   "img": "img/dev/435a5d24984c4d.jpg"
-  },
-  {
    "title": "14-inch MacBook Pro with PROLED XDR display: Apple M5 Pro chip with 15-core CPU and 16-core GPU",
    "cpu": "Apple M5",
    "gpu": "Встроенная графика",
@@ -35868,20 +35909,6 @@
    "installment": 2105000,
    "monthly": 87800,
    "img": "img/dev/90a83f886330e0.jpg"
-  },
-  {
-   "title": "ASUS ROG Strix G18 G815LR",
-   "cpu": "Core Ultra 9 290HX",
-   "gpu": "RTX 5070 Ti",
-   "ram": "32GB",
-   "ssd": "1TB",
-   "screen": "18″ 300 Гц",
-   "no_os": false,
-   "gaming": true,
-   "cash": 1960000,
-   "installment": 2312000,
-   "monthly": 96400,
-   "img": "img/dev/99d27a0eb8ab90.jpg"
   },
   {
    "title": "ASUS Rog Zephyrus GA403WW-QS099W",
