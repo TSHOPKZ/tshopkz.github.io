@@ -400,14 +400,13 @@ function wsHTML(p){const w=p.ws||(p.kind==="check"?{}:null);if(!w)return "";cons
     if(p.ti_of)return `<details class="wkb"><summary style="color:#9cc8ff">➕ Другой клиент или цель</summary>${btns}${panel}</details>`;
     return `<div class="wkb"><b style="color:#9cc8ff">🧰 Что это за ПК?</b> <small style="color:#8a97ad">— пока не выберешь, клиенту ничего не уходит</small>${btns}${panel}</div>${p.fin&&p.kind!=="check"?`<div class="acts"><button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button></div>`:""}`}
   const S={test:"⏳ Идёт проверка — клиенту ушло «начали проверку»",eval:"✅ Проверка готова — клиенту ушло «смотрим отчёт». Предложи сумму ↓",
-    offer:`📨 Клиенту предложено ${money(w.sum)} — ждём ответа (бот запишет «да» сам)`,yes:`✅ Клиент согласился на ${money(w.sum)}${w.goal==="ti"?" — зачёт в заказе":" — выдай деньги"}`,
-    no:`✖ Клиент не согласен на ${money(w.sum)} — реши сам (можно предложить другую сумму)`,done:"✅ Диагностика закончена — клиенту ушло «смотрим результат», итог напиши сам"};
+    offer:`📨 Клиенту предложено ${money(w.sum)} — ждём ответа (бот запишет «да» сам)`,yes:`✅ Клиент согласился на ${money(w.sum)}${w.goal==="ti"?(w.to==="keep"?" — зачёт держим на нём":" — зачёт в заказе"):" — выдай деньги"}`,
+    no:`✖ Клиент не согласен на ${money(w.sum)} — реши сам (можно предложить другую сумму)`,done:"✅ Диагностика закончена — клиенту ушло «смотрим результат», итог напиши сам",back:"↩️ Не договорились — возвращаем клиенту",gone:"↩️ Отдали клиенту"};
   const can=(w.goal==="ti"||w.goal==="buy")&&w.st!=="yes";
   const sug=w.lo?`<button data-wso="${pc}|${w.lo}" style="border-color:#2f6f45;color:#8fd6a0">✅ Предложить ${money(w.lo)}</button>`:"";
   return `<div class="wkb nx"><b>🧰 ${esc(WSG[w.goal]||w.gl)} · ${esc(w.name||"клиент")}${w.oid?` · заказ ${esc(w.oid)}`:""}</b>
   <div>${esc(w.what)}</div>${(w.specs||[]).length?`<div class="eta" style="line-height:1.5">${w.specs.map(x=>`${esc(x[0])}: <b>${esc(x[1])}</b>`).join("<br>")}</div>`:""}<div class="now">${S[w.st]||""}</div>
-  ${can&&w.st!=="test"&&!p.ti?`${w.lo?`<div class="eta">По таблице ${w.goal==="ti"?"в зачёт":"деньгами"}: ${money(w.lo)}–${money(w.hi)}</div>`:""}
-  <div class="acts">${sug}<input data-wsn="${pc}" value="${esc(WSNV[pc]||"")}" inputmode="numeric" placeholder="своя сумма" style="width:120px"><button data-wsn2="${pc}">Предложить</button></div>`:""}
+  ${(w.goal==="ti"||w.goal==="buy")&&w.st!=="test"&&!p.ti?`${w.lo&&can?`<div class="eta">По таблице ${w.goal==="ti"?"в зачёт":"деньгами"}: ${money(w.lo)}–${money(w.hi)}</div>`:""}${outHTML(p,w,{})}`:""}
   ${w.est&&!p.ti?`<details><summary>💰 Оценка по таблице</summary><pre>${esc(w.est)}</pre></details>`:""}
   ${svcHTML(p,w)}
   <div class="acts">${w.chat?`<button onclick="goChat('${esc(w.chat)}','${esc(w.oid||"")}')" style="border-color:#4a9eff;color:#cfe3ff;font-weight:700">💬 Открыть чат</button>`:""}${p.fin&&p.kind!=="check"?`<button data-wsr="${pc}" style="border-color:#2f6f45;color:#8fd6a0">📄 Отчёт клиенту</button>`:""}<button class="dn" data-wsx="${pc}">✂️ Отвязать клиента</button></div></div>`}
@@ -687,6 +686,8 @@ function rtiHTML(p){const r=p.rti;if(!r||!r.rows)return"";const bad=r.bad>0,gone
   <div class="eta">Удалённая оценка ${esc(r.sid)}${d?" · "+d:""} · нашёл ${esc(r.how||"")}</div><ul class="it" style="margin:6px 0">${li}</ul></div>`}
 // 11.12 (Алмаз: «поле, чтобы я оценку писал и клиенту приходило уведомление»): своя сумма → клиенту в WhatsApp (workshop.offer)
 function tiSend(p,t){const w=p.ws,pc=esc(p.pc);
+  if((!w||!w.bound)&&p.ti_of)return outHTML(p,{name:p.ti_who||""},t);
+  if(w&&w.bound&&(w.goal==="ti"||w.goal==="buy"))return outHTML(p,w,t);
   if((!w||!w.bound)&&p.ti_of){const who=esc(p.ti_who||"клиенту");   // 14.12: уже знаем, чей трейд-ин — сразу сумма и «Отправить»
     return `<div class="acts" style="margin-top:6px;flex-wrap:wrap"><input data-wsn="${pc}" value="${esc(WSNV[pc]||"")}" inputmode="numeric" placeholder="твоя оценка, ₸" style="width:150px;font-size:16px"><button data-tio="${pc}|${esc(p.ti_of)}" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">📤 Отправить клиенту</button></div>
     <div class="eta">${who} (заказ ${esc(p.ti_of)}) получит в WhatsApp сумму и вопрос «устраивает?». Заказ уже оплачен — это выкуп деньгами, иначе — зачёт.</div>`}
@@ -698,6 +699,60 @@ function tiSend(p,t){const w=p.ws,pc=esc(p.pc);
   <div class="acts" style="margin-top:6px"><input data-wsn="${pc}" value="${esc(WSNV[pc]||"")}" inputmode="numeric" placeholder="твоя оценка, ₸" style="width:140px;font-size:15px"><button data-wsn2="${pc}" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">📤 Отправить клиенту</button><button data-wsd="${pc}" title="Договорились в магазине — записать сразу, без вопроса клиенту">🤝 Договорились лично</button>${w.chat?`<button onclick="goChat('${esc(w.chat)}','${esc(w.oid||"")}')">💬 Чат</button>`:""}
   ${sg?`<button data-wso="${pc}|${sg}">Предложить ${money(sg)}</button>`:""}</div>
   <div class="eta">${w.goal==="buy"?"Выкуп деньгами":"В зачёт заказа"} · ${esc(w.name||"клиент")} в WhatsApp получит: «проверили ✅, ${w.goal==="buy"?"можем дать N ₸ деньгами":"оценка в зачёт N ₸"}, устраивает?»${w.st==="test"||p.srv&&p.srv.busy?" · проверка ещё идёт — можно и после неё":""}</div>`}
+// 14.12 (Алмаз: «одна гибкая система — деньгами, в зачёт, частично, вернуть; чтобы потом меньше правок»): исход после оценки
+const OUTS={};
+function outHTML(p,w,t){w=w||{};t=t||{};const pc=esc(p.pc),S=OUTS[p.pc]||(OUTS[p.pc]={keep:{}}),B=(on,a,txt,st)=>`<button ${a} style="${on?"border-color:#4a9eff;background:#16283f;color:#cfe3ff;font-weight:700":""}${st||""}">${txt}</button>`;
+  const box=h=>`<div class="nx" style="border:1px solid #3a4a66;border-radius:10px;padding:8px 10px;margin:8px 0;background:#141b27">${h}</div>`;
+  const pay={kaspi:"на Kaspi Gold",cash:"наличными"}[w.pay]||"";
+  if(w.st==="yes"){let h="";const c=w.credit||{};
+    if(w.goal==="ti"&&w.to==="keep"){
+      if(c.used)h=`<b>♻️ Зачёт ${money(w.sum)} вписан в заказ ${esc(c.used)}</b><div class="eta">Видно в заказе → «Оплата»: трейд-ин, наличные, рассрочка — строками.</div>`;
+      else if(c.cash)h="";
+      else h=`<b>💳 Зачёт клиента: ${money(w.sum)} — ждёт покупку</b><div class="eta">Сам вычтется из любого его нового заказа (сайт, бот, приложение). Бот это знает.</div>
+        <div class="acts" style="margin-top:6px"><input data-ocash="${pc}" value="${esc(S.cash||t.c_lo||Math.round(w.sum*0.8/1000)*1000)}" inputmode="numeric" style="width:120px"><button data-ocashgo="${pc}">💵 Передумал покупать — отдать деньгами</button></div><div class="eta">Деньгами — по цене выкупа, меньше зачёта.</div>`}
+    else if(w.goal==="ti")h=`<b>✅ Зачёт ${money(w.sum)} в заказе ${esc(w.oid)}</b>`;
+    else if(w.oid)h=`<b>✅ Выкуп ${money(w.sum)}${pay?" · "+pay:""}</b><div class="eta">Плашка «💵 отдать клиенту» — в заказе ${esc(w.oid)}, «✅ Выплатил» там.</div>`;
+    if(w.owe)h+=w.owe_paid?`<div class="now">✅ Выплачено клиенту ${money(w.owe)}</div>`:`<div class="now" style="color:#f3c35c">💵 Отдать клиенту ${money(w.owe)}${pay&&!c.cash?" · "+pay:""}</div><div class="acts"><button data-opaid="${pc}" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">✅ Выплатил ${money(w.owe)}</button></div>`;
+    return h?box(h):""}
+  if(w.st==="back")return box(`<b>↩️ Клиенту ушло «можно забирать»</b><div class="acts"><button data-ogone="${pc}" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">✅ Отдал клиенту</button></div>`);
+  if(w.st==="gone")return box(`<b>↩️ Отдали клиенту — не договорились</b>`);
+  const m=S.m||"";let sub="";
+  const head=w.st==="offer"?`<div class="now">📨 Клиенту предложено ${money(w.sum)} — ждём ответа (бот запишет «да» сам). Можно поменять ↓</div>`:w.st==="no"?`<div class="now">✖ Не согласен на ${money(w.sum)} — другая сумма или «Вернуть»</div>`:"";
+  const ords=(w.ords&&w.ords.length?w.ords:(p.ti_of?[{id:p.ti_of,due:0}]:[]));
+  const money2=(mm)=>{
+    if(mm==="buy")return `<div class="acts">${B(S.pay==="cash",`data-op="${pc}|cash"`,"🏪 Наличными в магазине")}${B(S.pay==="kaspi",`data-op="${pc}|kaspi"`,"📲 Переводом на Kaspi Gold")}</div>`;
+    return `<div class="acts">${ords.map(o=>B(S.to===o.id,`data-ot="${pc}|${esc(o.id)}"`,`🖥 В заказ ${esc(o.id)}${o.due?` · осталось ${money(o.due)}`:""}`)).join("")}${B(S.to==="keep",`data-ot="${pc}|keep"`,"💳 Заказа нет — держим на клиенте")}</div>
+      <div class="eta">Держим на клиенте — сумма сама вычтется из его нового ПК, апгрейда или деталей.</div>`};
+  const sumRow=(def)=>`<div class="acts" style="margin-top:6px"><input data-osum="${pc}" value="${esc(S.sum!=null?S.sum:(def||""))}" inputmode="numeric" placeholder="сумма, ₸" style="width:130px;font-size:15px"><button data-osend="${pc}|offer" style="border-color:#2f6f45;background:#1b2f22;color:#d8f3df;font-weight:700">📤 Предложить клиенту</button><button data-osend="${pc}|deal">🤝 Договорились лично</button></div>`;
+  if(m==="buy")sub=money2("buy")+sumRow(t.c_lo||(w.goal==="buy"?w.lo:0));
+  else if(m==="ti")sub=money2("ti")+sumRow(t.lo||(w.goal==="ti"?w.lo:0));
+  else if(m==="part"){const rows=(w.specs&&w.specs.length?w.specs.map(x=>x[0]+": "+x[1]):(t.rows||[]).map(x=>x.n));
+    sub=`<div class="eta">Отметь, что берём. Снятое клиент забирает — так и напишем ему.</div><ul class="it" style="margin:6px 0">${rows.map(r=>`<li data-okp="${pc}|${encodeURIComponent(r)}" style="cursor:pointer">${S.keep[r]?"☐":"☑"} ${esc(r)}${S.keep[r]?' <small style="color:var(--mut)">— забирает</small>':""}</li>`).join("")||"<li>железо не прочитано</li>"}</ul>
+      <div class="acts">${B(S.pm==="buy",`data-opm="${pc}|buy"`,"💵 Деньгами")}${B(S.pm==="ti",`data-opm="${pc}|ti"`,"♻️ В зачёт")}</div>${S.pm?money2(S.pm)+sumRow(""):""}`}
+  else if(m==="back")sub=`<div class="eta">Клиенту уйдёт «можно забирать», наши программы теста уберутся. Файлы клиента не трогаем.</div><div class="acts"><button data-oback="${pc}" style="border-color:#e5484d;color:#ffb4b2;font-weight:700">↩️ Вернуть клиенту</button></div>`;
+  return box(`<b>Что делаем?</b>${head}<div class="acts" style="flex-wrap:wrap">${B(m==="buy",`data-om="${pc}|buy"`,"💵 Деньгами")}${B(m==="ti",`data-om="${pc}|ti"`,"♻️ В зачёт")}${B(m==="part",`data-om="${pc}|part"`,"🧩 Частично")}${B(m==="back",`data-om="${pc}|back"`,"↩️ Вернуть")}</div>${sub}`)}
+document.addEventListener("input",e=>{const i=e.target;if(!i||!i.dataset)return;if(i.dataset.osum!==undefined)(OUTS[i.dataset.osum]||(OUTS[i.dataset.osum]={keep:{}})).sum=i.value;
+  if(i.dataset.ocash!==undefined)(OUTS[i.dataset.ocash]||(OUTS[i.dataset.ocash]={keep:{}})).cash=i.value});
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-om],[data-op],[data-ot],[data-opm],[data-okp],[data-osend],[data-oback],[data-ogone],[data-opaid],[data-ocashgo]");if(!t)return;
+  const k=Object.keys(t.dataset).find(x=>/^o/.test(x)),[pc,v]=t.dataset[k].split("|"),S=OUTS[pc]||(OUTS[pc]={keep:{}});
+  if(k==="om"){S.m=S.m===v?"":v;if(v==="ti"&&!S.to)S.to="";load();return}
+  if(k==="op"){S.pay=v;load();return}
+  if(k==="ot"){S.to=v;load();return}
+  if(k==="opm"){S.pm=v;load();return}
+  if(k==="okp"){const r=decodeURIComponent(v);S.keep[r]=!S.keep[r];load();return}
+  if(k==="oback"){if(!confirm("Вернуть клиенту? Ему уйдёт «можно забирать»."))return;t.disabled=true;const pp=PCS.find(x=>x.pc===pc)||{};const j=await wsApi({pc,act:"out",mode:"back",oid:(pp.ws&&pp.ws.oid)||pp.ti_of||""});if(j){delete OUTS[pc];toast(j.msg);load()}else t.disabled=false;return}
+  if(k==="ogone"){const j=await wsApi({pc,act:"gone"});if(j){toast(j.msg);load()}return}
+  if(k==="opaid"){if(!confirm("Точно выплатил клиенту?"))return;const j=await wsApi({pc,act:"owepaid"});if(j){toast(j.msg);load()}return}
+  if(k==="ocashgo"){const sum=String(S.cash||(document.querySelector(`[data-ocash="${CSS.escape(pc)}"]`)||{}).value||"").replace(/\D/g,"");
+    if(!confirm(`Снять зачёт и отдать клиенту деньгами ${money(+sum)}?`))return;const j=await wsApi({pc,act:"creditcash",sum});if(j){toast(j.msg);load()}return}
+  if(k==="osend"){const mode=S.m==="part"?S.pm:S.m,sum=String((document.querySelector(`[data-osum="${CSS.escape(pc)}"]`)||{}).value||S.sum||"").replace(/\D/g,"");
+    if(!mode){toast("Выбери: деньгами или в зачёт");return}if(mode==="buy"&&!S.pay){toast("Выбери: наличными или на Kaspi Gold");return}if(mode==="ti"&&!S.to){toast("Выбери: в заказ или держим на клиенте");return}
+    if(+sum<1000){toast("Впиши сумму");return}
+    const keep=S.m==="part"?Object.keys(S.keep).filter(r=>S.keep[r]):[];
+    if(v==="deal"&&!confirm(`Договорились лично на ${money(+sum)} — записать сразу, без вопроса клиенту?`))return;
+    const p=PCS.find(x=>x.pc===pc)||{};const oid=mode==="ti"&&S.to!=="keep"?S.to:((p.ws&&p.ws.oid)||p.ti_of||"");
+    t.disabled=true;const j=await wsApi({pc,act:"out",mode,pay:S.pay||"",to:S.to==="keep"?"keep":"order",oid,sum,keep,send:v});
+    if(j){delete OUTS[pc];toast(j.msg);load()}else t.disabled=false}});
 function srvStat(p){const s=p.srv||{},its=s.items||[],sel=s.sel||[],r={};
   if(p.fin||!s.busy){(p.items||[]).forEach(x=>{if(!x.k||r[x.k])return;r[x.k]={st:x.s==="FAIL"?"fa":x.s==="WARN"?"wa":"ok",n:String(x.t||"").replace(/^[^:]*:\s*/,"")}});return r}
   const stg=String(p.stg||"").toLowerCase(),cur=k=>{const t=String((its.find(i=>i.k===k)||{}).t||k).toLowerCase();return !!stg&&(t.startsWith(stg)||stg.startsWith(t.split(/[ ,/—]/)[0]))};
