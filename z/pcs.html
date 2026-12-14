@@ -819,6 +819,8 @@ function accBadge(p){const a=p.agent;if(!a||p.off)return "";const c=a.acc;
 // 14.12 (QKJ6C0E, Алмаз: «на экране тест ОЗУ, а мастерская не понимает»): ПК перед уходом в проверку памяти Windows (mdsched)
 // прислал md {t, min} — пока нет связи, это она, а не «перезагружается»; после возврата итог — в плитке «Оперативка» (mdr)
 const mdOn=p=>!!(p.md&&p.md.t&&Math.abs((p.t||0)-p.md.t)<900);
+// 15.12 (M7AU, Алмаз: «плановая перезагрузка — чтобы ошибки не выходили»): ПК перед своей перезагрузкой прислал prb {t, why, min}
+const prbOn=p=>!!(p.prb&&p.prb.t&&Math.abs((p.t||0)-p.prb.t)<900);
 const mdFresh=p=>!!(p.mdr&&p.mdr.t&&nowS()-p.mdr.t<3*86400);
 function cardPulse(p,wst,wq,rb,now){
   if(wst==="wiped")return puHTML("done","✅ Почищен — можно отдавать",p.order?"не забудь нажать «Выдан» в заказе":"");
@@ -828,6 +830,9 @@ function cardPulse(p,wst,wq,rb,now){
   // 14.12 (Б-22): ПК ушёл в загрузку по сети — одна плитка, этап из WinPE (pc_pe.MERGED → p.pe_reboot, p.now)
   if(p.pe_reboot){const ui=/^⚠️/.test(p.now||"");return puHTML(ui?"you":"go",ui?"🌐 Ушёл в загрузку по сети — ждёт тебя":"🪟 Ставится Windows заново",esc((p.now||"").replace(/^(⚠️|🪟)\s*/,"")))}
   // 11.12 (7V5G, Алмаз: «зачем он в BIOS зашёл?»): ПК сам ушёл в BIOS включать XMP (сигнал xmp прямо перед уходом) — ждёт человека, а не «вернётся сам»
+  if(rb&&!mdOn(p)&&prbOn(p)){const el=Math.round(p.ago/60),mn=p.prb.min||6,ov=el>mn*2+10;
+    return puHTML(ov?"you":"go",ov?"🔁 Плановая перезагрузка затянулась":`🔁 Плановая перезагрузка — вернётся сам`,
+      esc(p.prb.why||"")+` · идёт ${el} мин из ~${mn}`+(ov?" — глянь экран ПК":" · это не ошибка, ничего не нажимать"))}
   if(rb&&mdOn(p)){const el=Math.round(p.ago/60),mn=p.md.min,ov=el>mn*1.5+10;
     return puHTML(ov?"you":"go",ov?"🧠 Проверка памяти Windows идёт дольше обычного":`🧠 Проверка памяти Windows — ПК вне сети ~${mn} мин, вернётся сам`,
       `идёт ${el} мин из ~${mn}`+(ov?" — глянь экран: синий экран с процентами — ждём; Windows загрузилась, а связи нет — перезапусти TSHOP":" · синий экран с процентами — это она, ничего не нажимать; потом Windows загрузится и тест продолжится сам"))}
@@ -1741,7 +1746,7 @@ function tState(p){
   if(c==="bad")return {st:"err",s:ttl.replace(/^(Проблема|Замечание):\s*/,"")};
   if(c==="you")return {st:"wait",s:ttl};
   if(c==="idle")return {st:"off",p:p.pct||0,s:"Нет связи · "+ago(p.ago)};
-  if(rb)return {st:"run",p:p.pct||0,s:mdOn(p)?"Проверка памяти":"Перезагружается"};
+  if(rb)return {st:"run",p:p.pct||0,s:mdOn(p)?"Проверка памяти":prbOn(p)?"Плановая перезагрузка":"Перезагружается"};
   if(c==="ai")return {st:"run",p:p.pct||0,s:/Claude чинит|Claude исправ/.test(ttl)?"Claude чинит":ttl};
   if(wst==="wipestart"||wst==="wsent")return {st:"run",p:p.pct||100,s:"Чистится"};
   const n=String(now||"работает").replace(/\s*\(.*?\)\s*/g," ").split(/[:—–]/)[0].trim();
