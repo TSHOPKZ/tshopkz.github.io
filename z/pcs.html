@@ -279,8 +279,11 @@ body.wvfon #wins{z-index:61}body.wvfon{overflow:hidden}
  .hh{display:grid;grid-template-columns:110px 1fr;column-gap:12px;row-gap:8px;align-items:center}.hr{width:110px;height:110px;grid-row:1/3}.hn{font-size:34px}.hn sup{margin:-16px 0 0 64px}
  .hm{display:contents}.hnow{grid-column:2;align-self:end}.heta{grid-column:2;align-self:start}.hst,.hpl,.hfull{grid-column:1/-1}
  .hst{display:grid;grid-template-columns:1fr 1fr;gap:6px}.hs{padding:6px 8px}.hpl{display:flex;flex-wrap:wrap;gap:5px}.hfull{width:100%}}
+.obx .acts,.wkx .acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.obx input,.wkx input{max-width:100%;box-sizing:border-box}.obx>b{display:block;margin-bottom:4px}.obx .eta,.wkx .eta{overflow-wrap:anywhere}
+.nx .obx,.nx .obx div,.nx .wkx div{display:block;padding:0}.nx .obx{padding:8px 10px}.nx .obx div span,.nx .wkx div span{flex:none}.obx .acts,.wkx .acts,.nx .obx .acts,.nx .wkx .acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.nx .obx .now,.nx .wkx .now{padding:3px 0}
+.nx .chn,.chn{display:grid!important}.nx .chs,.chs{display:flex!important;flex-direction:column}.nx .chn .nd,.chn .nd{display:grid!important}.nx .chhd,.chhd{display:flex!important}
 /* 14.12 (Алмаз: «цепочка блоков — красиво, в нашем стиле»): Зачем → Проверка → Решение → Итог */
-.chn{display:grid;grid-template-columns:repeat(4,1fr);margin:6px -2px 10px;position:relative}
+.chn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));container-type:inline-size;margin:6px -2px 10px;position:relative}
 .chs{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 2px;min-width:0}
 .chs:not(:last-child)::after{content:"";position:absolute;top:21px;left:calc(50% + 24px);right:calc(-50% + 24px);height:3px;border-radius:2px;background:var(--line)}
 .chs.dn:not(:last-child)::after{background:linear-gradient(90deg,var(--green),#2fbf7166)}
@@ -297,13 +300,14 @@ body.wvfon #wins{z-index:61}body.wvfon{overflow:hidden}
 @keyframes chgy{0%,100%{box-shadow:0 0 0 0 #f2b33d66}50%{box-shadow:0 0 0 7px #f2b33d00,0 0 18px #f2b33d77}}
 .chs.td .nd{opacity:.45;filter:grayscale(1)}
 .chs i{font-style:normal;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-top:7px}
-.chs .tt{font-size:13px;font-weight:700;color:var(--text);margin-top:1px;line-height:1.2;overflow-wrap:anywhere}
-.chs .sb{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.25;overflow-wrap:anywhere}
+.chs .tt{font-size:13px;font-weight:700;color:var(--text);margin-top:1px;line-height:1.2;overflow-wrap:normal;word-break:normal;hyphens:auto}
+.chs .sb{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.25;overflow-wrap:normal;hyphens:auto}
 .chs.cu .tt{color:#cfe0ff}.chs.wa .tt{color:#ffd88a}.chs.dn .tt{color:#bfeed3}.chs.td .tt{color:var(--dim)}
 .chs.cu .sb{color:#9cc0ff}.chs.wa .sb{color:var(--yellow)}
 .chhd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}.chhd b{font-size:15px}.chhd small{color:var(--muted)}
 .chnow{border-left:3px solid var(--blue);padding:4px 0 4px 10px;margin:2px 0 4px;animation:chin .35s ease}
 .chnow.y{border-color:var(--yellow)}.chnow.g{border-color:var(--green)}@keyframes chin{from{opacity:0;transform:translateY(-4px)}}
+@container (max-width:360px){.chs .tt{font-size:11.5px}.chs .sb{font-size:10.5px}}
 @media(max-width:520px){.chn .nd{width:38px;height:38px;font-size:16px}.chn svg{inset:-5px;width:48px;height:48px}.chs:not(:last-child)::after{top:18px;left:calc(50% + 21px);right:calc(-50% + 21px)}.chs .tt{font-size:12px}.chs .sb{font-size:10.5px}.chs i{font-size:9.5px}}
 body.srvoff #list{opacity:.55;filter:grayscale(.6);transition:opacity .3s}body.srvoff #sum{color:#f5a524}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap"><style>/* Общее оформление всех экранов TSHOP (13.12, макет одобрен Алмазом «утверждай»).
@@ -432,8 +436,8 @@ function wsHTML(p){const w=p.ws||(p.kind==="check"?{}:null);if(!w)return "";cons
   const can=(w.goal==="ti"||w.goal==="buy")&&w.st!=="yes";
   const sug=w.lo?`<button data-wso="${pc}|${w.lo}" style="border-color:#2f6f45;color:#8fd6a0">✅ Предложить ${money(w.lo)}</button>`:"";
   const nowC=/^✅|Выплачено|Отдали/.test(S[w.st]||"")?" g":(w.st==="offer"||w.st==="no"||w.st==="back")?" y":"";
-  return `<div class="wkb nx"><div class="chhd"><b>🧰 ${esc(w.what||"Техника клиента")}</b><small>${esc(w.name||"клиент")}${w.oid?` · заказ ${esc(w.oid)}`:""}</small></div>
-  ${chainHTML(p,w)}${(w.specs||[]).length?`<div class="eta" style="line-height:1.5">${w.specs.map(x=>`${esc(x[0])}: <b>${esc(x[1])}</b>`).join("<br>")}</div>`:""}${S[w.st]?`<div class="chnow${nowC}">${S[w.st]}</div>`:""}
+  return `<div class="wkb wkx"><div class="chhd"><b>🧰 ${esc(w.what||"Техника клиента")}</b><small>${esc(w.name||"клиент")}${w.oid?` · заказ ${esc(w.oid)}`:""}</small></div>
+  ${chainHTML(p,w)}${(w.specs||[]).length?`<div class="eta" style="line-height:1.5">${w.specs.map(x=>`${esc(x[0])}: <b>${esc(x[1])}</b>`).join("<br>")}</div>`:""}${S[w.st]&&!((w.st==="offer"||w.st==="no")&&(w.goal==="ti"||w.goal==="buy"))?`<div class="chnow${nowC}">${S[w.st]}</div>`:""}
   ${(w.goal==="ti"||w.goal==="buy")&&w.st!=="test"&&!p.ti?`${w.lo&&can?`<div class="eta">По таблице ${w.goal==="ti"?"в зачёт":"деньгами"}: ${money(w.lo)}–${money(w.hi)}</div>`:""}${outHTML(p,w,{})}`:""}
   ${w.est&&!p.ti?`<details><summary>💰 Оценка по таблице</summary><pre>${esc(w.est)}</pre></details>`:""}
   ${svcHTML(p,w)}
@@ -462,7 +466,7 @@ function chainHTML(p,w){const g=w.goal,st=w.st||"",v=w.svc||{},c=w.credit||{};
   else if(!busy)s3=st==="offer"?{c:"wa",sb:"предложено "+money(w.sum)}:st==="no"?{c:"wa",sb:"не согласен"}:{c:"cu",sb:g==="buy"?"сколько даём?":"сколько в зачёт?"};
   const ring=r=>{const L=2*Math.PI*24;return `<svg viewBox="0 0 54 54"><circle class="trk" cx="27" cy="27" r="24"/><circle class="arc" cx="27" cy="27" r="24" stroke-dasharray="${L.toFixed(1)}" stroke-dashoffset="${(L*(1-r/100)).toFixed(1)}"/></svg>`};
   const N=(n,o,ic,t)=>`<div class="chs ${o.c}"><div class="nd">${o.ring!=null?ring(o.ring):""}${o.c==="dn"&&n<4?"":""}${ic}${o.c==="dn"?"<b>✓</b>":""}</div><i>${n}</i><div class="tt">${esc(t)}</div><div class="sb">${esc(o.sb||"")}</div></div>`;
-  return `<div class="chn">${N("Шаг 1 · зачем",{c:"dn",sb:w.name||"клиент"},GL[0],GL[1])}${N("Шаг 2",s2,"🔍","Проверка")}${N("Шаг 3",s3,"💬","Решение")}${N("Шаг 4 · итог",s4,s4.ic,s4.tt)}</div>`}
+  return `<div class="chn">${N("Шаг 1",{c:"dn",sb:w.name||"клиент"},GL[0],GL[1])}${N("Шаг 2",s2,"🔍","Проверка")}${N("Шаг 3",s3,"💬","Решение")}${N("Шаг 4",s4,s4.ic,s4.tt)}</div>`}
 // 13.12 (Алмаз: «чтобы все статусы он мог отслеживать»): «🛠 Ремонт» заводит наряд — кабинет клиента, цена, «Готов», «Выдан»
 const SVV={};   // вписанное в поля наряда / нового клиента — живёт между перерисовками
 document.addEventListener("input",e=>{const i=e.target;if(!i||!i.dataset)return;for(const a of ["svw","svp","svt","wnn","wnp"])if(i.dataset[a]!==undefined)SVV[a+i.dataset[a]]=i.value});
@@ -755,7 +759,7 @@ function tiSend(p,t){const w=p.ws,pc=esc(p.pc);
 // 14.12 (Алмаз: «одна гибкая система — деньгами, в зачёт, частично, вернуть; чтобы потом меньше правок»): исход после оценки
 const OUTS={};
 function outHTML(p,w,t){w=w||{};t=t||{};const pc=esc(p.pc),S=OUTS[p.pc]||(OUTS[p.pc]={keep:{}}),B=(on,a,txt,st)=>`<button ${a} style="${on?"border-color:#4a9eff;background:#16283f;color:#cfe3ff;font-weight:700":""}${st||""}">${txt}</button>`;
-  const box=h=>`<div class="nx" style="border:1px solid #3a4a66;border-radius:10px;padding:8px 10px;margin:8px 0;background:#141b27">${h}</div>`;
+  const box=h=>`<div class="obx" style="border:1px solid #3a4a66;border-radius:10px;padding:8px 10px;margin:8px 0;background:#141b27">${h}</div>`;
   const pay={kaspi:"на Kaspi Gold",cash:"наличными"}[w.pay]||"";
   if(w.st==="yes"){let h="";const c=w.credit||{};
     if(w.goal==="ti"&&w.to==="keep"){
