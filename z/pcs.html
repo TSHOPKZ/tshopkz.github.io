@@ -245,6 +245,7 @@ header .rfr{background:#22262e;border:1px solid #30353f;color:#e6e8ec;border-rad
 .wva button{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1a1d25;border:1px solid var(--line);border-radius:11px;padding:7px 4px;text-align:center;cursor:pointer;color:var(--tx);font:inherit;transition:.15s}
 .wva button:hover{border-color:#4a9eff;transform:translateY(-1px)}.wva .i{font-size:17px;display:block}.wva b{font-size:11.5px;font-weight:600;display:block;margin-top:2px}
 .wva button.v{border-color:#4b3a8a;background:#1d1a30;color:#cdbfff}.wva button.m{opacity:.6}
+.wvx .wvin{position:static}.wvx .wvin .wvi{overflow:visible;flex:none}
 @media(max-width:760px){.wv{grid-template-columns:1fr}.wvin{position:static}.wvin .wvi{overflow:visible}.wva{grid-template-columns:repeat(3,1fr)}}
 
 /* 14.12 крупный вид ПК в карточке */
@@ -1938,7 +1939,8 @@ function wvHTML(p,wst){const o=p.oinfo||{},pc=p.pc,bt=(a,ic,t,c,x)=>`<button dat
     (p.pcw||[]).slice(-2).forEach(x=>{const M={ok:"сделано Claude",warn:"нужен ты",fail:"не вышло",sent:"Claude делает",new:"ещё не передано"};inf+=R("🛠","Просьба: "+esc(x.text),`<span class="${x.st==="ok"?"ok":x.st==="warn"||x.st==="fail"?"rd":""}">${M[x.st]||esc(x.st)}</span>`)});
     if(o.gift||(o.late||[]).length)inf+=R(o.gift?"🎁":"🛒",o.gift?esc(o.gift)+" в подарок":"Докупка",(o.late||[]).length?`<span class="rd">не положено: ${esc(o.late.join(", "))}</span>`:"");
   }else inf=R("🖥",p.used?"Б/у "+esc(p.used.l)+" на витрину":p.svc==="trade"?"Трейд-ин / выкуп":p.svc?"Сервис":"Без заказа",esc([p.cpu,p.gpu,p.ram].filter(Boolean).join(" · ")));
-  const lk=p.order?`<div class="wvl">${o.chat?`<button onclick="goChat('${esc(o.chat)}','${esc(p.order)}')">💬 Чат</button>`:""}<button onclick="goOrder('${esc(p.order)}')">📦 Заказ</button></div>`:"";
+  const tch=!p.order&&(p.ti_chat||(p.ws&&p.ws.chat)),tio=p.ti_of||(p.ws&&p.ws.oid)||"";
+  const lk=tch?`<div class="wvl"><button onclick="goChat('${esc(String(tch))}','${esc(tio)}')">💬 Чат с клиентом</button>${tio?`<button onclick="goOrder('${esc(tio)}')">📦 Его заказ ${esc(tio)}</button>`:""}</div>`:p.order?`<div class="wvl">${o.chat?`<button onclick="goChat('${esc(o.chat)}','${esc(p.order)}')">💬 Чат</button>`:""}<button onclick="goOrder('${esc(p.order)}')">📦 Заказ</button></div>`:"";
   const busy=wst==="wipestart"||wst==="wiped"||wst==="wsent";
   // 14.12 (Алмаз: «большая кнопка нравится — туда же Claude, привязать; аккуратно»): главные действия — 4 большие кнопки справа
   const B=(attr,c,ic,t,sm)=>`<button class="big ${c}" ${attr}><span>${ic}</span><b>${t}</b><small>${sm}</small></button>`,A=a=>`data-act="${a}" data-pc="${esc(pc)}"`;
@@ -1948,7 +1950,7 @@ function wvHTML(p,wst){const o=p.oinfo||{},pc=p.pc,bt=(a,ic,t,c,x)=>`<button dat
     p.order?B(A("tibind"),"b","💰","Это трейд-ин","ПК клиента в зачёт"):B(A("tibind"),"b","💰","Трейд-ин клиента","ПК клиента в зачёт")];
   const big=busy?"":`<div class="wvg">${bg.join("")}</div>`;
   const tiles=busy?"":`<div class="wva">${canStop(p)?bt("stoptest","⏹","Стоп тест","dn",hotRows(p).length?' data-arg="hot"':""):""}${resumeBtn(p).replace(/>([^<]+)<\/button>$/,(m,t)=>`><span class="i">${t.slice(0,2)}</span><b>${t.slice(2).trim()}</b></button>`)}${p.office?"":bt("gametest","🎯","Игровой тест")}${(p.games||[]).length?bt("games","🎮","Игры"):""}${bt("app","📦","Программа")}${p.fin?bt("fulltest","🔁","Весь тест заново"):""}${bt("reboot","🔄","Перезагрузить","dn")}${bt("off","⏻","Выключить","dn")}${p.order?bt("unbind","✂️","Отвязать","dn m"):""}</div>`;
-  return `<div class="wv"><div class="wh" data-wh="${esc(pc)}">${heroHTML(pc)}</div><div class="wvr"><div class="wvin">${lk}<div class="wvi">${inf}${p.order?"":`<div class="wvw">${rtiHTML(p)}${tiHTML(p)}${wsHTML(p)}</div>`}</div>${big}</div></div></div>${tiles}`}
+  return `<div class="wv${p.order?"":" wvx"}"><div class="wh" data-wh="${esc(pc)}">${heroHTML(pc)}</div><div class="wvr"><div class="wvin">${lk}<div class="wvi">${inf}${p.order?"":`<div class="wvw">${rtiHTML(p)}${tiHTML(p)}${wsHTML(p)}</div>`}</div>${big}</div></div></div>${tiles}`}
 function snBox(pc){return `<div class="psn" data-psn="${esc(pc)}" hidden><div class="psh"><div><b class="psb">–<small>%</small></b><div class="psc"></div></div><div class="psl"><span class="lg" style="background:#f5a524"></span>процессор<br><span class="lg" style="background:#2ec4b6"></span>видеокарта<div class="psa"></div></div></div><canvas></canvas><div class="pst"></div></div>`}
 function snStart(){if(!window.EventSource||!DEV||(SN.es&&SN.es.readyState!==2))return;if(SN.fail&&Date.now()-SN.fail<30000)return;
   apiBase().then(b=>{if(SN.es&&SN.es.readyState!==2)return;let es;try{es=new EventSource(b+"/api/pcs/sens?d="+encodeURIComponent(DEV))}catch(_){return}SN.es=es;
