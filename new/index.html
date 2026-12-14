@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0f1013">
-<title>TSHOP — макет нового сайта</title>
+<title>TSHOP — игровые компьютеры в Астане</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <style>
@@ -150,6 +150,7 @@ img,video{display:block;max-width:100%}
 .bar .t b{font-size:20px;font-weight:800;display:block;font-variant-numeric:tabular-nums}.bar .t span{font-size:12px;color:var(--muted)}
 .cta{margin-left:auto;padding:15px 26px;border-radius:16px;background:var(--red);font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(229,57,70,.4)}
 .cta.w{width:100%;margin:0}
+a.cta{display:block;text-align:center;color:#fff;text-decoration:none}a.pt,a.lnk{display:block;text-decoration:none}a.lnk{color:var(--red,#e53946)}
 .ol{display:grid;gap:8px;margin-top:6px}
 .oi{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:left;width:100%}
 .oi.on{border-color:var(--red);background:rgba(229,57,70,.1)}
@@ -294,13 +295,11 @@ img,video{display:block;max-width:100%}
 </style>
 </head>
 <body>
-<div class="mock">Макет нового сайта · цены, фото и замеры настоящие · заказы отсюда не отправляются</div>
 <header class="top" id="top"><div class="wrap">
   <div class="logo"><b>T</b>SHOP</div>
   <div class="open" id="open"><i></i><span>Открыто до 20:00</span></div>
   <div class="sp"></div>
-  <button class="lang tap">РУС</button>
-  <button class="wa tap" data-x="wa" aria-label="WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.3z"/></svg></button>
+    <button class="wa tap" data-x="wa" aria-label="WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.3z"/></svg></button>
 </div></header>
 
 <main class="wrap">
@@ -338,7 +337,7 @@ img,video{display:block;max-width:100%}
     <h2>Как купить</h2>
     <div class="steps">
       <div class="stp"><span class="n">1</span><div><b>Выбираете сборку</b><span>Меняете детали под себя — цена пересчитается сразу</span></div></div>
-      <div class="stp"><span class="n">2</span><div><b>Оплата Kaspi или наличными</b><span>Рассрочка 0-0-24 или аванс 10%</span></div></div>
+      <div class="stp"><span class="n">2</span><div><b>Оплата Kaspi или наличными</b><span>Kaspi Gold, рассрочка Kaspi, наличными или счёт на фирму</span></div></div>
       <div class="stp"><span class="n">3</span><div><b>Следите за сборкой в кабинете</b><span>Видео вашего ПК, ход установки, температуры на тесте</span></div></div>
       <div class="stp"><span class="n">4</span><div><b>Забираете или доставка</b><span>По Астане бесплатно, в другие города — поездом или InDrive</span></div></div>
     </div>
@@ -397,7 +396,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ')+' ₸';
 const LITE=!!((navigator.connection&&navigator.connection.saveData)||(navigator.deviceMemory&&navigator.deviceMemory<=2));if(LITE)document.documentElement.classList.add('lite');
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
-let D={builds:[],extras:[]},V={},U=[],tab='block',chip='all',shown=12;
+let KMO=24;let D={builds:[],extras:[]},V={},U=[],tab='block',chip='all',shown=12;
 const ICO_S={cpu:'<rect x="5" y="5" width="14" height="14" rx="2.5"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.2" class="a"/><path d="M9 2v3M12 2v3M15 2v3M9 19v3M12 19v3M15 19v3M2 9h3M2 12h3M2 15h3M19 9h3M19 12h3M19 15h3"/>',gpu:'<rect x="2" y="6" width="20" height="11" rx="2"/><circle cx="9" cy="11.5" r="3.2" class="a"/><path d="M9 9.8v3.4M7.4 11.5h3.2"/><path d="M15 9.5h4M15 12h4M15 14.5h2"/><path d="M5 17v2.5M8 17v2.5M11 17v2.5"/>',ram:'<rect x="2" y="7" width="20" height="9" rx="1.5"/><rect x="4.5" y="9.5" width="3" height="4" rx=".6" class="a"/><rect x="10.5" y="9.5" width="3" height="4" rx=".6" class="a"/><rect x="16.5" y="9.5" width="3" height="4" rx=".6" class="a"/><path d="M4 16v2.5M7 16v2.5M10 16v2.5M14 16v2.5M17 16v2.5M20 16v2.5"/>',ssd:'<rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M5 8v8"/><rect x="8" y="10" width="5" height="4" rx=".7" class="a"/><rect x="14.5" y="10" width="3" height="4" rx=".6"/><circle cx="20" cy="12" r=".9"/>',hdd:'<rect x="4" y="2.5" width="16" height="19" rx="2.5"/><circle cx="12" cy="10" r="4.5"/><circle cx="12" cy="10" r="1.2" class="a"/><path d="M12 10l4.5 7"/><circle cx="7" cy="18.5" r=".8"/>',mb:'<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="6" y="6" width="6" height="6" rx="1" class="a"/><path d="M15 6v6M17.5 6v6M6 15.5h12M6 18h8"/>',psu:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="10" cy="12" r="4.5"/><path d="M10 7.5v9M5.5 12h9M6.8 8.8l6.4 6.4M13.2 8.8l-6.4 6.4" stroke-width="1"/><path d="M18 9l-1.5 3h2l-1.5 3" class="an"/>',cool:'<rect x="3" y="3" width="12" height="18" rx="2"/><circle cx="9" cy="12" r="4.2" class="a"/><circle cx="9" cy="12" r="1.2"/><path d="M17 5h4M17 8h4M17 11h4M17 14h4M17 17h4M17 20h4"/>',case:'<rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="8" r="2.8" class="a"/><circle cx="12" cy="15" r="2.8" class="a"/><path d="M9 19.5h1.5"/>',wifi:'<path d="M2.5 9.5a14 14 0 0 1 19 0M5.5 12.8a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1.4" class="a"/>',lan:'<rect x="7" y="3" width="10" height="9" rx="1.5"/><path d="M9.5 3v3M12 3v3M14.5 3v3"/><path d="M9 12v3h6v-3" class="an"/><path d="M12 15v6"/>',mon:'<rect x="2" y="3.5" width="20" height="13" rx="2"/><path d="M5 13.5l4-4 3 3 3.5-4.5 3.5 4" class="an"/><path d="M12 16.5V20M8 20.5h8"/>',kb:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M5.5 9.5h1M9 9.5h1M12.5 9.5h1M16 9.5h2.5M5.5 12.5h2M10 12.5h1M13.5 12.5h1M17 12.5h1.5"/><path d="M8 15.3h8" class="a"/>',ms:'<rect x="6" y="2.5" width="12" height="19" rx="6"/><path d="M12 2.5v6M6 9h12"/><rect x="11" y="4.5" width="2" height="3" rx="1" class="a"/>',hp:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.5" y="14" width="5" height="7" rx="2" class="a"/><rect x="16.5" y="14" width="5" height="7" rx="2" class="a"/>',mat:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M5 16h4" class="a"/>',ssd2:'<rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M5 8v8"/><rect x="8" y="10" width="5" height="4" rx=".7" class="a"/><rect x="14.5" y="10" width="3" height="4" rx=".6"/><circle cx="20" cy="12" r=".9"/>',combo:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M5.5 9.5h1M9 9.5h1M12.5 9.5h1M16 9.5h2.5M5.5 12.5h2M10 12.5h1M13.5 12.5h1M17 12.5h1.5"/><path d="M8 15.3h8" class="a"/>'};
 const ICON=new Proxy({},{get:(t,k)=>{k=String(k).replace(/^k_/,'');const b=ICO_S[k];return b?`<svg class="pi" viewBox="0 0 24 24">${b}</svg>`:undefined}});
 const short=s=>String(s||'').replace('Ryzen 5 ','R5 ').replace('Ryzen 7 ','R7 ').replace('Ryzen 9 ','R9 ').replace(/ \d+GB$/,'');
@@ -462,8 +461,8 @@ let vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isInte
 function cardB(b,i){const v=V[b.number]&&V[b.number].loop;return`<div class="card" data-b="${b.number}" style="transition-delay:${(i%4)*60}ms"><div class="ph"><img loading="lazy" src="${R}img/${b.number}.jpg" alt="">${v?`<video muted playsinline loop preload="none" data-src="${R}img/${esc(v)}"></video><span class="live"><i></i>видео</span>`:''}<span class="num">${b.number}</span></div><div class="cb"><h3>${esc(short(b.cpu))} · ${esc(short(b.gpu))}</h3><div class="s">${esc(b.ram.replace(/ \(.*\)/,''))} · ${esc(b.ssd)}${b.type==='kit'?' · монитор, клава, мышь':''}</div><div class="pr">${fmt(b.cash)}</div><div class="mo">Kaspi <b>${fmt(b.monthly).replace(' ₸','')} ₸/мес</b></div><div class="cf">${cs2Line(b)}</div><span class="st${b.in_stock?'':' o'}"><i></i>${b.in_stock?(b.ready?'Готов сегодня':'В наличии'):'Под заказ'}</span><button class="cmpb${CMP.includes(b.number)?' on':''}" data-cmp="${b.number}" aria-label="Сравнить"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zm14 0l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg></button></div></div>`}
 function cardU(u,i){return`<div class="card" data-u="${u.id}" style="transition-delay:${(i%4)*60}ms"><div class="ph"><img loading="lazy" src="${R}${esc(u.photos&&u.photos[0]||'')}" alt=""><span class="num" style="background:#5b6170">Б-${String(u.id).padStart(2,'0')}</span></div><div class="cb"><h3>${esc(u.title)}</h3><div class="s">${esc((u.specs||[]).slice(1,3).map(s=>s[1]).join(' · '))}</div><div class="pr">${fmt(u.cash)}</div><div class="mo">Гарантия <b>${u.warranty||30} дней</b></div><span class="st" style="background:rgba(76,141,255,.12);color:var(--blue)"><i></i>Б/у · проверен</span></div></div>`}
 function render(anim=true){
-  const L=list(),g=$('#grid'),m=$('#mlist');$('#cnt').textContent='Найдено: '+L.length;
-  if(tab==='mon'){g.hidden=true;m.hidden=false;m.innerHTML=L.slice(0,shown).map(e=>`<div class="mrow"><img loading="lazy" src="${e.img?R+esc(e.img):''}" alt=""><div class="x"><b>${esc(e.name)}</b><span>${esc(e.spec||e.cat)}</span></div><div class="p">${fmt(e.price)}<br><span>${fmt(e.monthly)}/мес</span></div></div>`).join('');m.querySelectorAll('.mrow').forEach(e=>io.observe(e))}
+  const L=list(),g=$('#grid'),m=$('#mlist');ML=L;$('#cnt').textContent='Найдено: '+L.length;
+  if(tab==='mon'){g.hidden=true;m.hidden=false;m.innerHTML=L.slice(0,shown).map((e,i)=>`<div class="mrow tap" data-mx="${i}"><img loading="lazy" src="${e.img?R+esc(e.img):''}" alt=""><div class="x"><b>${esc(e.name)}</b><span>${esc(e.spec||e.cat)}</span></div><div class="p">${fmt(e.price)}<br><span>${fmt(e.monthly)}/мес</span></div></div>`).join('');m.querySelectorAll('.mrow').forEach(e=>io.observe(e))}
   else{m.hidden=true;g.hidden=false;g.innerHTML=L.slice(0,shown).map(tab==='used'?cardU:cardB).join('');g.querySelectorAll('.card').forEach(c=>io.observe(c));if(!LITE)g.querySelectorAll('video').forEach(v=>vio.observe(v))}
   $('#more').hidden=L.length<=shown;
 }
@@ -509,7 +508,7 @@ const GT={cpu:'Процессор — «мозг» компьютера. В CS2 
 const G=()=>Object.fromEntries((B.options||[]).map(o=>[o.id,o]));
 const itm=(o,i)=>i==null||i<0?null:o.items[i];
 function curParts(s=sel){const g=G(),L=(id,d)=>g[id]&&s[id]!=null?g[id].items[s[id]].label:d;return{cpu:L('cpu',B.cpu),gpu:L('gpu',B.gpu),ram:L('ram',B.ram)}}
-function price(){let c=B.cash;for(const o of B.options||[]){const s=sel[o.id];if(s!=null)c+=o.items[s].delta}const k=B.installment/B.cash,inst=Math.ceil(c*k/1000)*1000;return{cash:c,inst,mo:Math.ceil(inst/24/100)*100}}
+function price(){let c=B.cash;for(const o of B.options||[]){const s=sel[o.id];if(s!=null)c+=o.items[s].delta}const k=B.installment/B.cash,inst=Math.ceil(c*k/1000)*1000;return{cash:c,inst,mo:Math.ceil(inst/KMO/100)*100}}
 function cur(o){const s=sel[o.id];return s==null?o.current:o.items[s].label}
 const is5=(s=sel)=>{const g=G(),r=g.ram&&itm(g.ram,s.ram);return!!(r&&r.ddr5)};
 function psuNeed(s=sel){const g=G(),gp=g.gpu&&itm(g.gpu,s.gpu),c=g.cpu&&itm(g.cpu,s.cpu);return Math.max(gp?(gp.psu||0):(g.psu&&g.psu.min||0),c&&c.need&&c.need.psu||0)}
@@ -565,7 +564,7 @@ function fpsHTML(){const cp=curParts(),now=levels(cp.cpu,cp.gpu,cp.ram,RES),base
   <div class="gnote">${chd?'С вашими заменами. ':''}Кибер — низкие настройки, так играют в CS2, Dota и Valorant. Остальное — самые высокие настройки, где идёт от 60 кадров. Цифры примерные, кроме замера ✓.</div>`}
 function drawFps(){const b=$('#fpsb');if(!b)return;b.innerHTML=fpsHTML();requestAnimationFrame(()=>requestAnimationFrame(()=>b.querySelectorAll('.trk i').forEach(i=>{i.style.transform=`scaleX(${i.dataset.w})`;PW[i.dataset.g]=+i.dataset.w})))}
 function openBuild(n){
-  B=D.builds.find(b=>b.number===n);if(!B)return;sel={};mode='cash';PW={};GMORE=false;
+  B=D.builds.find(b=>b.number===n);if(!B)return;IT=null;sel={};mode='cash';PW={};GMORE=false;
   const v=V[n];
   const imgs=[`${R}img/${n}.jpg`];for(let i=2;i<=6;i++)imgs.push(`${R}img/${n}_${i}.jpg`);
   $('#sb1').innerHTML=`<button class="sx tap" data-x="close"><svg width="18" height="18" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.5" fill="none"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -574,7 +573,7 @@ function openBuild(n){
   <div class="bh"><span class="num" style="position:static;box-shadow:none">${n}</span><h2>${esc(short(B.cpu))} + ${esc(B.gpu)}</h2></div>
   <div class="sub" style="margin-top:6px">${B.in_stock?'● Детали в наличии в Астане':'Под заказ 2–3 дня'} · гарантия 1 год${B.kit?' · '+esc(B.kit):''}</div>
   <div class="ready"><i></i><span>${readyTxt(B)}</span></div>
-  <div class="pay"><div class="seg" id="pseg"><span class="pill"></span><button class="on" data-m="cash">Наличные / QR</button><button data-m="inst">Kaspi 0-0-24</button></div>
+  <div class="pay"><div class="seg" id="pseg"><span class="pill"></span><button class="on" data-m="cash">Наличные / QR</button><button data-m="inst">Kaspi 0-0-${KMO}</button></div>
     <div class="big" id="big"></div><div class="sub" id="bsubt"></div></div>
   <div class="fps" id="fpsb"></div>
   <div class="h3" style="margin-top:20px">Состав — нажмите, чтобы поменять</div>
@@ -588,19 +587,19 @@ function openBuild(n){
   opts();$('#sb1').scrollTop=0;open('#sh1');$('#bar').classList.add('on');
   $('#big')._v=null;$('#bsum')._v=null;upd();requestAnimationFrame(()=>pill($('#pseg')));setTimeout(drawFps,350);
 }
-const ORD=['cpu','mb','cool','ram','gpu','ssd','ssd2','psu','case','wifi','lan','k_mon','mon','k_kb','kb','k_combo','k_ms','ms','k_hp','hp','k_mat','mat'];
+const PORD=['cpu','mb','cool','ram','gpu','ssd','ssd2','psu','case','wifi','lan','k_mon','mon','k_kb','kb','k_combo','k_ms','ms','k_hp','hp','k_mat','mat'];
 const LNAME={cpu:'Процессор',mb:'Материнская плата',cool:'Охлаждение процессора'};
 function opts(ch){const L=B.options||[],has=new Set(L.map(o=>o.id));
   // процессор и плата не меняются, если их нет в вариантах; тогда и кулер под эту платформу закреплён
   const lock=[];if(!has.has('cpu')&&B.cpu)lock.push(['cpu',B.cpu]);if(!has.has('mb')&&B.mb)lock.push(['mb',B.mb]);
   const lockCool=!has.has('cpu')&&has.has('cool');if(lockCool){const c=L.find(o=>o.id==='cool');lock.push(['cool',c.current||cur(c)])}
   const rows=[...lock.map(([id,v])=>({id,lk:1,v})),...L.filter(o=>!(lockCool&&o.id==='cool'))];
-  const ix=id=>{const i=ORD.indexOf(id);return i<0?99:i};rows.sort((x,y)=>ix(x.id)-ix(y.id));
+  const ix=id=>{const i=PORD.indexOf(id);return i<0?99:i};rows.sort((x,y)=>ix(x.id)-ix(y.id));
   $('#opts').innerHTML=rows.map(o=>{if(o.lk)return`<button class="opt lk" data-lk="${o.id}"><span class="ico">${ICON[o.id]||'•'}</span><span><span class="k">${LNAME[o.id]}</span><br><span class="v">${esc(o.v)}</span></span><span class="ar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> не меняется</span></button>`;
   const c=sel[o.id]!=null;return`<button class="opt${o.id===ch?' ch':''}" data-o="${o.id}"><span class="ico">${ICON[o.id]||ICON[o.id.replace('k_','')]||'•'}</span><span><span class="k">${esc(o.title.replace(/ \(.*\)/,''))}</span><br><span class="v">${esc(cur(o))}</span>${c?`<div class="chg">было: ${esc(o.current||'нет')}</div>`:''}</span><span class="ar">${o.items.length} вар. <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M9 6l6 6-6 6"/></svg></span></button>`}).join('')}
 function upd(d){const p=price(),v=mode==='cash'?p.cash:p.inst;count($('#big'),v);count($('#bsum'),v);
   $('#bsubt').innerHTML=mode==='cash'?`или в рассрочку ${fmt(p.inst)} · ${fmt(p.mo)}/мес`:`${fmt(p.mo)} в месяц · 24 месяца`;
-  $('#bsub').textContent=mode==='cash'?'наличными · Kaspi '+fmt(p.mo)+'/мес':'Kaspi 0-0-24 · '+fmt(p.mo)+'/мес';
+  $('#bsub').textContent=mode==='cash'?'наличными · Kaspi '+fmt(p.mo)+'/мес':'Kaspi 0-0-'+KMO+' · '+fmt(p.mo)+'/мес';
   if(d){const x=document.createElement('span');x.className='delta '+(d>0?'p':'m');x.textContent=(d>0?'+':'−')+fmt(Math.abs(d));x.style.margin='6px 0 0';$('#big').after(x);setTimeout(()=>x.remove(),2200)}}
 $('#sb1').addEventListener('click',e=>{if(e.target.closest('[data-x=close]'))return close('#sh1');
   const r=e.target.closest('#res button');if(r){buzz();RES=r.dataset.r;drawFps();return}
@@ -648,7 +647,7 @@ function compare(){let[a,b]=CMP.map(n=>D.builds.find(x=>x.number===n));if(!a||!b
   G.push(`Запас на будущие игры: <b>${reserve(lb,qb)}</b> (у №${a.number} — ${reserve(la,qa)})`);
   const both240=la[0].m>=230&&lb[0].m>=230;
   let v;if(Math.abs(pct)<5)v=`По играм <b>одинаковые</b>. Если вам не важно то, что написано ниже, — берите <b>№${a.number}</b>, сэкономите ${fmt(dp)}.`;
-  else if(pct>0)v=`<b>№${b.number}</b> мощнее ${times}, доплата <b>${fmt(dp)}</b> (≈ ${fmt(Math.ceil(dp*1.18/24/100)*100)} в месяц в рассрочку).<br>${both240&&cy(la).p>=1?`Если играете только в CS2 или Dota на обычном мониторе — хватит <b>№${a.number}</b>, разницы не увидите. Для новых тяжёлых игр и 2K — берите №${b.number}.`:`Если играете в новые игры или монитор от 144 Гц — доплата того стоит.`}`;
+  else if(pct>0)v=`<b>№${b.number}</b> мощнее ${times}, доплата <b>${fmt(dp)}</b> (≈ ${fmt(Math.ceil(dp*1.18/KMO/100)*100)} в месяц в рассрочку).<br>${both240&&cy(la).p>=1?`Если играете только в CS2 или Dota на обычном мониторе — хватит <b>№${a.number}</b>, разницы не увидите. Для новых тяжёлых игр и 2K — берите №${b.number}.`:`Если играете в новые игры или монитор от 144 Гц — доплата того стоит.`}`;
   else v=`<b>№${a.number}</b> и дешевле, и в играх не хуже — выгоднее. №${b.number} дороже из-за внешнего вида или комплекта.`;
   const R2=(k,x,y)=>`<div class="r${x!==y?' df':''}"><span class="k">${k}</span><span>${esc(x)}</span><span>${esc(y)}</span></div>`;
   const gm=['CS2','Dota 2','PUBG','GTA V','Warzone','Cyberpunk 2077'],word=x=>x.es?(x.m>=200?'летает':x.m>=120?'плавно':x.m>=60?'нормально':'тяжело'):(['тяжело','нормально','хорошо','отлично','максимум'][x.p+1]);
@@ -669,36 +668,96 @@ document.addEventListener('click',e=>{const c=e.target.closest('.cmpb');if(c){e.
 
 
 /* б/у */
-function openUsed(id){const u=U.find(x=>x.id===id);if(!u)return;B=null;
+function openUsed(id){const u=U.find(x=>x.id===id);if(!u)return;B=null;IT=itUsed(u);
   $('#sb1').innerHTML=`<button class="sx tap" data-x="close"><svg width="18" height="18" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.5" fill="none"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="gal">${(u.photos||[]).map(p=>`<img src="${R}${esc(p)}" alt="">`).join('')}</div>
   <div class="bh"><span class="num" style="position:static;background:#5b6170;box-shadow:none">Б-${String(u.id).padStart(2,'0')}</span><h2>${esc(u.title)}</h2></div>
   <div class="pay"><div class="big">${fmt(u.cash)}</div><div class="sub">рассрочка ${fmt(u.inst||u.cash)} · гарантия ${u.warranty||30} дней · состояние ${esc(u.cond||'')}</div></div>
   <div class="opts">${(u.specs||[]).map(s=>`<div class="opt"><span><span class="k">${esc(s[0])}</span><br><span class="v">${esc(s[1])}</span></span></div>`).join('')}</div>`;
   open('#sh1');$('#bsum')._v=null;count($('#bsum'),u.cash);$('#bsub').textContent='Б/у с проверкой · 30 дней гарантии';$('#bar').classList.add('on')}
 
-/* оформление заказа — 3 шага, ничего не отправляет */
-let st={how:'kaspi'};
-function telMask(el){const f=v=>{let d=v.replace(/\D/g,'');if(d[0]==='8')d=d.slice(1);else if(d.length>10&&d[0]==='7')d=d.slice(1);d=d.slice(0,10);let r='';if(d.length)r='('+d.slice(0,3);if(d.length>=3)r+=') '+d.slice(3,6);if(d.length>=6)r+='-'+d.slice(6,8);if(d.length>=8)r+='-'+d.slice(8,10);return[r,d]};
-  el.addEventListener('input',()=>{const[r,d]=f(el.value);el.value=r;el.parentNode.classList.toggle('ok',d.length===10);el.parentNode.classList.toggle('bad',d.length&&d[0]!=='7')});
+/* оформление заказа — тот же текст и те же адреса, что у старого сайта (воркер tshop-order + панель /in) */
+const WA_NUM='77008998343',ORDER_URL='https://tshop-order.al-word-kz.workers.dev/';
+const goUrl=u=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+const waLink=t=>'https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(t);
+const REF_NAMES={st:'Instagram сторис',reel:'Instagram Reels',post:'Instagram пост',bio:'Instagram шапка профиля',hl:'Instagram хайлайты',ad:'Реклама Meta',wa:'WhatsApp',tt:'TikTok',gis:'2ГИС',share:'Ссылка от клиента (поделился сборкой)'};
+let REF='';
+try{const q=new URLSearchParams(location.search);let s=(q.get('s')||q.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,24);
+  const camp=(q.get('utm_campaign')||'').replace(/[^\w-]/g,'').slice(0,24),num=(location.hash.match(/^#(\d{3,5})/)||[])[1]||'';
+  if(!s&&/instagram/i.test(navigator.userAgent+' '+document.referrer))s='ig';
+  if(s){REF=(REF_NAMES[s]||(s==='ig'?'Instagram (без метки)':s))+(camp?' · '+camp:'')+(num?' · сборка '+num:'');localStorage.setItem('tshop_ref',JSON.stringify({r:REF,t:Date.now()}))}
+  else{const o=JSON.parse(localStorage.getItem('tshop_ref')||'null');if(o&&Date.now()-o.t<30*864e5)REF=o.r+' (заходил раньше)'}}catch(e){}
+REF=REF?REF+' · новый сайт':'новый сайт';
+const newOrderId=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s};
+const trkOf=id=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ';let t=id;const r=new Uint32Array(6);try{crypto.getRandomValues(r)}catch(e){for(let i=0;i<6;i++)r[i]=Math.floor(Math.random()*4e9)}for(let i=0;i<6;i++)t+=a[r[i]%a.length];return t};
+const SPEC_T={cool:'Охлаждение',case:'Корпус',cpu:'Процессор',gpu:'Видеокарта',ram:'Память',ssd:'SSD',ssd2:'Диск 2',wifi:'Wi-Fi',lan:'LAN-кабель',mb:'Плата',psu:'Блок питания',mon:'Монитор',x_kb:'Клавиатура',x_ms:'Мышь',x_hp:'Наушники',x_mat:'Коврик',k_mon:'Монитор',k_kb:'Клавиатура',k_combo:'Клава+мышь',k_ms:'Мышь',k_hp:'Наушники',k_mat:'Коврик',x_arm:'Кронштейн'};
+const cleanV=(id,v)=>id==='ssd2'?v.replace(/^\+\s*/,''):id==='psu'?v.replace(/^БП\s*/,''):v;
+let IT=null,ML=[];
+function specLines(b){const Gm=G(),st=sel;
+  const base={cpu:b.cpu,gpu:b.gpu,ram:b.ram,ssd:b.ssd,ssd2:'',mb:Gm.mb?Gm.mb.current:b.mb,psu:Gm.psu&&cleanV('psu',Gm.psu.current)};
+  Object.values(Gm).forEach(g=>{if(g.id.startsWith('k_'))base[g.id]=g.current});
+  const out=[];
+  for(const id of ['cpu','gpu','ram','ssd','ssd2','wifi','lan','mb','psu']){const g=Gm[id],k=st[id]??-1,o=g&&k>=0?g.items[k]:null;
+    if(o)out.push(`${SPEC_T[id]}: ${o.remove?'убрать':cleanV(id,o.label).replace(/^\+\s*/,'')} ✏️${!o.remove&&base[id]&&!/^Нет$/i.test(base[id])?` (было ${base[id]})`:''}`);
+    else if(base[id]&&!/^Нет$/i.test(base[id]))out.push(`${SPEC_T[id]}: ${base[id]}`);
+    else if(id==='wifi'&&g&&!/wi-?fi/i.test(base.mb||''))out.push('Wi-Fi: нет')}
+  {const g=Gm.case,k=st.case??-1;if(g&&k>=0)out.push(`Корпус: ${g.items[k].label} ✏️`)}
+  {const g=Gm.cool,k=st.cool??-1;if(g&&k>=0)out.push(`Охлаждение: ${g.items[k].label} ✏️`)}
+  (b.extra||[]).filter(x=>!/(простой|средний|бюджетный|башня)$/i.test(x)&&!(/^Корпус/.test(x)&&(st.case??-1)>=0)&&!(/^(Кулер|СЖО)/.test(x)&&(st.cool??-1)>=0)).forEach(x=>out.push(x.replace(/^Кулер /,'Кулер: ').replace(/^Корпус /,'Корпус: ')));
+  for(const id of ['mon','x_kb','x_ms','x_hp','x_mat','k_mon','k_kb','k_combo','k_ms','k_hp','k_mat','x_arm']){const g=Gm[id];if(!g)continue;const k=st[id]??-1,o=k>=0?g.items[k]:null;
+    if(o)out.push(o.remove?`${SPEC_T[id]}: не нужен ✏️`:`${SPEC_T[id]}: ${o.label}${base[id]?'':' — добавить'} ✏️`);
+    else if(base[id])out.push(`${SPEC_T[id]}: ${base[id]}`)}
+  if(b.post)out.push('Пост: https://www.instagram.com/p/'+b.post+'/');
+  return out}
+function itBuild(){const p=price(),kg=(B.options||[]).filter(o=>o.id.startsWith('k_')),allOff=kg.length&&kg.every(o=>sel[o.id]!=null&&o.items[sel[o.id]].remove);
+  return{title:`${allOff?'Системный блок из комплекта':B.type==='kit'?'Комплект':'Сборка'} №${B.number}${B.in_stock?'':' (под заказ)'}`,lines:specLines(B),cash:p.cash,inst:p.inst}}
+function itUsed(u){return{title:`Б/у ${u.kind==='nb'?'ноутбук':'ПК'} Б-${String(u.id).padStart(2,'0')} · ${u.title}`,lines:(u.specs||[]).map(([k,v])=>`${k}: ${v}`).concat([`Состояние: ${u.cond||'хорошее'}`,`Б/у · проверено TSHOP · гарантия ${u.warranty||30} дней`],u.test?[`Паспорт теста ${u.test.date}: ${u.test.passed}/${u.test.total}`]:[],[`Ссылка: tshopkz.kz/#u${u.id}`]),cash:u.cash,inst:u.inst||u.cash}}
+const PAY_T=p=>p==='kaspi'?'Kaspi — счёт':p==='inst'?'Kaspi рассрочка 0-0-'+KMO:p==='cash'?'В магазине: наличные, карта или QR любого банка':p==='firm'?'На фирму (ТОО/ИП) — счёт, перечисление':'уточнить в WhatsApp';
+function orderBody(o){return `1. ${o.item.title} — ${fmt(o.item.cash)}\n${o.item.lines.map(x=>'   • '+x).join('\n')}\n\nИтого наличными: ${fmt(o.item.cash)}\nВ рассрочку: ${fmt(o.item.inst)}\n\nКлиент: ${o.name}\nТелефон: ${o.phone}\nГород: ${o.city==='astana'?'Астана':o.cityName||'другой'}\nОплата: ${PAY_T(o.pay)}${o.pay==='firm'&&o.req?'\nРеквизиты: '+o.req:''}\n🔗 Кабинет клиента: https://tshopkz.kz/${o.trk}`}
+function sendOrder(o){
+  const d=o.phone.replace(/\D/g,''),wa='https://wa.me/7'+d.slice(-10);
+  const waMsg='https://tshopkz.kz/wa.html?'+new URLSearchParams({p:'7'+d.slice(-10),n:o.name,id:o.id,s:String(o.item.cash||0),pay:o.pay,l:'ru'}).toString();
+  let rep='';try{const prev=JSON.parse(localStorage.getItem('tshop_last_order')||'null'),ago=prev?Math.round((Date.now()-prev.t)/60000):null;
+    if(prev&&prev.id!==o.id&&ago!==null&&ago<=120)rep=`↩️ Повторный: с этого телефона ${ago<1?'только что':ago+' мин назад'} уже был заказ №${prev.id}${prev.title?' ('+prev.title+')':''} — скорее всего, клиент уточнил состав. Считать одним заказом.\n\n`}catch(e){}
+  const data=JSON.stringify({id:o.id,text:rep+orderBody(o)+'\n\n💬 WhatsApp клиента: '+wa+'\n✉️ Ответить готовым текстом: '+waMsg+(REF?'\n📣 Откуда: '+REF:'')});
+  fetch('/z/api.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>j&&j.base&&fetch(j.base+'/in',{method:'POST',body:data,keepalive:true,headers:{'Content-Type':'text/plain'}})).catch(()=>{});
+  const ctl=typeof AbortController==='function'?new AbortController():null,tm=ctl?setTimeout(()=>ctl.abort(),10000):0;
+  return fetch(ORDER_URL,{method:'POST',body:data,keepalive:true,mode:'no-cors',headers:{'Content-Type':'text/plain'},signal:ctl?ctl.signal:undefined})
+    .then(()=>{clearTimeout(tm);try{localStorage.setItem('tshop_last_order',JSON.stringify({id:o.id,t:Date.now(),title:o.item.title,trk:o.trk}))}catch(e){}return true}).catch(()=>{clearTimeout(tm);return false})}
+let st={how:'kaspi'},ORD=null,SENDING=false;
+try{const c=JSON.parse(localStorage.getItem('tshop_client')||'{}');st.name=c.name||'';st.phone=c.phone||'';st.city=c.city==='other'?'oth':c.city?'ast':'';st.cityName=c.cityName||''}catch(e){}
+function telMask(el){const f=v=>{let d=v.replace(/\D/g,'');if(d.length>10)d=d.slice(-10);else if(d[0]==='8')d=d.slice(1);let r='';if(d.length)r='('+d.slice(0,3);if(d.length>=3)r+=') '+d.slice(3,6);if(d.length>=6)r+='-'+d.slice(6,8);if(d.length>=8)r+='-'+d.slice(8,10);return[r,d]};
+  el.addEventListener('input',()=>{const[r,d]=f(el.value);el.value=r;el.parentNode.classList.toggle('ok',d.length===10&&d[0]==='7');el.parentNode.classList.toggle('bad',d.length&&d[0]!=='7')});
   el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&/[\s()\-]$/.test(el.value)){e.preventDefault();const d=el.value.replace(/\D/g,'').slice(0,-1);el.value=f(d)[0];el.dispatchEvent(new Event('input'))}})}
-function order(step=1){const p=B?price():{cash:+$('#bsum')._v,inst:0};
+function order(step=1){const it=B?itBuild():IT;if(!it)return;const p={cash:it.cash,inst:it.inst};
   const prog=`<div class="prog">${[1,2,3].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
-  if(step===1)$('#sb2').innerHTML=`${prog}<div class="h3">Как удобнее оплатить?</div><div class="ptiles">${[['kaspi','Kaspi Gold / QR',fmt(p.cash)],['inst','Рассрочка 0-0-24',p.inst?fmt(Math.ceil(p.inst/24/100)*100)+'/мес':'—'],['firm','На фирму / ИП','счёт, перечисление'],['cash','Наличными','в магазине']].map(([k,t,s])=>`<button class="pt tap${st.how===k?' on':''}" data-h="${k}"><b>${t}</b><span>${s}</span></button>`).join('')}</div><button class="cta w tap" style="margin-top:16px" data-s="2">Дальше</button>`;
-  if(step===2){const firm=st.how==='firm';st.city=st.city||'ast';$('#sb2').innerHTML=`${prog}<div class="h3">Куда написать?</div><label class="fld"><span>Имя</span><input id="o_n" autocomplete="name" placeholder="Как к вам обращаться"></label><label class="fld"><span>WhatsApp</span><div class="tel"><em>+7</em><input id="o_p" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(7__) ___-__-__"><i id="o_ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i></div></label>${firm?`<label class="fld"><span>БИН / ИИН фирмы <small>— для счёта</small></span><input id="o_b" inputmode="numeric" maxlength="12" placeholder="12 цифр"></label><div class="note">🧾 Счёт на оплату с НДС пришлём в WhatsApp. Остальные реквизиты уточним там же. Документы (счёт-фактура, накладная) — после оплаты.</div>`:''}<div class="fld"><span>Куда доставить?</span><div class="seg cseg" style="margin-top:6px"><span class="pill"></span><button class="${st.city==='ast'?'on':''}" data-city="ast">Астана</button><button class="${st.city==='oth'?'on':''}" data-city="oth">Другой город</button></div></div><div class="cmore${st.city==='oth'?' on':''}"><label class="fld"><span>Какой город? <small>— можно не писать</small></span><input id="o_c" list="o_cl" placeholder="Например, Караганда"><datalist id="o_cl">${['Алматы','Караганда','Шымкент','Павлодар','Усть-Каменогорск','Кокшетау','Костанай','Актобе','Атырау','Семей','Петропавловск','Тараз','Уральск','Актау','Кызылорда','Темиртау','Экибастуз'].map(c=>`<option value="${c}">`).join('')}</datalist></label></div><div class="sub cnote" id="o_cn">${st.city==='oth'?'Отправим поездом или InDrive — способ и цену подскажем в WhatsApp':'По Астане привезём бесплатно или заберёте сами — договоримся в WhatsApp'}</div><button class="cta w tap" style="margin-top:16px" data-s="3">Оформить заказ</button>`;pill($('#sb2 .cseg'));telMask($('#o_p'))}
-  if(step===3)$('#sb2').innerHTML=`${prog}<div class="done"><svg viewBox="0 0 100 100" fill="none" stroke="var(--green)" stroke-width="6" stroke-linecap="round"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-30"/></svg><div class="h3" style="margin-top:14px">Заказ принят!</div><div class="sub">Сейчас напишем в WhatsApp. Ссылка на личный кабинет придёт там же.</div>${B?`<div class="ready" style="justify-content:center"><i></i><span>${readyTxt(B)}</span></div>`:''}<div class="sub" style="margin-top:10px;color:var(--yellow)">(это макет — на самом деле ничего не отправлено)</div><button class="cta w tap" style="margin-top:18px" data-x="cab">Посмотреть, какой будет кабинет</button></div>`;
+  if(step===1)$('#sb2').innerHTML=`${prog}<div class="h3">Как удобнее оплатить?</div><div class="ptiles">${[['kaspi','Kaspi Gold / QR',fmt(p.cash)],['inst','Рассрочка 0-0-'+KMO,p.inst?fmt(Math.ceil(p.inst/KMO/100)*100)+'/мес':'—'],['firm','На фирму / ИП','счёт, перечисление'],['cash','Наличными','в магазине']].map(([k,t,s])=>`<button class="pt tap${st.how===k?' on':''}" data-h="${k}"><b>${t}</b><span>${s}</span></button>`).join('')}</div><button class="cta w tap" style="margin-top:16px" data-s="2">Дальше</button>`;
+  if(step===2){const firm=st.how==='firm';st.city=st.city||'ast';$('#sb2').innerHTML=`${prog}<div class="h3">Куда написать?</div><label class="fld"><span>Имя</span><input id="o_n" autocomplete="name" placeholder="Как к вам обращаться" value="${esc(st.name||'')}"></label><label class="fld"><span>WhatsApp</span><div class="tel"><em>+7</em><input id="o_p" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(7__) ___-__-__"><i id="o_ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i></div></label>${firm?`<label class="fld"><span>БИН / ИИН фирмы <small>— для счёта</small></span><input id="o_b" inputmode="numeric" maxlength="12" placeholder="12 цифр"></label><div class="note">🧾 Счёт на оплату с НДС пришлём в WhatsApp. Остальные реквизиты уточним там же. Документы (счёт-фактура, накладная) — после оплаты.</div>`:''}<div class="fld"><span>Куда доставить?</span><div class="seg cseg" style="margin-top:6px"><span class="pill"></span><button class="${st.city==='ast'?'on':''}" data-city="ast">Астана</button><button class="${st.city==='oth'?'on':''}" data-city="oth">Другой город</button></div></div><div class="cmore${st.city==='oth'?' on':''}"><label class="fld"><span>Какой город? <small>— можно не писать</small></span><input id="o_c" list="o_cl" placeholder="Например, Караганда" value="${esc(st.cityName||'')}"><datalist id="o_cl">${['Алматы','Караганда','Шымкент','Павлодар','Усть-Каменогорск','Кокшетау','Костанай','Актобе','Атырау','Семей','Петропавловск','Тараз','Уральск','Актау','Кызылорда','Темиртау','Экибастуз'].map(c=>`<option value="${c}">`).join('')}</datalist></label></div><div class="sub cnote" id="o_cn">${st.city==='oth'?'Отправим поездом или InDrive — способ и цену подскажем в WhatsApp':'По Астане привезём бесплатно или заберёте сами — договоримся в WhatsApp'}</div><button class="cta w tap" style="margin-top:16px" data-s="3">Оформить заказ</button>`;pill($('#sb2 .cseg'));telMask($('#o_p'));if(st.phone){$('#o_p').value=st.phone;$('#o_p').dispatchEvent(new Event('input'))}}
+  if(step===3){const ok=ORD&&ORD.ok;$('#sb2').innerHTML=ok?`${prog}<div class="done"><svg viewBox="0 0 100 100" fill="none" stroke="var(--green)" stroke-width="6" stroke-linecap="round"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-30"/></svg><div class="h3" style="margin-top:14px">Заказ №${ORD.id} принят!</div><div class="sub">Скоро напишем в WhatsApp. Чтобы ускорить — подтвердите заказ сами:</div>${B?`<div class="ready" style="justify-content:center"><i></i><span>${readyTxt(B)}</span></div>`:''}<a class="cta w tap waok" style="margin-top:16px" href="${waLink('Здравствуйте! Подтверждаю заказ №'+ORD.id+'\n'+ORD.item.title+' — '+fmt(ORD.item.cash))}" target="_blank" rel="noopener">Подтвердить в WhatsApp</a><a class="lnk" style="display:block;margin-top:14px" href="/${ORD.trk}">Мой заказ — этапы и статус ›</a></div>`
+   :`${prog}<div class="done"><div class="h3">Заказ не отправился</div><div class="sub">Похоже, пропал интернет. Попробуйте ещё раз или отправьте заказ в WhatsApp — там уже всё написано.</div><button class="cta w tap" style="margin-top:16px" data-retry>Отправить ещё раз</button><a class="lnk" style="display:block;margin-top:14px" href="${waLink('Здравствуйте! Хочу оформить заказ:\nНомер заказа: '+ORD.id+'\n\n'+orderBody(ORD))}" target="_blank" rel="noopener">Отправить в WhatsApp ›</a></div>`}
   if(!$('#sh2').classList.contains('on'))open('#sh2')}
 $('#bgo').onclick=()=>{buzz();order(1)};
+document.addEventListener('click',e=>{const r=e.target.closest('[data-mx]');if(!r)return;const m=ML[+r.dataset.mx];if(!m)return;buzz();B=null;IT={title:'Монитор '+m.name,lines:['Монитор: '+m.name,(m.spec||m.cat),m.order?'под заказ 3–5 дней':'в наличии'],cash:m.price,inst:m.installment||m.price};order(1)});
 $('#sb2').addEventListener('click',e=>{const cb=e.target.closest('[data-city]');if(cb){buzz();st.city=cb.dataset.city;const sg=cb.parentNode;sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===cb));pill(sg);$('#sb2 .cmore').classList.toggle('on',st.city==='oth');$('#o_cn').textContent=st.city==='oth'?'Отправим поездом или InDrive — способ и цену подскажем в WhatsApp':'По Астане привезём бесплатно или заберёте сами — договоримся в WhatsApp';if(st.city==='oth')setTimeout(()=>$('#o_c').focus(),350);return}
   const h=e.target.closest('[data-h]');if(h){buzz();st.how=h.dataset.h;document.querySelectorAll('#sb2 .pt').forEach(x=>x.classList.toggle('on',x===h));return}
-  const s=e.target.closest('[data-s]');if(s){buzz();if(s.dataset.s==='3'){const bad=!$('#o_n').value.trim()?$('#o_n'):$('#o_p').value.replace(/\D/g,'').length<10?$('#o_p'):null;if(bad){bad.focus();(bad.closest('.tel')||bad).animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:300});return}}order(+s.dataset.s)}
-  if(e.target.closest('[data-x=cab]'))location.href='../z/?t=DEMO'},true);
+  const s=e.target.closest('[data-s]');if(s){buzz();if(s.dataset.s==='3'){const bad=!$('#o_n').value.trim()?$('#o_n'):!/^7\d{9}$/.test($('#o_p').value.replace(/\D/g,''))?$('#o_p'):null;if(bad){bad.focus();(bad.closest('.tel')||bad).animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:300});return}submit();return}order(+s.dataset.s)}
+  if(e.target.closest('[data-retry]')){buzz();submit(true);return}
+},true);
+async function submit(retry){if(SENDING)return;
+  if(!retry){const it=B?itBuild():IT,ph=$('#o_p').value,cn=st.city==='oth'?($('#o_c').value||'').trim():'',bin=$('#o_b')?$('#o_b').value.replace(/\D/g,''):'';
+    st.name=$('#o_n').value.trim();st.phone=ph;st.cityName=cn;
+    try{localStorage.setItem('tshop_client',JSON.stringify({name:st.name,phone:ph,city:st.city==='oth'?'other':'astana',cityName:cn}))}catch(e){}
+    const id=newOrderId();ORD={id,trk:trkOf(id),item:it,name:st.name,phone:'+7 '+ph,city:st.city==='oth'?'other':'astana',cityName:cn,pay:st.how,req:bin?'БИН/ИИН '+bin:''}}
+  SENDING=true;const btn=$('#sb2 [data-s="3"],#sb2 [data-retry]');if(btn){btn.disabled=true;btn.textContent='Отправляем…'}
+  let ok=false;try{const t0=Date.now();ok=await sendOrder(ORD);if(!ok&&Date.now()-t0<4000){await new Promise(r=>setTimeout(r,1500));ok=await sendOrder(ORD)}}catch(e){}
+  SENDING=false;ORD.ok=ok;order(3)}
 
 /* нижняя панель и кнопки-действия */
 function act(x){buzz();
-  if(x==='wa'){toast('Откроется WhatsApp — в макете не открываем');return}
+  if(x==='wa'){goUrl(waLink(B?'Здравствуйте! Вопрос по сборке №'+B.number+'\n':'Здравствуйте!\n'),'_blank');return}
   if(x==='quiz'){quiz(1);return}
-  if(x==='ti'){$('#sb2').innerHTML=`<div class="h3">Трейд-ин</div><div class="sub">Сдайте старый ПК или ноутбук в зачёт нового. Точная оценка — программой за 2 минуты.</div><div class="ptiles"><button class="pt tap"><b>💻 Оценить программой</b><span>tshopkz.kz/pc</span></button><button class="pt tap"><b>📷 По фото</b><span>в WhatsApp</span></button></div>`;open('#sh2');return}
-  if(x==='my'){$('#sb2').innerHTML=`<div class="h3">Мой заказ</div><div class="sub">Введите код заказа из WhatsApp — откроется ваш кабинет: этапы, видео ПК, тест.</div><label class="fld"><span>Код заказа</span><input id="mc" placeholder="Например, 7KMR" style="text-transform:uppercase"></label><button class="cta w tap" style="margin-top:16px" data-x="cab">Открыть кабинет</button><div class="sub" style="margin-top:10px;text-align:center">В макете откроется пример кабинета</div>`;open('#sh2');return}}
+  if(x==='ti'){$('#sb2').innerHTML=`<div class="h3">Трейд-ин</div><div class="sub">Сдайте старый ПК или ноутбук в зачёт нового. Точная оценка — программой за 2 минуты.</div><div class="ptiles"><a class="pt tap" href="/pc"><b>💻 Оценить программой</b><span>tshopkz.kz/pc</span></a><a class="pt tap" href="${waLink('Здравствуйте! Хочу сдать старый компьютер в трейд-ин. Фото и характеристики:\n')}" target="_blank" rel="noopener"><b>📷 По фото</b><span>в WhatsApp</span></a></div>`;open('#sh2');return}
+  if(x==='my'){let lo=null;try{lo=JSON.parse(localStorage.getItem('tshop_last_order')||'null')}catch(e){}
+    $('#sb2').innerHTML=`<div class="h3">Мой заказ</div>${lo&&lo.trk?`<div class="sub">Последний заказ с этого телефона:</div><a class="oi tap" style="margin-top:10px" href="/${lo.trk}"><span><b>№${esc(lo.id)}</b><small>${esc(lo.title||'')}</small></span><span class="d">Открыть ›</span></a>`:''}<div class="sub" style="margin-top:12px">Ссылка на ваш кабинет — этапы сборки, видео ПК, тест — есть в нашем сообщении в WhatsApp. Не нашли — напишите, пришлём снова.</div><a class="cta w tap" style="margin-top:16px;display:block;text-align:center" href="${waLink('Здравствуйте! Пришлите, пожалуйста, ссылку на мой заказ')}" target="_blank" rel="noopener">Написать в WhatsApp</a>`;open('#sh2');return}}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){buzz();const t=document.getElementById(g.dataset.go);scrollTo({top:t.getBoundingClientRect().top+scrollY-190,behavior:'smooth'});t.classList.add('in');return}const a=e.target.closest('[data-x]');if(a&&['wa','quiz','ti'].includes(a.dataset.x))act(a.dataset.x)});
 /* подбор: игры → монитор → бюджет → 3 сборки с объяснением */
 let QZ={use:'',mon:'',bud:0};
@@ -713,7 +772,7 @@ function qfit(b){const res=QZ.mon==='2k'?'qhd':'fhd',L=levels(b.cpu,b.gpu,b.ram,
   return{ok:W.every(w=>w.ok),W}}
 function quiz(step){const prog=`<div class="prog">${[1,2,3].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
   const big=(k,v,t,s,on)=>`<button class="oi tap${on?' on':''}" data-q${k}="${v}"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" stroke="#fff" stroke-width="3.5" fill="none"><path d="M5 12l5 5 9-10"/></svg></span><span><b style="font-weight:600">${t}</b>${s?`<small>${s}</small>`:''}</span></button>`;
-  if(step===1)$('#sb2').innerHTML=`${prog}<div class="h3">Какой бюджет?</div><div class="sub">Наличными. Справа — примерный платёж в Kaspi рассрочку</div><div class="ol">${QB.map(([v,t])=>big('b',v,t,'',QZ.bud===v).replace('</span></button>',`</span><span class="d">${v<1e11?'≈ '+fmt(Math.ceil(v*1.18/24/1000)*1000)+'/мес':''}</span></button>`)).join('')}</div>`;
+  if(step===1)$('#sb2').innerHTML=`${prog}<div class="h3">Какой бюджет?</div><div class="sub">Наличными. Справа — примерный платёж в Kaspi рассрочку</div><div class="ol">${QB.map(([v,t])=>big('b',v,t,'',QZ.bud===v).replace('</span></button>',`</span><span class="d">${v<1e11?'≈ '+fmt(Math.ceil(v*1.18/KMO/1000)*1000)+'/мес':''}</span></button>`)).join('')}</div>`;
   if(step===2)$('#sb2').innerHTML=`${prog}<div class="h3">Для чего компьютер?</div><div class="ol">${QU.map(([v,t,s])=>big('u',v,t,s,QZ.use===v)).join('')}</div><button class="lnk" data-qs="1">‹ Назад</button>`;
   if(step===3)$('#sb2').innerHTML=`${prog}<div class="h3">Какой монитор?</div><div class="sub">От него зависит, сколько мощности нужно</div><div class="ol">${QM.map(([v,t,s])=>big('m',v,t,s,QZ.mon===v)).join('')}</div><button class="lnk" data-qs="2">‹ Назад</button>`;
   if(step===4){const work=QZ.use==='work',all=D.builds.filter(b=>b.type==='block'),inB=all.filter(b=>b.cash<=QZ.bud);
@@ -747,7 +806,7 @@ function home(){
     if(s.id==='lab')s.querySelectorAll('.mb').forEach((r,i)=>setTimeout(()=>{r.querySelector('.trk i').style.transform=`scaleX(${r.querySelector('.trk i').dataset.w})`;const v=r.querySelector('.v'),to=+v.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900),x=1-Math.pow(1-k,3);v.textContent=Math.round(to*x)+' FPS';if(k<1)requestAnimationFrame(f)})(t0)},i*90))}),{rootMargin:'0px 0px -60px'});
   document.querySelectorAll('.rev').forEach(s=>ro.observe(s))}
 skel();chips();requestAnimationFrame(()=>pill($('#seg')));
-Promise.all([fetch(R+'prices.json').then(r=>r.json()),fetch(R+'img/video.json').then(r=>r.json()).catch(()=>({})),fetch(R+'used.json').then(r=>r.json()).catch(()=>({items:[]}))]).then(([p,v,u])=>{D=p;V=v;U=u.items||[];render();home();
+Promise.all([fetch(R+'prices.json').then(r=>r.json()),fetch(R+'img/video.json').then(r=>r.json()).catch(()=>({})),fetch(R+'used.json').then(r=>r.json()).catch(()=>({items:[]})),fetch(R+'index.html').then(r=>r.text()).catch(()=>'')]).then(([p,v,u,ix])=>{try{const m=ix.match(/KASPI_PLAN=(\[[^;]*\]);/);if(m){const d=new Date(Date.now()+5*3600e3).toISOString().slice(0,10),pl=JSON.parse(m[1]).find(([a,b])=>d>=a&&d<=b);KMO=pl?pl[2]:12}}catch(e){}D=p;V=v;U=u.items||[];render();home();
   const h=location.hash.slice(1);if(/^\d+$/.test(h))setTimeout(()=>openBuild(+h),300)});
 document.fonts&&document.fonts.ready.then(()=>document.querySelectorAll('.seg').forEach(pill));
 }
