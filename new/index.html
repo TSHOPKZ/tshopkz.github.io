@@ -105,8 +105,7 @@ img,video{display:block;max-width:100%}
 .fact b{font-size:22px;font-weight:800;display:block}.fact span{font-size:12px;color:var(--muted)}
 .foot{margin-top:40px;padding:24px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 /* нижняя панель */
-.nav{position:fixed;left:50%;bottom:calc(10px + var(--sb));transform:translateX(-50%);z-index:50;display:flex;gap:4px;background:rgba(30,32,39,.82);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 10px 40px rgba(0,0,0,.5);transition:transform .4s var(--spring)}
-.nav.hid{transform:translate(-50%,130%)}
+.nav{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(10px + var(--sb));transform:translateZ(0);will-change:transform;z-index:50;display:flex;gap:4px;background:rgba(30,32,39,.82);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 10px 40px rgba(0,0,0,.5);transition:transform .4s var(--spring)}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:2px;width:72px;padding:6px 0;border-radius:16px;font-size:11px;color:var(--muted);transition:color .2s,background .25s}
 .nav button.on{color:#fff;background:rgba(229,57,70,.18)}
 .nav svg{width:22px;height:22px}
@@ -310,9 +309,9 @@ img,video{display:block;max-width:100%}
     <div class="srch"><input id="q" inputmode="numeric" placeholder="Номер сборки из Instagram" autocomplete="off"><button class="tap" id="qgo">Найти</button></div>
     <div class="shint" id="shint">Красная цифра на фото в посте — здесь цена на сегодня</div>
     <div class="acts">
-      <button class="act g tap" data-x="wa"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.9A8 8 0 1 1 21 12z"/></svg></span><span><b>Спросить</b><small>в WhatsApp</small></span></button>
-      <button class="act r tap" data-x="quiz"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><span><b>Подбор</b><small>по бюджету</small></span></button>
-      <button class="act y tap" data-x="ti"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><span><b>Трейд-ин</b><small>сдать старый</small></span></button>
+      <button class="act g tap" data-go="lab"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><span><b>Замеры</b><small>FPS в играх</small></span></button>
+      <button class="act r tap" data-go="buyers"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg></span><span><b>Покупатели</b><small>фото с выдачи</small></span></button>
+      <button class="act y tap" data-go="dlv"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></span><span><b>Доставка</b><small>по Казахстану</small></span></button>
     </div>
   </section>
 
@@ -343,11 +342,11 @@ img,video{display:block;max-width:100%}
       <div class="stp"><span class="n">4</span><div><b>Забираете или доставка</b><span>По Астане бесплатно, в другие города — поездом или InDrive</span></div></div>
     </div>
   </section>
-  <section class="sec rev">
+  <section class="sec rev" id="buyers">
     <h2>Покупатели</h2>
     <div class="revs" id="revs"></div>
   </section>
-  <section class="sec rev">
+  <section class="sec rev" id="dlv">
     <h2>Доставка</h2>
     <div class="dl">
       <div><b>По Астане</b><span>бесплатно, вечером 19–22 ч или самовывоз</span></div>
@@ -438,7 +437,7 @@ function cs2Line(b){const m=meas(b.cpu,b.gpu);if(m)return`🎮 CS2 <b>${m[0]} FP
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.tap,.card,.opt,.oi,.pt,.chip');if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement('span');d.className='rip';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(d);setTimeout(()=>d.remove(),650)},{passive:true});
 
 /* шапка + нижняя панель прячется при прокрутке вниз */
-let ly=0;addEventListener('scroll',()=>{const y=scrollY;$('#top').classList.toggle('sh',y>10);$('#nav').classList.toggle('hid',y>ly+4&&y>300);if(y<ly-4)$('#nav').classList.remove('hid');ly=y},{passive:true});
+let ly=0;addEventListener('scroll',()=>{const y=scrollY;$('#top').classList.toggle('sh',y>10);ly=y},{passive:true});
 
 /* часы работы */
 {const h=new Date(Date.now()+(5*60+new Date().getTimezoneOffset())*60000).getHours(),o=$('#open');if(h<12||h>=20){o.style.cssText='color:var(--yellow);background:rgba(242,179,61,.1);border-color:rgba(242,179,61,.3)';o.querySelector('i').style.background='var(--yellow)';o.querySelector('span').textContent='Откроемся в 12:00'}}
@@ -689,7 +688,7 @@ function act(x){buzz();
   if(x==='quiz'){quiz(1);return}
   if(x==='ti'){$('#sb2').innerHTML=`<div class="h3">Трейд-ин</div><div class="sub">Сдайте старый ПК или ноутбук в зачёт нового. Точная оценка — программой за 2 минуты.</div><div class="ptiles"><button class="pt tap"><b>💻 Оценить программой</b><span>tshopkz.kz/pc</span></button><button class="pt tap"><b>📷 По фото</b><span>в WhatsApp</span></button></div>`;open('#sh2');return}
   if(x==='my'){$('#sb2').innerHTML=`<div class="h3">Мой заказ</div><div class="sub">Введите код заказа из WhatsApp — откроется ваш кабинет: этапы, видео ПК, тест.</div><label class="fld"><span>Код заказа</span><input id="mc" placeholder="Например, 7KMR" style="text-transform:uppercase"></label><button class="cta w tap" style="margin-top:16px" data-x="cab">Открыть кабинет</button><div class="sub" style="margin-top:10px;text-align:center">В макете откроется пример кабинета</div>`;open('#sh2');return}}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-x]');if(a&&['wa','quiz','ti'].includes(a.dataset.x))act(a.dataset.x)});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){buzz();const t=document.getElementById(g.dataset.go);scrollTo({top:t.getBoundingClientRect().top+scrollY-190,behavior:'smooth'});t.classList.add('in');return}const a=e.target.closest('[data-x]');if(a&&['wa','quiz','ti'].includes(a.dataset.x))act(a.dataset.x)});
 /* подбор: игры → монитор → бюджет → 3 сборки с объяснением */
 let QZ={use:'',mon:'',bud:0};
 const QB=[[350000,'до 350 тыс'],[500000,'до 500 тыс'],[700000,'до 700 тыс'],[1000000,'до 1 млн'],[1e12,'не важно']];
