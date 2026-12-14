@@ -1,5 +1,5 @@
 {
- "updated": "14.12.2026 04:21",
+ "updated": "14.12.2026 10:01",
  "builds": [
   {
    "number": 1046,
@@ -28694,9 +28694,9 @@
     "Кулер простой",
     "Корпус бюджетный"
    ],
-   "cash": 750000,
-   "installment": 885000,
-   "monthly": 36900,
+   "cash": 740000,
+   "installment": 873000,
+   "monthly": 36400,
    "ready": 0,
    "left": null,
    "options": [
@@ -33537,8 +33537,7 @@
    "price": 15000,
    "installment": 18000,
    "monthly": 800,
-   "order": true,
-   "img": "img/dev/0d1564bcec1739.jpg"
+   "order": true
   },
   {
    "cat": "Клавиатуры",
@@ -34616,7 +34615,7 @@
    "cpu": "Ryzen 5 3500U",
    "gpu": "Встроенная графика",
    "ram": "8GB",
-   "ssd": "512GB",
+   "ssd": "256GB",
    "screen": "15.6″",
    "no_os": false,
    "gaming": false,
@@ -34692,6 +34691,20 @@
    "installment": 337000,
    "monthly": 14100,
    "img": "img/dev/b5119ab6aa6169.jpg"
+  },
+  {
+   "title": "Acer Aspire Lite AL15-410P",
+   "cpu": "Ryzen 5 3500U",
+   "gpu": "Встроенная графика",
+   "ram": "8GB",
+   "ssd": "512GB",
+   "screen": "15.6″",
+   "no_os": true,
+   "gaming": false,
+   "cash": 300000,
+   "installment": 354000,
+   "monthly": 14800,
+   "img": "img/dev/588272ed789a53.jpg"
   },
   {
    "title": "Lenovo V15 G5 IRL",
@@ -34942,20 +34955,6 @@
    "installment": 631000,
    "monthly": 26300,
    "img": "img/dev/daedafa28120d5.jpg"
-  },
-  {
-   "title": "ASUS P3606CCAP-MB0158",
-   "cpu": "Core Ultra 7 255H",
-   "gpu": "Встроенная графика",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "",
-   "no_os": true,
-   "gaming": false,
-   "cash": 550000,
-   "installment": 649000,
-   "monthly": 27100,
-   "img": "img/dev/07302fe0398e68.jpg"
   },
   {
    "title": "ASUS Zenbook 14 UX3480KA-U1092W",
@@ -35543,20 +35542,6 @@
    "img": "img/dev/07cbec6d81c302.jpg"
   },
   {
-   "title": "ASUS P5605CAA-MB0260X",
-   "cpu": "Core Ultra 7 256H",
-   "gpu": "Встроенная графика",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "16.0″",
-   "no_os": false,
-   "gaming": false,
-   "cash": 785000,
-   "installment": 926000,
-   "monthly": 38600,
-   "img": "img/dev/7b6a229a033d31.jpg"
-  },
-  {
    "title": "MSI Cyborg 15 Max C13WEO-868XKZY",
    "cpu": "i7-13620H",
    "gpu": "RTX 5050",
@@ -35568,6 +35553,20 @@
    "cash": 785000,
    "installment": 926000,
    "monthly": 38600
+  },
+  {
+   "title": "ASUS P5605CAA-MB0260X",
+   "cpu": "Core Ultra 7 256H",
+   "gpu": "Встроенная графика",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "16.0″",
+   "no_os": false,
+   "gaming": false,
+   "cash": 790000,
+   "installment": 932000,
+   "monthly": 38900,
+   "img": "img/dev/7b6a229a033d31.jpg"
   },
   {
    "title": "MSI Cyborg 15 Max C13WFO-886XKZY",
@@ -35682,6 +35681,20 @@
    "img": "img/dev/b13d5e0ed32ff2.jpg"
   },
   {
+   "title": "ASUS TUF Gaming F16 FX608JPR-RV118",
+   "cpu": "Core i5-14450HX",
+   "gpu": "RTX 5070",
+   "ram": "16GB",
+   "ssd": "1TB",
+   "screen": "16″",
+   "no_os": true,
+   "gaming": true,
+   "cash": 865000,
+   "installment": 1021000,
+   "monthly": 42600,
+   "img": "img/dev/c2912535c1e308.jpg"
+  },
+  {
    "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
    "cpu": "Ryzen 7 260",
    "gpu": "RTX 5050",
@@ -35718,9 +35731,9 @@
    "screen": "15.6″",
    "no_os": false,
    "gaming": false,
-   "cash": 885000,
-   "installment": 1044000,
-   "monthly": 43500,
+   "cash": 890000,
+   "installment": 1050000,
+   "monthly": 43800,
    "img": "img/dev/415e54c319e913.jpg"
   },
   {
@@ -35955,9 +35968,9 @@
    "screen": "15.3″",
    "no_os": false,
    "gaming": true,
-   "cash": 1085000,
-   "installment": 1280000,
-   "monthly": 53400,
+   "cash": 1090000,
+   "installment": 1286000,
+   "monthly": 53600,
    "img": "img/dev/9ac2965d08e679.jpg"
   },
   {
@@ -36431,20 +36444,6 @@
    "installment": 2565000,
    "monthly": 106900,
    "img": "img/dev/768aaba99acd8d.jpg"
-  },
-  {
-   "title": "MSI Raider 18 Max HX A2WI-1071KZ",
-   "cpu": "Core Ultra 9 290HXPlus",
-   "gpu": "RTX 5080",
-   "ram": "32GB",
-   "ssd": "2TB",
-   "screen": "18″ 120 Гц",
-   "no_os": false,
-   "gaming": true,
-   "cash": 2255000,
-   "installment": 2660000,
-   "monthly": 110900,
-   "img": "img/dev/0ccb7fee12550d.jpg"
   },
   {
    "title": "ASUS Rog Zephyrus GU606AX-TB092W",
