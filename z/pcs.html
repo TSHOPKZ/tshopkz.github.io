@@ -246,6 +246,38 @@ header .rfr{background:#22262e;border:1px solid #30353f;color:#e6e8ec;border-rad
 .wva button:hover{border-color:#4a9eff;transform:translateY(-1px)}.wva .i{font-size:17px;display:block}.wva b{font-size:11.5px;font-weight:600;display:block;margin-top:2px}
 .wva button.v{border-color:#4b3a8a;background:#1d1a30;color:#cdbfff}.wva button.m{opacity:.6}
 @media(max-width:760px){.wv{grid-template-columns:1fr}.wvin{position:static}.wvin .wvi{overflow:visible}.wva{grid-template-columns:repeat(3,1fr)}}
+
+/* 14.12 крупный вид ПК в карточке */
+.wh{background:radial-gradient(120% 90% at 0 0,#2a0f14 0,#13151b 55%);border:1px solid #ffffff14;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.hh{display:flex;gap:18px;align-items:center}.hr{position:relative;width:200px;height:200px;flex:none}.hr svg{width:100%;height:100%;transform:rotate(-90deg)}
+.hbg{fill:none;stroke:#ffffff12;stroke-width:14}.hfg{fill:none;stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset 1s;filter:drop-shadow(0 0 8px #ff3b4a88)}
+.ho{fill:none;stroke:#ffffff18;stroke-width:2;stroke-dasharray:4 10;transform-origin:100px 100px;animation:hrot 14s linear infinite}@keyframes hrot{to{transform:rotate(360deg)}}
+.hn{position:absolute;inset:0;display:grid;place-items:center;font-size:64px;font-weight:800;letter-spacing:-2px}.hn sup{font-size:24px;position:absolute;margin:-30px 0 0 120px}
+.hm{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}.hnow{font-size:22px;font-weight:700;line-height:1.25}.hnow.bad{color:#ff8a87}.hnow.ok{color:#7ee29a}
+.heta{font-size:16px;color:#b9c0cc}.heta b{color:#fff}
+.hst{display:flex;gap:6px;flex-wrap:wrap}.hs{display:flex;align-items:center;gap:6px;background:#1c1f27;border:1px solid #ffffff10;border-radius:20px;padding:5px 11px 5px 5px;font-size:13.5px}
+.hs i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:#2a2e38;color:#8a93a3}
+.hs.done i{background:#1f8f4e;color:#fff}.hs.run{border-color:#ff5a5a88}.hs.run i{background:#ff3b4a;animation:hpul 1.4s infinite}.hs.fail i,.hs.warn i{background:#e5484d;color:#fff}.hs.w{opacity:.6}
+@keyframes hpul{50%{box-shadow:0 0 0 6px #ff3b4a33}}
+.hpl{display:flex;gap:5px;flex-wrap:wrap}.hpl span{font-size:12.5px;padding:3px 9px;border-radius:8px;background:#1a1d24;color:#8a93a3}.hpl .ok{color:#7ee29a}.hpl .bad{color:#ff8a87;background:#2a1416}.hpl .wa{color:#f3c35c}.hpl .run{color:#fff;background:#3a1a20;animation:hpul 1.4s infinite}
+.hfull{align-self:flex-start;margin-top:2px;background:#1a1d25;border:1px solid #ffffff1f;color:#cfd3da;border-radius:10px;padding:6px 12px;font-size:13px}
+.hts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ht{position:relative;overflow:hidden;background:#1a1d24;border:1px solid #ffffff10;border-radius:14px;padding:11px 13px 10px;min-width:0}
+.ht small{font-size:13px;color:#9aa3b2;position:relative}.ht b{display:block;font-size:40px;font-weight:800;line-height:1.1;position:relative}.ht b span{font-size:18px;color:#9aa3b2;margin-left:2px}
+.ht u{display:block;height:5px;border-radius:3px;background:#ffffff12;position:relative;margin-top:4px}.ht u i{display:block;height:100%;border-radius:3px;background:#25d366;transition:width 1s}
+.ht em{display:block;font-style:normal;font-size:12.5px;color:#9aa3b2;margin-top:4px;position:relative}
+.htf{position:absolute;left:-10%;right:-10%;bottom:-30%;height:80%;opacity:0;filter:blur(14px);animation:hfl 1.6s ease-in-out infinite alternate}
+.ht.h1 .htf{opacity:.35;background:radial-gradient(60% 70% at 50% 100%,#f5c542,#0000)}.ht.h2 .htf{opacity:.5;background:radial-gradient(60% 70% at 50% 100%,#ff8a3d,#0000)}.ht.h3 .htf{opacity:.65;background:radial-gradient(60% 70% at 50% 100%,#ff3b4a,#0000)}
+.ht.h1 u i{background:#f5c542}.ht.h2 u i{background:#ff8a3d}.ht.h3 u i{background:#ff3b4a}.ht.ld u i{background:linear-gradient(90deg,#4a9eff,#a46bff)}.ht.pw u i{background:#f5a524}
+@keyframes hfl{from{transform:scaleY(.85) translateX(-3%)}to{transform:scaleY(1.1) translateX(3%)}}
+#wvfs{position:fixed;inset:0;z-index:60;background:#000}#wvfs .wvs{position:absolute;inset:0;border:0;border-radius:0;aspect-ratio:auto}
+#wvfx{position:fixed;top:12px;right:12px;z-index:62;background:#000c;border:1px solid #fff4;color:#fff;border-radius:10px;padding:8px 14px;font-size:15px}
+body.wvfon #wins{z-index:61}body.wvfon{overflow:hidden}
+@media(max-width:760px){.wh{padding:12px;gap:10px}.hh{gap:12px}.hr{width:120px;height:120px}.hn{font-size:38px}.hn sup{font-size:15px;margin:-18px 0 0 72px}.hnow{font-size:17px}.heta{font-size:14px}
+ .hts{grid-template-columns:1fr 1fr;gap:8px}.ht b{font-size:32px}.hs span{font-size:12.5px}
+ .hh{display:grid;grid-template-columns:110px 1fr;column-gap:12px;row-gap:8px;align-items:center}.hr{width:110px;height:110px;grid-row:1/3}.hn{font-size:34px}.hn sup{margin:-16px 0 0 64px}
+ .hm{display:contents}.hnow{grid-column:2;align-self:end}.heta{grid-column:2;align-self:start}.hst,.hpl,.hfull{grid-column:1/-1}
+ .hst{display:grid;grid-template-columns:1fr 1fr;gap:6px}.hs{padding:6px 8px}.hpl{display:flex;flex-wrap:wrap;gap:5px}.hfull{width:100%}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap"><style>/* Общее оформление всех экранов TSHOP (13.12, макет одобрен Алмазом «утверждай»).
    Один файл: сервер вставляет его в каждую страницу вместо <!--TSHOP_THEME--> (web_panel.publish_base).
    Поменял тут — поменялось в приложении, кабинете клиента, терминале и всех окнах поверх приложения. */
@@ -1849,6 +1881,7 @@ function wvOn(p){return !p.off&&WV.ok!==false&&WV.ui[p.pc]&&snNow()-(WV.t[p.pc]|
 function wvUi(pc,ui,t){const first=!WV.ui[pc];WV.ui[pc]=ui;WV.t[pc]=t||snNow();
   if(WV.ok===null){WV.ok=0;apiBase().then(b=>fetch(b+"/api/pcs/uiwin?d="+encodeURIComponent(DEV),{cache:"no-store"})).then(r=>{WV.ok=r.ok;if(r.ok)load()}).catch(()=>{WV.ok=null});return}
   const f=WV.f[pc];if(f&&f.contentWindow)try{f.contentWindow.postMessage({ui},"*")}catch(_){}
+  document.querySelectorAll(`[data-wh="${CSS.escape(pc)}"]`).forEach(h=>{const x=heroHTML(pc);if(h._h!==x){h._h=x;h.innerHTML=x}});
   if(first&&WV.ok)load()}
 addEventListener("message",e=>{if(!e.data||!e.data.uiReady)return;for(const [pc,f] of Object.entries(WV.f))if(f.contentWindow===e.source&&WV.ui[pc])try{f.contentWindow.postMessage({ui:WV.ui[pc]},"*")}catch(_){}});
 function wvPlace(){let H=document.getElementById("wins");if(!H){H=document.createElement("div");H.id="wins";document.body.appendChild(H)}
@@ -1857,12 +1890,40 @@ function wvPlace(){let H=document.getElementById("wins");if(!H){H=document.creat
     let w=H.querySelector(`[data-wf="${CSS.escape(pc)}"]`);
     if(!w){w=document.createElement("div");w.className="wf";w.dataset.wf=pc;const f=document.createElement("iframe");f.setAttribute("scrolling","no");f.tabIndex=-1;
       apiBase().then(b=>{f.src=b+"/api/pcs/uiwin?d="+encodeURIComponent(DEV)+"#demo"});w.appendChild(f);H.appendChild(w);WV.f[pc]=f}
-    const L=r.left+scrollX,T=r.top+scrollY,css=`display:block;left:${L}px;top:${T}px;width:${r.width}px;height:${r.height}px`;
-    if(w._css!==css){w._css=css;w.style.cssText=css;w.firstChild.style.transform=`scale(${r.width/WVW})`}});
+    const fx=!!sl.closest("#wvfs"),L=fx?r.left:r.left+scrollX,T=fx?r.top:r.top+scrollY,css=(fx?"position:fixed;":"")+`display:block;left:${L}px;top:${T}px;width:${r.width}px;height:${r.height}px`;
+    if(w._css!==css){w._css=css;w.style.cssText=css;const f=w.firstChild;f.style.transform="none";f.style.width=r.width+"px";f.style.height=r.height+"px"}});
   H.querySelectorAll(".wf").forEach(w=>{if(!seen.has(w.dataset.wf)&&w._css!=="none"){w._css="none";w.style.display="none"}})}
 // 14.12 (Алмаз: «окно прыгает каждые несколько секунд»): раньше окно догоняло карточку раз в 0,4 с — после перерисовки
 // списка (раз в 10 с) оно на миг висело не на месте. Теперь — каждый кадр, и только если место правда сдвинулось
 (function wvLoop(){if(!document.hidden)try{wvPlace()}catch(_){}requestAnimationFrame(wvLoop)})();addEventListener("resize",wvPlace);
+// 14.12 (Алмаз: «на компе и на телефоне всё мелко — придумай удобнее»): копия окна ПК сделана под большой монитор и в карточке
+// всегда мелкая. В карточке — свой крупный вид из того же состояния окна (кольцо, этап, полоска, 4 больших числа),
+// само окно ПК — кнопкой «⛶» на весь экран
+function heroHTML(pc){const u=WV.ui[pc]||{},t=u.test||{},sy=u.sy||{},F=u.fin;const pct=Math.max(0,Math.min(100,Math.round(u.pct||0)));
+  const ok=F&&!F.bad&&!F.wait,bad=F&&F.bad,C=bad?["#ff5a5a","#ff8a3d"]:ok?["#25d366","#7ee29a"]:["#ff3b4a","#ffb547"];
+  const R=86,L=2*Math.PI*R,hm=m=>{m=Math.round(m);return m>=60?Math.floor(m/60)+" ч "+(m%60)+" мин":m+" мин"};
+  let eta="";if(F)eta=bad?"проверка закончена · нужен мастер":F.wait?"почти готов":"готов к выдаче";
+  else if(u.left!=null&&u.left>=0){const d=new Date(Date.now()+u.left*60000);eta=`осталось <b>${hm(u.left)}</b> · готов к <b>${d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</b>`}
+  const now=F?(F.h||"")+(F.p?" — "+F.p:""):(u.nowText||"Работаю…");
+  const SI={done:"✓",run:"",fail:"!",warn:"!"},st=(u.stages||[]).map(x=>`<div class="hs ${x.s||"w"}"><i>${SI[x.s]||""}</i><span>${esc(x.t)}</span></div>`).join("");
+  const pl=(t.pl||[]).length?`<div class="hpl">${t.pl.map(x=>{const s=String(x.s||"").toUpperCase(),c=s==="OK"?"ok":s==="FAIL"?"bad":s==="WARN"?"wa":s==="RUN"?"run":"";
+    return `<span class="${c}">${c==="ok"?"✓ ":c==="bad"?"✕ ":c==="run"?"● ":""}${esc(String(x.n||"").split(":")[0])}</span>`}).join("")}</div>`:"";
+  const ct=t.cpu||sy.ct,gt=t.gpu||sy.gt,cl=u.cl!=null?u.cl:null,gl=t.gu!=null?t.gu:sy.gl,w=t.cw?Math.round((t.cw||0)+(t.gw||0)+50):sy.w;
+  const tc=v=>v==null?"":v>=95?"h3":v>=85?"h2":v>=70?"h1":"h0";
+  const T=(ic,nm,v,u2,c,bar,sub)=>`<div class="ht ${c}"><div class="htf"></div><small>${ic} ${nm}</small><b>${v==null||v===""?"—":Math.round(v)}<span>${u2}</span></b>${bar!=null?`<u><i style="width:${Math.max(3,Math.min(100,bar))}%"></i></u>`:""}<em>${sub||""}</em></div>`;
+  const tiles=T("🌡","Процессор",ct,"°",tc(ct),ct!=null?ct:null,ct>=95?"горячо!":ct>=85?"на пределе":ct?"в норме":"")
+    +T("🌡","Видеокарта",gt,"°",tc(gt),gt!=null?gt:null,gt>=90?"горячо!":gt>=80?"на пределе":gt?"в норме":"")
+    +T("⚡","Нагрузка",cl,"%","ld",cl,gl!=null?`видеокарта ${Math.round(gl)}%`:"процессор")
+    +T("🔌","Потребление",w,"Вт","pw",w?w/7:null,t.ru?`память ${t.ru}/${t.rt} ГБ`:"≈ вся система");
+  return `<div class="hh"><div class="hr"><svg viewBox="0 0 200 200"><defs><linearGradient id="hg${esc(pc)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C[0]}"/><stop offset="1" stop-color="${C[1]}"/></linearGradient></defs>
+    <circle cx="100" cy="100" r="${R}" class="hbg"/><circle cx="100" cy="100" r="${R}" class="hfg" stroke="url(#hg${esc(pc)})" stroke-dasharray="${L.toFixed(1)}" stroke-dashoffset="${(L*(1-pct/100)).toFixed(1)}"/>
+    <circle cx="100" cy="100" r="${R+9}" class="ho"/></svg><div class="hn">${ok?"✓":pct}<sup>${ok?"":"%"}</sup></div></div>
+  <div class="hm"><div class="hnow ${bad?"bad":ok?"ok":""}">${esc(now)}</div><div class="heta">${eta}</div><div class="hst">${st}</div>${pl}
+  <button class="hfull" data-wvfull="${esc(pc)}">⛶ Окно ПК на весь экран</button></div></div><div class="hts">${tiles}</div>`}
+function wvFull(pc){let o=document.getElementById("wvfs");if(o)o.remove();const x0=document.getElementById("wvfx");if(x0)x0.remove();if(!pc){document.body.classList.remove("wvfon");return}
+  o=document.createElement("div");o.id="wvfs";o.innerHTML=`<div class="wvs" data-wvs="${esc(pc)}"></div>`;document.body.appendChild(o);const x=document.createElement("button");x.id="wvfx";x.textContent="✕ Закрыть";x.onclick=()=>wvFull("");document.body.appendChild(x);document.body.classList.add("wvfon");wvPlace()}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-wvfull]");if(b)wvFull(b.dataset.wvfull)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("wvfs"))wvFull("")});
 function wvHTML(p,wst){const o=p.oinfo||{},pc=p.pc,bt=(a,ic,t,c,x)=>`<button data-act="${a}" data-pc="${esc(pc)}"${c?` class="${c}"`:""}${x||""}><span class="i">${ic}</span><b>${t}</b></button>`;
   const R=(ic,b,sm)=>b?`<div class="r"><i>${ic}</i><div><b>${b}</b>${sm?`<small>${sm}</small>`:""}</div></div>`:"",money=n=>Number(n||0).toLocaleString("ru-RU");
   let inf="";
@@ -1887,7 +1948,7 @@ function wvHTML(p,wst){const o=p.oinfo||{},pc=p.pc,bt=(a,ic,t,c,x)=>`<button dat
     p.order?B(A("tibind"),"b","💰","Это трейд-ин","ПК клиента в зачёт"):B(A("tibind"),"b","💰","Трейд-ин клиента","ПК клиента в зачёт")];
   const big=busy?"":`<div class="wvg">${bg.join("")}</div>`;
   const tiles=busy?"":`<div class="wva">${canStop(p)?bt("stoptest","⏹","Стоп тест","dn",hotRows(p).length?' data-arg="hot"':""):""}${resumeBtn(p).replace(/>([^<]+)<\/button>$/,(m,t)=>`><span class="i">${t.slice(0,2)}</span><b>${t.slice(2).trim()}</b></button>`)}${p.office?"":bt("gametest","🎯","Игровой тест")}${(p.games||[]).length?bt("games","🎮","Игры"):""}${bt("app","📦","Программа")}${p.fin?bt("fulltest","🔁","Весь тест заново"):""}${bt("reboot","🔄","Перезагрузить","dn")}${bt("off","⏻","Выключить","dn")}${p.order?bt("unbind","✂️","Отвязать","dn m"):""}</div>`;
-  return `<div class="wv"><div class="wvs" data-wvs="${esc(pc)}"><span class="lab">🖥 экран ПК · живое</span></div><div class="wvr"><div class="wvin">${lk}<div class="wvi">${inf}${p.order?"":`<div class="wvw">${rtiHTML(p)}${tiHTML(p)}${wsHTML(p)}</div>`}</div>${big}</div></div></div>${tiles}`}
+  return `<div class="wv"><div class="wh" data-wh="${esc(pc)}">${heroHTML(pc)}</div><div class="wvr"><div class="wvin">${lk}<div class="wvi">${inf}${p.order?"":`<div class="wvw">${rtiHTML(p)}${tiHTML(p)}${wsHTML(p)}</div>`}</div>${big}</div></div></div>${tiles}`}
 function snBox(pc){return `<div class="psn" data-psn="${esc(pc)}" hidden><div class="psh"><div><b class="psb">–<small>%</small></b><div class="psc"></div></div><div class="psl"><span class="lg" style="background:#f5a524"></span>процессор<br><span class="lg" style="background:#2ec4b6"></span>видеокарта<div class="psa"></div></div></div><canvas></canvas><div class="pst"></div></div>`}
 function snStart(){if(!window.EventSource||!DEV||(SN.es&&SN.es.readyState!==2))return;if(SN.fail&&Date.now()-SN.fail<30000)return;
   apiBase().then(b=>{if(SN.es&&SN.es.readyState!==2)return;let es;try{es=new EventSource(b+"/api/pcs/sens?d="+encodeURIComponent(DEV))}catch(_){return}SN.es=es;
