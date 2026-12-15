@@ -29,6 +29,25 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--mut);font-size:13.5px}
 .done{opacity:.55}
 .c.r{border-left-color:var(--ok)}.c.r.old{border-left-color:#3a3f4a}.c.r .tx{font-size:14.5px}
 .c.r summary{color:var(--tx);font-size:14px}.c.r summary .mut{margin-left:4px}
+/* 15.12 «🛟 Помощник клиентам» (diag_auto.stats_view; макет pcs-mockups/pomoshnik-stat одобрен) */
+#hp{max-width:1240px;margin:0 auto;padding:14px 16px 0}#hp:empty{display:none}
+#hp h2{margin:6px 0 10px;font-size:18px}#hp h2 small{color:var(--mut);font-size:13px;font-weight:400}
+.hseg{display:flex;gap:6px;margin-bottom:12px}.hseg button{padding:6px 12px;font-size:13.5px;font-weight:600}.hseg button.on{background:#2a3446;border-color:#3d5a85;color:#cfe2ff}
+.hc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:12px}.hc h3{margin:0 0 10px;font-size:15.5px}.hc h3 small{color:var(--mut);font-size:13px;font-weight:400}
+.hk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hk>div{background:#151820;border:1px solid var(--line);border-radius:12px;padding:10px}.hk i{display:block;font-style:normal;color:var(--mut);font-size:12.5px}.hk b{font-size:26px;line-height:1.1}.hk s{text-decoration:none;font-size:12px;color:var(--ok);margin-left:4px}
+.hbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:12px 0 6px;background:#2a2d36}.hbar span{display:block}
+.hleg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#cfcdc8}.hleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.hr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.hc h3+.hr{border-top:0}
+.hr .t{flex:1;min-width:0}.hr .t small{display:block;color:var(--mut);font-size:12.5px}
+.hmini{width:110px;height:8px;border-radius:4px;background:#2a2d36;overflow:hidden;flex:none}.hmini span{display:block;height:100%;background:var(--ok)}
+.hpct{width:44px;text-align:right;font-weight:700;font-size:14px;flex:none}.hn{width:34px;text-align:right;color:var(--mut);font-size:13px;flex:none}
+.htag{font-size:12px;padding:2px 8px;border-radius:8px;flex:none;font-weight:600}
+.tg{background:#173222;color:#8fe0a4}.ty{background:#3a2e12;color:#f2c766}.tr{background:#3a1616;color:#ff9d9a}.tb{background:#16263d;color:#bcd8ff}
+.hr button{flex:none;padding:5px 10px;font-size:13px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.hk{grid-template-columns:1fr 1fr}.hgrid{display:block}.hmini{width:60px}.hk b{font-size:23px}
+ .hr:has(.htag){flex-wrap:wrap}.hr:has(.htag) .t{order:3;flex-basis:100%}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap"><style>/* Общее оформление всех экранов TSHOP (13.12, макет одобрен Алмазом «утверждай»).
    Один файл: сервер вставляет его в каждую страницу вместо <!--TSHOP_THEME--> (web_panel.publish_base).
    Поменял тут — поменялось в приложении, кабинете клиента, терминале и всех окнах поверх приложения. */
@@ -70,7 +89,7 @@ fix();addEventListener("resize",fix)})();
 </script>
 
 <header><b>🧠 Бот · отчёты Claude</b><span class="sum" id="sum">загружаю…</span><a href="#" onclick="goApp();return false">← Назад</a></header>
-<main id="m"></main><div id="toast"></div>
+<div id="hp"></div><main id="m"></main><div id="toast"></div>
 <script>
 // Вкладка «🧠 Бот» (решение Алмаза 25.11): всё, чему учится клиентский бот, — здесь, а не пачкой в Telegram.
 // Данные — GET /api/botlearn (bot_inbox.py), решения — POST /api/botlearn {act,id,text}.
@@ -157,7 +176,31 @@ document.addEventListener("click",e=>{const ra=e.target.closest("[data-rall]");i
   if(["own","gap","cown","price"].includes(a)){const t=document.querySelector(`textarea[data-ta="${CSS.escape(id)}"]`)||(b.closest(".c")&&b.closest(".c").querySelector("textarea"));   // 02.12: «price» слал пустой текст → «Не понял цену»
     const v=((t&&t.value)||OPEN[id]||"").trim();if(!v){toast(a==="price"?"Впиши цену":"Напиши ответ");return}send(a,id,v,b);return}
   send(a,id,"",b)});
-async function load(){
+// 15.12 (Алмаз: «статистику помощника: что делал, помог, не помог, научился, что улучшить») — GET /api/botlearn?helper=7|30|0
+let HD=LS.get("tshop_hp_days")||"30",H=null;
+const pc=(a,b)=>b?Math.round(a*100/b):0,col=p=>p>=80?"var(--ok)":p>=40?"var(--warn)":"var(--bad)";
+const KTAG={"рецепт":["tg","✅ рецепт исправлен"],"новый рецепт":["tg","✅ новый рецепт"],"урок":["tb","📚 урок"],"нужен ты":["tr","🛠 нужен ты"]};
+function hpHTML(h){if(!h)return "";const tot=h.n||0,P=x=>tot?(x*100/tot)+"%":"0";
+  const per={7:"за 7 дней",30:"за 30 дней",0:"за всё время"}[h.days];
+  let o=`<h2>🛟 Помощник клиентам <small>· tshopkz.kz/help и значок «TSHOP Помощь»</small></h2>
+  <div class="hseg">${[["7","7 дней"],["30","Месяц"],["0","Всё время"]].map(([k,l])=>`<button data-hd="${k}"${k===String(h.days)?' class="on"':""}>${l}</button>`).join("")}</div>
+  <div class="hc"><div class="hk"><div><i>Запусков ${per}</i><b>${tot}</b>${h.prev!=null?`<s style="color:${tot>=h.prev?"var(--ok)":"var(--mut)"}">${tot>=h.prev?"+":""}${tot-h.prev} к прошлому</s>`:""}</div>
+   <div><i>Компьютеров</i><b>${h.pcs}</b></div>
+   <div><i>Помог сам</i><b style="color:var(--ok)">${h.ok}</b><s>${pc(h.ok,tot)}%</s></div>
+   <div><i>Научился</i><b style="color:var(--blue)">${h.lessons+h.recipes}</b><s style="color:#bcd8ff">уроков ${h.lessons} · рецептов ${h.recipes}</s></div></div>
+   <div class="hbar"><span style="width:${P(h.ok)};background:var(--ok)"></span><span style="width:${P(h.part)};background:var(--warn)"></span><span style="width:${P(h.master)};background:var(--bad)"></span><span style="width:${P(h.none)};background:#555"></span></div>
+   <div class="hleg"><span><i style="background:var(--ok)"></i>помог · ${h.ok}</span><span><i style="background:var(--warn)"></i>частично · ${h.part}</span><span><i style="background:var(--bad)"></i>не смог / нужен мастер · ${h.master}</span><span><i style="background:#555"></i>только отчёт / закрыли окно · ${h.none}</span></div></div>`;
+  const cats=(h.cats||[]).map(c=>{const p=pc(c.ok,c.n);return `<div class="hr"><div class="t">${esc(c.name)}</div><div class="hn">${c.n}</div><div class="hmini"><span style="width:${p}%"></span></div><div class="hpct" style="color:${col(p)}">${p}%</div></div>`}).join("")||`<div class="mut">Обращений не было.</div>`;
+  const cases=(h.cases||[]).map(x=>{const k=KTAG[x.kind]||["ty","⏳ разберу ночью"];
+    return `<div class="hr"><span class="htag ${k[0]}">${k[1]}</span><div class="t">${esc(x.who)} · ${esc(x.cat)}<small>${esc(x.at)} · ${esc(x.note||x.what||"")}</small></div>${x.chat?`<button data-chat="${esc(x.chat)}">💬 Чат</button>`:""}</div>`}).join("")||`<div class="mut">Всё получилось ✅</div>`;
+  o+=`<div class="hgrid"><div class="hc"><h3>🔧 С чем приходят и как справляется <small>· % — помог полностью</small></h3>${cats}</div><div class="hc"><h3>🧩 Не смог — что с этим сделали</h3>${cases}</div></div>`;
+  const I=h.ideas||[],todo=I.filter(x=>!x.done&&x.dec!=="no"),dn=I.filter(x=>x.done);
+  o+=`<div class="hc"><h3>💡 Что улучшить <small>· Claude по итогам ночного разбора</small></h3>${todo.map((x,i)=>`<div class="hr"><span class="htag ty">${i+1}</span><div class="t">${esc(x.text)}${x.dec==="yes"?`<small>✅ ты сказал «делай» — Claude возьмёт ночью</small>`:""}</div>${x.dec==="yes"?"":`<button class="y" data-a="idea_yes" data-id="${esc(x.id)}">✅ Делай</button><button class="n" data-a="idea_no" data-id="${esc(x.id)}">✖</button>`}</div>`).join("")}
+   ${dn.slice(-5).reverse().map(x=>`<div class="hr"><span class="htag tg">✓</span><div class="t">${esc(x.text)}<small>сделано ${esc(x.at)}</small></div></div>`).join("")}${!todo.length&&!dn.length?`<div class="mut">Пока предложений нет.</div>`:""}</div>`;
+  return o}
+async function loadHp(){if(!DEV)return;try{const b=await apiBase();const r=await fetch(b+"/api/botlearn?helper="+HD,{headers:{"X-Dev":DEV},cache:"no-store"});if(!r.ok)return;H=await r.json();document.getElementById("hp").innerHTML=hpHTML(H)}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-hd]");if(!b)return;HD=b.dataset.hd;try{localStorage.setItem("tshop_hp_days",HD)}catch(_){};loadHp()});
+async function load(){loadHp();
   if(!DEV){document.getElementById("m").innerHTML=`<div class="empty">Открой через приложение «TSHOP Заказы».</div>`;return}
   try{const b=await apiBase();const r=await fetch(b+"/api/botlearn",{headers:{"X-Dev":DEV},cache:"no-store"});
     if(r.status===403){document.getElementById("m").innerHTML=`<div class="empty">⛔ Нет доступа — открой через приложение.</div>`;return}
