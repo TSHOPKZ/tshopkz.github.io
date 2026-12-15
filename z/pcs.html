@@ -606,7 +606,7 @@ const PEK=["start","disk","apply","boot"];
 function peCard(p){const st=p.stage,ci=PEK.indexOf(st),ch=p.chosen,hit=p.hit;
   const hw=[p.cpu,p.gpu,p.ram,p.mb].filter(Boolean).map(esc).join(" · ")+(p.disk?" · "+esc(p.disk):"");
   const bad=st==="fail"||p.late;
-  const badge=st==="fail"?`<span class="badge r">установка не прошла</span>`:p.late?`<span class="badge r">долго — проверь ПК</span>`:st==="ui"?`<span class="badge y">ждёт выбора диска</span>`:`<span class="badge y">ставится ${Math.max(1,Math.round((SNOW-(p.since||p.t))/60))} мин</span>`;
+  const badge=st==="fail"?`<span class="badge r">установка не прошла</span>`:p.late?`<span class="badge r">долго — проверь ПК</span>`:st==="ui"?`<span class="badge y">${/^Не видит/.test(p.stl||"")?"образ не найден":"ждёт выбора диска"}</span>`:`<span class="badge y">ставится ${Math.max(1,Math.round((SNOW-(p.since||p.t))/60))} мин</span>`;
   const steps=(p.stages||[]).map((x,i)=>{const s=ci<0?"pl":i<ci?"ok":i===ci?"ru":"pl";
     const r=s==="ru"&&x.k==="apply"&&p.apct!=null?" — "+p.apct+"%":s==="pl"?` · ~${x.m} мин`:"";
     return `<div class="pes ${s}">${s==="ok"?"✅":s==="ru"?"▶":"○"} ${esc(x.n)}${r}</div>`}).join("")+`<div class="pes pl">○ Дальше: драйверы, программы, тест — здесь же, обычной карточкой</div>`;
