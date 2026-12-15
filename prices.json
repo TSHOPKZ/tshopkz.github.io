@@ -1,5 +1,5 @@
 {
- "updated": "15.12.2026 11:51",
+ "updated": "15.12.2026 12:45",
  "builds": [
   {
    "number": 1046,
@@ -530,7 +530,7 @@
       },
       {
        "label": "ID-Cooling Frozn A620",
-       "delta": 12000,
+       "delta": 13000,
        "sub": "двойная башня, 260 Вт"
       }
      ]
@@ -20149,7 +20149,7 @@
       },
       {
        "label": "i9-14900K",
-       "delta": 191000,
+       "delta": 190000,
        "sub": "вместе с водяным охлаждением 360 мм"
       }
      ]
@@ -34539,20 +34539,6 @@
    "img": "img/dev/398d736f5fa862.jpg"
   },
   {
-   "title": "HP OmniBook 3 14-hy0091ci",
-   "cpu": "Ryzen 5 130",
-   "gpu": "Встроенная графика",
-   "ram": "8GB",
-   "ssd": "512GB",
-   "screen": "14″",
-   "no_os": false,
-   "gaming": false,
-   "cash": 490000,
-   "installment": 578000,
-   "monthly": 24100,
-   "img": "img/dev/a4e4296e2e68e8.jpg"
-  },
-  {
    "title": "ASUS P3606CCAP-MB0101",
    "cpu": "Core Ultra 5 225H",
    "gpu": "Встроенная графика",
@@ -35416,6 +35402,20 @@
    "img": "img/dev/153851e58e535b.jpg"
   },
   {
+   "title": "APPLE MacBook Air 13-inch",
+   "cpu": "Apple M5",
+   "gpu": "Встроенная графика",
+   "ram": "32GB",
+   "ssd": "512GB",
+   "screen": "",
+   "no_os": false,
+   "gaming": false,
+   "cash": 970000,
+   "installment": 1144000,
+   "monthly": 47700,
+   "img": "img/dev/765b3c668cd21b.jpg"
+  },
+  {
    "title": "ASUS TUF Gaming 16 FX610JP-TU094W",
    "cpu": "Core i7-14650HX",
    "gpu": "RTX 5070",
@@ -35486,20 +35486,6 @@
    "img": "img/dev/8ddf702e95462c.jpg"
   },
   {
-   "title": "APPLE MacBook Air 13-inch",
-   "cpu": "Apple M5",
-   "gpu": "Встроенная графика",
-   "ram": "32GB",
-   "ssd": "512GB",
-   "screen": "",
-   "no_os": false,
-   "gaming": false,
-   "cash": 1030000,
-   "installment": 1215000,
-   "monthly": 50700,
-   "img": "img/dev/765b3c668cd21b.jpg"
-  },
-  {
    "title": "ASUS ROG Strix G16 G614PM-TS276W",
    "cpu": "Ryzen 9 8940HX",
    "gpu": "RTX 5060",
@@ -35540,6 +35526,20 @@
    "installment": 1250000,
    "monthly": 52100,
    "img": "img/dev/f2fa0ec2a3ac05.jpg"
+  },
+  {
+   "title": "APPLE MacBook Air 15-inch",
+   "cpu": "Apple M5",
+   "gpu": "Встроенная графика",
+   "ram": "32GB",
+   "ssd": "512GB",
+   "screen": "",
+   "no_os": false,
+   "gaming": false,
+   "cash": 1075000,
+   "installment": 1268000,
+   "monthly": 52900,
+   "img": "img/dev/7e380ca354c071.jpg"
   },
   {
    "title": "MSI Cyborg 15 Max C13WG-075XKZ",
@@ -35639,6 +35639,20 @@
    "img": "img/dev/765b3c668cd21b.jpg"
   },
   {
+   "title": "APPLE MacBook Air 13-inch",
+   "cpu": "Apple M5",
+   "gpu": "Встроенная графика",
+   "ram": "32GB",
+   "ssd": "1TB",
+   "screen": "",
+   "no_os": false,
+   "gaming": false,
+   "cash": 1135000,
+   "installment": 1339000,
+   "monthly": 55800,
+   "img": "img/dev/765b3c668cd21b.jpg"
+  },
+  {
    "title": "ASUS ROG Strix G16 G615JMR-TS432W",
    "cpu": "Core i7 14650HX",
    "gpu": "RTX 5060",
@@ -35650,20 +35664,6 @@
    "cash": 1150000,
    "installment": 1357000,
    "monthly": 56600
-  },
-  {
-   "title": "APPLE MacBook Air 15-inch",
-   "cpu": "Apple M5",
-   "gpu": "Встроенная графика",
-   "ram": "32GB",
-   "ssd": "512GB",
-   "screen": "",
-   "no_os": false,
-   "gaming": false,
-   "cash": 1150000,
-   "installment": 1357000,
-   "monthly": 56600,
-   "img": "img/dev/7e380ca354c071.jpg"
   },
   {
    "title": "ASUS Zenbook S16 UM5606GA-SS022W",
@@ -35678,20 +35678,6 @@
    "installment": 1362000,
    "monthly": 56800,
    "img": "img/dev/9dfc376f628853.jpg"
-  },
-  {
-   "title": "APPLE MacBook Air 13-inch",
-   "cpu": "Apple M5",
-   "gpu": "Встроенная графика",
-   "ram": "32GB",
-   "ssd": "1TB",
-   "screen": "",
-   "no_os": false,
-   "gaming": false,
-   "cash": 1210000,
-   "installment": 1427000,
-   "monthly": 59500,
-   "img": "img/dev/765b3c668cd21b.jpg"
   },
   {
    "title": "ASUS Zenbook Duo UX8406CA-QL453W",
@@ -35720,6 +35706,20 @@
    "installment": 1457000,
    "monthly": 60800,
    "img": "img/dev/90a83f886330e0.jpg"
+  },
+  {
+   "title": "APPLE MacBook Air 15-inch",
+   "cpu": "Apple M5",
+   "gpu": "Встроенная графика",
+   "ram": "32GB",
+   "ssd": "1TB",
+   "screen": "",
+   "no_os": false,
+   "gaming": false,
+   "cash": 1255000,
+   "installment": 1480000,
+   "monthly": 61700,
+   "img": "img/dev/7e380ca354c071.jpg"
   },
   {
    "title": "ASUS ROG Strix G18 G815JMR-TT257W",
@@ -35774,20 +35774,6 @@
    "cash": 1330000,
    "installment": 1569000,
    "monthly": 65400
-  },
-  {
-   "title": "APPLE MacBook Air 15-inch",
-   "cpu": "Apple M5",
-   "gpu": "Встроенная графика",
-   "ram": "32GB",
-   "ssd": "1TB",
-   "screen": "",
-   "no_os": false,
-   "gaming": false,
-   "cash": 1330000,
-   "installment": 1569000,
-   "monthly": 65400,
-   "img": "img/dev/7e380ca354c071.jpg"
   },
   {
    "title": "MacBook Pro 14-inch",
@@ -35927,20 +35913,6 @@
    "installment": 1805000,
    "monthly": 75300,
    "img": "img/dev/6b12c244c22cac.jpg"
-  },
-  {
-   "title": "ASUS Zenbook DUO UX8407AA-SN153W",
-   "cpu": "Core Ultra X9 388H",
-   "gpu": "Встроенная графика",
-   "ram": "32GB",
-   "ssd": "1TB",
-   "screen": "14″ 144 Гц",
-   "no_os": false,
-   "gaming": false,
-   "cash": 1535000,
-   "installment": 1811000,
-   "monthly": 75500,
-   "img": "img/dev/f8c03d31a0adc6.jpg"
   },
   {
    "title": "ASUS Zenbook DUO UX8407AA-SN066W",
