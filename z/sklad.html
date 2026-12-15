@@ -486,7 +486,7 @@ async function onMulti(codes,src){
   if(S.mode==="in"&&!S.supplier){beep(false);return show("bad","Сначала выбери, от кого пришло","")}
   REPORT=null;{const raw=document.getElementById("raw");if(raw)raw.textContent="📡 Пришло: "+codes.join(" | ")}
   show("info","⏳ "+(src||"Связка")+": "+codes.length+" код"+(codes.length<5?"а":"ов"),"Разбираю…");
-  const j=await call(Object.assign({act:"multi",mode:S.mode,codes,supplier:S.supplier,cur:CUR&&CUR.pkey,cost:CUR&&CUR.cost,one:src?0:1},S.mode==="in"?curEsf():{}));   // one: один пик сканера = одна наклейка (01.12)
+  const j=await call(Object.assign({act:"multi",mode:S.mode,codes,supplier:S.supplier,cur:CUR&&CUR.pkey,cost:CUR&&CUR.cost,one:src?0:1,photo:src&&Date.now()-LASTPHOTO<600000?1:0},S.mode==="in"?curEsf():{}));   // one: один пик сканера = одна наклейка (01.12)
   if(j.t==="unknown"){sound("ask","новая коробка");unkSet(j);UNKCODES=codes.slice();for(const c of j.hold||[])if(!PEND.includes(c))PEND.push(c);show("warn","🆕 Новая коробка",j.msg);drawExtra();focusScan();return}
   DUPS=(j.items||[]).filter(x=>x.t==="err"&&/^уже есть/.test(x.msg||"")&&x.iid);DUPCODES=codes.slice();
   if(j.t!=="multi"){beep(false);show("bad","⛔ "+(j.msg||"Ошибка"),"");focusScan();return}
@@ -510,6 +510,7 @@ async function onMulti(codes,src){
   sound(n>0&&!bad.length?"ok":dupOnly?"dup":n>0||j.items.some(x=>x.t==="warn")?"ask":"bad");show(bad.length&&!dupOnly?"warn":dupOnly?"info":"ok",(n?"✅ ":dupOnly?"🔁 Уже в базе · ":"")+(j.name||"Связка кодов"),j.msg+(bad.length?"\n"+bad.slice(0,6).join("\n"):""));
   drawExtra();focusScan()}
 // фото наклеек: камера терминала, коды читает сам браузер (BarcodeDetector) — 12 серийников с большой коробки за раз
+let LASTPHOTO=0;   // 15.12: серийники с фото учат вид серийника товара (и ждавшие после фото — 10 мин)
 async function photoCodes(file){
   if(!("BarcodeDetector" in window)){beep(false);show("bad","Этот браузер не читает коды с фото","Пикай сканером или включи Multicode в настройках терминала");return}
   show("info","⏳ Ищу коды на фото…","");
@@ -517,7 +518,7 @@ async function photoCodes(file){
     const bmp=await createImageBitmap(file);const r=await det.detect(bmp);
     const codes=[...new Set(r.map(x=>String(x.rawValue||"").trim()).filter(x=>x.length>=4))];
     if(!codes.length){beep(false);show("bad","Кодов на фото не нашёл","Подойди ближе или сними ровнее — наклейки должны быть резкими");return}
-    await onMulti(codes,"С фото")}
+    LASTPHOTO=Date.now();await onMulti(codes,"С фото")}
   catch(e){beep(false);show("bad","Не получилось прочитать фото",String(e).slice(0,120))}}
 function esfAfter(j){if(!CUR||S.mode!=="in")return;if(j.esf){CUR.esf=j.esf;CUR.src="";if(j.cost)CUR.cost=j.cost}else if(j.src){if(CUR.esf&&j.src==="wait"){CUR.esf=null;CUR.esf_none=1}CUR.src=j.src}
   if(INIT.esf&&j.esf)INIT.esf.left=Math.max(0,INIT.esf.left-1)}
@@ -812,7 +813,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 // со старой страницей и терминал так на ней и оставался; теперь к метке дописывается время.
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="7b159725ab";
+const APPV="942b1af233";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
