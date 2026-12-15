@@ -2751,7 +2751,7 @@ async function chatUpload(blob,name,caption,label){
     const r=await fetch(await apiBase()+"/api/chatfile",{method:"POST",body:blob,headers:H({"Content-Type":blob.type||"application/octet-stream","X-Chat":chat,
       "X-Name":encodeURIComponent(name||""),"X-Caption":encodeURIComponent(caption||""),...(up?{"X-Up":up}:{})})});
     const j=await r.json().catch(()=>({}));if(!r.ok){pendSet(p,"failed");toast("⚠️ "+(j.error||"не отправилось"));return false}
-    pendSet(p,"sent");setTimeout(()=>openChat(CHAT,true),1200);return true}catch(e){pendSet(p,"failed");toast("⚠️ нет связи — не отправилось");return false}}
+    pendSet(p,"sent");if(j.paid_hint)paidHint(j.paid_hint);setTimeout(()=>openChat(CHAT,true),1200);return true}catch(e){pendSet(p,"failed");toast("⚠️ нет связи — не отправилось");return false}}
 // фото с телефона — уменьшаем до 1600 px (быстрее уходит, WhatsApp всё равно сжимает)
 function shrink(file){return new Promise(res=>{if(!/^image\/(jpeg|png|webp)/.test(file.type)||file.size<900e3)return res(file);
   const img=new Image();img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement("canvas");
@@ -2846,7 +2846,10 @@ function noteHTML(x){return esc(x).replace(/https?:\/\/[^\s<]+/g,u=>{const m=u.m
   return m?`<a href="#" data-openorder="${m[1]}">открыть заказ</a>`:`<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\//,"").slice(0,40)}</a>`})}
 async function chatPost(body){
   try{const r=await fetch(await apiBase()+"/api/chat",{method:"POST",headers:H({"Content-Type":"text/plain"}),body:JSON.stringify(body)});
-  if(!r.ok){toast("⚠️ "+((await r.json().catch(()=>({}))).error||"ошибка"));return false}return true}catch(e){toast("⚠️ нет связи — не отправилось");return false}}
+  if(!r.ok){toast("⚠️ "+((await r.json().catch(()=>({}))).error||"ошибка"));return false}
+  const j=await r.json().catch(()=>({}));if(j&&j.paid_hint)paidHint(j.paid_hint);return true}catch(e){toast("⚠️ нет связи — не отправилось");return false}}
+// 15.12 (ZQRT): написал клиенту «оплата поступила», а заказ ещё «Ждут оплаты» — сразу спрашиваем «отметить оплачено?»
+function paidHint(h){const o=D&&D.orders&&D.orders.find(x=>x.id===h.id);if(!o||o.stage!=="pay")return;setTimeout(()=>doAct({act:"paid",id:h.id}),400)}
 function closeChats(){CHAT_OPEN=false;CHAT=null;document.body.classList.remove("inchat","chatson");$("#chats").classList.remove("showchat");$("#chats").innerHTML="";if(NEED_RENDER){NEED_RENDER=false;try{render()}catch(_){}}$("#chats").classList.remove("open");if(location.hash.startsWith("#chat"))history.replaceState(null,"",location.pathname)}
 document.addEventListener("click",async e=>{
   const tb=e.target.closest("[data-nav]");if(tb){if(!document.querySelector(".ovw")&&((tb.dataset.nav==="chats")===!!CHAT_OPEN)){
@@ -3005,7 +3008,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="7c605ed430";
+const APPV="b97d6d6040";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   // 13.12 (Алмаз: «обновление выходит — пишешь, соскакивает, или тёмный экран»): новая версия больше не перезагружает
   // страницу у тебя на глазах. Ставится сама, когда приложение свёрнуто или ты минуту ничего не трогаешь
