@@ -1495,7 +1495,8 @@ function pbvHTML(){const p=PCS.find(x=>x.order===PBV.oid)||{},b=(p.bench||[]).fi
     :`<button class="go1" data-pbv="send">${send}</button>${b.skip?"":`<button class="dn" data-pbv="skip">🚫 Не отправлять</button>`}`;
   return `<div class="pbvh"><b>🎬 ${esc(p.bwho||"Витрина")} · ${esc(PBV.oid)}</b><button data-pbv="x">✕</button></div>
     <div class="mut">${esc(b.line||"")}${b.sent?" · ✅ клиенту отправлено "+esc(b.sent):""}</div><div class="agr" id="pbvb">${btns}<button data-pbv="x">Закрыть</button></div>`}
-async function pbvOpen(oid,bid){if(/trycloudflare/.test(API)){API="";NOMEM=1}const base=await apiBase();   // 15.12: видео через туннель тормозило — сначала прямой адресPBV={oid,bid,ask:""};let w=document.getElementById("pbv");if(w)w.remove();
+async function pbvOpen(oid,bid){if(/trycloudflare/.test(API)){API="";NOMEM=1}const base=await apiBase();   PBV={oid,bid,ask:""};   // 15.12: видео через туннель тормозило — сначала прямой адрес
+  let w=document.getElementById("pbv");if(w)w.remove();
   w=document.createElement("div");w.id="pbv";w.innerHTML=`<div class="pbvb"><video src="${base}/api/bench/${encodeURIComponent(bid)}.mp4?d=${encodeURIComponent(DEV)}" controls playsinline autoplay preload="auto"></video><div id="pbvi">${pbvHTML()}</div></div>`;
   document.body.appendChild(w)}
 function pbvClose(){const w=document.getElementById("pbv");if(w){const v=w.querySelector("video");try{v.pause();v.removeAttribute("src");v.load()}catch(_){}w.remove()}PBV=null}
