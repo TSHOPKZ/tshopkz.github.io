@@ -366,9 +366,14 @@ const money=v=>Number(v||0).toLocaleString("ru-RU").replace(/,/g," ")+" ₸";
 function toast(t){let e=$("#toast");if(!e){e=document.createElement("div");e.id="toast";e.className="toast";document.body.appendChild(e)}e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",3500)}
 function contacts(s){s=s||SHOP;return `<div class="btns"><a class="btn wa" href="${s.wa}" target="_blank" rel="noopener">💬 Написать в WhatsApp</a><a class="btn" href="${s.ig}" target="_blank" rel="noopener">Instagram @tshopkz</a></div>`}
 function fail(t){$("#app").innerHTML=`<div class="top"><div class="logo"><b>T</b>SHOP</div></div><div class="card"><p style="margin:0 0 12px">${t}</p>${contacts()}</div>`}
+// 15.12 (после перезагрузки сервера туннель умер — кабинеты не открывались): сначала прямой адрес api.tshopkz.kz, туннель — запасной
 async function base(){
   const r=await fetch("/z/api.json?"+Date.now(),{cache:"no-store"});
-  if(!r.ok)throw 0; BASE=(await r.json()).base||""; if(!BASE)throw 0;
+  if(!r.ok)throw 0; const j=await r.json();
+  if(j.direct){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),2500);
+    const p=await fetch(j.direct+"/ping",{cache:"no-store",signal:c.signal});clearTimeout(t);
+    if(p.ok){BASE=j.direct;return}}catch(e){}}
+  BASE=j.base||""; if(!BASE)throw 0;
 }
 // ---- 12.12 (Алмаз: «клиенты сомневаются — покажи, как будет выглядеть кабинет»): ПРИМЕР кабинета /z/?t=DEMO ----
 // Заказ выдуманный, ничего не отправляется на сервер. Фото других заказов не показываем (правило 12.12) — без фото.
