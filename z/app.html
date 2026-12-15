@@ -1553,7 +1553,9 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
         ${o.buyout.due?`<button class="btn main" style="margin-top:8px;width:100%" data-act="buyoutpaid">✅ Выплатил ${money(o.buyout.due)}</button>`:""}`:""}</div>
       ${rcptHTML(o)}${tiHTML(o)}${shelfHTML(o)}`;
     if(o.buyout&&o.buyout.due){sub=`💵 отдать клиенту ${money(o.buyout.due)}`+(sub?" · "+sub:"");if(c!=="r")c="y"}   // 14.12: выкуп
-    tiles.push(["pay","💰","Оплата",main,sub,c,det]);
+    // 15.12 (Алмаз, 7KMR: «на витрину — оплачено?»): у витрины без покупателя оплаты нет — только цена
+    if(o.src==="stock"&&o.stage!=="cancel"){main=o.cash?`Цена ${money(o.cash)}`:"Цена не задана";sub="ждёт покупателя";c=""}
+    tiles.push(["pay","💰",o.src==="stock"?"Витрина":"Оплата",main,sub,c,det]);
   }
   let CHG="",CHGN=0;   // 13.12 (Алмаз): «Докупки» и «Изменения» — внутри «Состава», плитка подсвечивается
   if(!before&&o.src!=="stock"){ // 🛒 Докупки после листа
@@ -1593,7 +1595,7 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
     // 13.12 (Алмаз: «оранжевый — это оплачено?»): цвет плитки = только оплата доставки; новый адрес — словами
     const sp=o.shipPay&&o.stage!=="pay"&&o.stage!=="cancel"?o.shipPay.st:"";
     if(L.dlv)sub=(sub?sub+" ":"")+`<span class="spp y">🆕 адрес</span>`;
-    tiles.push(["dlv","🚚","Доставка",main,sub,{paid:"g",free:"g",driver:"b",due:"y",unk:"y"}[sp]||"",det]);
+    if(o.src!=="stock")tiles.push(["dlv","🚚","Доставка",main,sub,{paid:"g",free:"g",driver:"b",due:"y",unk:"y"}[sp]||"",det]);
   }
   { // 🧩 Состав
     const miss=o.parts.filter(p=>p.miss).length,n=o.parts.length;
@@ -1619,7 +1621,7 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
   if(o.media){ // 🎬 Видео для клиента — своя плитка, снимать прямо с неё (13.12, Алмаз)
     const m=o.media,got=m.ph||m.vd?`${m.vd?m.vd+" видео":""}${m.ph&&m.vd?", ":""}${m.ph?m.ph+" фото":""}`:"";
     const ex=`<span class="vb"><label class="vbb main">🎬 Снять<input type="file" accept="video/*" capture="environment" data-shot="${esc(o.id)}" hidden></label><label class="vbb">📁 Галерея<input type="file" accept="video/*,image/*" data-shot="${esc(o.id)}" hidden></label></span>`;
-    tiles.push(["vid","🎬","Видео для клиента",got?"Снято: "+got:"Не снято",got?"клиент видит в кабинете":"клиент ждёт в кабинете",got?"g":"y",shotHTML(o)+'<div class="hint">Клиент видит видео в кабинете, кадр из него идёт на карточки в WhatsApp.</div>',ex,1]);
+    tiles.push(["vid","🎬","Видео для клиента",got?"Снято: "+got:"Не снято",o.src==="stock"?"для сайта и покупателя":got?"клиент видит в кабинете":"клиент ждёт в кабинете",got?"g":"y",shotHTML(o)+'<div class="hint">Клиент видит видео в кабинете, кадр из него идёт на карточки в WhatsApp.</div>',ex,1]);
   }
   { // 📄 Документы
     const a=o.act||{};
@@ -1629,7 +1631,7 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
     tiles.push(["docs","📄","Документы",[a.url?"Акт":"",o.passport?"паспорт":""].filter(Boolean).join(" · ")||"Пока нет",a.can?"печать, клиенту":"появятся после теста","",det||'<div class="blk"><div class="hint">Акт и паспорт появятся после теста.</div></div>']);
   }
   if(o.cost){const c=o.cost;     // 12.12, Алмаз: «куда делся блок: за сколько купили, продали, налоги, чистыми» — плиткой, не в «Ещё»
-    tiles.splice(1,0,["profit","💵","Прибыль",`${c.net>0?"+":""}${money(c.net)||"0 ₸"} · ${c.npct}%`,`закуп ${money(c.cost)} · продаём ${money(c.sale)}${c.unknown||c.guessed?" · проверь":""}`,c.low?"r":(c.unknown||c.guessed)?"y":"g",costHTML(o,1)])}
+    tiles.splice(1,0,["profit","💵",o.src==="stock"?"Прибыль, если продать":"Прибыль",`${c.net>0?"+":""}${money(c.net)||"0 ₸"} · ${c.npct}%`,`закуп ${money(c.cost)} · продаём ${money(c.sale)}${c.unknown||c.guessed?" · проверь":""}`,c.low?"r":(c.unknown||c.guessed)?"y":"g",costHTML(o,1)])}
   if(mini)return {tiles:tiles.filter(t=>["pay","dlv","parts"].includes(t[0])),LN,LI,T};
   return {tiles,LN,LI,T}}
 function side(o){
@@ -3020,7 +3022,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="7fe243d69a";
+const APPV="11e0bbfde1";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   // 13.12 (Алмаз: «обновление выходит — пишешь, соскакивает, или тёмный экран»): новая версия больше не перезагружает
   // страницу у тебя на глазах. Ставится сама, когда приложение свёрнуто или ты минуту ничего не трогаешь
