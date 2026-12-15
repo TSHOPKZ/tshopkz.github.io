@@ -396,10 +396,12 @@ function goApp(){if(IN)window.parent.postMessage({pcs:"close"},location.origin);
 const LS={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}}};
 const DEV=LS.get("tshop_dev");let API="";
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-async function apiBase(){if(API)return API;const mem=LS.get("tshop_api");if(mem){API=mem;return API}   // 13.12: адрес сервера из приложения — без лишних 1–3 с на api.json и /ping
+let NOMEM=0;   // 15.12 (ELDZ): после перезапуска сервера адрес туннеля новый, а в памяти старый — после сбоя берём адрес из api.json
+async function apiBase(){if(API)return API;const mem=LS.get("tshop_api");if(mem&&!NOMEM){API=mem;return API}   // 13.12: адрес сервера из приложения — без лишних 1–3 с на api.json и /ping
   const j=await (await fetch("/z/api.json?"+Date.now(),{cache:"no-store"})).json();
   if(j.direct){try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),2500);const r=await fetch(j.direct+"/ping",{cache:"no-store",signal:c.signal});clearTimeout(tm);if(r.ok){API=j.direct;return API}}catch(e){}}
   API=j.base||"";return API}
+function apiSave(){try{if(API&&NOMEM)localStorage.setItem("tshop_api",API)}catch(_){}NOMEM=0}
 const ICON={done:"✅",ok:"✅",active:"▶️",running:"▶️",pending:"⏳",failed:"❌",crashed:"💥",skipped:"⏭",skip:"⏭"};
 function ago(s){if(s<90)return "только что";if(s<3600)return Math.round(s/60)+" мин назад";if(s<86400)return Math.round(s/3600)+" ч назад";return Math.round(s/86400)+" дн назад"}
 function txt(h){return String(h||"").replace(/<br\s*\/?>/g,"\n").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"')}
@@ -2140,9 +2142,10 @@ snStart();
 const PCS_CK="tshop_pcs_cache";
 async function load(cj){
   if(!DEV){document.getElementById("sum").textContent="";document.getElementById("list").innerHTML=`<div class="empty">Открой сначала приложение «TSHOP Заказы» на этом устройстве и подтверди вход — потом это окно заработает.</div>`;return}
-  let GOT=0;try{let j;if(cj)j=cj;else{const b=await apiBase();const r=await fetch(b+"/api/pcs",{headers:{"X-Dev":DEV},cache:"no-store"});
+  let GOT=0;try{let j;if(cj)j=cj;else{const b=await apiBase();const ac=new AbortController(),atm=setTimeout(()=>ac.abort(),15000);   // 15.12 (ELDZ: «данные на 17:37, обновляю…» висело — запрос застрял на перезапуске сервера и не отпускал)
+    let r;try{r=await fetch(b+"/api/pcs",{headers:{"X-Dev":DEV},cache:"no-store",signal:ac.signal});var tx=await r.text()}finally{clearTimeout(atm)}
     if(r.status===403){document.getElementById("list").innerHTML=`<div class="empty">Нет доступа — подтверди это устройство в приложении «TSHOP Заказы».</div>`;return}
-    const tx=await r.text();j=JSON.parse(tx);try{localStorage.setItem(PCS_CK,JSON.stringify({t:Date.now(),j:tx}))}catch(_){}}
+    j=JSON.parse(tx);apiSave();try{localStorage.setItem(PCS_CK,JSON.stringify({t:Date.now(),j:tx}))}catch(_){}}
     GOT=1;if(!cj&&SRVOFF){SRVOFF=0;document.body.classList.remove("srvoff");SN.fail=0;try{snStart()}catch(_){}}const ps=j.pcs||[];PCS=ps;APPS=j.apps||{};NORMS=Object.assign({steps:{},test:{},test_tpl:[]},j.norms||{});SNOW=j.now||Date.now()/1000;FETCHED=Date.now();
     try{libRender(j.lib)}catch(_){}
     for(const p of ps)if(WSENT[p.pc]&&(p.wreq||SNOW-WSENT[p.pc]>90))delete WSENT[p.pc];
@@ -2186,7 +2189,7 @@ async function load(cj){
   }catch(e){if(GOT){jsErr(e,"load");document.getElementById("sum").textContent="⚠️ ошибка страницы (данные пришли): "+String(e&&e.message||e).slice(0,140);return}
     if(!SRVOFF){SRVOFF=Date.now();document.body.classList.add("srvoff")}const w=Math.round((Date.now()-SRVOFF)/1000);
     document.getElementById("sum").textContent=w<150?`⏳ Сервер обновляется (обычно до минуты) — данные ниже замерли на ${new Date(SRVOFF).toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit"})}, сами ПК работают. Проверяю каждые 3 с…`:`❌ Нет связи с сервером уже ${Math.round(w/60)} мин — проверь интернет; пробую каждые 3 с…`;
-    API="";clearTimeout(LOAD_OFF);LOAD_OFF=setTimeout(load,3000)}}
+    API="";NOMEM=1;clearTimeout(LOAD_OFF);LOAD_OFF=setTimeout(load,3000)}}
 let LOAD_OFF=0;
 // 10.12 (Алмаз: «нет связи с сервером», хотя данные обновлялись): ошибка в отрисовке была без текста и выдавала себя за обрыв связи —
 // теперь текст ошибки на экране и в журнале сервера (/api/jserr)
