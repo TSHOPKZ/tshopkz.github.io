@@ -1536,7 +1536,7 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
       ${o.shipFee?`<div class="row"><span class="k">${o.shipHow==="taxi"?"🚕 InDrive":"🚆 Поезд"}</span><span style="color:#ffc107;font-weight:700">${money(o.shipFee)} — клиент оплатил нам, ${o.shipHow==="taxi"?"водителю":"проводнику"} платишь ты</span></div>`:""}
       ${o.payCheck?`<div class="hint">⚠️ Оплачено по квитанции ${esc(o.payCheck.bank||"")} ${money(o.payCheck.sum)} · ${esc(o.payCheck.when||"")} — сверь поступление в Kaspi Pay</div>`:""}
       ${o.rest?`<button class="btn main" style="margin-top:8px;width:100%" data-act="restpaid">💰 Остаток ${money(o.rest)} получен</button>`:""}
-      ${o.buyout?`<div class="row"><span class="k">💵 Выкуп</span><span>${esc(o.buyout.what||"")} — ${o.buyout.due?`<b style="color:#ff6b6b">отдать клиенту ${money(o.buyout.due)}</b>`:`<span style="color:#5ad17a">${money(o.buyout.sum)} выплачено</span>`}</span></div>
+      ${o.buyout?`<div class="row"><span class="k">💵 Выкуп</span><span>${esc(o.buyout.what||"")} — ${o.buyout.due?`<b style="color:#ff6b6b">отдать клиенту ${money(o.buyout.due)}</b>${o.buyout.how==="kaspi"?` · перевести на Kaspi <span data-copy="${esc(o.buyout.to||"")}">${esc(o.buyout.to||"")}</span>`:o.buyout.how==="cash"?" · наличными":" · как — ещё не знаем"}`:`<span style="color:#5ad17a">${money(o.buyout.sum)} выплачено</span>`}</span></div>
         ${o.buyout.due?`<button class="btn main" style="margin-top:8px;width:100%" data-act="buyoutpaid">✅ Выплатил ${money(o.buyout.due)}</button>`:""}`:""}</div>
       ${rcptHTML(o)}${tiHTML(o)}${shelfHTML(o)}`;
     if(o.buyout&&o.buyout.due){sub=`💵 отдать клиенту ${money(o.buyout.due)}`+(sub?" · "+sub:"");if(c!=="r")c="y"}   // 14.12: выкуп
@@ -1869,7 +1869,7 @@ function handRender(o){const w=$("#handw");if(!w)return;const mode=w.dataset.mod
   w.querySelector(".hb").innerHTML=`<div class="hh">📦 ${mode==="test"?"Перед «Тест пройден»":"Выдача"} · ${o.id}${o.client?" · "+esc(o.client):""}<button class="hx" data-hand="x">✕</button></div>
     <div class="hd">${mode==="test"?"После листа в заказ добавили — положи или поставь, потом тест.":"Всё свежее из заказа, не со старого листа."}</div>
     ${mode==="ready"&&o.rest?`<div class="hrest" data-hand="rest"><div><b>💰 ВЗЯТЬ ОСТАТОК: ${money(o.rest)}</b><small>аванс ${money(o.prepaid)} получен${o.restI?` · в рассрочку ${money(o.restI)}`:""} · нажми, когда взял</small></div><i class="hc"></i></div>`:""}
-    ${bo?`<div class="hrest" data-hand="buyout"><div><b>💵 ОТДАТЬ КЛИЕНТУ: ${money(bo.due)}</b><small>выкуп: ${esc(bo.what||"")} · нажми, когда отдал</small></div><i class="hc"></i></div>`:""}
+    ${bo?`<div class="hrest" data-hand="buyout"><div><b>💵 ОТДАТЬ КЛИЕНТУ: ${money(bo.due)}</b><small>выкуп: ${esc(bo.what||"")}${bo.how==="kaspi"?" · на Kaspi "+esc(bo.to||""):bo.how==="cash"?" · наличными":""} · нажми, когда отдал</small></div><i class="hc"></i></div>`:""}
     ${items.length?`<div class="hs">Докупил после листа</div>`+items.map(x=>`<div class="hi${x.ok?" ok":""}" data-pack="${esc(x.key)}" data-oid="${o.id}" data-on="${x.ok?0:1}"><i class="hc"></i><div><b>${x.was?"Замена: ":""}${esc(x.val)}</b> <em class="tg r">новое</em><small>${esc(x.name)}${x.was?" · было "+esc(x.was):""}${x.src?" · "+esc(x.src):""}${x.t?" "+dt(x.t):""}</small></div></div>`).join(""):""}
     ${box.length?`<div class="hs">В коробку</div>`+box.map(b=>`<div class="hi${H0[b[0]]?" ok":""}" data-hbox="${b[0]}"><i class="hc"></i><div><b>${b[1]}</b></div></div>`).join(""):""}
     ${mode==="ready"&&!items.length&&!box.length&&!o.rest&&!bo?`<div class="hd">Отдать нечего, кроме компьютера.</div>`:""}
@@ -3001,7 +3001,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="617814beb2";
+const APPV="3004d54799";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   // 13.12 (Алмаз: «обновление выходит — пишешь, соскакивает, или тёмный экран»): новая версия больше не перезагружает
   // страницу у тебя на глазах. Ставится сама, когда приложение свёрнуто или ты минуту ничего не трогаешь
