@@ -1076,6 +1076,9 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   else b.push(`<span class="badge">идёт · ${ago(p.ago)}</span>`);
   if(p.name&&!(p.oinfo&&p.order))b.push(`<span class="badge">${esc(p.name)}</span>`);
   {const ab=accBadge(p);if(ab)b.push(ab)}
+  // 15.12 (Алмаз, ELDZ: «клиент уже получил, а висит — кнопку, чтобы убрать принудительно»)
+  if(p.arch)b.push(`<button class="badge" data-arch="${esc(p.pc)}" data-v="0" style="cursor:pointer">↩ Вернуть наверх</button>`);
+  else if(p.fin||p.wipe||p.off)b.push(`<button class="badge" data-arch="${esc(p.pc)}" data-v="1" style="cursor:pointer" title="Карточка уйдёт вниз в архив, ПК ничего не получит">🗄 Убрать в архив</button>`);
   const hw=[p.cpu,p.gpu,p.ram].filter(Boolean).map(esc).join(" · ")+(p.disk?diskList(p.disk):"");
   const st=(p.st||[]).map(s=>{const c=s[1]==="active"||s[1]==="running"?"a":(s[1]==="failed"||s[1]==="crashed")?"f":(s[1]==="done"||s[1]==="ok")?"d":"";
     return `<li class="${c}">${ICON[s[1]]||"·"} ${esc(s[0])}</li>`}).join("");
@@ -1197,7 +1200,7 @@ function canStop(p){return (p.caps||[]).includes("stoptest")&&testRun(p)&&!hasHo
 const stopBtn=(p,hot)=>canStop(p)?`<button class="dn" data-act="stoptest" data-pc="${esc(p.pc)}"${hot?' data-arg="hot"':""}>⏹ Остановить тест</button>`:"";
 const isXmpHold=h=>!!h&&/XMP|EXPO/i.test(String(h.why||""));
 const isHeatHold=h=>!!h&&(h.heat||/плёнк/i.test(String(h.why||"")));   // 09.12 (XSY6): ранний тест на перегрев после Windows
-const resumeBtn=p=>hasHold(p)&&(p.caps||[]).includes("resumetest")&&!p.off&&!cmdBusy(p)?`<button data-act="resumetest" data-pc="${esc(p.pc)}">${isXmpHold(p.hold)?"▶ Продолжить так":isHeatHold(p.hold)?"▶ Продолжить":"🔁 Допроверить"}</button>`:"";
+const resumeBtn=p=>hasHold(p)&&(p.caps||[]).includes("resumetest")&&!p.off&&!cmdBusy(p)?`<button data-act="resumetest" data-pc="${esc(p.pc)}">${isXmpHold(p.hold)?"▶ Продолжить так":isHeatHold(p.hold)?"▶ Продолжить":"▶ Продолжить тест"}</button>`:"";
 const holdWhy=h=>!h.why?"остановлен вручную":/^hot$/i.test(h.why)?"🔥 перегрев":h.why;
 function rtBtn(p,t,small){const sc=rtScope(t);if(!sc)return "";if(!canRetest(p)){const w=rtWhy(p);return w?`<button class="cp rt off" data-rtwhy="${esc(w)}" title="${esc(w)}">${small?"🔁":"🔁 Допроверить"}</button>`:""}return `<button class="cp rt" data-rt="${esc(p.pc)}|${sc}" title="Допроверить этап заново — без повтора всего теста">${small?"🔁":"🔁 Допроверить"}</button>`}
 // 10.12 03:23 (Алмаз, 275D: «этапы блоками, всё видно без сворачивания; что идёт — мигает»), 03:41 — вариант Б (Алмаз: «плитки крупные; Б — делай»):
@@ -1420,7 +1423,7 @@ function itemsHTML(p,now,rb){
   pl.forEach(t=>{if(/стресс/i.test(t)&&!testShown){L.push(testGroup(p,"wait",{t}));testShown=true}else L.push(bar("s-wait","⏳",gLbl(p,t),0,`~${fm(normMin(t))} мин`))});
   if(!testShown&&testRows(p).length)L.push(testGroup(p,p.fin?"done":"run",{t:"Стресс-тест",s:"OK"}));
   return `<ul class="sp">${L.join("")}</ul>`}
-const CMDN={fulltest:"Весь тест заново",stoptest:"Остановить тест",resumetest:"Допроверить после паузы",servis:"Сервис",retest:"Допроверка этапа",steam:"Скачать из Steam",mode:"Режим",svc:"Сервис",rush:"Срочно отдать",games:"Игры",app:"Программа",gametest:"Игровой тест",off:"Выключить",reboot:"Перезагрузить",bind:"Привязать к",unbind:"Отвязать"};
+const CMDN={fulltest:"Весь тест заново",stoptest:"Остановить тест",resumetest:"Продолжить тест",servis:"Сервис",retest:"Допроверка этапа",steam:"Скачать из Steam",mode:"Режим",svc:"Сервис",rush:"Срочно отдать",games:"Игры",app:"Программа",gametest:"Игровой тест",off:"Выключить",reboot:"Перезагрузить",bind:"Привязать к",unbind:"Отвязать"};
 const CMDS={new:"⏳ ждёт ПК",run:"▶ выполняется",ok:"✅ готово",fail:"❌ не вышло",lost:"⚠️ не дошла",fixed:"✔ уже исправлено"};   // fixed — 09.12: потом прошло, серым
 function cmdsHTML(p){const c=(p.cmds||[]).filter(x=>Date.now()/1000-x.t<6*3600),hp=(p.help||[]).map(h=>`<div class="run">🆘 Claude позван · «${esc(h.stage)}» · ${hm(h.t)} — взялся сразу, ход в «🤖 Задача для Claude»</div>`).join("");if(!c.length)return hp?`<div class="cm">${hp}</div>`:"";
   return `<div class="cm">${hp}${c.slice(-4).map(x=>`<div class="${x.st}">${CMDS[x.st]||x.st} · ${CMDN[x.act]||x.act}${x.act==="app"&&APPS[x.arg]?" "+esc(APPS[x.arg]):x.act==="bind"?" "+esc(x.arg):""}${x.n&&x.st!=="fixed"?" — "+esc(x.n):""}</div>`).join("")}</div>`}
@@ -1511,6 +1514,7 @@ function sheet(h){document.getElementById("sbox").innerHTML=h;document.getElemen
 function close_(){document.getElementById("sheet").classList.remove("on")}
 async function send(pc,act,arg){try{const b=await apiBase();const r=await fetch(b+"/api/pcs/cmd",{method:"POST",headers:{"X-Dev":DEV,"Content-Type":"application/json"},body:JSON.stringify({pc,act,arg})});
   const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){if(act==="rush")sentNow(pc);toast(j.msg||"Отправлено — ПК заберёт команду в течение минуты");close_();load()}else{toast("❌ "+(j.error||"не вышло"));const g=document.querySelector("#sbox .go[disabled]");if(g)close_()}}catch(e){toast("❌ нет связи с сервером");const g=document.querySelector("#sbox .go[disabled]");if(g)close_()}}
+document.addEventListener("click",e=>{const x=e.target.closest("[data-arch]");if(!x)return;e.stopPropagation();x.disabled=true;send(x.dataset.arch,"arch",x.dataset.v)},true);
 document.addEventListener("click",e=>{
   const ac=e.target.closest("[data-agchip]");
   if(ac){const [k,i]=ac.dataset.agchip.split("|");const c=AGCH[+i];AGD[k]=c[1];const ta=document.querySelector(`[data-agta="${CSS.escape(k)}"]`);
@@ -1627,7 +1631,7 @@ document.addEventListener("click",e=>{
   if(act==="fulltest"){if(!(p.caps||[]).includes("fulltest")){sheet(`<h3>🔁 Весь тест заново — ${who}</h3><div>На этом ПК старый скрипт установки — он ещё не знает эту кнопку. Включи ПК в сети мастерской и подожди 2–5 минут: скрипт обновится сам, кнопка заработает. Срочно — загрузи ПК по сети заново (Windows поставится с нуля, тест пройдёт целиком).</div><div class="row"><button class="no" data-x>Понятно</button></div>`);return}
     const g=(m,t)=>`<button class="go" data-go="fulltest" data-pc="${esc(pc)}" data-arg="${m}"><i></i><span style="position:relative">${t}</span></button>`;
     sheet(`<h3>🔁 Весь тест заново — ${who}</h3><div>Без переустановки Windows: проверка памяти (ПК сам перезагрузится), XMP/EXPO, стресс-тест, CS2 с ботами, бенчмарк и новый ролик, новый паспорт — как в подготовке. Старые результаты теста заменятся. ПК не трогать и не выключать.</div><div class="row"><button class="no" data-x>Отмена</button>${g(45,"45 мин")}${g(60,"1 час")}${g(120,"2 часа")}</div>`);return}
-  if(act==="resumetest"){const h=p.hold||{};sheet(`<h3>🔁 Допроверить ${who}?</h3><div>Тест на паузе: ${esc(holdWhy(h))}${h.at?", этап «"+esc(h.at)+"»":""}. ПК снимет паузу и допроверит. ПК не трогать и не выключать.</div>${yes("допроверить")}`);return}
+  if(act==="resumetest"){const h=p.hold||{};sheet(`<h3>▶ Продолжить тест — ${who}?</h3><div>Тест на паузе: ${esc(holdWhy(h))}${h.at?", этап «"+esc(h.at)+"»":""}. ПК снимет паузу и продолжит тест с этого этапа. ПК не трогать и не выключать.</div>${yes("продолжить")}`);return}
   if(act==="games"){const hv=new Set(p.have||[]);sheet(`<h3>🎮 Игры на ${who}</h3>${(p.games||[]).map(g=>`<label class="${hv.has(g.id)?"hv":""}"><input type="checkbox" value="${esc(g.id)}"${hv.has(g.id)?" disabled checked":""}>${esc(g.n)}${hv.has(g.id)?" — уже в списке":""}</label>`).join("")}${foot("Поставить")}`);return}
   if(act==="bind"){const SN={pay:"ждёт оплаты",parts:"ждёт железо",build:"собрать",win:"Windows",test:"тест",ready:"выдать",shelf:"витрина"};
     const os_=(p.orders||[]).filter(o=>o.id!==p.order),cur=(p.orders||[]).find(o=>o.id===p.order)||(p.order?{id:p.order,c:"",t:"этот же клиент",st:""}:null);
@@ -2084,9 +2088,11 @@ function wvHTML(p,wst){const o=p.oinfo||{},pc=p.pc,bt=(a,ic,t,c,x)=>`<button dat
     p.order?B(A("tibind"),"b","💰","Это трейд-ин","ПК клиента в зачёт"):B(A("tibind"),"b","💰","Трейд-ин клиента","ПК клиента в зачёт")];
   // 15.12 (QR5K, Алмаз: «кнопка стоп тест должна быть крупная»; «Весь тест заново» не нашёл) — во всю ширину над большими
   const hot=hotRows(p).length?' data-arg="hot"':"";
-  const top=(canStop(p)?B(A("stoptest")+hot,"w rs","⏹","Стоп тест","остановить стресс-тест сейчас — ПК останется включённым"):"")+(p.fin||testRun(p)?B(A("fulltest"),"w g","🔁","Весь тест заново","поменял деталь — тест с нуля без переустановки Windows"):"");
+  // 15.12 (NS7W, Алмаз: «кнопка остановить тест есть, а продолжить где?») — на паузе на месте «Стоп» крупная «▶ Продолжить тест»
+  const rsm=resumeBtn(p)?B(A("resumetest"),"w g","▶",isXmpHold(p.hold)?"Продолжить так":"Продолжить тест",isXmpHold(p.hold)?"память ниже паспорта — в паспорте будет замечание":"тест пойдёт дальше с того этапа, где остановился"):"";
+  const top=rsm+(canStop(p)?B(A("stoptest")+hot,"w rs","⏹","Стоп тест","остановить стресс-тест сейчас — ПК останется включённым"):"")+(p.fin||testRun(p)?B(A("fulltest"),"w g","🔁","Весь тест заново","поменял деталь — тест с нуля без переустановки Windows"):"");
   const big=busy?"":`<div class="wvg">${top}${bg.join("")}</div>`;
-  const tiles=busy?"":`<div class="wva">${resumeBtn(p).replace(/>([^<]+)<\/button>$/,(m,t)=>`><span class="i">${t.slice(0,2)}</span><b>${t.slice(2).trim()}</b></button>`)}${p.office?"":bt("gametest","🎯","Игровой тест")}${(p.games||[]).length?bt("games","🎮","Игры"):""}${bt("app","📦","Программа")}${bt("reboot","🔄","Перезагрузить","dn")}${bt("off","⏻","Выключить","dn")}${p.order?bt("unbind","✂️","Отвязать","dn m"):""}</div>`;
+  const tiles=busy?"":`<div class="wva">${p.office?"":bt("gametest","🎯","Игровой тест")}${(p.games||[]).length?bt("games","🎮","Игры"):""}${bt("app","📦","Программа")}${bt("reboot","🔄","Перезагрузить","dn")}${bt("off","⏻","Выключить","dn")}${p.order?bt("unbind","✂️","Отвязать","dn m"):""}</div>`;
   return `<div class="wv${p.order?"":" wvx"}"><div class="wh" data-wh="${esc(pc)}"></div><div class="wvr"><div class="wvin">${lk}<div class="wvi">${inf}${p.order?"":`<div class="wvw">${rtiHTML(p)}${tiHTML(p)}${wsHTML(p)}</div>`}</div>${big}</div></div></div>${tiles}`}
 function snBox(pc){return `<div class="psn" data-psn="${esc(pc)}" hidden><div class="psh"><div><b class="psb">–<small>%</small></b><div class="psc"></div></div><div class="psl"><span class="lg" style="background:#f5a524"></span>процессор<br><span class="lg" style="background:#2ec4b6"></span>видеокарта<div class="psa"></div></div></div><canvas></canvas><div class="pst"></div></div>`}
 function snStart(){if(!window.EventSource||!DEV||(SN.es&&SN.es.readyState!==2))return;if(SN.fail&&Date.now()-SN.fail<30000)return;
@@ -2176,7 +2182,7 @@ async function load(cj){
     DG=j.diag||[];AGL=agList();
     // 25.11 18:53 (Алмаз: «я его 20 минут назад отдал, а система видит»): отключённые больше 5 мин и почищенные / готовые, а также
     // молчащие больше 2 ч — в свёрнутый архив внизу, наверху только то, что сейчас в работе
-    const gone0=p=>(p.order&&["done","cancel"].includes(p.ostage)&&(p.off||p.wipe||p.fin))||p.off&&(p.ago>7200||(p.ago>300&&(p.fin||p.wipe||(p.cmds||[]).some(c=>c.act==="rush"&&c.st==="ok"))));
+    const gone0=p=>p.arch||(p.order&&["done","cancel"].includes(p.ostage)&&(p.off||p.wipe||p.fin))||p.off&&(p.ago>7200||(p.ago>300&&(p.fin||p.wipe||(p.cmds||[]).some(c=>c.act==="rush"&&c.st==="ok"))));
     // 12.12 (Алмаз, SCHM: «на ночь оставил — прошли и отключились?»): прошёл подготовку и выключился, а заказ ещё не выдан —
     // не в архив, а зелёной плиткой «готов · выключен» (до «Выдан» / 3 суток)
     const parked=p=>p.off&&pOK(p)&&p.order&&p.ostage&&!["done","cancel"].includes(p.ostage)&&p.ago<3*86400;
