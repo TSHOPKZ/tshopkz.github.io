@@ -1943,7 +1943,7 @@ const VIEW=document.getElementById("view"),HOME=document.getElementById("home"),
 const WA_NUM="77008998343",WA_BOT=WA_NUM,PAGE=12;   // WhatsApp магазина = номер бота (чаты в приложении, заказы, оплата); звонки — 747 345 89 52
 // Часы работы (время Астаны). Пустая строка — строки про часы нигде не показываем.
 // Формат "10:00–20:00"; дни недели можно дописать: HOURS_DAYS="ежедневно" / "пн–сб".
-const HOURS="12:00–20:00",HOURS_DAYS="ежедневно";
+const HOURS="15:00–20:00",HOURS_DAYS="ежедневно";
 function hoursParsed(){const m=HOURS.match(/^(\d{1,2})(?::(\d{2}))?\s*[–-]\s*(\d{1,2})(?::(\d{2}))?$/);if(!m)return null;return{from:+m[1]+(+m[2]||0)/60,to:+m[3]+(+m[4]||0)/60}}
 function astanaHour(){try{const p=new Intl.DateTimeFormat("ru-RU",{timeZone:"Asia/Almaty",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());const h=+p.find(x=>x.type==="hour").value,mi=+p.find(x=>x.type==="minute").value;return h+mi/60}catch(e){return new Date().getHours()}}
 // Что сказать клиенту про ответ: в рабочее время — «ответим в течение часа», ночью — «утром с 10:00»

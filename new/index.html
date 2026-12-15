@@ -372,7 +372,7 @@ a.cta{display:block;text-align:center;color:#fff;text-decoration:none}a.pt,a.lnk
     <details><summary>Что если сломается?</summary><p>Гарантия 1 год на всё, что продаём. Многие проблемы решаем удалённо: ссылка на проверку придёт в WhatsApp.</p></details>
     <details><summary>Можно сдать старый ПК?</summary><p>Да, в зачёт или за деньги. Точная оценка — программой за 2 минуты (tshopkz.kz/pc), примерная — по фото в WhatsApp.</p></details>
   </section>
-  <footer class="foot">TSHOP · Астана, Петрова 18/1 · ежедневно 12:00–20:00<br>@tshopkz · WhatsApp +7 700 899 83 43</footer>
+  <footer class="foot">TSHOP · Астана, Петрова 18/1 · ежедневно 15:00–20:00<br>@tshopkz · WhatsApp +7 700 899 83 43</footer>
 </main>
 
 <nav class="nav" id="nav">
@@ -440,7 +440,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.tap,.card
 let ly=0;addEventListener('scroll',()=>{const y=scrollY;$('#top').classList.toggle('sh',y>10);ly=y},{passive:true});
 
 /* часы работы */
-{const h=new Date(Date.now()+(5*60+new Date().getTimezoneOffset())*60000).getHours(),o=$('#open');if(h<12||h>=20){o.style.cssText='color:var(--yellow);background:rgba(242,179,61,.1);border-color:rgba(242,179,61,.3)';o.querySelector('i').style.background='var(--yellow)';o.querySelector('span').textContent='Откроемся в 12:00'}}
+{const h=new Date(Date.now()+(5*60+new Date().getTimezoneOffset())*60000).getHours(),o=$('#open');if(h<15||h>=20){o.style.cssText='color:var(--yellow);background:rgba(242,179,61,.1);border-color:rgba(242,179,61,.3)';o.querySelector('i').style.background='var(--yellow)';o.querySelector('span').textContent='Откроемся в 12:00'}}
 
 /* сегменты с бегущей плашкой */
 function pill(seg){const on=seg.querySelector('.on'),p=seg.querySelector('.pill');if(!on||!p)return;p.style.width=on.offsetWidth+'px';p.style.transform=`translateX(${on.offsetLeft}px)`}
