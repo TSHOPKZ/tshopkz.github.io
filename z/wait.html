@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TSHOP · Ждут тебя</title><meta name="robots" content="noindex">
+<style>
+/* 15.12.2026 (Алмаз: «пачка вопросов утром — могу забыть; в WhatsApp не видно, что отвечено»).
+   Данные — GET /api/wait (wait_list.view), ответ — POST /api/wait {act:yes|text|self|drop,id,text,i} → бот пишет клиенту. */
+:root{--bg:#0f1013;--card:#1e2027;--card2:#252831;--line:#2c2f39;--tx:#e9e7e2;--mut:#8f8d87;--ok:#3fb950;--warn:#e3a52f;--bad:#f0524f;--acc:#e03c3c;--blue:#4a9eff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:18px}header .sum{color:var(--mut);font-size:14px}
+header a{margin-left:auto;font-size:15px;padding:6px 12px;border:1px solid var(--line);border-radius:9px;color:var(--tx);text-decoration:none}
+.wrap{display:flex;align-items:flex-start}
+main{flex:1;max-width:820px;margin:0 auto;padding:10px 14px 60px;min-width:0}
+.flt{display:flex;gap:6px;margin:4px 0 12px}.flt button{border-radius:20px;padding:5px 12px;font-size:13.5px}.flt button.on{background:var(--tx);color:#111;border-color:var(--tx)}
+.c{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--bad);border-radius:16px;padding:12px 14px;margin-bottom:12px;cursor:default}
+.c.y{border-left-color:var(--warn)}.c.sel{box-shadow:0 0 0 2px var(--blue)}.c.dn{border-left-color:var(--ok);opacity:.85}
+.hd{display:flex;align-items:center;gap:8px}.av{width:34px;height:34px;flex:none;border-radius:50%;background:#33404d;display:grid;place-items:center;font-weight:700}
+.nm{font-weight:700;font-size:16px}.sub{color:var(--mut);font-size:12.5px}.wt{margin-left:auto;font-size:13px;font-weight:700;color:var(--bad);white-space:nowrap}.c.y .wt{color:var(--warn)}.c.dn .wt{color:var(--ok)}
+.ctx{background:#14161b;border:1px solid var(--line);border-radius:11px;padding:8px 10px;margin:9px 0;font-size:13.5px}
+.o{display:flex;flex-wrap:wrap;gap:4px 10px;margin-bottom:5px;align-items:center}.o b{color:var(--blue)}
+.pill{border-radius:6px;padding:0 6px;font-size:12px}.pr{background:#3a1d20;color:#ff9a9d}.pg{background:#123d24;color:#6be39a}.pb{background:#1b2c44;color:#8cc2ff}
+.cl{color:#c9ccd4;margin:2px 0}.cl i{color:var(--mut);font-style:normal}.pm{color:#e9d9a0;margin-top:5px}
+.sit{color:#b9bcc6;font-size:13.5px;margin:6px 0}
+.qq{font-size:15.5px;font-weight:700;margin:6px 0}
+.sg{background:var(--card2);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px}.sg span{color:var(--mut);display:block;font-size:12.5px;margin-bottom:2px}.sg div{margin:3px 0}
+.card{white-space:pre-line;font-size:13px;color:#c9ccd4;background:#14161b;border-radius:10px;padding:8px 10px;margin:8px 0}
+.bt{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#232833;color:var(--tx);padding:8px 12px;font-size:14px}
+button.g{background:#154d2c;border-color:#1f7a43;font-weight:700}button:disabled{opacity:.5}
+.inp{display:flex;gap:6px;margin-top:8px}.inp textarea{flex:1;min-height:40px;max-height:160px;resize:vertical;font:inherit;font-size:14.5px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.ans{font-size:14px;margin-top:6px}.ans b{color:var(--ok);font-weight:600}
+.sec{margin:18px 0 8px;color:var(--mut);font-size:13.5px;font-weight:700}
+.empty{color:var(--mut);padding:30px 4px;text-align:center}
+aside{display:none}
+@media(min-width:1100px){aside{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex:1;min-width:0;border-left:1px solid var(--line);background:#0b141a}
+ main{flex:none;width:720px;margin:0}
+ aside .h{padding:12px 16px;background:#14181d;border-bottom:1px solid var(--line)}aside .ms{flex:1;overflow:auto;padding:14px 30px}
+ .m{max-width:70%;padding:7px 10px;border-radius:9px;margin:6px 0;font-size:14px;white-space:pre-line}.m small{display:block;color:#8696a0;font-size:11px;text-align:right}
+ .mi{background:#202c33}.mo{background:#005c4b;margin-left:auto}.mn{background:#2b2a1f;color:#e9d9a0;margin:8px auto;max-width:85%;font-size:13px}
+ .c{cursor:pointer}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a3942;color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:9;max-width:90vw}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap"><style>/* Общее оформление всех экранов TSHOP (13.12, макет одобрен Алмазом «утверждай»).
+   Один файл: сервер вставляет его в каждую страницу вместо <!--TSHOP_THEME--> (web_panel.publish_base).
+   Поменял тут — поменялось в приложении, кабинете клиента, терминале и всех окнах поверх приложения. */
+:root{
+  --bg:#0f1013;--panel:#17181d;--card:#1e2027;--card2:#252831;--line:#2c2f39;
+  --text:#ecedf0;--muted:#9a9eab;--dim:#6b7080;
+  --red:#e53946;--red2:#ff5562;--green:#2fbf71;--yellow:#f2b33d;--blue:#4c8dff;
+  /* те же цвета под старыми именами окон «ПК в работе», «Бот», «Контент», «Закупщик», «Пруфы», «Оценки» */
+  --tx:#ecedf0;--mut:#9a9eab;--ok:#2fbf71;--warn:#f2b33d;--bad:#ff5562;--acc:#e53946;
+  --tshop-font:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+/* один шрифт — как на сайте и в постах; моноширинный (серийники, код) не трогаем */
+*:not(code):not(pre):not(kbd):not(samp):not(.mono):not(.sn){font-family:var(--tshop-font)!important}
+/* ощущение приложения: без синих вспышек при нажатии, без «резинки» страницы */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+input,textarea{caret-color:var(--red)}
+/* на компьютере: обычная стрелка над кнопками и карточками, курсор мигает только в полях ввода */
+@media (pointer:fine){body{cursor:default}
+  button,label,summary,[role=button]{-webkit-user-select:none;user-select:none}
+  a,button,label,summary,[role=button],[data-act],[data-tile]{cursor:pointer}}
+*{scrollbar-width:thin;scrollbar-color:#374248 transparent}
+</style>
+</head><body data-tab="wait">
+<script>
+(function(){if(/[?&]bar=1/.test(location.search))return;
+const IN_=window.top!==window,cur=document.body.dataset.tab||"";
+const T=[["orders","📦 Заказы"],["chats","💬 Чаты"],["pcs","🖥 ПК"],["wait","🙋 Ждут"],["ti","💻 Оценки"],["bot","🧠 Бот"],["content","🎨 Контент"],["buy","🛒 Закуп"],["proofs","📸 Пруфы"]];
+const n=document.createElement("nav");n.id="tnav";
+n.innerHTML=T.map(([k,l])=>'<button data-t="'+k+'"'+(k===cur?' class="on"':'')+'>'+l+'</button>').join("");
+document.body.prepend(n);
+n.onclick=e=>{const b=e.target.closest("[data-t]");if(!b||b.dataset.t===cur)return;
+  if(IN_)window.parent.postMessage({nav:b.dataset.t},location.origin);else location.href="/z/app.html#"+b.dataset.t};
+const s=document.createElement("style");
+s.textContent="#tnav{position:sticky;top:0;z-index:6;display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#0b0d11;border-bottom:1px solid #2c2f39;scrollbar-width:none}#tnav::-webkit-scrollbar{display:none}#tnav button{flex:none;font:600 13.5px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#c9c7c2;background:#1a1d24;border:1px solid #2c2f39;border-radius:10px;padding:6px 10px;cursor:pointer}@media(min-width:700px){#tnav{justify-content:center}}#tnav button.on{background:#e03c3c;border-color:#e03c3c;color:#fff}";
+document.head.appendChild(s);
+const fix=()=>{const h=n.offsetHeight;document.querySelectorAll("header").forEach(x=>{if(getComputedStyle(x).position==="sticky")x.style.top=h+"px"})};
+fix();addEventListener("resize",fix)})();
+</script>
+<header><b>🙋 Ждут тебя</b><span class="sum" id="sum">загружаю…</span><a href="#" onclick="goApp();return false">← Назад</a></header>
+<div class="wrap"><main><div class="flt" id="flt"></div><div id="m"></div></main><aside id="as"><div class="h" id="ah">Нажми на вопрос — здесь будет переписка</div><div class="ms" id="ams"></div></aside></div>
+<div id="toast"></div>
+<script>
+const IN=window.top!==window;
+function goApp(){if(IN)window.parent.postMessage({tab:"close"},location.origin);else location.href='/z/app.html'}
+function goChat(id){if(IN)window.parent.postMessage({ti:"chat",id},location.origin);else location.href='/z/app.html#chat:'+id}
+function goTi(){if(IN)window.parent.postMessage({nav:"ti"},location.origin);else location.href='/z/app.html#ti'}
+const LS={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const DEV=LS.get("tshop_dev");let API="",D=null,F=LS.get("tshop_wait_f")||"open",SEL="",DRAFT={};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rub=n=>String(Math.round(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+async function apiBase(){if(API)return API;const j=await (await fetch("/z/api.json?"+Date.now(),{cache:"no-store"})).json();
+  if(j.direct){try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),2500);const r=await fetch(j.direct+"/ping",{cache:"no-store",signal:c.signal});clearTimeout(tm);if(r.ok){API=j.direct;return API}}catch(e){}}
+  API=j.base||"";return API}
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3500)}
+function ordHTML(o){if(!o)return `<div class="o"><span>📦 Заказа нет</span></div>`;
+  const paid=/оплач|аванс/i.test(o.pay||"")&&!/ждёт|не опл/i.test(o.pay||"");
+  return `<div class="o"><b>📦 ${esc(o.id)}</b>${o.title?`<span>${esc(o.title)}</span>`:""}${o.cash?`<span>${rub(o.cash)} ₸</span>`:""}
+    ${o.pay?`<span class="pill ${paid?"pg":"pr"}">${esc(o.pay)}</span>`:""}${o.rest?`<span class="pill pr">остаток ${rub(o.rest)} ₸</span>`:""}${o.stage?`<span class="pill pb">${esc(o.stage)}</span>`:""}</div>`}
+function card(x){const L=(x.name||"?").trim()[0]||"?";
+  const head=`<div class="hd"><div class="av">${esc(L.toUpperCase())}</div><div><div class="nm">${esc(x.name)}</div><div class="sub">вопрос в ${esc(x.at)}</div></div>
+    <div class="wt">${x.done?"✓ "+esc(x.dt):"⏳ ждёт "+esc(x.wait)}</div></div>`;
+  if(x.done)return `<div class="c dn" data-sel="${esc(x.id)}" data-c="${esc(x.chat)}">${head}<div class="qq" style="font-size:14.5px">${esc(x.q)}</div>
+    <div class="ans"><b>Ты:</b> ${esc(x.ans)}</div><div class="bt"><button data-chat="${esc(x.chat)}">💬 Переписка</button></div></div>`;
+  const msgs=(x.msgs||[]).map(m=>`<div class="cl"><i>${esc(m.t)} клиент:</i> ${esc(m.x)}</div>`).join("");
+  const ctx=`<div class="ctx">${ordHTML(x.order)}${msgs}${x.bot?`<div class="pm">🤖 Бот уже сказал: «${esc(x.bot)}»</div>`:""}</div>`;
+  const sg=x.sug||[],qs=x.qs||[],pair=qs.length>1;
+  const qH=pair?`<div class="qq">❓ Вопросы:</div>${qs.map((q,i)=>`<div class="sit" style="color:var(--tx);font-weight:600">${i+1}. ${esc(q)}${sg[i]?`<br><span style="color:#8fe0a4;font-weight:400">→ бот: ${esc(sg[i])}</span>`:""}</div>`).join("")}`
+    :`<div class="qq">❓ ${esc(x.q)}</div>`;
+  const sgH=pair?"":sg.length?`<div class="sg"><span>${sg.length>1?"Бот хочет ответить — выбери:":"Бот ответит клиенту, если нажмёшь «Да»:"}</span>${sg.map((s,i)=>`<div>${sg.length>1?(i+1)+") ":""}${esc(s)}</div>`).join("")}</div>`:"";
+  const yes=pair?(sg.length?`<button class="g" data-yes="${esc(x.id)}">✅ Да, всё так</button>`:""):sg.length>1?sg.map((s,i)=>`<button class="g" data-yes="${esc(x.id)}" data-i="${i}">✅ ${i+1}</button>`).join("")+`<button class="g" data-yes="${esc(x.id)}">✅ Всё верно</button>`
+    :sg.length?`<button class="g" data-yes="${esc(x.id)}">✅ Да, так</button>`:"";
+  return `<div class="c${x.mins<30?" y":""}${SEL===x.id?" sel":""}" data-sel="${esc(x.id)}" data-c="${esc(x.chat)}">${head}${ctx}
+    ${x.sit?`<div class="sit">📝 ${esc(x.sit)}</div>`:""}${qH}${x.card?`<div class="card">${esc(x.card)}</div>`:""}${sgH}
+    <div class="bt">${yes}</div>
+    <div class="inp"><textarea data-t="${esc(x.id)}" placeholder="${sg.length?(pair?"Или поправь: «2 …»":"Или своими словами…"):"Ответ своими словами…"} ">${esc(DRAFT[x.id]||"")}</textarea><button class="g" data-send="${esc(x.id)}">➤</button></div>
+    <div class="bt"><button data-chat="${esc(x.chat)}">💬 Вся переписка</button>${x.ti?`<button data-ti="1">💻 Оценка</button>`:""}<button data-self="${esc(x.id)}">👌 Уже ответил сам</button><button data-drop="${esc(x.id)}" title="Убрать без ответа">🗑</button></div></div>`}
+function render(){const op=D.open||[],dn=D.done||[];
+  document.getElementById("sum").textContent=op.length?`без ответа: ${op.length} · отвечено: ${dn.length}`:`всё отвечено ✅ · отвечено: ${dn.length}`;
+  document.getElementById("flt").innerHTML=[["open","Без ответа "+op.length],["done","Отвечено "+dn.length],["all","Все"]].map(([k,l])=>`<button data-f="${k}"${F===k?' class="on"':""}>${l}</button>`).join("");
+  let h="";
+  if(F!=="done")h+=op.length?op.map(card).join(""):`<div class="empty">Все вопросы отвечены ✅<br>Новые появятся здесь сразу, и придёт сообщение в WhatsApp.</div>`;
+  if(F!=="open")h+=(dn.length?`<div class="sec">✅ Отвечено (сегодня и за сутки) · ${dn.length}</div>`+dn.map(card).join(""):(F==="done"?`<div class="empty">Пока ничего</div>`:""));
+  document.getElementById("m").innerHTML=h;
+  if(!SEL&&op.length&&matchMedia("(min-width:1100px)").matches)pick(op[0].id)}
+async function pick(id){SEL=id;document.querySelectorAll(".c").forEach(e=>e.classList.toggle("sel",e.dataset.sel===id));
+  const x=[...(D.open||[]),...(D.done||[])].find(y=>y.id===id);if(!x||!matchMedia("(min-width:1100px)").matches)return;
+  document.getElementById("ah").innerHTML=`<b>${esc(x.name)}</b> <span class="sub">${x.order?"· заказ "+esc(x.order.id)+(x.order.title?" · "+esc(x.order.title):""):"· без заказа"}</span> <button data-chat="${esc(x.chat)}" style="float:right;padding:4px 10px">Открыть чат</button>`;
+  try{const b=await apiBase();const j=await (await fetch(b+"/api/wait?chat="+encodeURIComponent(x.chat),{cache:"no-store",headers:{"X-Dev":DEV}})).json();
+    const ms=document.getElementById("ams");ms.innerHTML=(j.msgs||[]).map(m=>`<div class="m ${m.w==="in"?"mi":m.w==="note"?"mn":"mo"}">${m.w==="me"?"<b>Ты:</b> ":""}${esc(m.x)}<small>${esc(m.t)}</small></div>`).join("")||'<div class="sub">Переписки нет</div>';
+    ms.scrollTop=ms.scrollHeight}catch(_){}}
+async function post(body,btn){if(btn)btn.disabled=true;try{const b=await apiBase();const r=await fetch(b+"/api/wait",{method:"POST",headers:{"X-Dev":DEV,"Content-Type":"text/plain"},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));toast(j.msg||(r.ok?"Готово":"Не вышло"));if(r.ok){delete DRAFT[body.id];if(SEL===body.id)SEL="";await load(true);if(IN)window.parent.postMessage({ti:"n"},location.origin)}return r.ok}
+  catch(_){toast("Нет связи — попробуй ещё раз")}finally{if(btn)btn.disabled=false}}
+async function load(force){try{const b=await apiBase();const r=await fetch(b+"/api/wait",{cache:"no-store",headers:{"X-Dev":DEV}});
+  if(r.status===403){document.getElementById("m").innerHTML='<div class="empty">Нет доступа — открой из приложения «TSHOP Заказы».</div>';return}
+  D=await r.json();const a=document.activeElement;if(!force&&a&&a.tagName==="TEXTAREA")return;render()}catch(e){document.getElementById("sum").textContent="нет связи"}}
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.t)DRAFT[t.dataset.t]=t.value});
+document.addEventListener("click",async e=>{const t=e.target.closest("button,[data-sel]");if(!t)return;
+  if(t.dataset.f){F=t.dataset.f;LS.set("tshop_wait_f",F);render();return}
+  if(t.dataset.chat){e.stopPropagation();goChat(t.dataset.chat);return}
+  if(t.dataset.ti){goTi();return}
+  if(t.dataset.yes){const x=(D.open||[]).find(y=>y.id===t.dataset.yes);const i=t.dataset.i;
+    const txt=x&&x.sug?(i!=null?x.sug[+i]:x.sug.join("; ")):"";
+    if(!confirm("Отправить клиенту "+(x?x.name:"")+":\n«"+txt+"»?"))return;await post({act:"yes",id:t.dataset.yes,i:i!=null?+i:null},t);return}
+  if(t.dataset.send){const id=t.dataset.send,v=(DRAFT[id]||"").trim();if(!v){toast("Напиши ответ");return}await post({act:"text",id,text:v},t);return}
+  if(t.dataset.self){await post({act:"self",id:t.dataset.self},t);return}
+  if(t.dataset.drop){if(!confirm("Убрать вопрос без ответа? Клиенту ничего не уйдёт."))return;await post({act:"drop",id:t.dataset.drop},t);return}
+  if(t.dataset.sel&&e.target.tagName!=="TEXTAREA")pick(t.dataset.sel)});
+document.addEventListener("keydown",e=>{const t=e.target;if(t.tagName==="TEXTAREA"&&e.key==="Enter"&&!e.shiftKey&&matchMedia("(min-width:1100px)").matches){e.preventDefault();const b=document.querySelector(`[data-send="${CSS.escape(t.dataset.t)}"]`);if(b)b.click()}});
+load(true);setInterval(load,20000);
+</script>
+</body></html>
