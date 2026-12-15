@@ -1085,7 +1085,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   TL=tilesHTML(p,now);
   const pr=(a,c)=>a.length?`<div class="pr ${c}">${a.map(x=>`<div><b>${esc(x.t)}</b>${x.n?" — "+esc(x.n):""}</div>`).join("")}</div>`:"";
   if(wvOn(p))return `<div class="c ${cls}"><div class="top"><span class="ord">${who}</span><span class="pc">${esc(p.pc)}</span>${b.join("")}</div>
-  ${uBlock(p)}${wvHTML(p,wst)}${lostHTML(p)}${HASGM[p.pc]?"":benchPc(p)}
+  ${uBlock(p)}${wvHTML(p,wst)}${lostHTML(p)}${benchPc(p)}
   <div class="cbt">${prepAgent(p,wst)}
   ${wst==="wipestart"?wipeFlow(p,2,W.t||wq):wst==="wsent"?wipeFlow(p,1,wq):""}</div>
   ${dxBox(p.pc,"wvx","Подробно: что сейчас, этапы, датчики, паспорт",`${cardPulse(p,wst,wq,rb,rb?"":now)}${snBox(p.pc)}${passPc(p)}<div class="cl">${TL}${pcwBox(p)}${revBox(p)}${dxBox(p.pc,"it",itemsTitle(p,nx),itemsHTML(p,now,rb)||(st?`<ul class="st">${st}</ul>`:""))}${(p.items||[]).length?"":pr(bad,"")+pr(w,"w")}</div>${hw?`<div class="hw">${hw}</div>`:""}${(p.cmds||[]).length?dxBox(p.pc,"ac","История команд",cmdsHTML(p)):""}`)}</div>`;
@@ -1098,7 +1098,7 @@ function card(p){if(p.kind==="check")return p.srv&&(p.srv.items||[]).length?serv
   ${p.off?"":snBox(p.pc)}
   ${lostHTML(p)}
   ${TL?"":`<div class="bar"><i style="width:${Math.max(2,Math.min(100,p.pct||0))}%"></i></div>`}
-  <div class="cb"><div class="ct">${passPc(p)}${HASGM[p.pc]?"":benchPc(p)}</div>
+  <div class="cb"><div class="ct">${passPc(p)}${benchPc(p)}</div>
   <div class="cl">${TL}${pcwBox(p)}${revBox(p)}${dxBox(p.pc,"it",itemsTitle(p,nx),itemsHTML(p,now,rb)||(st?`<ul class="st">${st}</ul>`:""))}
   ${(p.items||[]).length?"":pr(bad,"")+pr(w,"w")}</div>
   <div class="cbt">${prepAgent(p,wst)}
@@ -1311,7 +1311,7 @@ function tilesHTML(p,now){if(p.kind==="check"||p.kind==="bind")return "";
   const iBody=blk("Подготовка",prep,0)+blk("Игры клиента",ogr,0);
   const instH=!inst.length?"":iDone?dxBox(p.pc,"inst",`<b class="bkok">① Установка ✓</b> <span class="mut">Windows · драйверы · программы${ogr.length?" · игры":""} — ${iOk} из ${inst.length}</span>`,iBody)
     :`<h4 class="bk"><span>① Установка</span><span>${iOk} из ${inst.length}</span></h4>${iBody.replace(/<h4><span>Подготовка<\/span>.*?<\/h4>/,"")}`;
-  HASGM[p.pc]=gm.length>0;const gmH=gm.length?blk("③ Игровой тест",gm,1).replace("<h4>",'<h4 class="bk">')+benchPc(p):"";
+  HASGM[p.pc]=gm.length>0;const gmH=gm.length?blk("③ Игровой тест",gm,1).replace("<h4>",'<h4 class="bk">'):"";   // 15.12 (Алмаз, ELDZ: «где видео?»): ролик — всегда наверху карточки, не прятать в «Подробно» (раньше после первой перерисовки уезжал туда)
   return `<div class="tl">${head}${instH}${hwBlk(st)}${gmH}${prevHTML(p)}</div>`}
 const HASGM={};const HWN={cpu:["🧠","Процессор"],gpu:["🎮","Видеокарта"],ram:["🧩","Оперативка"],disk:["💾","Диск"],psu:["⚡","БП"]};
 // 13.12 (Алмаз, JYD8: «проверка идёт заново — старый тест свернуть вниз, это новый тест, ошибок ещё не было»): что было не в порядке
