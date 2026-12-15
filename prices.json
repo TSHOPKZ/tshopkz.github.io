@@ -1,5 +1,5 @@
 {
- "updated": "15.12.2026 17:43",
+ "updated": "15.12.2026 18:02",
  "builds": [
   {
    "number": 1046,
@@ -58,14 +58,14 @@
       {
        "label": "darkFlash DS900M",
        "delta": -5000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
-       "label": "SAMA Neview 4503",
-       "delta": 7000,
-       "sub": "панорамное стекло, 4 ARGB-вентилятора",
-       "img": "img/case/sama-4503.jpg"
+       "label": "SAMA V60 Black",
+       "delta": 6000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -466,7 +466,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 5000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -476,16 +476,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 14000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 18000,
+       "delta": 12000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 17000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -1105,7 +1105,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 14000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -1115,16 +1115,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 23000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 27000,
+       "delta": 21000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -1447,11 +1447,11 @@
    "kit": "",
    "extra": [
     "Кулер Ocypus Delta A40",
-    "Корпус DS900M"
+    "Корпус SAMA V60"
    ],
-   "cash": 1110000,
-   "installment": 1309000,
-   "monthly": 54600,
+   "cash": 1130000,
+   "installment": 1333000,
+   "monthly": 55600,
    "ready": 0,
    "left": null,
    "options": [
@@ -1485,70 +1485,70 @@
     {
      "id": "case",
      "title": "Корпус",
-     "current": "darkFlash DS900M",
+     "current": "SAMA V60 Black",
      "items": [
       {
        "label": "Age A3",
-       "delta": -12000,
+       "delta": -22000,
        "sub": "чёрный, стекло, 4 вентилятора с подсветкой",
        "img": "img/case/age-a3.jpg"
       },
       {
        "label": "PCCooler C3N300 (кубик с ручкой)",
-       "delta": -4000,
+       "delta": -14000,
        "sub": "компактный, с ручкой, стекло, 4 ARGB-вентилятора",
        "img": "img/case/c3n300.jpg"
       },
       {
        "label": "AOC CG389B",
-       "delta": -4000,
+       "delta": -14000,
        "sub": "чёрный кубик, панорамное стекло, 3 вентилятора, Type-C",
        "img": "img/case/aoc-cg389b.jpg"
       },
       {
        "label": "MSI MAG Forge M100R White",
-       "delta": -4000,
+       "delta": -14000,
        "sub": "белый",
        "img": "img/case/m100r-white.jpg"
       },
       {
+       "label": "darkFlash DS900M",
+       "delta": -10000,
+       "sub": "панорамное стекло · последний, 1 шт",
+       "img": "img/case/ds900m.jpg"
+      },
+      {
        "label": "SAMA V40",
-       "delta": 5000,
+       "delta": -7000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 10000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 13000,
+       "delta": -4000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
-       "delta": 30000,
+       "delta": 19000,
        "sub": "открытая рама: алюминий и стекло, вентиляторы отдельно · 1 шт.",
        "img": "img/case/30dfd66ec6.jpg"
       },
       {
        "label": "Thermaltake Level 20 GT",
-       "delta": 30000,
+       "delta": 19000,
        "sub": "большой Full Tower, 4 стекла, 3 RGB-вентилятора (2 по 200 мм) · 1 шт.",
        "img": "img/case/2f78365028.jpg"
       },
       {
        "label": "ASUS ROG Strix Helios",
-       "delta": 42000,
+       "delta": 30000,
        "sub": "большой Full Tower, алюминий и стекло, 4 вентилятора, ручки · 1 шт.",
        "img": "img/case/97ccb24c43.jpg"
       }
      ],
-     "img": "img/case/ds900m.jpg"
+     "img": "img/case/sama-v60.jpg"
     },
     {
      "id": "cool",
@@ -1877,9 +1877,9 @@
     "Кулер Frozn A410 White",
     "Корпус Wintek Aquabox S05"
    ],
-   "cash": 830000,
-   "installment": 979000,
-   "monthly": 40800,
+   "cash": 820000,
+   "installment": 967000,
+   "monthly": 40300,
    "ready": 0,
    "left": null,
    "options": [
@@ -1928,16 +1928,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 12000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 15000,
+       "delta": 10000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 14000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -2347,7 +2347,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 5000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -2357,16 +2357,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 14000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 18000,
+       "delta": 12000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 17000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -2787,7 +2787,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 6000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -2797,16 +2797,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 15000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 19000,
+       "delta": 13000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 18000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -3236,7 +3236,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 12000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -3246,16 +3246,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 21000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 25000,
+       "delta": 19000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 24000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -3719,7 +3719,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 5000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -3729,16 +3729,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 14000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 18000,
+       "delta": 12000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 17000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -4148,7 +4148,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 5000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -4158,16 +4158,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 14000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 18000,
+       "delta": 12000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 17000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -4572,7 +4572,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 14000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -4582,16 +4582,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 23000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 27000,
+       "delta": 21000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -5231,7 +5231,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 14000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -5241,16 +5241,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 23000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 27000,
+       "delta": 21000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -5943,7 +5943,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 14000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -5953,16 +5953,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 23000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 27000,
+       "delta": 21000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -6451,7 +6451,7 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 89000,
+       "delta": 88000,
        "need": {
         "cool": 1
        },
@@ -6493,7 +6493,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 14000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -6503,16 +6503,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 23000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 27000,
+       "delta": 21000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -7125,7 +7125,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 14000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -7135,16 +7135,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 23000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 27000,
+       "delta": 21000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -7753,7 +7753,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 14000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -7763,16 +7763,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 23000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 27000,
+       "delta": 21000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -8157,11 +8157,11 @@
    "kit": "",
    "extra": [
     "Кулер башня",
-    "Корпус DS900M"
+    "Корпус SAMA V60"
    ],
-   "cash": 800000,
-   "installment": 944000,
-   "monthly": 39400,
+   "cash": 810000,
+   "installment": 956000,
+   "monthly": 39900,
    "ready": 0,
    "left": null,
    "options": [
@@ -8188,7 +8188,7 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 89000
+       "delta": 88000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -8199,70 +8199,70 @@
     {
      "id": "case",
      "title": "Корпус",
-     "current": "darkFlash DS900M",
+     "current": "SAMA V60 Black",
      "items": [
       {
        "label": "Age A3",
-       "delta": -12000,
+       "delta": -22000,
        "sub": "чёрный, стекло, 4 вентилятора с подсветкой",
        "img": "img/case/age-a3.jpg"
       },
       {
        "label": "PCCooler C3N300 (кубик с ручкой)",
-       "delta": -4000,
+       "delta": -14000,
        "sub": "компактный, с ручкой, стекло, 4 ARGB-вентилятора",
        "img": "img/case/c3n300.jpg"
       },
       {
        "label": "AOC CG389B",
-       "delta": -4000,
+       "delta": -14000,
        "sub": "чёрный кубик, панорамное стекло, 3 вентилятора, Type-C",
        "img": "img/case/aoc-cg389b.jpg"
       },
       {
        "label": "MSI MAG Forge M100R White",
-       "delta": -4000,
+       "delta": -14000,
        "sub": "белый",
        "img": "img/case/m100r-white.jpg"
       },
       {
+       "label": "darkFlash DS900M",
+       "delta": -10000,
+       "sub": "панорамное стекло · последний, 1 шт",
+       "img": "img/case/ds900m.jpg"
+      },
+      {
        "label": "SAMA V40",
-       "delta": 5000,
+       "delta": -7000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 10000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 13000,
+       "delta": -4000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
-       "delta": 30000,
+       "delta": 19000,
        "sub": "открытая рама: алюминий и стекло, вентиляторы отдельно · 1 шт.",
        "img": "img/case/30dfd66ec6.jpg"
       },
       {
        "label": "Thermaltake Level 20 GT",
-       "delta": 30000,
+       "delta": 19000,
        "sub": "большой Full Tower, 4 стекла, 3 RGB-вентилятора (2 по 200 мм) · 1 шт.",
        "img": "img/case/2f78365028.jpg"
       },
       {
        "label": "ASUS ROG Strix Helios",
-       "delta": 42000,
+       "delta": 30000,
        "sub": "большой Full Tower, алюминий и стекло, 4 вентилятора, ручки · 1 шт.",
        "img": "img/case/97ccb24c43.jpg"
       }
      ],
-     "img": "img/case/ds900m.jpg"
+     "img": "img/case/sama-v60.jpg"
     },
     {
      "id": "cool",
@@ -8692,7 +8692,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 15000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -8702,16 +8702,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 24000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 28000,
+       "delta": 22000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -9090,11 +9090,11 @@
    "kit": "",
    "extra": [
     "Кулер башня",
-    "Корпус DS900M"
+    "Корпус SAMA V60"
    ],
-   "cash": 1200000,
-   "installment": 1416000,
-   "monthly": 59000,
+   "cash": 1210000,
+   "installment": 1427000,
+   "monthly": 59500,
    "ready": 0,
    "left": null,
    "options": [
@@ -9128,70 +9128,70 @@
     {
      "id": "case",
      "title": "Корпус",
-     "current": "darkFlash DS900M",
+     "current": "SAMA V60 Black",
      "items": [
       {
        "label": "Age A3",
-       "delta": -12000,
+       "delta": -22000,
        "sub": "чёрный, стекло, 4 вентилятора с подсветкой",
        "img": "img/case/age-a3.jpg"
       },
       {
        "label": "PCCooler C3N300 (кубик с ручкой)",
-       "delta": -4000,
+       "delta": -14000,
        "sub": "компактный, с ручкой, стекло, 4 ARGB-вентилятора",
        "img": "img/case/c3n300.jpg"
       },
       {
        "label": "AOC CG389B",
-       "delta": -4000,
+       "delta": -14000,
        "sub": "чёрный кубик, панорамное стекло, 3 вентилятора, Type-C",
        "img": "img/case/aoc-cg389b.jpg"
       },
       {
        "label": "MSI MAG Forge M100R White",
-       "delta": -4000,
+       "delta": -14000,
        "sub": "белый",
        "img": "img/case/m100r-white.jpg"
       },
       {
+       "label": "darkFlash DS900M",
+       "delta": -10000,
+       "sub": "панорамное стекло · последний, 1 шт",
+       "img": "img/case/ds900m.jpg"
+      },
+      {
        "label": "SAMA V40",
-       "delta": 5000,
+       "delta": -7000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 10000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 13000,
+       "delta": -4000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
-       "delta": 30000,
+       "delta": 19000,
        "sub": "открытая рама: алюминий и стекло, вентиляторы отдельно · 1 шт.",
        "img": "img/case/30dfd66ec6.jpg"
       },
       {
        "label": "Thermaltake Level 20 GT",
-       "delta": 30000,
+       "delta": 19000,
        "sub": "большой Full Tower, 4 стекла, 3 RGB-вентилятора (2 по 200 мм) · 1 шт.",
        "img": "img/case/2f78365028.jpg"
       },
       {
        "label": "ASUS ROG Strix Helios",
-       "delta": 42000,
+       "delta": 30000,
        "sub": "большой Full Tower, алюминий и стекло, 4 вентилятора, ручки · 1 шт.",
        "img": "img/case/97ccb24c43.jpg"
       }
      ],
-     "img": "img/case/ds900m.jpg"
+     "img": "img/case/sama-v60.jpg"
     },
     {
      "id": "cool",
@@ -9553,14 +9553,14 @@
       {
        "label": "darkFlash DS900M",
        "delta": -5000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
-       "label": "SAMA Neview 4503",
-       "delta": 7000,
-       "sub": "панорамное стекло, 4 ARGB-вентилятора",
-       "img": "img/case/sama-4503.jpg"
+       "label": "SAMA V60 Black",
+       "delta": 6000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -9943,7 +9943,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 15000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -9953,16 +9953,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 24000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 28000,
+       "delta": 22000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -10397,7 +10397,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 14000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -10407,16 +10407,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 23000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 27000,
+       "delta": 21000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -10897,7 +10897,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": -8000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -10905,12 +10905,6 @@
        "delta": -5000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
-      },
-      {
-       "label": "SAMA Neview 4503",
-       "delta": 5000,
-       "sub": "панорамное стекло, 4 ARGB-вентилятора",
-       "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -11385,7 +11379,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 5000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -11395,16 +11389,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 14000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 18000,
+       "delta": 12000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 17000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -11796,11 +11790,11 @@
    "kit": "",
    "extra": [
     "Кулер башня",
-    "Корпус DS900M"
+    "Корпус SAMA V60"
    ],
-   "cash": 890000,
-   "installment": 1050000,
-   "monthly": 43800,
+   "cash": 900000,
+   "installment": 1062000,
+   "monthly": 44300,
    "ready": 0,
    "left": null,
    "options": [
@@ -11834,70 +11828,70 @@
     {
      "id": "case",
      "title": "Корпус",
-     "current": "darkFlash DS900M",
+     "current": "SAMA V60 Black",
      "items": [
       {
        "label": "Age A3",
-       "delta": -12000,
+       "delta": -22000,
        "sub": "чёрный, стекло, 4 вентилятора с подсветкой",
        "img": "img/case/age-a3.jpg"
       },
       {
        "label": "PCCooler C3N300 (кубик с ручкой)",
-       "delta": -4000,
+       "delta": -14000,
        "sub": "компактный, с ручкой, стекло, 4 ARGB-вентилятора",
        "img": "img/case/c3n300.jpg"
       },
       {
        "label": "AOC CG389B",
-       "delta": -4000,
+       "delta": -14000,
        "sub": "чёрный кубик, панорамное стекло, 3 вентилятора, Type-C",
        "img": "img/case/aoc-cg389b.jpg"
       },
       {
        "label": "MSI MAG Forge M100R White",
-       "delta": -4000,
+       "delta": -14000,
        "sub": "белый",
        "img": "img/case/m100r-white.jpg"
       },
       {
+       "label": "darkFlash DS900M",
+       "delta": -10000,
+       "sub": "панорамное стекло · последний, 1 шт",
+       "img": "img/case/ds900m.jpg"
+      },
+      {
        "label": "SAMA V40",
-       "delta": 5000,
+       "delta": -7000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 10000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 13000,
+       "delta": -4000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
-       "delta": 30000,
+       "delta": 19000,
        "sub": "открытая рама: алюминий и стекло, вентиляторы отдельно · 1 шт.",
        "img": "img/case/30dfd66ec6.jpg"
       },
       {
        "label": "Thermaltake Level 20 GT",
-       "delta": 30000,
+       "delta": 19000,
        "sub": "большой Full Tower, 4 стекла, 3 RGB-вентилятора (2 по 200 мм) · 1 шт.",
        "img": "img/case/2f78365028.jpg"
       },
       {
        "label": "ASUS ROG Strix Helios",
-       "delta": 42000,
+       "delta": 30000,
        "sub": "большой Full Tower, алюминий и стекло, 4 вентилятора, ручки · 1 шт.",
        "img": "img/case/97ccb24c43.jpg"
       }
      ],
-     "img": "img/case/ds900m.jpg"
+     "img": "img/case/sama-v60.jpg"
     },
     {
      "id": "cool",
@@ -12223,11 +12217,11 @@
    "mb": "B760M",
    "kit": "",
    "extra": [
-    "Корпус DS900M"
+    "Корпус SAMA V60"
    ],
-   "cash": 1030000,
-   "installment": 1215000,
-   "monthly": 50700,
+   "cash": 1050000,
+   "installment": 1239000,
+   "monthly": 51700,
    "ready": 0,
    "left": null,
    "options": [
@@ -12294,46 +12288,46 @@
     {
      "id": "case",
      "title": "Корпус",
-     "current": "darkFlash DS900M",
+     "current": "SAMA V60 Black",
      "items": [
       {
+       "label": "darkFlash DS900M",
+       "delta": -10000,
+       "sub": "панорамное стекло · последний, 1 шт",
+       "img": "img/case/ds900m.jpg"
+      },
+      {
        "label": "SAMA V40",
-       "delta": 5000,
+       "delta": -7000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 10000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 13000,
+       "delta": -4000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
-       "delta": 30000,
+       "delta": 19000,
        "sub": "открытая рама: алюминий и стекло, вентиляторы отдельно · 1 шт.",
        "img": "img/case/30dfd66ec6.jpg"
       },
       {
        "label": "Thermaltake Level 20 GT",
-       "delta": 30000,
+       "delta": 19000,
        "sub": "большой Full Tower, 4 стекла, 3 RGB-вентилятора (2 по 200 мм) · 1 шт.",
        "img": "img/case/2f78365028.jpg"
       },
       {
        "label": "ASUS ROG Strix Helios",
-       "delta": 42000,
+       "delta": 30000,
        "sub": "большой Full Tower, алюминий и стекло, 4 вентилятора, ручки · 1 шт.",
        "img": "img/case/97ccb24c43.jpg"
       }
      ],
-     "img": "img/case/ds900m.jpg"
+     "img": "img/case/sama-v60.jpg"
     },
     {
      "id": "cool",
@@ -12708,16 +12702,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 14000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 18000,
+       "delta": 12000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 17000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -13094,7 +13088,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 15000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -13104,16 +13098,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 24000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 28000,
+       "delta": 22000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -13554,7 +13548,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 14000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -13564,16 +13558,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 23000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 27000,
+       "delta": 21000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -13938,7 +13932,7 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 89000
+       "delta": 88000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -13972,7 +13966,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 15000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -13982,16 +13976,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 24000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 28000,
+       "delta": 22000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -14609,7 +14603,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 14000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -14619,16 +14613,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 23000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 27000,
+       "delta": 21000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -15251,16 +15245,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 12000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 15000,
+       "delta": 10000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 14000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -15634,11 +15628,11 @@
    "kit": "",
    "extra": [
     "Кулер башня",
-    "Корпус DS900M"
+    "Корпус SAMA V60"
    ],
-   "cash": 800000,
-   "installment": 944000,
-   "monthly": 39400,
+   "cash": 820000,
+   "installment": 967000,
+   "monthly": 40300,
    "ready": 0,
    "left": null,
    "options": [
@@ -15709,70 +15703,70 @@
     {
      "id": "case",
      "title": "Корпус",
-     "current": "darkFlash DS900M",
+     "current": "SAMA V60 Black",
      "items": [
       {
        "label": "Age A3",
-       "delta": -12000,
+       "delta": -22000,
        "sub": "чёрный, стекло, 4 вентилятора с подсветкой",
        "img": "img/case/age-a3.jpg"
       },
       {
        "label": "PCCooler C3N300 (кубик с ручкой)",
-       "delta": -4000,
+       "delta": -14000,
        "sub": "компактный, с ручкой, стекло, 4 ARGB-вентилятора",
        "img": "img/case/c3n300.jpg"
       },
       {
        "label": "AOC CG389B",
-       "delta": -4000,
+       "delta": -14000,
        "sub": "чёрный кубик, панорамное стекло, 3 вентилятора, Type-C",
        "img": "img/case/aoc-cg389b.jpg"
       },
       {
        "label": "MSI MAG Forge M100R White",
-       "delta": -4000,
+       "delta": -14000,
        "sub": "белый",
        "img": "img/case/m100r-white.jpg"
       },
       {
+       "label": "darkFlash DS900M",
+       "delta": -10000,
+       "sub": "панорамное стекло · последний, 1 шт",
+       "img": "img/case/ds900m.jpg"
+      },
+      {
        "label": "SAMA V40",
-       "delta": 5000,
+       "delta": -7000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 10000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 13000,
+       "delta": -4000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
-       "delta": 30000,
+       "delta": 19000,
        "sub": "открытая рама: алюминий и стекло, вентиляторы отдельно · 1 шт.",
        "img": "img/case/30dfd66ec6.jpg"
       },
       {
        "label": "Thermaltake Level 20 GT",
-       "delta": 30000,
+       "delta": 19000,
        "sub": "большой Full Tower, 4 стекла, 3 RGB-вентилятора (2 по 200 мм) · 1 шт.",
        "img": "img/case/2f78365028.jpg"
       },
       {
        "label": "ASUS ROG Strix Helios",
-       "delta": 42000,
+       "delta": 30000,
        "sub": "большой Full Tower, алюминий и стекло, 4 вентилятора, ручки · 1 шт.",
        "img": "img/case/97ccb24c43.jpg"
       }
      ],
-     "img": "img/case/ds900m.jpg"
+     "img": "img/case/sama-v60.jpg"
     },
     {
      "id": "cool",
@@ -16138,7 +16132,7 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 89000,
+       "delta": 88000,
        "need": {
         "cool": 1
        },
@@ -16168,7 +16162,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 5000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -16178,16 +16172,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 14000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 18000,
+       "delta": 12000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 17000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -16619,7 +16613,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 15000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -16629,16 +16623,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 24000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 28000,
+       "delta": 22000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -17081,7 +17075,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 15000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -17091,16 +17085,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 24000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 28000,
+       "delta": 22000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -17637,7 +17631,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 14000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -17647,16 +17641,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 24000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 27000,
+       "delta": 21000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -18015,11 +18009,11 @@
    "kit": "",
    "extra": [
     "Кулер башня",
-    "Корпус DS900M"
+    "Корпус SAMA V60"
    ],
-   "cash": 1000000,
-   "installment": 1180000,
-   "monthly": 49200,
+   "cash": 1010000,
+   "installment": 1191000,
+   "monthly": 49700,
    "ready": 0,
    "left": null,
    "options": [
@@ -18090,70 +18084,70 @@
     {
      "id": "case",
      "title": "Корпус",
-     "current": "darkFlash DS900M",
+     "current": "SAMA V60 Black",
      "items": [
       {
        "label": "Age A3",
-       "delta": -12000,
+       "delta": -22000,
        "sub": "чёрный, стекло, 4 вентилятора с подсветкой",
        "img": "img/case/age-a3.jpg"
       },
       {
        "label": "PCCooler C3N300 (кубик с ручкой)",
-       "delta": -4000,
+       "delta": -14000,
        "sub": "компактный, с ручкой, стекло, 4 ARGB-вентилятора",
        "img": "img/case/c3n300.jpg"
       },
       {
        "label": "AOC CG389B",
-       "delta": -4000,
+       "delta": -14000,
        "sub": "чёрный кубик, панорамное стекло, 3 вентилятора, Type-C",
        "img": "img/case/aoc-cg389b.jpg"
       },
       {
        "label": "MSI MAG Forge M100R White",
-       "delta": -4000,
+       "delta": -14000,
        "sub": "белый",
        "img": "img/case/m100r-white.jpg"
       },
       {
+       "label": "darkFlash DS900M",
+       "delta": -10000,
+       "sub": "панорамное стекло · последний, 1 шт",
+       "img": "img/case/ds900m.jpg"
+      },
+      {
        "label": "SAMA V40",
-       "delta": 5000,
+       "delta": -7000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 10000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 13000,
+       "delta": -4000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
-       "delta": 30000,
+       "delta": 19000,
        "sub": "открытая рама: алюминий и стекло, вентиляторы отдельно · 1 шт.",
        "img": "img/case/30dfd66ec6.jpg"
       },
       {
        "label": "Thermaltake Level 20 GT",
-       "delta": 30000,
+       "delta": 19000,
        "sub": "большой Full Tower, 4 стекла, 3 RGB-вентилятора (2 по 200 мм) · 1 шт.",
        "img": "img/case/2f78365028.jpg"
       },
       {
        "label": "ASUS ROG Strix Helios",
-       "delta": 42000,
+       "delta": 30000,
        "sub": "большой Full Tower, алюминий и стекло, 4 вентилятора, ручки · 1 шт.",
        "img": "img/case/97ccb24c43.jpg"
       }
      ],
-     "img": "img/case/ds900m.jpg"
+     "img": "img/case/sama-v60.jpg"
     },
     {
      "id": "cool",
@@ -18546,7 +18540,7 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 89000
+       "delta": 88000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -18568,7 +18562,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 5000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -18578,16 +18572,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 14000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 18000,
+       "delta": 12000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 17000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -18976,7 +18970,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": -8000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -18984,12 +18978,6 @@
        "delta": -5000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
-      },
-      {
-       "label": "SAMA Neview 4503",
-       "delta": 5000,
-       "sub": "панорамное стекло, 4 ARGB-вентилятора",
-       "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -19350,7 +19338,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": -8000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -19358,12 +19346,6 @@
        "delta": -5000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
-      },
-      {
-       "label": "SAMA Neview 4503",
-       "delta": 5000,
-       "sub": "панорамное стекло, 4 ARGB-вентилятора",
-       "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -19754,7 +19736,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": -8000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -19762,12 +19744,6 @@
        "delta": -5000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
-      },
-      {
-       "label": "SAMA Neview 4503",
-       "delta": 5000,
-       "sub": "панорамное стекло, 4 ARGB-вентилятора",
-       "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -20163,7 +20139,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 6000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -20173,16 +20149,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 15000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 19000,
+       "delta": 13000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 18000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -20603,7 +20579,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 14000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -20613,16 +20589,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 24000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 27000,
+       "delta": 21000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -21097,7 +21073,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 6000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -21107,16 +21083,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 15000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 19000,
+       "delta": 13000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 18000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -21548,7 +21524,7 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 89000,
+       "delta": 88000,
        "need": {
         "cool": 1
        },
@@ -21590,7 +21566,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 15000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -21600,16 +21576,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 24000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 28000,
+       "delta": 22000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -22049,7 +22025,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 15000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -22059,16 +22035,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 24000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 28000,
+       "delta": 22000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -22526,7 +22502,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 5000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -22536,16 +22512,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 14000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 18000,
+       "delta": 12000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 17000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -22966,7 +22942,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 15000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -22976,16 +22952,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 24000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 28000,
+       "delta": 22000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -23394,7 +23370,7 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 59000
+       "delta": 58000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -23434,7 +23410,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": -8000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -23442,12 +23418,6 @@
        "delta": -5000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
-      },
-      {
-       "label": "SAMA Neview 4503",
-       "delta": 5000,
-       "sub": "панорамное стекло, 4 ARGB-вентилятора",
-       "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -23893,7 +23863,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 15000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -23903,16 +23873,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 24000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 28000,
+       "delta": 22000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -24323,7 +24293,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 14000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -24333,16 +24303,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 24000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 27000,
+       "delta": 21000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -24723,7 +24693,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 15000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -24733,16 +24703,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 24000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 28000,
+       "delta": 22000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -25133,7 +25103,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": -8000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -25141,12 +25111,6 @@
        "delta": -5000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
-      },
-      {
-       "label": "SAMA Neview 4503",
-       "delta": 5000,
-       "sub": "панорамное стекло, 4 ARGB-вентилятора",
-       "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -25579,7 +25543,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 5000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -25589,16 +25553,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 14000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 18000,
+       "delta": 12000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 17000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -26029,7 +25993,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": -8000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -26037,12 +26001,6 @@
        "delta": -5000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
-      },
-      {
-       "label": "SAMA Neview 4503",
-       "delta": 5000,
-       "sub": "панорамное стекло, 4 ARGB-вентилятора",
-       "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -26398,7 +26356,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 15000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -26408,16 +26366,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 24000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 28000,
+       "delta": 22000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -26771,7 +26729,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": -8000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -26779,12 +26737,6 @@
        "delta": -5000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
-      },
-      {
-       "label": "SAMA Neview 4503",
-       "delta": 5000,
-       "sub": "панорамное стекло, 4 ARGB-вентилятора",
-       "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -27135,7 +27087,7 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 89000
+       "delta": 88000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -27175,7 +27127,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": -8000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -27183,12 +27135,6 @@
        "delta": -5000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
-      },
-      {
-       "label": "SAMA Neview 4503",
-       "delta": 5000,
-       "sub": "панорамное стекло, 4 ARGB-вентилятора",
-       "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -27581,7 +27527,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": -8000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -27589,12 +27535,6 @@
        "delta": -5000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
-      },
-      {
-       "label": "SAMA Neview 4503",
-       "delta": 5000,
-       "sub": "панорамное стекло, 4 ARGB-вентилятора",
-       "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -27994,7 +27934,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": -8000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -28002,12 +27942,6 @@
        "delta": -5000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
-      },
-      {
-       "label": "SAMA Neview 4503",
-       "delta": 5000,
-       "sub": "панорамное стекло, 4 ARGB-вентилятора",
-       "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -28354,7 +28288,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 15000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -28364,16 +28298,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 24000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 28000,
+       "delta": 22000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 26000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -28733,7 +28667,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": -8000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -28741,12 +28675,6 @@
        "delta": -5000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
-      },
-      {
-       "label": "SAMA Neview 4503",
-       "delta": 5000,
-       "sub": "панорамное стекло, 4 ARGB-вентилятора",
-       "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -29144,7 +29072,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": -8000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -29152,12 +29080,6 @@
        "delta": -5000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
-      },
-      {
-       "label": "SAMA Neview 4503",
-       "delta": 5000,
-       "sub": "панорамное стекло, 4 ARGB-вентилятора",
-       "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -29586,7 +29508,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 5000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -29596,16 +29518,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 14000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 18000,
+       "delta": 12000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 17000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -30044,7 +29966,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 5000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -30054,16 +29976,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 14000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 18000,
+       "delta": 12000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 17000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -30445,7 +30367,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 5000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -30455,16 +30377,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 14000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 18000,
+       "delta": 12000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 17000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -30862,7 +30784,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": -8000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -30870,12 +30792,6 @@
        "delta": -5000,
        "sub": "чёрный",
        "img": "img/case/6c8b5d467a.jpg"
-      },
-      {
-       "label": "SAMA Neview 4503",
-       "delta": 5000,
-       "sub": "панорамное стекло, 4 ARGB-вентилятора",
-       "img": "img/case/sama-4503.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -31327,7 +31243,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 5000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -31337,16 +31253,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 14000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 18000,
+       "delta": 12000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 17000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -31772,7 +31688,7 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 89000
+       "delta": 88000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -31794,7 +31710,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 5000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -31804,16 +31720,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 14000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 18000,
+       "delta": 12000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 17000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -32188,7 +32104,7 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 89000
+       "delta": 88000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -32210,7 +32126,7 @@
       {
        "label": "darkFlash DS900M",
        "delta": 5000,
-       "sub": "панорамное стекло",
+       "sub": "панорамное стекло · последний, 1 шт",
        "img": "img/case/ds900m.jpg"
       },
       {
@@ -32220,16 +32136,16 @@
        "img": "img/case/6c8b5d467a.jpg"
       },
       {
-       "label": "SAMA V60 Black",
-       "delta": 14000,
-       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
-       "img": "img/case/sama-v60.jpg"
-      },
-      {
        "label": "SAMA Neview 4503",
-       "delta": 18000,
+       "delta": 12000,
        "sub": "панорамное стекло, 4 ARGB-вентилятора",
        "img": "img/case/sama-4503.jpg"
+      },
+      {
+       "label": "SAMA V60 Black",
+       "delta": 17000,
+       "sub": "чёрный, панорамное стекло, ARGB-вентиляторы",
+       "img": "img/case/sama-v60.jpg"
       },
       {
        "label": "Cougar Blazer",
@@ -34673,20 +34589,6 @@
    "img": "img/dev/00ee6498623745.jpg"
   },
   {
-   "title": "ASUS Zenbook 14 UX3480KA-U1095W",
-   "cpu": "Ryzen AI 5 330",
-   "gpu": "Встроенная графика",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "14″ 60 Гц",
-   "no_os": false,
-   "gaming": false,
-   "cash": 605000,
-   "installment": 714000,
-   "monthly": 29800,
-   "img": "img/dev/ab1cfa88efadf4.jpg"
-  },
-  {
    "title": "ASUS Zenbook 14 UX3480AA-U1511W",
    "cpu": "Core Ultra 5 325",
    "gpu": "Встроенная графика",
@@ -35243,20 +35145,6 @@
    "img": "img/dev/b13d5e0ed32ff2.jpg"
   },
   {
-   "title": "ASUS TUF Gaming A18 FA808UH-S80",
-   "cpu": "Ryzen 7 260",
-   "gpu": "RTX 5050",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "18″",
-   "no_os": false,
-   "gaming": true,
-   "cash": 865000,
-   "installment": 1021000,
-   "monthly": 42600,
-   "img": "img/dev/819b3f4823df4d.jpg"
-  },
-  {
    "title": "ASUS TUF Gaming F16 FX608JPR-RV118",
    "cpu": "Core i5-14450HX",
    "gpu": "RTX 5070",
@@ -35271,6 +35159,20 @@
    "img": "img/dev/c2912535c1e308.jpg"
   },
   {
+   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
+   "cpu": "Ryzen 7 260",
+   "gpu": "RTX 5050",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "18″ 144 Гц",
+   "no_os": false,
+   "gaming": true,
+   "cash": 865000,
+   "installment": 1021000,
+   "monthly": 42600,
+   "img": "img/dev/819b3f4823df4d.jpg"
+  },
+  {
    "title": "MSI Cyborg 15 C2WF-011XKZ",
    "cpu": "Core 7 240H",
    "gpu": "RTX 5060",
@@ -35283,20 +35185,6 @@
    "installment": 1032000,
    "monthly": 43000,
    "img": "img/dev/7dbfdac0435078.jpg"
-  },
-  {
-   "title": "ASUS TUF Gaming A18 FA808UH-S8058W",
-   "cpu": "Ryzen 7 260",
-   "gpu": "RTX 5050",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "18″ 144 Гц",
-   "no_os": false,
-   "gaming": true,
-   "cash": 890000,
-   "installment": 1050000,
-   "monthly": 43800,
-   "img": "img/dev/60da85fbb11876.jpg"
   },
   {
    "title": "ASUS B1503CVA-S78195X",
@@ -35493,6 +35381,20 @@
    "installment": 1239000,
    "monthly": 51700,
    "img": "img/dev/7e380ca354c071.jpg"
+  },
+  {
+   "title": "ASUS TUF Gaming A18 FA808UH-S80",
+   "cpu": "Ryzen 7 260",
+   "gpu": "RTX 5050",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "18″",
+   "no_os": false,
+   "gaming": true,
+   "cash": 1060000,
+   "installment": 1250000,
+   "monthly": 52100,
+   "img": "img/dev/f2fa0ec2a3ac05.jpg"
   },
   {
    "title": "APPLE MacBook Air 15-inch",
