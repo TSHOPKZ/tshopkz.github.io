@@ -239,6 +239,7 @@ header .rfr{background:#22262e;border:1px solid #30353f;color:#e6e8ec;border-rad
 .wvg .big.y{background:linear-gradient(135deg,#3a2a10,#251a0c);border:1px solid #7a5a1e;color:#f8c66a}
 .wvg .big.v{background:linear-gradient(135deg,#2a2150,#17132e);border:1px solid #4b3a8a;color:#cdbfff}.wvg .big.b{background:linear-gradient(135deg,#17284a,#0f1a30);border:1px solid #2c4f80;color:#cfe0ff}.wvg .big:hover{filter:brightness(1.15)}
 .wvg .big.r{background:linear-gradient(135deg,#3d1a1c,#25101a);border:1px solid #7a2c33;color:#ffb3b1}
+.wvg .big.w{grid-column:1/-1;min-height:64px}.wvg .big.w b{font-size:17px}.wvg .big.g{background:linear-gradient(135deg,#123522,#0c2117);border:1px solid #2f7a4c;color:#9ff0bd}.wvg .big.rs{background:linear-gradient(135deg,#5a1418,#33090d);border:1px solid #c23a42;color:#ffd0ce}
 .wvg .big::before{content:"";position:absolute;left:-40%;top:0;width:40%;height:100%;background:linear-gradient(90deg,#fff0,#ffffff14,#fff0);animation:wvsh 3.5s infinite}
 @keyframes wvsh{to{left:140%}}
 .wva{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:2px 0 10px}
@@ -1622,6 +1623,7 @@ document.addEventListener("click",e=>{
   if(act==="stoptest"){const hot=a.dataset.arg==="hot";sheet(`<h3>⏹ Остановить тест на ${who}?</h3><div>${hot?"🔥 Перегрев — дальше гонять нельзя. ":""}Стресс-тест прервётся и встанет на паузу, ПК останется включённым и на связи. Почини причину (${hot?"кулер: плёнка, прижим, CPU_FAN, паста":"что нужно"}) — потом «🔁 Допроверить» здесь же, тест продолжится.</div>${yes("остановить",hot?"hot":"")}`);return}
   if(act==="resumetest"&&isHeatHold(p.hold)){sheet(`<h3>▶ Продолжить — ${who}?</h3><div>Плёнку с кулера сняли, кулер прижат? ПК ещё раз минуту нагрузит процессор: остыл — установка пойдёт дальше, снова горячо — опять пауза.</div>${yes("продолжить")}`);return}
   if(act==="resumetest"&&isXmpHold(p.hold)){sheet(`<h3>▶ Продолжить на этой частоте — ${who}?</h3><div>Память останется ниже паспорта, в паспорте будет замечание. Лучше в BIOS включить EXPO или поднять частоту вручную и перезагрузить — тогда всё пойдёт само. Продолжать так — если у планок нет профиля или плата не тянет.</div>${yes("продолжить так")}`);return}
+  if(act==="fulltest"&&!p.fin){sheet(`<h3>🔁 Весь тест заново — ${who}</h3><div>ПК ещё не закончил прошлый прогон: после включения он сначала дописывает его итог и паспорт (обычно 1–3 минуты; если тест прервала обычная перезагрузка — продолжает его сам с того же этапа).<br><br>Как допишет — нажми эту кнопку ещё раз: запустится весь тест с самого начала (проверка памяти, стресс-тест, CS2, ролик) без переустановки Windows. Менял деталь — так и надо.</div><div class="row"><button class="no" data-x>Понятно</button></div>`);return}   // 15.12 QR5K: заменил процессор после зависания — «как заново запустить тест?», а кнопки не было
   if(act==="fulltest"){if(!(p.caps||[]).includes("fulltest")){sheet(`<h3>🔁 Весь тест заново — ${who}</h3><div>На этом ПК старый скрипт установки — он ещё не знает эту кнопку. Включи ПК в сети мастерской и подожди 2–5 минут: скрипт обновится сам, кнопка заработает. Срочно — загрузи ПК по сети заново (Windows поставится с нуля, тест пройдёт целиком).</div><div class="row"><button class="no" data-x>Понятно</button></div>`);return}
     const g=(m,t)=>`<button class="go" data-go="fulltest" data-pc="${esc(pc)}" data-arg="${m}"><i></i><span style="position:relative">${t}</span></button>`;
     sheet(`<h3>🔁 Весь тест заново — ${who}</h3><div>Без переустановки Windows: проверка памяти (ПК сам перезагрузится), XMP/EXPO, стресс-тест, CS2 с ботами, бенчмарк и новый ролик, новый паспорт — как в подготовке. Старые результаты теста заменятся. ПК не трогать и не выключать.</div><div class="row"><button class="no" data-x>Отмена</button>${g(45,"45 мин")}${g(60,"1 час")}${g(120,"2 часа")}</div>`);return}
@@ -1931,8 +1933,8 @@ function tState(p){
   if(c==="you")return {st:"wait",s:ttl};
   if(c==="idle")return {st:"off",p:p.pct||0,s:"Нет связи · "+ago(p.ago)};
   if(rb)return {st:"run",p:p.pct||0,s:mdOn(p)?"Проверка памяти":prbOn(p)?"Плановая перезагрузка":"Перезагружается"};
+  if(wst==="wipestart"||wst==="wsent")return {st:"run",p:p.pct||100,s:wst==="wsent"?"🧹 Чистка: команда ушла":"🧹 Чистится"};   // 15.12 (ELDZ: «отправил на чистку — нет обратной связи»): чистка важнее «Claude чинит»
   if(c==="ai")return {st:"run",p:p.pct||0,s:/Claude чинит|Claude исправ/.test(ttl)?"Claude чинит":ttl};
-  if(wst==="wipestart"||wst==="wsent")return {st:"run",p:p.pct||100,s:"Чистится"};
   const n=String(now||"работает").replace(/\s*\(.*?\)\s*/g," ").split(/[:—–]/)[0].trim();
   return {st:"run",p:p.pct||0,s:n+(p.eta?" · ~"+p.eta:"")}}
 function pOK(p){const x=p.pass;return !!(p.fin||(x&&x.at&&/^ok$|готов/i.test(String(x.ov||""))&&!x.hot))}   // 12.12: ПК выключился сразу после паспорта, «fin» не успел — паспорт ОК тоже «готов»
@@ -1958,7 +1960,7 @@ function tilesGrid(live){if(TSEL&&!live.some(p=>p.pc===TSEL))TSEL="";
   live=[...live.filter(p=>!tGone(p)),...live.filter(tGone)];
   const hd=(nOn&&nOff?`<div class="tsec ton" data-sec="0">🟢 На связи — идут сейчас <small>${nOn}</small></div>`:"")
     +(nOff?`<div class="tsec toffs" data-sec="1">⏻ Проверены и выключены <small>${nOff} · ждут выдачи — включать не нужно</small></div>`:"");
-  return hd+live.map((p,i)=>tileOne(p,i)+`<div class="cw${p.pc===TSEL||one?" sel":""}${one?" one":""}" data-k="${esc(p.pc)}">${one?"":`<button class="tx" data-tilex="1">✕ свернуть</button>`}${card(p)}</div>`).join("")}
+  return hd+live.map((p,i)=>tileOne(p,i)+`<div class="cw${p.pc===TSEL||one?" sel":""}${one?" one":""}" data-k="${esc(p.pc)}" data-nm="${esc(tName(p))}">${one?"":`<button class="tx" data-tilex="1">✕ свернуть</button>`}${card(p)}</div>`).join("")}
 // развёрнутая карточка встаёт сразу за рядом своей плитки
 function tLay(){const L=document.getElementById("list");if(!L||!L.classList.contains("tm"))return;
   const cols=Math.max(1,getComputedStyle(L).gridTemplateColumns.split(" ").filter(Boolean).length),all=[...L.querySelectorAll(":scope > .tpc")];
@@ -2080,8 +2082,11 @@ function wvHTML(p,wst){const o=p.oinfo||{},pc=p.pc,bt=(a,ic,t,c,x)=>`<button dat
     B(`data-agfixall="${esc(pc)}"`,"v","🤖","Claude, исправь","сам найдёт и починит"),
     p.order?B(A("bind"),"b","🔗","Сменить заказ","это ПК другого заказа"):p.svc&&p.svc!=="trade"?B(A("tibind"),"b","💰","Трейд-ин клиента","ПК клиента в зачёт"):B(A("bind"),"b","🔗","Привязать к заказу","выбрать заказ"),
     p.order?B(A("tibind"),"b","💰","Это трейд-ин","ПК клиента в зачёт"):B(A("tibind"),"b","💰","Трейд-ин клиента","ПК клиента в зачёт")];
-  const big=busy?"":`<div class="wvg">${bg.join("")}</div>`;
-  const tiles=busy?"":`<div class="wva">${canStop(p)?bt("stoptest","⏹","Стоп тест","dn",hotRows(p).length?' data-arg="hot"':""):""}${resumeBtn(p).replace(/>([^<]+)<\/button>$/,(m,t)=>`><span class="i">${t.slice(0,2)}</span><b>${t.slice(2).trim()}</b></button>`)}${p.office?"":bt("gametest","🎯","Игровой тест")}${(p.games||[]).length?bt("games","🎮","Игры"):""}${bt("app","📦","Программа")}${p.fin?bt("fulltest","🔁","Весь тест заново"):""}${bt("reboot","🔄","Перезагрузить","dn")}${bt("off","⏻","Выключить","dn")}${p.order?bt("unbind","✂️","Отвязать","dn m"):""}</div>`;
+  // 15.12 (QR5K, Алмаз: «кнопка стоп тест должна быть крупная»; «Весь тест заново» не нашёл) — во всю ширину над большими
+  const hot=hotRows(p).length?' data-arg="hot"':"";
+  const top=(canStop(p)?B(A("stoptest")+hot,"w rs","⏹","Стоп тест","остановить стресс-тест сейчас — ПК останется включённым"):"")+(p.fin||testRun(p)?B(A("fulltest"),"w g","🔁","Весь тест заново","поменял деталь — тест с нуля без переустановки Windows"):"");
+  const big=busy?"":`<div class="wvg">${top}${bg.join("")}</div>`;
+  const tiles=busy?"":`<div class="wva">${resumeBtn(p).replace(/>([^<]+)<\/button>$/,(m,t)=>`><span class="i">${t.slice(0,2)}</span><b>${t.slice(2).trim()}</b></button>`)}${p.office?"":bt("gametest","🎯","Игровой тест")}${(p.games||[]).length?bt("games","🎮","Игры"):""}${bt("app","📦","Программа")}${bt("reboot","🔄","Перезагрузить","dn")}${bt("off","⏻","Выключить","dn")}${p.order?bt("unbind","✂️","Отвязать","dn m"):""}</div>`;
   return `<div class="wv${p.order?"":" wvx"}"><div class="wh" data-wh="${esc(pc)}"></div><div class="wvr"><div class="wvin">${lk}<div class="wvi">${inf}${p.order?"":`<div class="wvw">${rtiHTML(p)}${tiHTML(p)}${wsHTML(p)}</div>`}</div>${big}</div></div></div>${tiles}`}
 function snBox(pc){return `<div class="psn" data-psn="${esc(pc)}" hidden><div class="psh"><div><b class="psb">–<small>%</small></b><div class="psc"></div></div><div class="psl"><span class="lg" style="background:#f5a524"></span>процессор<br><span class="lg" style="background:#2ec4b6"></span>видеокарта<div class="psa"></div></div></div><canvas></canvas><div class="pst"></div></div>`}
 function snStart(){if(!window.EventSource||!DEV||(SN.es&&SN.es.readyState!==2))return;if(SN.fail&&Date.now()-SN.fail<30000)return;
@@ -2171,7 +2176,7 @@ async function load(cj){
     DG=j.diag||[];AGL=agList();
     // 25.11 18:53 (Алмаз: «я его 20 минут назад отдал, а система видит»): отключённые больше 5 мин и почищенные / готовые, а также
     // молчащие больше 2 ч — в свёрнутый архив внизу, наверху только то, что сейчас в работе
-    const gone0=p=>p.off&&(p.ago>7200||(p.ago>300&&(p.fin||p.wipe||(p.cmds||[]).some(c=>c.act==="rush"&&c.st==="ok"))));
+    const gone0=p=>(p.order&&["done","cancel"].includes(p.ostage)&&(p.off||p.wipe||p.fin))||p.off&&(p.ago>7200||(p.ago>300&&(p.fin||p.wipe||(p.cmds||[]).some(c=>c.act==="rush"&&c.st==="ok"))));
     // 12.12 (Алмаз, SCHM: «на ночь оставил — прошли и отключились?»): прошёл подготовку и выключился, а заказ ещё не выдан —
     // не в архив, а зелёной плиткой «готов · выключен» (до «Выдан» / 3 суток)
     const parked=p=>p.off&&pOK(p)&&p.order&&p.ostage&&!["done","cancel"].includes(p.ostage)&&p.ago<3*86400;
@@ -2234,6 +2239,13 @@ main.tm>:not(.tpc){grid-column:1/-1;order:999999}main.tm>.cw{display:none;min-wi
 main.tm>.cw.sel>.c{border-color:var(--blue)}
 .tpc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px 10px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:0;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .12s}
 .tpc:active{transform:scale(.97)}.tpc.sel{border-color:var(--blue);box-shadow:0 0 0 2px rgba(74,158,255,.35)}
+/* 15.12 (Алмаз: «промазал — непонятно, к какому компу относится, плитки не выделяются»): выбранная плитка яркая со стрелкой вниз, остальные тусклые, над карточкой — полоса «Открыт: КОД» */
+.tpc.sel{border:3px solid var(--blue);background:#13284a;box-shadow:0 0 0 3px rgba(74,158,255,.45),0 6px 18px rgba(74,158,255,.35);overflow:visible}
+.tpc.sel::after{content:"";position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);border:11px solid transparent;border-top-color:var(--blue);z-index:2}
+.tpc.sel .tnm{color:#fff;font-size:15px}
+main.tm:has(>.tpc.sel)>.tpc:not(.sel){opacity:.45;filter:saturate(.6)}main.tm:has(>.tpc.sel)>.tpc:not(.sel):hover{opacity:.85}
+main.tm>.cw.sel:not(.one)>.c{border:3px solid var(--blue);box-shadow:0 0 0 3px rgba(74,158,255,.25)}
+main.tm>.cw.sel:not(.one)::before{content:"▲ Открыт: " attr(data-nm);display:block;background:var(--blue);color:#fff;font-weight:800;font-size:15px;padding:6px 14px;border-radius:12px 12px 0 0;margin-bottom:-6px;position:relative;z-index:1}
 .tpc.terr{border-color:#6b2a2a;background:#1d1416}.tpc.twait{border-color:#6b5320;background:#1c1912}.tpc.toff{opacity:.55}
 .tsec{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;padding:8px 2px 0}.tsec small{font-weight:500;color:var(--mut);font-size:12px}
 .tsec.ton{color:#7ddc9c}.tsec.toffs{color:#9aa0a6;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
