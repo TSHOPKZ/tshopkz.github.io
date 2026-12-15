@@ -1490,11 +1490,11 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-pass
 let PBV=null;      // {oid,bid,ask}
 function pbvHTML(){const p=PCS.find(x=>x.order===PBV.oid)||{},b=(p.bench||[]).find(x=>x.id===PBV.bid)||{};
   const send=b.shelf?"✅ Одобрить":b.skip?"📤 Всё-таки отправить":"📤 Отправить клиенту",who=p.bwho||"клиенту";
-  const btns=b.sent?"":PBV.ask==="send"?`<button class="go1" data-pbv="sendy">✅ Да, ${b.shelf?"одобрить":"отправить "+esc(who)}</button><button data-pbv="no">↩️ Назад</button>`
+  const btns=b.sent?"":PBV.ask==="send"?`<button class="go1" data-pbv="sendy">✅ Да, ${b.warn?"всё равно ":""}${b.shelf?"одобрить":"отправить "+esc(who)}</button><button data-pbv="no">↩️ Назад</button>`
     :PBV.ask==="skip"?`<button class="dn" data-pbv="skipy">🚫 Да, не отправлять</button><button data-pbv="no">↩️ Назад</button>`
     :`<button class="go1" data-pbv="send">${send}</button>${b.skip?"":`<button class="dn" data-pbv="skip">🚫 Не отправлять</button>`}`;
   return `<div class="pbvh"><b>🎬 ${esc(p.bwho||"Витрина")} · ${esc(PBV.oid)}</b><button data-pbv="x">✕</button></div>
-    <div class="mut">${esc(b.line||"")}${b.sent?" · ✅ клиенту отправлено "+esc(b.sent):""}</div><div class="agr" id="pbvb">${btns}<button data-pbv="x">Закрыть</button></div>`}
+    ${b.warn?`<div style="color:#f5a524;font-weight:700">⚠️ Проверь: ${esc(b.warn)}</div>`:""}<div class="mut">${esc(b.line||"")}${b.sent?" · ✅ клиенту отправлено "+esc(b.sent):""}</div><div class="agr" id="pbvb">${btns}<button data-pbv="x">Закрыть</button></div>`}
 async function pbvOpen(oid,bid){if(/trycloudflare/.test(API)){API="";NOMEM=1}const base=await apiBase();   PBV={oid,bid,ask:""};   // 15.12: видео через туннель тормозило — сначала прямой адрес
   let w=document.getElementById("pbv");if(w)w.remove();
   w=document.createElement("div");w.id="pbv";w.innerHTML=`<div class="pbvb"><video src="${base}/api/bench/${encodeURIComponent(bid)}.mp4?d=${encodeURIComponent(DEV)}" controls playsinline autoplay preload="auto"></video><div id="pbvi">${pbvHTML()}</div></div>`;
