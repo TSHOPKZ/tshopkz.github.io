@@ -760,7 +760,7 @@ function tiSend(p,t){const w=p.ws,pc=esc(p.pc);
 const OUTS={};
 function outHTML(p,w,t){w=w||{};t=t||{};const pc=esc(p.pc),S=OUTS[p.pc]||(OUTS[p.pc]={keep:{}}),B=(on,a,txt,st)=>`<button ${a} style="${on?"border-color:#4a9eff;background:#16283f;color:#cfe3ff;font-weight:700":""}${st||""}">${txt}</button>`;
   const box=h=>`<div class="obx" style="border:1px solid #3a4a66;border-radius:10px;padding:8px 10px;margin:8px 0;background:#141b27">${h}</div>`;
-  const pay={kaspi:"на Kaspi Gold",cash:"наличными"}[w.pay]||"";
+  const pay=({kaspi:"на Kaspi Gold",cash:"наличными"}[w.pay]||"")+(w.pay==="kaspi"&&w.pay_to?" "+w.pay_to:"");
   if(w.st==="yes"){let h="";const c=w.credit||{};
     if(w.goal==="ti"&&w.to==="keep"){
       if(c.used)h=`<b>♻️ Зачёт ${money(w.sum)} вписан в заказ ${esc(c.used)}</b><div class="eta">Видно в заказе → «Оплата»: трейд-ин, наличные, рассрочка — строками.</div>`;
