@@ -294,8 +294,8 @@ code{font-size:12px;color:var(--muted);word-break:break-all}
 .lp .rg .o{fill:none;stroke:#e5394655;stroke-width:1.5;stroke-dasharray:2 7;transform-origin:66px 66px;animation:lpsp 14s linear infinite}@keyframes lpsp{to{transform:rotate(360deg)}}
 .lp .rg .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.lp .rg .c b{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1}.lp .rg .c b sup{font-size:15px;color:#bbb}.lp .rg .c small{font-size:11px;color:#9aa0ad}
 .lp .hs{flex:1;min-width:0}.lp .hs h3{font-size:20px;margin:0 0 4px;line-height:1.15;font-weight:800;color:#fff;letter-spacing:0;text-transform:none}.lp .hs p{margin:0;font-size:12.5px;color:#a7adba}
-.lp .nw{margin-top:8px;font-size:12.5px;display:flex;gap:7px;align-items:center;background:#1e2027;border:1px solid #e5394644;border-radius:10px;padding:7px 9px}
-.lp .spn{width:13px;height:13px;border-radius:50%;border:2px solid #333;border-top-color:#e53946;animation:lpsp .9s linear infinite;flex:none}
+.lp .nw{margin-top:8px;font-size:12.5px;display:flex;gap:7px;align-items:center;background:#1a1f2c;border:1px solid #5b8cff44;border-radius:10px;padding:7px 9px}
+.lp .spn{width:13px;height:13px;border-radius:50%;border:2px solid #333;border-top-color:#5b8cff;animation:lpsp .9s linear infinite;flex:none}
 .lp .st,.lp .tst{position:relative}.lp .st{display:flex;justify-content:space-between;margin:4px 0 12px;padding:0 4px}
 .lp .st .ln{position:absolute;left:30px;right:30px;top:22px;height:3px;background:#262a35;border-radius:2px}.lp .st .ln i{display:block;height:100%;background:#2fd27a;border-radius:2px;transition:width .6s}
 .lp .sc{position:relative;width:62px;text-align:center;z-index:1}
@@ -305,20 +305,29 @@ code{font-size:12px;color:var(--muted);word-break:break-all}
 .lp svg.r{position:absolute;inset:-3px;transform:rotate(-90deg)}.lp .sc svg.r{width:52px;height:52px}.lp .ts svg.r{width:42px;height:42px}.lp svg.r circle{fill:none;stroke-width:3.5;stroke-linecap:round;transition:stroke-dashoffset .8s}
 .lp .sc .ck{position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border-radius:50%;background:#2fd27a;color:#0f1013;font-size:11px;font-weight:800;display:none;place-items:center;border:2px solid #14161c}
 .lp .sc.done .k,.lp .ts.done .k{background:#11281c}.lp .done svg.ic{stroke:#2fd27a}.lp .sc.done .ck{display:grid}
-.lp .sc.run .k{background:#2a1a12;box-shadow:0 0 18px #f5a62355}.lp .run svg.ic{stroke:#ffc24a}
+/* 15.12 (Алмаз: «значки крутятся, показывают процесс» — как в окне ПК): идущий шаг — спокойный синий, а не жёлтый/красный; вращающаяся пунктирная орбита, мягкий пульс, бегущие полоски на линии; «part» — часть группы пройдена */
+.lp .sc.run .k,.lp .ts.run .k{background:#141c33;animation:lppl 2.4s ease-in-out infinite}.lp .run svg.ic{stroke:#8fb0ff}
+@keyframes lppl{0%,100%{box-shadow:0 0 0 0 #5b8cff55,0 0 14px #5b8cff33}50%{box-shadow:0 0 0 7px #5b8cff00,0 0 22px #5b8cff66}}
+.lp .orb{position:absolute;inset:-7px;border-radius:50%;border:2px dashed #5b8cff77;animation:lpsp 6s linear infinite;pointer-events:none}
+.lp .ts .orb{inset:-6px}
+.lp .sc.part .k,.lp .ts.part .k{background:#14231c}.lp .part svg.ic{stroke:#7fd6a5}
+.lp .st .ln i,.lp .tst .tr i{position:relative;overflow:hidden}
+.lp .st .ln i:after,.lp .tst .tr i:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ffffff00 0 8px,#ffffff55 8px 12px);background-size:40px 100%;animation:lpfl 1s linear infinite}
+@keyframes lpfl{to{background-position:40px 0}}
+.lp .done .k{animation:lppp .5s ease-out}@keyframes lppp{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
 .lp .sc span,.lp .ts span{display:block;color:#8f95a3;line-height:1.15}.lp .sc span{font-size:10.5px;margin-top:5px}.lp .ts span{font-size:9.5px;margin-top:4px}
 .lp .run span{color:#fff;font-weight:700}.lp .sc.done span{color:#cfd3dc}
 .lp .lpn{background:#1a1c23ee;border:1px solid #ffffff12;border-radius:16px;padding:12px}
 .lp .lpn h4{margin:0 0 2px;font-size:15px;color:#fff}.lp .lpn .sb{font-size:12px;color:#9aa0ad;margin-bottom:8px}
 .lp .pr{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid #ffffff0d}.lp .pr:last-child{border-bottom:0}
 .lp .pr .ci{width:22px;height:22px;border-radius:50%;border:2px solid #333;flex:none;display:grid;place-items:center;font-size:12px;font-weight:800}
-.lp .pr.ok .ci{background:#2fd27a;border-color:#2fd27a;color:#0f1013}.lp .pr.go .ci{border-top-color:#ffc24a;animation:lpsp .8s linear infinite}
-.lp .pr .nm{flex:1;min-width:0}.lp .pr b{font-size:13.5px;font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lp .pr small{font-size:11.5px;color:#8f95a3;white-space:nowrap}.lp .pr.go small{color:#ffc24a}.lp .pr.ok small{color:#2fd27a}
-.lp .bar{height:4px;background:#262a35;border-radius:3px;overflow:hidden;margin:3px 0 0}.lp .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffc24a,#2fd27a);transition:width .6s}
+.lp .pr.ok .ci{background:#2fd27a;border-color:#2fd27a;color:#0f1013}.lp .pr.go .ci{border-top-color:#5b8cff;animation:lpsp .8s linear infinite}
+.lp .pr .nm{flex:1;min-width:0}.lp .pr b{font-size:13.5px;font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lp .pr small{font-size:11.5px;color:#8f95a3;white-space:nowrap}.lp .pr.go small{color:#8fb0ff}.lp .pr.ok small{color:#2fd27a}
+.lp .bar{height:4px;background:#262a35;border-radius:3px;overflow:hidden;margin:3px 0 0}.lp .bar i{display:block;height:100%;background:linear-gradient(90deg,#5b8cff,#2fd27a);transition:width .6s}
 .lp .bar.ind i{width:35%!important;animation:lpind 1.4s ease-in-out infinite}@keyframes lpind{from{transform:translateX(-100%)}to{transform:translateX(290%)}}
 .lp .tst{display:flex;justify-content:space-between;margin:6px 0 10px}
 .lp .tst .tr{position:absolute;left:22px;right:22px;top:17px;height:3px;background:#262a35}.lp .tst .tr i{display:block;height:100%;background:#2fd27a;transition:width .6s}
-.lp .ts{width:50px;text-align:center;position:relative;z-index:1}
+.lp .ts{width:54px;text-align:center;position:relative;z-index:1}.lp .ts.run span{font-weight:600;letter-spacing:-.02em}
 .lp .dl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lp .dl.one{grid-template-columns:1fr}
 .lp .d{position:relative;height:262px;border-radius:14px;background:radial-gradient(120% 90% at 50% 0%,#1a2030,#10131b 70%);border:1px solid #ffffff10;overflow:hidden}
 .lp .d canvas{position:absolute;inset:0;width:100%;height:100%}.lp .d svg.g{position:absolute;left:50%;top:56px;width:150px;height:150px;transform:translateX(-50%) rotate(135deg);overflow:visible}
@@ -838,8 +847,8 @@ const LST=[["win","Windows",/^(установка windows|windows)/i],["app","П
 const lpCol=f=>f<.4?"#e53946":f<.75?"#ffc24a":"#2fd27a";
 function lpRing(r,f,c){const L=2*Math.PI*r;return `<svg class="r" viewBox="0 0 ${2*r+6} ${2*r+6}"><circle cx="${r+3}" cy="${r+3}" r="${r}" stroke="#262a35"/><circle cx="${r+3}" cy="${r+3}" r="${r}" stroke="${c}" stroke-dasharray="${L.toFixed(1)}" stroke-dashoffset="${(L*(1-f)).toFixed(1)}" ${f<1?` style="filter:drop-shadow(0 0 4px ${c})"`:""}/></svg>`}
 function lpIc(k){return `<svg class="ic" viewBox="0 0 24 24">${LIC[k]||LIC.tst}</svg>`}
-function lpTs(t){t=String(t||"");return /процессор/i.test(t)?["cpu","Процессор"]:/видеокарт/i.test(t)?["gpu","Видеокарта"]:/памят/i.test(t)?["ram","Память"]:/диск|ssd/i.test(t)?["ssd","Диск"]:
-  /fps|видео/i.test(t)?["cam","Замер FPS"]:/игров|cs2/i.test(t)?["game","Игра CS2"]:/стабильн|питан/i.test(t)?["psu","Стабиль­ность"]:["tst",t.split(" ")[0]]}
+function lpTs(t){t=String(t||"");return /процессор/i.test(t)?["cpu","Процес­сор"]:/видеокарт/i.test(t)?["gpu","Видео­карта"]:/памят/i.test(t)?["ram","Память"]:/диск|ssd/i.test(t)?["ssd","Диск"]:
+  /fps|видео/i.test(t)?["cam","Замер FPS"]:/игров|cs2/i.test(t)?["game","Игра CS2"]:/питан/i.test(t)?["psu","Питание"]:/стабильн/i.test(t)?["psu","Стабиль­ность"]:["tst",t.split(" ")[0]]}
 function lpPart(d,k){const p=(d.parts||[]).find(x=>x.k===k);return p?(p.model||p.val||""):""}
 function liveScreen(d){const L=d.live;if(!L||!["build","win","test"].includes(d.stage))return "";
   const P=L.prog||[],run=P.find(x=>x.st==="run")||null,sub=run&&run.sub?run.sub.find(y=>y.st==="run"):null;
@@ -853,7 +862,7 @@ function liveScreen(d){const L=d.live;if(!L||!["build","win","test"].includes(d.
   if(d.stage==="build")C5.forEach(c=>{c.st="wait";c.f=0});
   let ci=C5.findIndex(c=>c.st!=="done");if(ci<0)ci=C5.length-1;const cur=C5[ci];
   const lnW=Math.min(100,(ci+(cur.st==="run"?cur.f:0))/(C5.length-1)*100);
-  const circles=C5.map((c,i)=>`<div class="sc ${c.st==="done"?"done":c.st==="run"?"run":""}"><div class="k">${c.st==="run"?lpRing(23,c.f,"#ffc24a"):""}${lpIc(c.k)}<b class="ck">✓</b></div><span>${c.n}</span></div>`).join("");
+  const circles=C5.map((c,i)=>`<div class="sc ${c.st==="done"?"done":c.st==="run"?"run":""}"><div class="k">${c.st==="run"?lpRing(23,c.f,"#5b8cff")+'<i class="orb"></i>':""}${lpIc(c.k)}<b class="ck">✓</b></div><span>${c.n}</span></div>`).join("");
   const isT=run&&/нагрузк|тест/i.test(run.t),isApp=run&&/программ/i.test(run.t);
   const TT={build:"Собираем компьютер",win:"Ставим Windows и драйверы",app:"Ставим программы и игры",upd:"Обновляем Windows",tst:"Идёт стресс-тест",doc:"Готовим паспорт компьютера"};
   const title=d.stage==="build"?TT.build:isT?TT.tst:isApp?TT.app:run&&/обновлен/i.test(run.t)?TT.upd:run&&/готов/i.test(run.t)?TT.doc:run?TT.win:(L.now||TT.win);
@@ -864,8 +873,8 @@ function liveScreen(d){const L=d.live;if(!L||!["build","win","test"].includes(d.
   const ring=`<div class="rg"><svg viewBox="0 0 132 132"><defs><linearGradient id="lprg"><stop offset="0" stop-color="#ff7a59"/><stop offset="1" stop-color="#e53946"/></linearGradient></defs><circle class="o" cx="66" cy="66" r="62"/><circle class="bg" cx="66" cy="66" r="52"/><circle class="arc" cx="66" cy="66" r="52" stroke-dasharray="${C}" stroke-dashoffset="${fo}" data-off="${off}"/></svg><div class="c"><div><b><span class="pn" data-from="${from}" data-to="${pct}">${from}</span><sup>%</sup></b>${L.eta?`<br><small>готов к ${esc(L.eta)}</small>`:""}</div></div></div>`;
   let pan="";
   if(isT){const S=run.sub||[],k=Math.max(0,S.findIndex(y=>y.st!=="done")),kk=S.findIndex(y=>y.st==="run")>=0?S.findIndex(y=>y.st==="run"):k,y=S[kk]||{},f=y.st==="run"?Math.max(.05,(y.pct||0)/100):0;
-    const strip=S.length?`<div class="tst"><div class="tr"><i style="width:${S.length>1?Math.min(100,(kk+f)/(S.length-1)*100).toFixed(0):0}%"></i></div>${S.map((z,i)=>{const [ic,nm]=lpTs(z.t),c=z.st==="done"?"done":z.st==="run"?"run":"";
-      return `<div class="ts ${c}"><div class="k">${z.st==="run"?lpRing(18,f,lpCol(f)):z.st==="done"?lpRing(18,1,"#2fd27a"):""}${lpIc(ic)}</div><span>${nm}</span></div>`}).join("")}</div>`:"";
+    const strip=S.length?`<div class="tst"><div class="tr"><i style="width:${S.length>1?Math.min(100,(kk+f)/(S.length-1)*100).toFixed(0):0}%"></i></div>${S.map((z,i)=>{const [ic,nm]=lpTs(z.t),c=z.st==="done"?"done":z.st==="run"?"run":z.st==="part"?"part":"";
+      return `<div class="ts ${c}"><div class="k">${z.st==="run"?lpRing(18,f,"#5b8cff")+'<i class="orb"></i>':z.st==="done"?lpRing(18,1,"#2fd27a"):z.st==="part"?lpRing(18,.5,"#2fd27a88"):""}${lpIc(ic)}</div><span>${nm}</span></div>`}).join("")}</div>`:"";
     const SV=(SNS.v&&SNS.live)?SNS.v:L.sens,hasC=SV&&(SV.cl!=null||SV.ct),hasG=SV&&(SV.gl!=null||SV.gt);
     const dials=hasC||hasG?`<div class="dl${hasC&&hasG?"":" one"}">${hasC?lpDial("c","ПРОЦЕССОР",lpPart(d,"cpu"),95):""}${hasG?lpDial("g","ВИДЕОКАРТА",lpPart(d,"gpu"),85):""}</div><div class="ft2">🔥 пламя — температура · дуга — нагрузка · цифры с вашего компьютера</div>`:"";
     pan=`<div class="lpn"><h4>Стресс-тест под нагрузкой</h4><div class="sb">${S.length?`Шаг ${kk+1} из ${S.length}: ${esc(y.t||"")}`:"проверяем процессор, память, видеокарту и диск"}</div>${run.note?`<div class="sb">${esc(run.note)}</div>`:""}${strip}${dials}</div>`}
