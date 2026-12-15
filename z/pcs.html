@@ -1752,7 +1752,7 @@ function diagCard(x){
   const cls=x.alive?"ok":x.bad?"bad":"";
   const v=String(x.verdict||"").trim();
   return `<div class="c ${cls}"><div class="top"><span class="ord">🩺 ${esc(x.who||"Без имени")}</span><span class="pc">${esc(x.pc)} · ${esc(x.id)} · ${dm(x.at)}</span>${st}</div>
-  ${x.hw?`<div class="hw">${esc(x.hw)}</div>`:""}
+  ${x.hw?`<div class="hw">${esc(x.hw)}</div>`:""}${x.ui?`<div class="hw">🪟 Окно у клиента: ${esc(x.ui)}</div>`:""}
   ${x.line?`<div class="now" style="font-weight:500">${esc(x.line)}</div>`:""}
   ${x.order?`<div class="acts"><button onclick="goOrder('${esc(x.order)}')" style="border-color:#2f6f45;color:#8fd6a0">📦 Открыть заказ ${esc(x.order)}</button></div>`:""}
   ${v?`<details${x.alive?" open":""}><summary>Что нашла проверка</summary><pre>${esc(v)}</pre></details>`:`<div class="eta">вывод ещё готовится…</div>`}
