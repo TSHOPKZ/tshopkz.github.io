@@ -407,7 +407,7 @@ function demoData(st){
     pay:"Kaspi Gold",paidAt:st==="pay"?"":day(1,"12:40").split(" ")[0],gamesEdit:null,addons:[],edit:null,canCancel:false,share:"",reprice:null,
     passport:pos>=5,created:day(1,"12:20").split(" ")[0],steps,live,test:pos>=5?{ok:true,text:"Стресс-тест пройден — железо работает стабильно"}:null,
     parts,games:["CS2","Dota 2"],hw:null,sn:[],ship:"Самовывоз",pickup:true,work,rest:0,gift:"",prepaid:0,ti:null,tiDue:0,
-    act:st==="done",service:[],doneAt:st==="done"?day(0,"").trim()||dd(t0):"",shop:{phone:SHOP.phone,wa:SHOP.wa,ig:SHOP.ig,addr:"г. Астана, ул. Петрова 18/1, ВП1",hours:"Ежедневно 12:00–20:00"},
+    act:st==="done",service:[],doneAt:st==="done"?day(0,"").trim()||dd(t0):"",shop:{phone:SHOP.phone,wa:SHOP.wa,ig:SHOP.ig,addr:"г. Астана, ул. Петрова 18/1, ВП1",hours:"Ежедневно 15:00–20:00"},
     photo:"",video:"",stepN:{pay:1,build:3,win:4,test:5,ready:6,done:7}[st],units:null};
 }
 function demoBar(){
@@ -784,7 +784,7 @@ function renderSvc(d){
   const ready=cur.status==="ready";
   $("#app").innerHTML=`<div class="top"><div class="logo"><b>T</b>SHOP</div><div class="code">Сервис <b>${esc(cur.no||d.id)}</b></div></div>
     <h1>${d.name?esc(d.name)+", в":"В"}аш компьютер в сервисе</h1><p class="sub">${d.pc?esc(d.pc)+" · ":""}принят ${esc(cur.at||"")}</p>
-    <div class="card hero"><div class="now">${esc(cur.statusText||"Принят")}</div><p class="sub" style="margin:6px 0 0">${ready?"Можно забирать: "+esc(SHOP.addr||"Петрова 18/1")+" · "+esc(SHOP.hours||"12:00–20:00"):cur.status==="done"?"Спасибо, что обратились!":"Смотрим компьютер — напишем в WhatsApp, что с ним."}</p></div>
+    <div class="card hero"><div class="now">${esc(cur.statusText||"Принят")}</div><p class="sub" style="margin:6px 0 0">${ready?"Можно забирать: "+esc(SHOP.addr||"Петрова 18/1")+" · "+esc(SHOP.hours||"15:00–20:00"):cur.status==="done"?"Спасибо, что обратились!":"Смотрим компьютер — напишем в WhatsApp, что с ним."}</p></div>
     ${svcHTML(d.service)}
     <div class="card"><h3>Вопросы?</h3>${contacts()}</div>
     <div class="foot">Страница обновляется сама · TSHOP — игровые компьютеры, Астана</div>`;
