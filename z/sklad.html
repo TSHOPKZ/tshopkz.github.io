@@ -105,6 +105,11 @@ if(!S.supplier||!S.esfv){S.supplier="@esf";S.esfv=1}   // 29.11: в «Прихо
 let ESFLIST=null;
 const SRCN={wait:"⏳ ЭСФ придёт позже",used:"♻️ Б/у",nodoc:"📦 Без документов"};
 const WAITS="⏳ ЭСФ придёт позже";
+// 15.12 (Алмаз): поставщики по частоте ЭСФ, сверху самые частые, остальные — под «Ещё…»
+let SUPMORE={};
+function supChips(id,f,cur){const L=INIT.suppliers||[],n=INIT.sup_top||8;let top=L.slice(0,n),rest=L.slice(n);
+  if(cur&&rest.includes(cur)){top=top.concat([cur]);rest=rest.filter(x=>x!==cur)}
+  return top.map(f).join("")+(rest.length?(SUPMORE[id]?rest.map(f).join("")+`<button class="chip" data-supmore="${id}">▲ Скрыть</button>`:`<button class="chip" data-supmore="${id}">Ещё… (${rest.length})</button>`):"")}
 const supName=s=>s==="@esf"?"📄 сам по ЭСФ":s.startsWith(WAITS)?"⏳ ЭСФ позже · "+(s.split("|")[1]||"поставщик?"):s;
 let CARD=null,REPLAY=null;
 // 01.12 продажа в магазине: корзина, трейд-ин, способ оплаты, итог (можно поправить), чек Kaspi по QR (shop_sale.py)
@@ -182,9 +187,9 @@ function render(){
     const sup=S.supplier;
     const ew=INIT.esf&&INIT.esf.docs?`<div style="margin-top:6px"><button class="btn" data-a="esflist" style="width:100%;text-align:left">📄 Ждём по ЭСФ: <b>${INIT.esf.left} шт.</b> · ${INIT.esf.docs} док.</button></div>`:"";
     ctx=(sup&&!S.pickSup?`<div class="sel"><span>От кого: <b>${esc(supName(sup))}</b></span><button class="link" data-a="chsup">сменить</button></div>`
-      :S.pickWait?`<h4>⏳ ЭСФ придёт позже — от кого?</h4><div class="chips">${INIT.suppliers.map(x=>`<button class="chip" data-sup="${esc(WAITS+"|"+x)}">${esc(x)}</button>`).join("")}<button class="chip" data-a="othersup">✍️ Другой</button><button class="chip" data-a="waitback">↩️ Назад</button></div>`
+      :S.pickWait?`<h4>⏳ ЭСФ придёт позже — от кого?</h4><div class="chips">${supChips("w",x=>`<button class="chip" data-sup="${esc(WAITS+"|"+x)}">${esc(x)}</button>`)}<button class="chip" data-a="othersup">✍️ Другой</button><button class="chip" data-a="waitback">↩️ Назад</button></div>`
       :`<h4>Как пришло?</h4><div class="chips"><button class="chip${sup==="@esf"?" on":""}" data-sup="@esf">📄 Сам по ЭСФ</button><button class="chip${(sup||"").startsWith(WAITS)?" on":""}" data-a="waitpick">⏳ ЭСФ придёт позже</button><button class="chip${sup==="📦 Без документов"?" on":""}" data-sup="📦 Без документов">📦 Без документов</button><button class="chip${sup==="♻️ Б/у"?" on":""}" data-sup="♻️ Б/у">♻️ Б/у</button></div>
-      <h4>Или сразу поставщик</h4><div class="chips">${INIT.suppliers.map(s=>`<button class="chip${s===sup?" on":""}" data-sup="${esc(s)}">${esc(s)}</button>`).join("")}<button class="chip" data-a="othersup">✍️ Другой</button></div>`)+ew;
+      <h4>Или сразу поставщик</h4><div class="chips">${supChips("s",s=>`<button class="chip${s===sup?" on":""}" data-sup="${esc(s)}">${esc(s)}</button>`,sup)}<button class="chip" data-a="othersup">✍️ Другой</button></div>`)+ew;
   }else if(m==="out"||m==="up"){
     const list=INIT.orders.filter(o=>m==="up"?o.up:!o.up),o=ORDER&&ORDER.id===S.order?ORDER:null;
     if(o&&!S.pickOrd){
@@ -353,7 +358,7 @@ function esfHTML(c){if(S.mode!=="in")return "";
     <div style="margin-top:4px"><b${full?' style="color:#f5d76e"':""}>пришло ${e.got} из ${e.qty}</b>${e.price?" · закуп "+money(e.price):""}${full?" · всё пришло":""} ${e.how==="model"?' · <small class="muted">узнал по модели</small>':""} <button class="link" data-a="esfre">другая строка</button></div></div>`}
   if(c.esf_ask&&c.esf_ask.length)return `<div class="esf"><div class="n">📄 Какая это строка ЭСФ? <small>(запомню)</small></div>${c.esf_ask.map(e=>`<button class="ord" data-esf="${esc(e.id)}">${esc(e.name)}<br><small>${esc(e.seller)} №${esc(e.num)} от ${esc(e.date)}${e.old?" · старая ЭСФ":""} · пришло ${e.got} из ${e.qty}${e.price?" · "+money(e.price):""}</small></button>`).join("")}<div class="n" style="margin-top:6px">${c.esf_old?"Брал сейчас, не по этой ЭСФ? Откуда товар:":"Нет в ЭСФ? Откуда товар:"}</div><div class="chips">${Object.entries(SRCN).map(([k,n])=>`<button class="chip" data-src="${k}">${n}</button>`).join("")}</div></div>`;
   if(c.esf_none||c.src)return `<div class="esf"><div class="n">${c.src?"Откуда товар:":"ЭСФ на этот товар нет — откуда он?"}</div><div class="chips">${Object.entries(SRCN).map(([k,n])=>`<button class="chip${c.src===k?" on":""}" data-src="${k}">${n}</button>`).join("")}</div>`
-    +(c.src==="wait"?(()=>{const ws=wsupOf(c);return `<div class="n" style="margin-top:6px">${ws?"От кого: <b>"+esc(ws)+"</b>":"⏳ От кого пришло? <small>(чтобы ЭСФ привязалась сама)</small>"}</div><div class="chips">${INIT.suppliers.map(x=>`<button class="chip${ws===x?" on":""}" data-wsup="${esc(x)}">${esc(x)}</button>`).join("")}<button class="chip" data-a="wsupother">✍️ Другой</button></div>`})():"")
+    +(c.src==="wait"?(()=>{const ws=wsupOf(c);return `<div class="n" style="margin-top:6px">${ws?"От кого: <b>"+esc(ws)+"</b>":"⏳ От кого пришло? <small>(чтобы ЭСФ привязалась сама)</small>"}</div><div class="chips">${supChips("c",x=>`<button class="chip${ws===x?" on":""}" data-wsup="${esc(x)}">${esc(x)}</button>`,ws)}<button class="chip" data-a="wsupother">✍️ Другой</button></div>`})():"")
     +(c.src==="nodoc"?`<div class="row" style="margin-top:6px"><input id="who" placeholder="От кого (необязательно): Султан, перекупщик…" value="${esc(c.who||S.who||"")}" oninput="CUR&&(CUR.who=this.value);S.who=this.value;save()" style="flex:1"></div>`:"")
     +(c.src==="used"?`<div class="row" style="margin-top:6px"><input id="sell" inputmode="numeric" placeholder="Цена продажи б/у, ₸ (120 = 120 000)" value="${esc(c.sell||"")}" oninput="CUR&&(CUR.sell=this.value)"><button class="btn" data-a="usell">✔</button></div><small class="muted">${c.sell?"Бот предложит в сборке, если с новой клиент не уложится в бюджет · гарантия 1 год":"⚠️ Без цены бот это б/у не предложит"}</small>`:"")
     +`<button class="link" data-a="esfre" style="margin-top:4px">🔎 поискать в ЭСФ ещё раз</button></div>`;
@@ -715,6 +720,7 @@ document.addEventListener("click",async e=>{
     const j=await call({act:"rma_sent",iids});beep(j.t!=="err");show(j.t==="err"?"bad":"ok","",j.msg);RMALIST=RMALIST||{};await rmaCount();return}
   if(b.dataset.rmacancel){if(!b.classList.contains("sure")){b.classList.add("sure");const t=b.textContent;b.textContent="точно убрать?";setTimeout(()=>{b.classList.remove("sure");b.textContent=t},4000);return}
     const j=await call({act:"rma_cancel",iid:+b.dataset.rmacancel});beep(j.t!=="err");show("info","",j.msg);RMA=null;await rmaCount();render();return}
+  if(b.dataset.supmore){SUPMORE[b.dataset.supmore]=!SUPMORE[b.dataset.supmore];if(b.dataset.supmore==="c")drawExtra();else render();return}
   if(b.dataset.sup){S.supplier=b.dataset.sup;S.pickSup=0;S.pickWait=0;CUR=null;save();render();if(REPLAY)replay();return}
   if(b.dataset.a==="finbuild"&&S.order){show("info","⏳","Отправляю лист на принтер…");const j=await call({act:"finish_build",order:S.order});
     if(j.order)ORDER=j.order;beep(j.t!=="err");render();show(j.t==="err"?"bad":"ok","",j.msg);focusScan();return}
@@ -813,7 +819,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 // со старой страницей и терминал так на ней и оставался; теперь к метке дописывается время.
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="942b1af233";
+const APPV="6cad55c948";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
