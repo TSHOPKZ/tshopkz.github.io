@@ -1638,7 +1638,7 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
 // не пропадает при автообновлении (раньше кнопка падала с ошибкой `orders is not defined`)
 let SELLF=null;
 function sellHTML(o){if(SELLF!==o.id||o.stage!=="shelf")return "";const bu=(o.shelf||{}).buyers||[];
-  return `<div class="blk"><h4>Покупатель</h4>${bu.length?`<div style="margin:2px 0 6px;font-size:12px;opacity:.75">Похоже, это он — нажми:</div>`+bu.map((b,i)=>`<button class="btn${b.paid||b.offered?" main":""}" style="width:100%;margin:0 0 6px;text-align:left;white-space:normal" data-act="sellpick" data-i="${i}">${b.paid?"✅":"🛒"} <b>${esc(b.client||"без имени")}</b> · ${esc(b.phone||"")}${b.kind==="order"?` · заказ ${esc(b.id)}${b.cash?" · "+money(b.cash):""}`:""}<br><span style="font-size:12px;opacity:.75">${esc(b.why||"")}</span></button>`).join("")+`<div style="margin:4px 0;font-size:12px;opacity:.75">или вручную:</div>`:""}<input class="f" id="sc" placeholder="Имя"><input class="f" id="sp" placeholder="Телефон 8 7xx xxx xx xx" inputmode="tel"><button class="btn main" style="margin-top:10px;width:100%" data-act="sell">Сохранить — ждёт оплату</button></div>`}
+  return `<div class="blk"><h4>Покупатель</h4>${bu.length?`<div style="margin:2px 0 6px;font-size:12px;opacity:.75">Похоже, это он — нажми:</div>`+bu.map((b,i)=>`<button class="btn${b.paid||b.offered?" main":""}" style="width:100%;margin:0 0 6px;text-align:left;white-space:normal" data-act="sellpick" data-i="${i}">${b.paid?"✅":"🛒"} <b>${esc(b.client||"без имени")}</b> · ${esc(b.phone||"")}${b.kind==="order"?` · заказ ${esc(b.id)}${b.cash?" · "+money(b.cash):""}`:""}<br><span style="font-size:12px;opacity:.75">${esc(b.why||"")}</span></button>`).join("")+`<div style="margin:4px 0;font-size:12px;opacity:.75">или вручную:</div>`:""}<div style="margin:2px 0 4px;font-size:12px;opacity:.75">Клиент уже оформил заказ — впиши его код:</div><div style="display:flex;gap:6px"><input class="f" id="scode" placeholder="Код заказа, напр. KC6B" style="text-transform:uppercase;flex:1" autocapitalize="characters"><button class="btn main" data-act="sellcode" style="flex:0 0 auto">🔗 Привязать</button></div><div style="margin:8px 0 4px;font-size:12px;opacity:.75">Заказа нет — имя и телефон:</div><input class="f" id="sc" placeholder="Имя"><input class="f" id="sp" placeholder="Телефон 8 7xx xxx xx xx" inputmode="tel"><button class="btn main" style="margin-top:10px;width:100%" data-act="sell">Сохранить — ждёт оплату</button></div>`}
 function side(o){
   if(SEL!==o.id&&!$("#side").classList.contains("open"))navPush("order");
   SEL=o.id;
@@ -1654,6 +1654,7 @@ function side(o){
   if(o.next&&canPrt(o))acts.push(`<div class="prow"><button class="btn main" data-act="next">${esc(nextLbl(o))}</button><button class="btn${o.prep.done?"":" prt"}" data-act="prep">🖨 ${o.prep.done?"Ещё раз":"Распечатать"}</button></div>`);
   else if(o.next)acts.push(`<button class="btn main" data-act="next">${esc(nextLbl(o))}</button>`);
   if(o.stage==="shelf")acts.push(`<button class="btn main" data-act="sellform">🛒 Продан клиенту</button>`);
+  if(o.src==="stock_sold"&&(o.stage!=="done"||o.gone))acts.push(`<div class="prow"><button class="btn ghost" data-act="unlink">↩️ Отвязать покупателя</button></div>`);   // 16.12 (7V5G)
   if(!o.ti&&!o.tradein&&o.client&&o.stage!=="cancel"&&o.stage!=="done")acts.push(`<button class="btn" data-act="tiform">♻️ Трейд-ин в зачёт</button>`);
   if(o.payRemind)acts.push(`<a class="btn" href="${o.payRemind}" target="_blank" rel="noopener">🔔 Напомнить</a>`);
   // 30.11: «📄 Акт» — своим блоком в карточке (открыть / печать / клиенту), см. actHTML
@@ -1967,6 +1968,12 @@ document.addEventListener("click",e=>{
     if(act==="sellform"){SELLF=SEL;const o=D.orders.find(x=>x.id===SEL);if(o)side(o);const sc=$("#sc");if(sc){sc.scrollIntoView({block:"center",behavior:"smooth"});sc.focus({preventScroll:true})}return}
     if(act==="shippay"){doAct({id:SEL,act,v:a.dataset.v,noask:1});return}
     if(act==="sell"){doAct({id:SEL,act,client:$("#sc").value,phone:$("#sp").value});return}
+    if(act==="sellcode"){const c=String(($("#scode")||{}).value||"").trim().toUpperCase().replace(/[^A-Z0-9]/g,"");if(c.length<4){toast("Впиши код заказа клиента");return}
+      const x=D.orders.find(z=>z.id===c);
+      if(!confirm(`Готовый ПК ${SEL} → заказ ${c}${x?" ("+(x.client||"")+" "+(x.phone||"")+")":""}.\nОплата, доставка, игры переедут сюда, ${c} отменится. Дальше всё по ${SEL}.`))return;
+      doAct({id:SEL,act:"sellto",from:c,noask:1});return}
+    if(act==="unlink"){if(!confirm(`Отвязать покупателя от ${SEL}?\nПК снова встанет «На витрине» без клиента, заказ клиента вернётся как был. Клиенту ничего не уйдёт.`))return;
+      SELLF=null;doAct({id:SEL,act,noask:1});return}
     if(act==="sellpick"){const b=(((D.orders.find(x=>x.id===SEL)||{}).shelf||{}).buyers||[])[+a.dataset.i];if(!b)return;
       if(b.kind==="chat"){$("#sc").value=b.client||"";$("#sp").value=b.phone||"";$("#sp").focus();return}
       if(!confirm(`Готовый ПК ${SEL} → ${b.client||""} ${b.phone||""}.\nЕго заказ ${b.id} переедет сюда (оплата, доставка, игры), ${b.id} отменится. Дальше всё по ${SEL}.`))return;
@@ -3026,7 +3033,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="401c7bd600";
+const APPV="ec88f13b38";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   // 13.12 (Алмаз: «обновление выходит — пишешь, соскакивает, или тёмный экран»): новая версия больше не перезагружает
   // страницу у тебя на глазах. Ставится сама, когда приложение свёрнуто или ты минуту ничего не трогаешь
