@@ -2932,7 +2932,7 @@ document.addEventListener("click",async e=>{
     // всё хорошо — уходит само, есть замечание — НЕ уходит: лист «чем плохо / лучше так», текст возвращается в поле (решение Алмаза 23.11)
     const rp=REPLY&&REPLY.chat===CHAT?{reply_mid:REPLY.mid,reply_t:REPLY.t,reply_text:REPLY.x}:{};
     freshInput();REPLY=null;$("#crp").hidden=true;
-    // 06.12 (Алмаз: «вдруг не то написал — удалить»; WhatsApp не даёт боту удалять отправленное): 5 секунд на «↩ Отменить»,
+    // 06.12 было 5 с на «↩ Отменить»; 16.12 Алмаз: «таймер убрать — пусть сразу проверяет» (UNDO_MS=0),
     // идут одновременно с проверкой суфлёра; отменил — сообщение не ушло, текст и цитата вернулись в поле
     const gate=!e.__nogate&&preNeed(text),p=pendAdd("text",text),ch0=CHAT;p.undo=Date.now()+UNDO_MS;p.rp=rp;pendSet(p,gate?"chk":"wait");
     LAST_SENT={chat:CHAT,text,t:Date.now()};SENDING=false;
@@ -3004,7 +3004,7 @@ document.addEventListener("click",e=>{
   const x=e.target.closest('[data-x="need"],[data-x="done"]');if(x&&!x.closest(".mg")){e.stopPropagation();(x.dataset.x==="need"?$("#needBtn"):$("#doneBtn")).click()}
 },true);
 // «➤» — по касанию, без задержки и без того, чтобы клавиатура пряталась
-let SEND_TAP=0,SENDING=false,LAST_SENT={chat:null,text:"",t:0};const UNDO_MS=5000;
+let SEND_TAP=0,SENDING=false,LAST_SENT={chat:null,text:"",t:0};const UNDO_MS=0;   // 16.12 Алмаз: таймер «↩ Отменить» убран — проверка ИИ сразу, хорошо — уходит
 // «↩ Отменить» — сообщение не уходит, текст и цитата возвращаются в поле
 document.addEventListener("click",e=>{const b=e.target.closest("[data-undo]");if(!b)return;e.stopPropagation();e.preventDefault();
   const p=PEND.find(x=>x.id===b.dataset.undo);if(!p||!p.undo||p.cancel)return;p.cancel=true;p.undo=0;p.wake&&p.wake();
@@ -3039,7 +3039,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="428072013e";
+const APPV="14ee697586";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   // 13.12 (Алмаз: «обновление выходит — пишешь, соскакивает, или тёмный экран»): новая версия больше не перезагружает
   // страницу у тебя на глазах. Ставится сама, когда приложение свёрнуто или ты минуту ничего не трогаешь
