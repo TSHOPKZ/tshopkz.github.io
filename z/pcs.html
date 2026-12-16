@@ -1009,6 +1009,8 @@ function cardPulse(p,wst,wq,rb,now){
   // 14.12 (Б-22): ПК ушёл в загрузку по сети — одна плитка, этап из WinPE (pc_pe.MERGED → p.pe_reboot, p.now)
   if(p.pe_reboot){const ui=/^⚠️/.test(p.now||"");return puHTML(ui?"you":"go",ui?"🌐 Ушёл в загрузку по сети — ждёт тебя":"🪟 Ставится Windows заново",esc((p.now||"").replace(/^(⚠️|🪟)\s*/,"")))}
   // 11.12 (7V5G, Алмаз: «зачем он в BIOS зашёл?»): ПК сам ушёл в BIOS включать XMP (сигнал xmp прямо перед уходом) — ждёт человека, а не «вернётся сам»
+  // 16.12 (ZQRT, Алмаз: «мастерская не поняла, что я ушёл на обновление BIOS»): ПК ждал BIOS (guard bios ≤3 ч) и замолчал — прошивка, не тревога
+  if(rb&&p.biost&&nowS()-p.biost<10800)return puHTML("go","🔧 Обновляется BIOS — вернётся сам","не выключать компьютер во время прошивки · после неё тест продолжится сам");
   if(rb&&!mdOn(p)&&prbOn(p)){const el=Math.round(p.ago/60),mn=p.prb.min||6,ov=el>mn*2+10;
     return puHTML(ov?"you":"go",ov?"🔁 Плановая перезагрузка затянулась":`🔁 Плановая перезагрузка — вернётся сам`,
       esc(p.prb.why||"")+` · идёт ${el} мин из ~${mn}`+(ov?" — глянь экран ПК":" · это не ошибка, ничего не нажимать"))}
@@ -2148,7 +2150,7 @@ function snDraw(){SN.raf=requestAnimationFrame(snDraw);if(document.hidden)return
       if(!q){g.beginPath();g.arc(hp[0]-3,hp[1],5*beat,0,7);g.fillStyle=col+"55";g.fill();g.beginPath();g.arc(hp[0]-3,hp[1],3.3,0,7);g.fillStyle="#fff";g.fill()}});
     const v=e.v||{},cl=v.cl!=null?v.cl:cur,b=n.querySelector(".psb"),cp=n.querySelector(".psc");
     if(b)b.innerHTML=(cl==null?"–":Math.round(cl))+"<small>%</small>";
-    if(cp){const [tx,cc]=q?(SRVOFF?["сервер обновляется — цифры замерли, ПК работает","#8b93a1"]:["ПК не присылает цифры — завис или перезагружается","#ff8a8a"]):cl<8?["процессор отдыхает","#8b93a1"]:cl<35?["спокойно работает","#25d366"]:cl<75?["работает — ставит и настраивает","#a3e635"]:["на полную"+(v.test?" — идёт тест":""),"#f5a524"];cp.textContent=tx;cp.style.color=cc}});
+    if(cp){const [tx,cc]=q?(SRVOFF?["сервер обновляется — цифры замерли, ПК работает","#8b93a1"]:(pp=>pp&&(/BIOS/i.test(pp.prb&&pp.prb.why||"")||(pp.biost&&Date.now()/1e3-pp.biost<10800))?["🔧 Обновляется BIOS — не выключать, вернётся сам","#8b93a1"]:pp&&prbOn(pp)?["🔁 "+(pp.prb.why||"плановая перезагрузка")+" — это не ошибка, ничего не нажимать","#8b93a1"]:pp&&mdOn(pp)?["🧠 проверка памяти — вернётся сам","#8b93a1"]:["ПК не присылает цифры — завис или перезагружается","#ff8a8a"])(PCS.find(x=>x.pc===n.dataset.psn))):cl<8?["процессор отдыхает","#8b93a1"]:cl<35?["спокойно работает","#25d366"]:cl<75?["работает — ставит и настраивает","#a3e635"]:["на полную"+(v.test?" — идёт тест":""),"#f5a524"];cp.textContent=tx;cp.style.color=cc}});
 }
 snStart();
 const PCS_CK="tshop_pcs_cache";
