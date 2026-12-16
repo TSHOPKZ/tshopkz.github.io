@@ -304,6 +304,7 @@ select.f{background:var(--card2);border:1px solid var(--line);border-radius:8px;
 .chats .mg.me .w{color:#ffd279}
 .chats .mg .tm{float:right;margin:6px 0 -3px 10px;color:rgba(233,237,239,.6);font-size:11px}
 .chats .mg .cdoc{display:block;margin:2px 0 6px;color:#53bdeb;text-decoration:underline;word-break:break-all}
+.chats .mg .mlink{color:#53bdeb;text-decoration:underline;word-break:break-all}
 .chats .mg .dlb{display:inline-block;margin:4px 0 2px;padding:5px 12px;border:0;border-radius:14px;background:#2a3942;color:#53bdeb;font:inherit;font-size:13px;cursor:pointer}
 .chats .mg .dlb.rdy{background:#005c4b;color:#e9edef}
 .chats .mg.bot .tm:after,.chats .mg.me .tm:after{content:"✓";color:rgba(233,237,239,.55);font-weight:700;margin-left:4px}
@@ -2352,7 +2353,7 @@ function drawChat(id,keep,j){
       if(m.w==="note")return sep+`<div class="mg note">🔒 ${noteHTML(m.x||"")}<div class="tm">${new Date(m.t*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</div></div>`;
       const img=m.img?(m.img.startsWith("http")?m.img:API+"/api/chatmedia/"+m.img+"?d="+encodeURIComponent(DEV)):"";
       const re=m.re||{},reH=re.in||re.me?`<span class="re${re.me?" mine":""}">${esc(re.in||"")}${esc(re.me&&re.me!==re.in?re.me:"")}${re.in&&re.me&&re.in===re.me?"²":""}</span>`:"";
-      return sep+`<div class="mg ${m.w}${reH?" hre":""}" data-t="${m.t}"${re.me?` data-re="${esc(re.me)}"`:""}${re.in?` data-rin="${esc(re.in)}"`:""}${m.w==="in"&&m.mid?` data-mid="${esc(m.mid)}"`:""} data-x="${esc((m.x||(m.img?"📷 фото":m.aud?"🎤 голосовое":m.doc?"📎 "+(m.dn||"файл"):"")).slice(0,140))}">${m.rqt?rqtHTML(m.rqt,j.msgs):m.rq?rqHTML(m.rq,j.msgs):""}${m.w==="bot"?'<div class="w">🤖 Бот</div>':m.w==="me"?'<div class="w">Вы</div>':""}${img?`<img src="${esc(img)}" loading="lazy" alt="">${dlHTML(img,"фото")}`:""}${aud?vpHTML(aud):""}${m.doc?(/\.(mp4|m4v|webm)$/i.test(m.doc)?`<video controls playsinline preload="metadata" src="${esc(API+"/api/chatmedia/"+m.doc+"?d="+encodeURIComponent(DEV))}"></video>${dlHTML(API+"/api/chatmedia/"+m.doc+"?d="+encodeURIComponent(DEV),"видео")}`:`<a class="cdoc" href="${esc(API+"/api/chatmedia/"+m.doc+"?d="+encodeURIComponent(DEV))}" target="_blank" rel="noopener">📎 Открыть ${esc(m.dn||"файл")}</a>`):""}${aud&&m.x?`<div class="vtx">${esc(String(m.x).replace(/^\s*🎤\s*голосовое:?\s*/i,""))}</div>`:esc(m.cap!=null?m.cap:m.rqt?String(m.x||"").replace(/^↩ «[^\n]*»\n?/,""):(m.x||""))}<div class="tm${m.st?" st-"+m.st:""}">${new Date(m.t*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</div>${reH}</div>`+(mi===LO?stLbl(m.st):"")}).join("")+pend.map(pendHTML).join("");
+      return sep+`<div class="mg ${m.w}${reH?" hre":""}" data-t="${m.t}"${re.me?` data-re="${esc(re.me)}"`:""}${re.in?` data-rin="${esc(re.in)}"`:""}${m.w==="in"&&m.mid?` data-mid="${esc(m.mid)}"`:""} data-x="${esc((m.x||(m.img?"📷 фото":m.aud?"🎤 голосовое":m.doc?"📎 "+(m.dn||"файл"):"")).slice(0,140))}">${m.rqt?rqtHTML(m.rqt,j.msgs):m.rq?rqHTML(m.rq,j.msgs):""}${m.w==="bot"?'<div class="w">🤖 Бот</div>':m.w==="me"?'<div class="w">Вы</div>':""}${img?`<img src="${esc(img)}" loading="lazy" alt="">${dlHTML(img,"фото")}`:""}${aud?vpHTML(aud):""}${m.doc?(/\.(mp4|m4v|webm)$/i.test(m.doc)?`<video controls playsinline preload="metadata" src="${esc(API+"/api/chatmedia/"+m.doc+"?d="+encodeURIComponent(DEV))}"></video>${dlHTML(API+"/api/chatmedia/"+m.doc+"?d="+encodeURIComponent(DEV),"видео")}`:`<a class="cdoc" href="${esc(API+"/api/chatmedia/"+m.doc+"?d="+encodeURIComponent(DEV))}" target="_blank" rel="noopener">📎 Открыть ${esc(m.dn||"файл")}</a>`):""}${aud&&m.x?`<div class="vtx">${esc(String(m.x).replace(/^\s*🎤\s*голосовое:?\s*/i,""))}</div>`:linkHTML(m.cap!=null?m.cap:m.rqt?String(m.x||"").replace(/^↩ «[^\n]*»\n?/,""):(m.x||""))}<div class="tm${m.st?" st-"+m.st:""}">${new Date(m.t*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</div>${reH}</div>`+(mi===LO?stLbl(m.st):"")}).join("")+pend.map(pendHTML).join("");
     const shell=JSON.stringify([id,c.human,!!c.typing,(c.orders||[]).map(o=>o.id+o.stageName),c.dossier,c.card,c.note,AISUM[id]||"",SUG&&SUG.chat===id?1:0]);
     if(keep&&CHAT===id&&SHELL_SIG===shell&&$("#cmsgs")){     // обновляем только ленту — поле ввода и клавиатура не трогаются
       patchMsgs(msgs);return}
@@ -2869,6 +2870,9 @@ document.addEventListener("click",e=>{const el=e.target.closest(".vp");if(!el)re
   if(e.target.closest(".vpr")){VP.rate=VP.rate===1?1.5:VP.rate===1.5?2:1;document.querySelectorAll(".vpr").forEach(b=>b.textContent=String(VP.rate).replace(".",",")+"×");if(VP.a)VP.a.playbackRate=VP.rate;return}
   const w=e.target.closest(".vpw");if(w){const r=w.getBoundingClientRect();vpPlay(el,Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)));return}
   vpPlay(el)},true);
+// ссылки в сообщениях чата нажимаются (кабинет клиента, сайт, Kaspi) — 16.12, Алмаз
+function linkHTML(x){return esc(x).replace(/(https?:\/\/|tshopkz\.kz\/)[^\s<]+/g,u=>{const t=(u.match(/[.,!?;:)»"']+$/)||[""])[0];u=u.slice(0,u.length-t.length);
+  const h=/^https?:/.test(u)?u:"https://"+u;return `<a class="mlink" href="${h}" target="_blank" rel="noopener">${u}</a>${t}`})}
 function noteHTML(x){return esc(x).replace(/https?:\/\/[^\s<]+/g,u=>{const m=u.match(/#order:([\w-]+)/);
   return m?`<a href="#" data-openorder="${m[1]}">открыть заказ</a>`:`<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\//,"").slice(0,40)}</a>`})}
 async function chatPost(body){
@@ -3035,7 +3039,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="dc323b05bf";
+const APPV="428072013e";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   // 13.12 (Алмаз: «обновление выходит — пишешь, соскакивает, или тёмный экран»): новая версия больше не перезагружает
   // страницу у тебя на глазах. Ставится сама, когда приложение свёрнуто или ты минуту ничего не трогаешь
