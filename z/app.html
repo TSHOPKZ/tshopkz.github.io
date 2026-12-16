@@ -1634,6 +1634,11 @@ function orderTiles(o,mini){     // 11.12: плитки заказа — кар�
     tiles.splice(1,0,["profit","💵",o.src==="stock"?"Прибыль, если продать":"Прибыль",`${c.net>0?"+":""}${money(c.net)||"0 ₸"} · ${c.npct}%`,`закуп ${money(c.cost)} · продаём ${money(c.sale)}${c.unknown||c.guessed?" · проверь":""}`,c.low?"r":(c.unknown||c.guessed)?"y":"g",costHTML(o,1)])}
   if(mini)return {tiles:tiles.filter(t=>["pay","dlv","parts"].includes(t[0])),LN,LI,T};
   return {tiles,LN,LI,T}}
+// 16.12 (7V5G, Алмаз: «Продан клиенту нажимаю — некуда привязать»): форма покупателя — частью карточки,
+// не пропадает при автообновлении (раньше кнопка падала с ошибкой `orders is not defined`)
+let SELLF=null;
+function sellHTML(o){if(SELLF!==o.id||o.stage!=="shelf")return "";const bu=(o.shelf||{}).buyers||[];
+  return `<div class="blk"><h4>Покупатель</h4>${bu.length?`<div style="margin:2px 0 6px;font-size:12px;opacity:.75">Похоже, это он — нажми:</div>`+bu.map((b,i)=>`<button class="btn${b.paid||b.offered?" main":""}" style="width:100%;margin:0 0 6px;text-align:left;white-space:normal" data-act="sellpick" data-i="${i}">${b.paid?"✅":"🛒"} <b>${esc(b.client||"без имени")}</b> · ${esc(b.phone||"")}${b.kind==="order"?` · заказ ${esc(b.id)}${b.cash?" · "+money(b.cash):""}`:""}<br><span style="font-size:12px;opacity:.75">${esc(b.why||"")}</span></button>`).join("")+`<div style="margin:4px 0;font-size:12px;opacity:.75">или вручную:</div>`:""}<input class="f" id="sc" placeholder="Имя"><input class="f" id="sp" placeholder="Телефон 8 7xx xxx xx xx" inputmode="tel"><button class="btn main" style="margin-top:10px;width:100%" data-act="sell">Сохранить — ждёт оплату</button></div>`}
 function side(o){
   if(SEL!==o.id&&!$("#side").classList.contains("open"))navPush("order");
   SEL=o.id;
@@ -1687,7 +1692,7 @@ function side(o){
       <div class="blk"><h4>История</h4>${o.hist.map(h=>`<div class="row"><span>${esc(h[0])}</span><span class="k">${esc(h[1])}</span></div>`).join("")}
         <div class="hint">Создан ${esc(o.createdText)} · ${o.src==="site"?"с сайта":o.src==="stock"?"на витрину":o.src==="stock_sold"?"с витрины":"вручную"}</div></div>
     </details>
-    <div id="sell"></div>
+    <div id="sell">${sellHTML(o)}</div>
   </div>
   ${acts1.length?`<div class="actions">${acts1.join("")}</div>`:""}`;
   // автообновление раз в 10 с: если в карточке ничего не поменялось — не перерисовываем (не сбиваем прокрутку и картинку);
@@ -1959,11 +1964,10 @@ document.addEventListener("click",e=>{
   const a=e.target.closest("[data-act]");
   if(a&&SEL){
     const act=a.dataset.act;
-    if(act==="sellform"){const bu=((orders.find(x=>x.id===SEL)||{}).shelf||{}).buyers||[];
-      $("#sell").innerHTML=`<div class="blk"><h4>Покупатель</h4>${bu.length?`<div style="margin:2px 0 6px;font-size:12px;opacity:.75">Похоже, это он — нажми:</div>`+bu.map((b,i)=>`<button class="btn${b.paid||b.offered?" main":""}" style="width:100%;margin:0 0 6px;text-align:left;white-space:normal" data-act="sellpick" data-i="${i}">${b.paid?"✅":"🛒"} <b>${esc(b.client||"без имени")}</b> · ${esc(b.phone||"")}${b.kind==="order"?` · заказ ${esc(b.id)}${b.cash?" · "+money(b.cash):""}`:""}<br><span style="font-size:12px;opacity:.75">${esc(b.why||"")}</span></button>`).join("")+`<div style="margin:4px 0;font-size:12px;opacity:.75">или вручную:</div>`:""}<input class="f" id="sc" placeholder="Имя"><input class="f" id="sp" placeholder="Телефон 8 7xx xxx xx xx" inputmode="tel"><button class="btn main" style="margin-top:10px;width:100%" data-act="sell">Сохранить — ждёт оплату</button></div>`;$("#sc").focus();return}
+    if(act==="sellform"){SELLF=SEL;const o=D.orders.find(x=>x.id===SEL);if(o)side(o);const sc=$("#sc");if(sc){sc.scrollIntoView({block:"center",behavior:"smooth"});sc.focus({preventScroll:true})}return}
     if(act==="shippay"){doAct({id:SEL,act,v:a.dataset.v,noask:1});return}
     if(act==="sell"){doAct({id:SEL,act,client:$("#sc").value,phone:$("#sp").value});return}
-    if(act==="sellpick"){const b=(((orders.find(x=>x.id===SEL)||{}).shelf||{}).buyers||[])[+a.dataset.i];if(!b)return;
+    if(act==="sellpick"){const b=(((D.orders.find(x=>x.id===SEL)||{}).shelf||{}).buyers||[])[+a.dataset.i];if(!b)return;
       if(b.kind==="chat"){$("#sc").value=b.client||"";$("#sp").value=b.phone||"";$("#sp").focus();return}
       if(!confirm(`Готовый ПК ${SEL} → ${b.client||""} ${b.phone||""}.\nЕго заказ ${b.id} переедет сюда (оплата, доставка, игры), ${b.id} отменится. Дальше всё по ${SEL}.`))return;
       doAct({id:SEL,act:"sellto",from:b.id});return}
@@ -3022,7 +3026,7 @@ load();setInterval(()=>{if(!SSE_OK)load()},10000);setInterval(load,60000);
 // раз в 2 мин сверяем страницу; изменилась — перезагружаем, когда карточка заказа закрыта
 // 26.11: сверка по метке версии APPV (сервер ставит её при публикации) — раньше сверялось с первой скачанной копией,
 // и если сама страница открылась из старого кеша, новая версия не подхватывалась
-const APPV="b096634d30";
+const APPV="401c7bd600";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   // 13.12 (Алмаз: «обновление выходит — пишешь, соскакивает, или тёмный экран»): новая версия больше не перезагружает
   // страницу у тебя на глазах. Ставится сама, когда приложение свёрнуто или ты минуту ничего не трогаешь
