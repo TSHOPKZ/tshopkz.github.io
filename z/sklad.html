@@ -336,6 +336,14 @@ async function rmaPhoto(file){show("info","⏳ Читаю наклейку…","
 async function snPut(k,t){const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===k)||{};const sn=String(t).toUpperCase().replace(/\s+/g,"");
   if(sn.length<4){beep(false);show("bad","Слишком короткий серийник","");focusScan();return}
   SLOT=k;SLOTNAME=r.name||k;ASN=1;try{await onScan2(sn)}finally{ASN=0}}
+// 16.12 (Алмаз: «по фото всё видит, а в терминал не пишет»): серийник с фото записан — сырые строки пика с ним
+// становятся «✅ модель · S/N», штрихкод и P/N наклейки запоминаются за моделью (следующий пик узнает коробку сам)
+async function snLearn(k,sn,j){const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===k);if(!r||!(r.got||[]).includes(sn))return;
+  const nm=j.model||r.val||r.name||k,codes=[j.ean,j.pn].filter(Boolean);
+  for(const x of QHIST)if(x.k!=="wait"&&x.k!=="run"&&(x.c.toUpperCase().includes(sn)||(j.ean&&x.c.includes(j.ean)))){x.c=nm;x.k="ok";x.m="S/N "+sn}
+  drawQ();if(!codes.length)return;
+  try{const L=await call({act:"label_learn",model:j.model||"",sn,pn:j.pn||"",codes});
+    if(L.learned)show("ok","✅ "+sn+" записан","Запомнил наклейку за «"+(L.name||nm)+"» — в следующий раз штрихкод узнается сам")}catch(e){}}
 async function snPhoto(file,k){const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===k)||{};show("info","⏳ Читаю серийник с фото…","Секунд 5–15");
   try{const bmp=await createImageBitmap(file),q=Math.min(1,2000/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");
     c.width=Math.round(bmp.width*q);c.height=Math.round(bmp.height*q);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
@@ -345,7 +353,7 @@ async function snPhoto(file,k){const r=(ORDER&&ORDER.rows||[]).find(x=>x.k===k)|
     const t=prompt("📷 Прочитал серийник — "+(r.name||k)+(j.model?" · "+j.model:"")+(j.sure===false?"\n⚠️ не уверен — сверь по коробке":"")
       +"\nСверь с наклейкой (O/0, I/1, B/8), поправь если надо и нажми ОК"+(j.other&&j.other.length?"\nЕщё на фото: "+j.other.join(", "):""),j.sn);
     if(t===null||!t.trim()){show("info","","Не записал");focusScan();return}
-    await snPut(k,t)}
+    await snPut(k,t);await snLearn(k,String(t).toUpperCase().replace(/\s+/g,""),j)}
   catch(e){beep(false);show("bad","Фото не получилось",String(e).slice(0,120))}}
 async function rmaAdd(eid){const c=RMA;if(!c)return;
   if(!c.sn&&!c.nosn&&!c.iid){beep(false);return show("warn","Сначала серийник","Пикни серийник детали или нажми «Без серийника»")}
@@ -819,7 +827,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 // со старой страницей и терминал так на ней и оставался; теперь к метке дописывается время.
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="6cad55c948";
+const APPV="f46b4a3022";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
