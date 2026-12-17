@@ -1,5 +1,5 @@
 {
- "updated": "18.12.2026 02:28",
+ "updated": "18.12.2026 04:31",
  "builds": [
   {
    "number": 1046,
@@ -343,12 +343,6 @@
        "delta": -28000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": -25000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 850W",
@@ -816,42 +810,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -1436,12 +1424,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": 17000,
        "watt": 850,
@@ -1877,12 +1859,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": -8000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": -2000,
        "watt": 850,
@@ -2269,12 +2245,6 @@
        "delta": -11000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": -8000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 850W",
@@ -2755,12 +2725,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": -8000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": -2000,
        "watt": 850,
@@ -3141,42 +3105,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -3653,12 +3611,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": 17000,
        "watt": 850,
@@ -4126,12 +4078,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": 17000,
        "watt": 850,
@@ -4551,12 +4497,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": -8000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": -2000,
        "watt": 850,
@@ -4963,12 +4903,6 @@
        "label": "БП 500W",
        "delta": -5000,
        "watt": 500
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": 5000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 850W",
@@ -5701,12 +5635,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": 17000,
        "watt": 850,
@@ -6406,12 +6334,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": 17000,
        "watt": 850,
@@ -6567,9 +6489,9 @@
     "Кулер простой",
     "Корпус Age A3"
    ],
-   "cash": 790000,
-   "installment": 932000,
-   "monthly": 38900,
+   "cash": 780000,
+   "installment": 920000,
+   "monthly": 38400,
    "ready": 0,
    "left": null,
    "options": [
@@ -6948,42 +6870,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -7601,42 +7517,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -8315,12 +8225,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": 17000,
        "watt": 850,
@@ -8365,9 +8269,9 @@
     "Кулер башня",
     "Корпус SAMA V60"
    ],
-   "cash": 820000,
-   "installment": 967000,
-   "monthly": 40300,
+   "cash": 810000,
+   "installment": 956000,
+   "monthly": 39900,
    "ready": 0,
    "left": null,
    "options": [
@@ -8740,42 +8644,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -9248,42 +9146,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -9692,12 +9584,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": -6000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 750W Bronze",
        "delta": 5000,
        "watt": 750,
@@ -10068,12 +9954,6 @@
        "delta": -9000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": -6000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 750W Bronze",
@@ -10473,42 +10353,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -10993,12 +10867,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": 17000,
        "watt": 850,
@@ -11043,9 +10911,9 @@
     "Кулер башня",
     "Корпус SAMA"
    ],
-   "cash": 830000,
-   "installment": 979000,
-   "monthly": 40800,
+   "cash": 820000,
+   "installment": 967000,
+   "monthly": 40300,
    "ready": 0,
    "left": null,
    "options": [
@@ -11486,42 +11354,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -12000,12 +11862,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": 17000,
        "watt": 850,
@@ -12425,42 +12281,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -12848,12 +12698,6 @@
        "delta": -11000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": -8000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 850W",
@@ -13252,12 +13096,6 @@
        "delta": -9000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": -6000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 750W Bronze",
@@ -13687,12 +13525,6 @@
        "delta": 6000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 850W",
@@ -14142,42 +13974,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -14561,42 +14387,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -15238,12 +15058,6 @@
        "delta": 6000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 850W",
@@ -15926,42 +15740,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -15986,9 +15794,9 @@
     "Кулер башня",
     "Корпус SAMA V60"
    ],
-   "cash": 820000,
-   "installment": 967000,
-   "monthly": 40300,
+   "cash": 810000,
+   "installment": 956000,
+   "monthly": 39900,
    "ready": 0,
    "left": null,
    "options": [
@@ -16394,42 +16202,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -16846,12 +16648,6 @@
        "delta": 6000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 850W",
@@ -17287,12 +17083,6 @@
        "delta": 6000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 850W",
@@ -17798,12 +17588,6 @@
        "delta": 6000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 850W",
@@ -18364,12 +18148,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": -8000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": -2000,
        "watt": 850,
@@ -18871,12 +18649,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": -8000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": -2000,
        "watt": 850,
@@ -18915,9 +18687,9 @@
     "Кулер башня",
     "Корпус средний"
    ],
-   "cash": 830000,
-   "installment": 979000,
-   "monthly": 40800,
+   "cash": 820000,
+   "installment": 967000,
+   "monthly": 40300,
    "ready": 0,
    "left": null,
    "options": [
@@ -19277,42 +19049,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -19662,12 +19428,6 @@
        "delta": -9000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": -6000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 750W Bronze",
@@ -20033,12 +19793,6 @@
        "delta": -9000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": -6000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 750W Bronze",
@@ -20441,12 +20195,6 @@
        "delta": -9000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": -6000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 750W Bronze",
@@ -20862,42 +20610,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -21359,42 +21101,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -21419,9 +21155,9 @@
     "Кулер башня",
     "Корпус Huntkey S900"
    ],
-   "cash": 720000,
-   "installment": 850000,
-   "monthly": 35500,
+   "cash": 710000,
+   "installment": 838000,
+   "monthly": 35000,
    "ready": 0,
    "left": null,
    "options": [
@@ -21860,42 +21596,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -22300,42 +22030,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -22819,12 +22543,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": 17000,
        "watt": 850,
@@ -23245,12 +22963,6 @@
        "delta": -9000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": -6000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 750W Bronze",
@@ -23752,12 +23464,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": 17000,
        "watt": 850,
@@ -24170,42 +23876,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -24655,12 +24355,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": 17000,
        "watt": 850,
@@ -24705,9 +24399,9 @@
     "Кулер башня",
     "Корпус Ocypus C60"
    ],
-   "cash": 840000,
-   "installment": 991000,
-   "monthly": 41300,
+   "cash": 830000,
+   "installment": 979000,
+   "monthly": 40800,
    "ready": 0,
    "left": null,
    "options": [
@@ -25067,42 +24761,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -25455,12 +25143,6 @@
        "delta": 6000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 850W",
@@ -25879,42 +25561,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -26380,42 +26056,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -26439,9 +26109,9 @@
    "extra": [
     "Корпус SAMA"
    ],
-   "cash": 950000,
-   "installment": 1121000,
-   "monthly": 46800,
+   "cash": 940000,
+   "installment": 1109000,
+   "monthly": 46300,
    "ready": 0,
    "left": null,
    "options": [
@@ -26758,42 +26428,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -27130,42 +26794,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -27520,12 +27178,6 @@
        "delta": -9000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": -6000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 750W Bronze",
@@ -27934,42 +27586,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -28321,12 +27967,6 @@
        "delta": -11000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": -8000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 850W",
@@ -28733,12 +28373,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": -8000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": -2000,
        "watt": 850,
@@ -29103,12 +28737,6 @@
        "delta": 6000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 850W",
@@ -29480,12 +29108,6 @@
        "delta": -9000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": -6000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 750W Bronze",
@@ -29927,42 +29549,36 @@
     {
      "id": "psu",
      "title": "Блок питания",
-     "current": "БП 650W Bronze",
-     "watt": 650,
+     "current": "БП 600W",
+     "watt": 600,
      "min": 0,
      "items": [
       {
        "label": "БП 500W",
-       "delta": -8000,
+       "delta": -5000,
        "watt": 500
       },
       {
-       "label": "БП 600W",
-       "delta": -3000,
-       "watt": 600,
-       "sub": "MSI MAG A600DN"
-      },
-      {
        "label": "БП 850W",
-       "delta": 8000,
+       "delta": 11000,
        "watt": 850,
        "sub": "PCCooler YK850, 80+ Bronze"
       },
       {
        "label": "БП 750W Bronze",
-       "delta": 10000,
+       "delta": 14000,
        "watt": 750,
        "sub": "80+ Bronze, разъём PCIe 5.0 для новых видеокарт"
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 29000,
+       "delta": 33000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
       {
        "label": "БП 1000W Lian Li EDGE Gold",
-       "delta": 128000,
+       "delta": 132000,
        "watt": 1000,
        "sub": "80+ Gold, 10 лет гарантии, чёрный или белый"
       }
@@ -30379,12 +29995,6 @@
        "delta": 6000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 850W",
@@ -30839,12 +30449,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": -8000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": -2000,
        "watt": 850,
@@ -31220,12 +30824,6 @@
        "delta": -11000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": -8000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 850W",
@@ -31678,12 +31276,6 @@
        "delta": -11000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": -8000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 850W",
@@ -32186,12 +31778,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": 10000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": 17000,
        "watt": 850,
@@ -32611,12 +32197,6 @@
        "sub": "MSI MAG A600DN"
       },
       {
-       "label": "БП 650W Bronze",
-       "delta": -8000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
-      },
-      {
        "label": "БП 850W",
        "delta": -2000,
        "watt": 850,
@@ -33026,12 +32606,6 @@
        "delta": -11000,
        "watt": 600,
        "sub": "MSI MAG A600DN"
-      },
-      {
-       "label": "БП 650W Bronze",
-       "delta": -8000,
-       "watt": 650,
-       "sub": "80+ Bronze, тихий, надёжнее обычных"
       },
       {
        "label": "БП 850W",
