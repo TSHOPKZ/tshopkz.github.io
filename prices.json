@@ -1,5 +1,5 @@
 {
- "updated": "17.12.2026 12:01",
+ "updated": "17.12.2026 12:31",
  "builds": [
   {
    "number": 1046,
@@ -34723,9 +34723,9 @@
    "screen": "14″",
    "no_os": true,
    "gaming": false,
-   "cash": 365000,
-   "installment": 431000,
-   "monthly": 18000,
+   "cash": 360000,
+   "installment": 425000,
+   "monthly": 17800,
    "img": "img/dev/c676dc6950bc9d.jpg"
   },
   {
@@ -34804,9 +34804,9 @@
    "screen": "",
    "no_os": false,
    "gaming": false,
-   "cash": 470000,
-   "installment": 555000,
-   "monthly": 23200,
+   "cash": 465000,
+   "installment": 549000,
+   "monthly": 22900,
    "img": "img/dev/95d14810fa62e2.jpg"
   },
   {
@@ -34846,9 +34846,9 @@
    "screen": "",
    "no_os": true,
    "gaming": false,
-   "cash": 510000,
-   "installment": 602000,
-   "monthly": 25100,
+   "cash": 505000,
+   "installment": 596000,
+   "monthly": 24900,
    "img": "img/dev/e9dca95025c0d2.jpg"
   },
   {
@@ -35186,6 +35186,20 @@
    "img": "img/dev/51f8d861623118.jpg"
   },
   {
+   "title": "HP Victus Gaming 15-fa2253ci",
+   "cpu": "i7-13620H",
+   "gpu": "RTX 3050",
+   "ram": "16GB",
+   "ssd": "512GB",
+   "screen": "15″",
+   "no_os": true,
+   "gaming": true,
+   "cash": 715000,
+   "installment": 844000,
+   "monthly": 35200,
+   "img": "img/dev/5d962b01a3883c.jpg"
+  },
+  {
    "title": "APPLE MacBook Air 13-inch",
    "cpu": "Apple M5",
    "gpu": "Встроенная графика",
@@ -35198,20 +35212,6 @@
    "installment": 844000,
    "monthly": 35200,
    "img": "img/dev/765b3c668cd21b.jpg"
-  },
-  {
-   "title": "HP Victus Gaming 15-fa2253ci",
-   "cpu": "i7-13620H",
-   "gpu": "RTX 3050",
-   "ram": "16GB",
-   "ssd": "512GB",
-   "screen": "15″",
-   "no_os": true,
-   "gaming": true,
-   "cash": 720000,
-   "installment": 850000,
-   "monthly": 35500,
-   "img": "img/dev/5d962b01a3883c.jpg"
   },
   {
    "title": "ASUS Zenbook 14 UX3480AA-U1464W",
@@ -35417,9 +35417,9 @@
    "screen": "15.6″",
    "no_os": false,
    "gaming": false,
-   "cash": 775000,
-   "installment": 914000,
-   "monthly": 38100,
+   "cash": 770000,
+   "installment": 908000,
+   "monthly": 37900,
    "img": "img/dev/36dca59d9dce60.jpg"
   },
   {
@@ -35458,9 +35458,9 @@
    "screen": "16.0″",
    "no_os": false,
    "gaming": false,
-   "cash": 785000,
-   "installment": 926000,
-   "monthly": 38600,
+   "cash": 780000,
+   "installment": 920000,
+   "monthly": 38400,
    "img": "img/dev/7b6a229a033d31.jpg"
   },
   {
@@ -35611,9 +35611,9 @@
    "screen": "15.6″",
    "no_os": false,
    "gaming": false,
-   "cash": 885000,
-   "installment": 1044000,
-   "monthly": 43500,
+   "cash": 880000,
+   "installment": 1038000,
+   "monthly": 43300,
    "img": "img/dev/415e54c319e913.jpg"
   },
   {
@@ -35653,9 +35653,9 @@
    "screen": "",
    "no_os": false,
    "gaming": false,
-   "cash": 910000,
-   "installment": 1074000,
-   "monthly": 44800,
+   "cash": 905000,
+   "installment": 1068000,
+   "monthly": 44500,
    "img": "img/dev/12cce0c0551b94.jpg"
   },
   {
@@ -35687,6 +35687,20 @@
    "img": "img/dev/765b3c668cd21b.jpg"
   },
   {
+   "title": "ASUS PM5406CGA-SF0184X",
+   "cpu": "Ryzen 7 445",
+   "gpu": "Встроенная графика",
+   "ram": "32GB",
+   "ssd": "1TB",
+   "screen": "14.0″",
+   "no_os": false,
+   "gaming": false,
+   "cash": 960000,
+   "installment": 1133000,
+   "monthly": 47300,
+   "img": "img/dev/153851e58e535b.jpg"
+  },
+  {
    "title": "ASUS TUF Gaming A18 FA808UM-S8146W",
    "cpu": "Ryzen 7 260",
    "gpu": "RTX 5060",
@@ -35699,20 +35713,6 @@
    "installment": 1138000,
    "monthly": 47500,
    "img": "img/dev/636bdd22953fb5.jpg"
-  },
-  {
-   "title": "ASUS PM5406CGA-SF0184X",
-   "cpu": "Ryzen 7 445",
-   "gpu": "Встроенная графика",
-   "ram": "32GB",
-   "ssd": "1TB",
-   "screen": "14.0″",
-   "no_os": false,
-   "gaming": false,
-   "cash": 965000,
-   "installment": 1138000,
-   "monthly": 47500,
-   "img": "img/dev/153851e58e535b.jpg"
   },
   {
    "title": "APPLE MacBook Air 13-inch",
@@ -35729,6 +35729,20 @@
    "img": "img/dev/765b3c668cd21b.jpg"
   },
   {
+   "title": "ROG Strix/Black/G834JZR-N6019",
+   "cpu": "i9-14900HX",
+   "gpu": "RTX 4080",
+   "ram": "32GB",
+   "ssd": "1TB",
+   "screen": "18.0″",
+   "no_os": true,
+   "gaming": true,
+   "cash": 980000,
+   "installment": 1156000,
+   "monthly": 48200,
+   "img": "img/dev/5c06f7ae6ddd0e.jpg"
+  },
+  {
    "title": "ASUS TUF Gaming 16 FX610JP-TU094W",
    "cpu": "Core i7-14650HX",
    "gpu": "RTX 5070",
@@ -35743,20 +35757,6 @@
    "img": "img/dev/1af9f8e63f86a4.jpg"
   },
   {
-   "title": "ROG Strix/Black/G834JZR-N6019",
-   "cpu": "i9-14900HX",
-   "gpu": "RTX 4080",
-   "ram": "32GB",
-   "ssd": "1TB",
-   "screen": "18.0″",
-   "no_os": true,
-   "gaming": true,
-   "cash": 985000,
-   "installment": 1162000,
-   "monthly": 48500,
-   "img": "img/dev/5c06f7ae6ddd0e.jpg"
-  },
-  {
    "title": "HP HyperX OMEN 15-gb0072ci",
    "cpu": "Ryzen 5 240",
    "gpu": "RTX 5050",
@@ -35765,9 +35765,9 @@
    "screen": "15.3″",
    "no_os": false,
    "gaming": true,
-   "cash": 990000,
-   "installment": 1168000,
-   "monthly": 48700
+   "cash": 985000,
+   "installment": 1162000,
+   "monthly": 48500
   },
   {
    "title": "13-inch MacBook Air: Apple M5 chip with 10-core CPU and 10-core GPU",
@@ -35806,9 +35806,9 @@
    "screen": "15.3″",
    "no_os": false,
    "gaming": true,
-   "cash": 1010000,
-   "installment": 1191000,
-   "monthly": 49700,
+   "cash": 1005000,
+   "installment": 1186000,
+   "monthly": 49500,
    "img": "img/dev/8ddf702e95462c.jpg"
   },
   {
@@ -35868,6 +35868,20 @@
    "img": "img/dev/7e380ca354c071.jpg"
   },
   {
+   "title": "HP HyperX OMEN 15-gb0073ci",
+   "cpu": "Ryzen 5 240",
+   "gpu": "RTX 5050",
+   "ram": "24GB",
+   "ssd": "512GB",
+   "screen": "15.3″",
+   "no_os": false,
+   "gaming": true,
+   "cash": 1080000,
+   "installment": 1274000,
+   "monthly": 53100,
+   "img": "img/dev/9ac2965d08e679.jpg"
+  },
+  {
    "title": "MSI Cyborg 15 Max C2WG-887XKZY",
    "cpu": "Core 7 240H",
    "gpu": "RTX 5070",
@@ -35879,20 +35893,6 @@
    "cash": 1080000,
    "installment": 1274000,
    "monthly": 53100
-  },
-  {
-   "title": "HP HyperX OMEN 15-gb0073ci",
-   "cpu": "Ryzen 5 240",
-   "gpu": "RTX 5050",
-   "ram": "24GB",
-   "ssd": "512GB",
-   "screen": "15.3″",
-   "no_os": false,
-   "gaming": true,
-   "cash": 1085000,
-   "installment": 1280000,
-   "monthly": 53400,
-   "img": "img/dev/9ac2965d08e679.jpg"
   },
   {
    "title": "ASUS Zenbook DUO UX8406CA-QL789W",
@@ -35917,9 +35917,9 @@
    "screen": "165 Гц",
    "no_os": false,
    "gaming": true,
-   "cash": 1110000,
-   "installment": 1309000,
-   "monthly": 54600,
+   "cash": 1105000,
+   "installment": 1304000,
+   "monthly": 54400,
    "img": "img/dev/7b42306a511071.jpg"
   },
   {
@@ -36281,6 +36281,20 @@
    "installment": 2105000,
    "monthly": 87800,
    "img": "img/dev/90a83f886330e0.jpg"
+  },
+  {
+   "title": "ASUS ROG Strix G18 G815LR",
+   "cpu": "Core Ultra 9 290HX",
+   "gpu": "RTX 5070 Ti",
+   "ram": "32GB",
+   "ssd": "1TB",
+   "screen": "18″ 300 Гц",
+   "no_os": false,
+   "gaming": true,
+   "cash": 1960000,
+   "installment": 2312000,
+   "monthly": 96400,
+   "img": "img/dev/99d27a0eb8ab90.jpg"
   },
   {
    "title": "ASUS Rog Zephyrus GA403WW-QS099W",
