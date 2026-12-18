@@ -1,5 +1,5 @@
 {
- "updated": "18.12.2026 11:01",
+ "updated": "18.12.2026 11:31",
  "builds": [
   {
    "number": 1046,
@@ -30,7 +30,7 @@
      "items": [
       {
        "label": "Ryzen 5 8400F",
-       "delta": -90000
+       "delta": -89000
       },
       {
        "label": "Ryzen 5 7500F",
@@ -42,7 +42,7 @@
       },
       {
        "label": "Ryzen 7 7700",
-       "delta": -50000
+       "delta": -49000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -88,12 +88,12 @@
      "items": [
       {
        "label": "Водяное охлаждение 360 мм",
-       "delta": -125000,
+       "delta": -124000,
        "sub": "для горячих процессоров, PCCooler DA360"
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, чёрная",
-       "delta": -19000,
+       "delta": -18000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -136,7 +136,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": -189000,
+       "delta": -191000,
        "psu": 650
       },
       {
@@ -158,12 +158,12 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": -51000,
+       "delta": -54000,
        "psu": 650
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 31000,
+       "delta": 27000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -175,7 +175,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 550000,
+       "delta": 542000,
        "psu": 850
       }
      ]
@@ -214,7 +214,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -233,7 +233,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -396,7 +396,7 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -36000
+       "delta": -35000
       },
       {
        "label": "i3-13100F",
@@ -514,14 +514,14 @@
        "sub": "белый, башня, ARGB"
       },
       {
+       "label": "Ocypus Delta A62",
+       "delta": 9000,
+       "sub": "двойная башня, тише и холоднее"
+      },
+      {
        "label": "ID-Cooling Frozn A620",
        "delta": 9000,
        "sub": "двойная башня, 260 Вт"
-      },
-      {
-       "label": "Ocypus Delta A62",
-       "delta": 10000,
-       "sub": "двойная башня, тише и холоднее"
       },
       {
        "label": "PCCooler RT620 Pro",
@@ -564,7 +564,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 76000,
+       "delta": 74000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -588,7 +588,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 236000,
+       "delta": 232000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -602,7 +602,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 325000,
+       "delta": 321000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -614,7 +614,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 844000,
+       "delta": 837000,
        "psu": 850
       }
      ]
@@ -636,13 +636,13 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": 66000,
+       "delta": 65000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR4 (2×16)",
-       "delta": 82000
+       "delta": 81000
       },
       {
        "label": "32GB DDR4 (1×32)",
@@ -683,7 +683,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -702,7 +702,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -791,7 +791,7 @@
       },
       {
        "label": "H610M DDR5",
-       "delta": 5000,
+       "delta": 4000,
        "ddr": 5
       },
       {
@@ -801,7 +801,7 @@
       },
       {
        "label": "B760M WiFi DDR5",
-       "delta": 37000,
+       "delta": 36000,
        "ddr": 5,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
@@ -1229,7 +1229,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 272000,
+       "delta": 270000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -1253,7 +1253,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 431000,
+       "delta": 428000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -1267,7 +1267,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 521000,
+       "delta": 517000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -1279,7 +1279,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 1040000,
+       "delta": 1032000,
        "psu": 850
       }
      ]
@@ -1295,7 +1295,7 @@
       },
       {
        "label": "32GB DDR4 (2×16)",
-       "delta": 82000
+       "delta": 81000
       },
       {
        "label": "32GB DDR4 (1×32)",
@@ -1318,7 +1318,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -1337,7 +1337,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -1437,7 +1437,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -1481,7 +1481,7 @@
      "items": [
       {
        "label": "Ryzen 5 8400F",
-       "delta": -90000
+       "delta": -89000
       },
       {
        "label": "Ryzen 5 7500F",
@@ -1493,7 +1493,7 @@
       },
       {
        "label": "Ryzen 7 7700",
-       "delta": -50000
+       "delta": -49000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -1600,12 +1600,12 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, чёрная",
-       "delta": 138000,
+       "delta": 139000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 161000,
+       "delta": 160000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -1617,79 +1617,79 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -374000
+       "delta": -371000
       },
       {
        "label": "RTX 2060 Super 8GB",
-       "delta": -348000,
+       "delta": -345000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -307000
+       "delta": -304000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -291000,
+       "delta": -288000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -204000,
+       "delta": -201000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -157000
+       "delta": -154000
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": -138000,
+       "delta": -137000,
        "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": -134000,
+       "delta": -131000,
        "psu": 650
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -131000,
+       "delta": -128000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -131000,
+       "delta": -128000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 60000,
+       "delta": 63000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 90000,
+       "delta": 89000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 306000,
+       "delta": 309000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 609000,
+       "delta": 605000,
        "psu": 850
       }
      ]
@@ -1728,7 +1728,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -1747,7 +1747,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -1910,7 +1910,7 @@
      "items": [
       {
        "label": "Ryzen 5 8400F",
-       "delta": -90000
+       "delta": -89000
       },
       {
        "label": "Ryzen 5 7500F",
@@ -1922,7 +1922,7 @@
       },
       {
        "label": "Ryzen 7 7700",
-       "delta": -50000
+       "delta": -49000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -2034,7 +2034,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": -4000,
+       "delta": -6000,
        "psu": 650
       },
       {
@@ -2051,7 +2051,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 155000,
+       "delta": 152000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -2065,7 +2065,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 244000,
+       "delta": 240000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -2077,7 +2077,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 763000,
+       "delta": 756000,
        "psu": 850
       }
      ]
@@ -2093,7 +2093,7 @@
       },
       {
        "label": "32GB DDR5 (2×16)",
-       "delta": 110000
+       "delta": 111000
       },
       {
        "label": "32GB DDR5 (1×32)",
@@ -2101,7 +2101,7 @@
       },
       {
        "label": "64GB DDR5 (2×32)",
-       "delta": 353000
+       "delta": 354000
       }
      ]
     },
@@ -2116,7 +2116,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -2135,7 +2135,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -2298,7 +2298,7 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -36000
+       "delta": -35000
       },
       {
        "label": "i3-13100F",
@@ -2470,7 +2470,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": -4000,
+       "delta": -6000,
        "psu": 650
       },
       {
@@ -2487,7 +2487,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 155000,
+       "delta": 152000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -2501,7 +2501,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 244000,
+       "delta": 240000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -2513,7 +2513,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 763000,
+       "delta": 756000,
        "psu": 850
       }
      ]
@@ -2535,13 +2535,13 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": 66000,
+       "delta": 65000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR4 (2×16)",
-       "delta": 82000
+       "delta": 81000
       },
       {
        "label": "32GB DDR4 (1×32)",
@@ -2582,7 +2582,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -2601,7 +2601,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -2690,7 +2690,7 @@
       },
       {
        "label": "H610M DDR5",
-       "delta": 5000,
+       "delta": 4000,
        "ddr": 5
       },
       {
@@ -2700,7 +2700,7 @@
       },
       {
        "label": "B760M WiFi DDR5",
-       "delta": 37000,
+       "delta": 36000,
        "ddr": 5,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
@@ -2776,7 +2776,7 @@
      "items": [
       {
        "label": "Ryzen 5 8400F",
-       "delta": -90000
+       "delta": -89000
       },
       {
        "label": "Ryzen 5 7500F",
@@ -2788,7 +2788,7 @@
       },
       {
        "label": "Ryzen 7 7700",
-       "delta": -50000
+       "delta": -49000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -2901,7 +2901,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 272000,
+       "delta": 270000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -2925,7 +2925,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 431000,
+       "delta": 428000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -2939,7 +2939,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 521000,
+       "delta": 517000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -2951,7 +2951,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 1040000,
+       "delta": 1032000,
        "psu": 850
       }
      ]
@@ -2967,7 +2967,7 @@
       },
       {
        "label": "32GB DDR5 (2×16)",
-       "delta": 110000
+       "delta": 111000
       },
       {
        "label": "32GB DDR5 (1×32)",
@@ -2975,7 +2975,7 @@
       },
       {
        "label": "64GB DDR5 (2×32)",
-       "delta": 353000
+       "delta": 354000
       }
      ]
     },
@@ -2990,7 +2990,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -3009,7 +3009,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -3220,7 +3220,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 145000,
+       "delta": 144000,
        "need": {
         "mb": "B760",
         "psu": 600
@@ -3354,7 +3354,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 195000,
+       "delta": 193000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -3378,7 +3378,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 354000,
+       "delta": 351000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -3392,7 +3392,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 444000,
+       "delta": 440000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -3404,7 +3404,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 962000,
+       "delta": 955000,
        "psu": 850
       }
      ]
@@ -3426,13 +3426,13 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": 66000,
+       "delta": 65000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR4 (2×16)",
-       "delta": 82000
+       "delta": 81000
       },
       {
        "label": "32GB DDR4 (1×32)",
@@ -3473,7 +3473,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -3492,7 +3492,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -3581,7 +3581,7 @@
       },
       {
        "label": "H610M DDR5",
-       "delta": 5000,
+       "delta": 4000,
        "ddr": 5
       },
       {
@@ -3591,7 +3591,7 @@
       },
       {
        "label": "B760M WiFi DDR5",
-       "delta": 37000,
+       "delta": 36000,
        "ddr": 5,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
@@ -3624,7 +3624,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -3668,7 +3668,7 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -36000
+       "delta": -35000
       },
       {
        "label": "i3-13100F",
@@ -3821,7 +3821,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -3845,7 +3845,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -3859,7 +3859,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -3871,7 +3871,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -3893,13 +3893,13 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": 66000,
+       "delta": 65000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR4 (2×16)",
-       "delta": 82000
+       "delta": 81000
       },
       {
        "label": "32GB DDR4 (1×32)",
@@ -3940,7 +3940,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -3959,7 +3959,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -4048,7 +4048,7 @@
       },
       {
        "label": "H610M DDR5",
-       "delta": 5000,
+       "delta": 4000,
        "ddr": 5
       },
       {
@@ -4058,7 +4058,7 @@
       },
       {
        "label": "B760M WiFi DDR5",
-       "delta": 37000,
+       "delta": 36000,
        "ddr": 5,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
@@ -4091,7 +4091,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -4135,7 +4135,7 @@
      "items": [
       {
        "label": "Ryzen 5 8400F",
-       "delta": -90000
+       "delta": -89000
       },
       {
        "label": "Ryzen 5 7500F",
@@ -4147,7 +4147,7 @@
       },
       {
        "label": "Ryzen 7 7700",
-       "delta": -50000
+       "delta": -49000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -4241,7 +4241,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -4253,81 +4253,81 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -236000
+       "delta": -234000
       },
       {
        "label": "RTX 2060 Super 8GB",
-       "delta": -210000,
+       "delta": -208000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -169000
+       "delta": -167000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -153000,
+       "delta": -151000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -65000,
+       "delta": -63000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -18000
+       "delta": -16000
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 5000,
+       "delta": 8000,
        "psu": 650
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": 9000,
+       "delta": 11000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 9000,
+       "delta": 11000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 160000,
+       "delta": 159000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 219000,
+       "delta": 221000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 249000,
+       "delta": 248000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 465000,
+       "delta": 467000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 768000,
+       "delta": 763000,
        "psu": 850
       }
      ]
@@ -4343,7 +4343,7 @@
       },
       {
        "label": "32GB DDR5 (2×16)",
-       "delta": 110000
+       "delta": 111000
       },
       {
        "label": "32GB DDR5 (1×32)",
@@ -4351,7 +4351,7 @@
       },
       {
        "label": "64GB DDR5 (2×32)",
-       "delta": 353000
+       "delta": 354000
       }
      ]
     },
@@ -4366,7 +4366,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -4385,7 +4385,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -4535,9 +4535,9 @@
     "Кулер ID-Cooling Frozn A410",
     "Корпус Age A3"
    ],
-   "cash": 1040000,
-   "installment": 1227000,
-   "monthly": 51200,
+   "cash": 1030000,
+   "installment": 1215000,
+   "monthly": 50700,
    "ready": 0,
    "left": null,
    "options": [
@@ -4548,7 +4548,7 @@
      "items": [
       {
        "label": "Ryzen 5 8400F",
-       "delta": -90000
+       "delta": -89000
       },
       {
        "label": "Ryzen 5 7500F",
@@ -4560,7 +4560,7 @@
       },
       {
        "label": "Ryzen 7 7700",
-       "delta": -50000
+       "delta": -49000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -4691,7 +4691,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -4715,7 +4715,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -4729,7 +4729,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -4741,7 +4741,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -4780,7 +4780,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -4799,7 +4799,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -5189,7 +5189,7 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -36000
+       "delta": -35000
       },
       {
        "label": "i3-13100F",
@@ -5378,7 +5378,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 272000,
+       "delta": 270000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -5402,7 +5402,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 431000,
+       "delta": 428000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -5416,7 +5416,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 521000,
+       "delta": 517000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -5428,7 +5428,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 1040000,
+       "delta": 1032000,
        "psu": 850
       }
      ]
@@ -5450,13 +5450,13 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": 66000,
+       "delta": 65000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR4 (2×16)",
-       "delta": 82000
+       "delta": 81000
       },
       {
        "label": "32GB DDR4 (1×32)",
@@ -5497,7 +5497,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -5516,7 +5516,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -5605,7 +5605,7 @@
       },
       {
        "label": "H610M DDR5",
-       "delta": 5000,
+       "delta": 4000,
        "ddr": 5
       },
       {
@@ -5615,7 +5615,7 @@
       },
       {
        "label": "B760M WiFi DDR5",
-       "delta": 37000,
+       "delta": 36000,
        "ddr": 5,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
@@ -5648,7 +5648,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -5927,12 +5927,12 @@
       },
       {
        "label": "i5-14400F + кулер-башня",
-       "delta": 48000,
+       "delta": 47000,
        "sub": "кулер из коробки i3 для него слабоват"
       },
       {
        "label": "i5-12600KF + кулер-башня",
-       "delta": 60000,
+       "delta": 59000,
        "sub": "кулер из коробки i3 для него слабоват, горячий: нужна плата получше и кулер-башня",
        "need": {
         "mb": "B760",
@@ -5941,7 +5941,7 @@
       },
       {
        "label": "i5-13600K + кулер-башня",
-       "delta": 80000,
+       "delta": 79000,
        "sub": "кулер из коробки i3 для него слабоват, горячий: нужна плата получше и кулер-башня",
        "need": {
         "mb": "B760",
@@ -5950,7 +5950,7 @@
       },
       {
        "label": "i5-14600KF + кулер-башня",
-       "delta": 85000,
+       "delta": 84000,
        "sub": "кулер из коробки i3 для него слабоват, горячий: нужна плата получше и кулер-башня",
        "need": {
         "mb": "B760",
@@ -5968,7 +5968,7 @@
       },
       {
        "label": "i7-14700F + кулер-башня",
-       "delta": 150000,
+       "delta": 149000,
        "sub": "кулер из коробки i3 для него слабоват, горячий: нужна плата получше и кулер-башня",
        "need": {
         "mb": "B760",
@@ -6077,7 +6077,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 272000,
+       "delta": 270000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -6101,7 +6101,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 431000,
+       "delta": 428000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -6115,7 +6115,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 521000,
+       "delta": 517000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -6127,7 +6127,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 1040000,
+       "delta": 1032000,
        "psu": 850
       }
      ]
@@ -6149,13 +6149,13 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": 66000,
+       "delta": 65000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR4 (2×16)",
-       "delta": 82000
+       "delta": 81000
       },
       {
        "label": "32GB DDR4 (1×32)",
@@ -6196,7 +6196,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -6215,7 +6215,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -6304,7 +6304,7 @@
       },
       {
        "label": "H610M DDR5",
-       "delta": 5000,
+       "delta": 4000,
        "ddr": 5
       },
       {
@@ -6314,7 +6314,7 @@
       },
       {
        "label": "B760M WiFi DDR5",
-       "delta": 37000,
+       "delta": 36000,
        "ddr": 5,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
@@ -6347,7 +6347,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -6522,7 +6522,7 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 88000,
+       "delta": 87000,
        "need": {
         "cool": 1
        },
@@ -6530,7 +6530,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 158000,
+       "delta": 157000,
        "need": {
         "cool": 1
        },
@@ -6666,7 +6666,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -6690,7 +6690,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -6704,7 +6704,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -6716,7 +6716,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -6728,7 +6728,7 @@
      "items": [
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": 5000
+       "delta": 4000
       },
       {
        "label": "32GB DDR5 (2×16)",
@@ -6755,7 +6755,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -6774,7 +6774,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -7127,7 +7127,7 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -36000
+       "delta": -35000
       },
       {
        "label": "i3-13100F",
@@ -7317,7 +7317,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -7341,7 +7341,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -7355,7 +7355,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -7367,7 +7367,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -7379,7 +7379,7 @@
      "items": [
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": 5000
+       "delta": 4000
       },
       {
        "label": "32GB DDR5 (2×16)",
@@ -7406,7 +7406,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -7425,7 +7425,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -7774,7 +7774,7 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -36000
+       "delta": -35000
       },
       {
        "label": "i3-13100F",
@@ -7968,7 +7968,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 272000,
+       "delta": 270000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -7992,7 +7992,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 431000,
+       "delta": 428000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -8006,7 +8006,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 521000,
+       "delta": 517000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -8018,7 +8018,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 1040000,
+       "delta": 1032000,
        "psu": 850
       }
      ]
@@ -8040,13 +8040,13 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": 66000,
+       "delta": 65000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR4 (2×16)",
-       "delta": 82000
+       "delta": 81000
       },
       {
        "label": "32GB DDR4 (1×32)",
@@ -8087,7 +8087,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -8106,7 +8106,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -8195,7 +8195,7 @@
       },
       {
        "label": "H610M DDR5",
-       "delta": 5000,
+       "delta": 4000,
        "ddr": 5
       },
       {
@@ -8205,7 +8205,7 @@
       },
       {
        "label": "B760M WiFi DDR5",
-       "delta": 37000,
+       "delta": 36000,
        "ddr": 5,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
@@ -8238,7 +8238,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -8294,11 +8294,11 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 88000
+       "delta": 87000
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 158000
+       "delta": 157000
       }
      ]
     },
@@ -8401,7 +8401,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -8440,7 +8440,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -8464,7 +8464,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -8478,7 +8478,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -8490,7 +8490,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -8529,7 +8529,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -8548,7 +8548,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -8711,7 +8711,7 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -36000
+       "delta": -35000
       },
       {
        "label": "i3-13100F",
@@ -8900,7 +8900,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -8924,7 +8924,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -8938,7 +8938,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -8950,7 +8950,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -8966,11 +8966,11 @@
       },
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -68000
+       "delta": -67000
       },
       {
        "label": "16GB DDR5 (1×16)",
-       "delta": -18000,
+       "delta": -17000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
@@ -8982,27 +8982,27 @@
       },
       {
        "label": "32GB DDR4 (1×32)",
-       "delta": 17000
+       "delta": 18000
       },
       {
        "label": "32GB DDR5 (2×16)",
-       "delta": 94000,
+       "delta": 95000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR5 (1×32)",
-       "delta": 101000,
+       "delta": 102000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "64GB DDR4 (2×32)",
-       "delta": 169000
+       "delta": 170000
       },
       {
        "label": "64GB DDR5 (2×32)",
-       "delta": 337000,
+       "delta": 338000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       }
@@ -9019,7 +9019,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -9038,7 +9038,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -9127,7 +9127,7 @@
       },
       {
        "label": "H610M DDR5",
-       "delta": 5000,
+       "delta": 4000,
        "ddr": 5
       },
       {
@@ -9137,7 +9137,7 @@
       },
       {
        "label": "B760M WiFi DDR5",
-       "delta": 37000,
+       "delta": 36000,
        "ddr": 5,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
@@ -9200,9 +9200,9 @@
     "Кулер башня",
     "Корпус SAMA V60"
    ],
-   "cash": 1210000,
-   "installment": 1427000,
-   "monthly": 59500,
+   "cash": 1200000,
+   "installment": 1416000,
+   "monthly": 59000,
    "ready": 0,
    "left": null,
    "options": [
@@ -9213,7 +9213,7 @@
      "items": [
       {
        "label": "Ryzen 5 8400F",
-       "delta": -90000
+       "delta": -89000
       },
       {
        "label": "Ryzen 5 7500F",
@@ -9225,7 +9225,7 @@
       },
       {
        "label": "Ryzen 7 7700",
-       "delta": -50000
+       "delta": -49000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -9332,7 +9332,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -9344,54 +9344,54 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -452000
+       "delta": -449000
       },
       {
        "label": "RTX 2060 Super 8GB",
-       "delta": -426000,
+       "delta": -423000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -385000
+       "delta": -382000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -369000,
+       "delta": -366000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -281000,
+       "delta": -278000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -234000
+       "delta": -231000
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": -216000,
+       "delta": -214000,
        "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": -211000,
+       "delta": -208000,
        "psu": 650
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -208000,
+       "delta": -205000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -208000,
+       "delta": -205000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -9402,19 +9402,19 @@
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": -26000,
+       "delta": -22000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 216000,
+       "delta": 220000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 519000,
+       "delta": 516000,
        "psu": 850
       }
      ]
@@ -9453,7 +9453,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -9472,7 +9472,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -9634,7 +9634,7 @@
      "items": [
       {
        "label": "Ryzen 5 8400F",
-       "delta": -90000
+       "delta": -89000
       },
       {
        "label": "Ryzen 5 7500F",
@@ -9646,7 +9646,7 @@
       },
       {
        "label": "Ryzen 7 7700",
-       "delta": -50000
+       "delta": -49000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -9697,7 +9697,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 144000,
+       "delta": 143000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -9736,7 +9736,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -9760,7 +9760,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -9774,7 +9774,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -9786,7 +9786,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -9825,7 +9825,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -9844,7 +9844,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -10007,7 +10007,7 @@
      "items": [
       {
        "label": "Ryzen 5 8400F",
-       "delta": -90000
+       "delta": -89000
       },
       {
        "label": "Ryzen 5 7500F",
@@ -10019,7 +10019,7 @@
       },
       {
        "label": "Ryzen 7 7700",
-       "delta": -50000
+       "delta": -49000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -10149,7 +10149,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -10173,7 +10173,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -10187,7 +10187,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -10199,7 +10199,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -10211,7 +10211,7 @@
      "items": [
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": 5000
+       "delta": 4000
       },
       {
        "label": "32GB DDR5 (2×16)",
@@ -10238,7 +10238,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -10257,7 +10257,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -10420,7 +10420,7 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -36000
+       "delta": -35000
       },
       {
        "label": "i3-13100F",
@@ -10610,7 +10610,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -10634,7 +10634,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -10648,7 +10648,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -10660,7 +10660,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -10682,13 +10682,13 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": 66000,
+       "delta": 65000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR4 (2×16)",
-       "delta": 82000
+       "delta": 81000
       },
       {
        "label": "32GB DDR4 (1×32)",
@@ -10729,7 +10729,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -10748,7 +10748,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -10837,7 +10837,7 @@
       },
       {
        "label": "H610M DDR5",
-       "delta": 5000,
+       "delta": 4000,
        "ddr": 5
       },
       {
@@ -10847,7 +10847,7 @@
       },
       {
        "label": "B760M WiFi DDR5",
-       "delta": 37000,
+       "delta": 36000,
        "ddr": 5,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
@@ -10880,7 +10880,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -10924,11 +10924,11 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -125000
+       "delta": -124000
       },
       {
        "label": "i3-13100F",
-       "delta": -107000
+       "delta": -106000
       },
       {
        "label": "i5-13400F",
@@ -10936,7 +10936,7 @@
       },
       {
        "label": "i5-14400F",
-       "delta": -89000
+       "delta": -88000
       },
       {
        "label": "i5-12600KF",
@@ -10948,7 +10948,7 @@
       },
       {
        "label": "i5-13600K",
-       "delta": -61000,
+       "delta": -60000,
        "need": {
         "psu": 600
        },
@@ -10964,7 +10964,7 @@
       },
       {
        "label": "i7-13700F",
-       "delta": -20000,
+       "delta": -19000,
        "need": {
         "psu": 600
        },
@@ -10972,7 +10972,7 @@
       },
       {
        "label": "i9-14900K",
-       "delta": 155000,
+       "delta": 156000,
        "sub": "вместе с водяным охлаждением 360 мм"
       }
      ]
@@ -11069,7 +11069,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -11108,7 +11108,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -11132,7 +11132,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -11146,7 +11146,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -11158,7 +11158,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -11174,11 +11174,11 @@
       },
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -68000
+       "delta": -67000
       },
       {
        "label": "16GB DDR5 (1×16)",
-       "delta": -18000,
+       "delta": -17000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
@@ -11190,27 +11190,27 @@
       },
       {
        "label": "32GB DDR4 (1×32)",
-       "delta": 17000
+       "delta": 18000
       },
       {
        "label": "32GB DDR5 (2×16)",
-       "delta": 94000,
+       "delta": 95000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR5 (1×32)",
-       "delta": 101000,
+       "delta": 102000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "64GB DDR4 (2×32)",
-       "delta": 169000
+       "delta": 170000
       },
       {
        "label": "64GB DDR5 (2×32)",
-       "delta": 337000,
+       "delta": 338000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       }
@@ -11227,7 +11227,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -11246,7 +11246,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -11469,7 +11469,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 145000,
+       "delta": 144000,
        "need": {
         "mb": "B760",
         "psu": 600
@@ -11564,7 +11564,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -11605,7 +11605,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 195000,
+       "delta": 193000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -11629,7 +11629,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 354000,
+       "delta": 351000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -11643,7 +11643,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 444000,
+       "delta": 440000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -11655,7 +11655,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 962000,
+       "delta": 955000,
        "psu": 850
       }
      ]
@@ -11677,13 +11677,13 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": 66000,
+       "delta": 65000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR4 (2×16)",
-       "delta": 82000
+       "delta": 81000
       },
       {
        "label": "32GB DDR4 (1×32)",
@@ -11724,7 +11724,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -11743,7 +11743,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -11832,7 +11832,7 @@
       },
       {
        "label": "H610M DDR5",
-       "delta": 5000,
+       "delta": 4000,
        "ddr": 5
       },
       {
@@ -11842,7 +11842,7 @@
       },
       {
        "label": "B760M WiFi DDR5",
-       "delta": 37000,
+       "delta": 36000,
        "ddr": 5,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
@@ -11875,7 +11875,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -11919,7 +11919,7 @@
      "items": [
       {
        "label": "Ryzen 5 8400F",
-       "delta": -90000
+       "delta": -89000
       },
       {
        "label": "Ryzen 5 7500F",
@@ -11931,7 +11931,7 @@
       },
       {
        "label": "Ryzen 7 7700",
-       "delta": -50000
+       "delta": -49000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -12038,7 +12038,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -12077,7 +12077,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -12101,7 +12101,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -12115,7 +12115,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -12127,7 +12127,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -12166,7 +12166,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -12185,7 +12185,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -12347,11 +12347,11 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -68000
+       "delta": -67000
       },
       {
        "label": "i3-13100F",
-       "delta": -50000
+       "delta": -49000
       },
       {
        "label": "i5-13400F",
@@ -12379,7 +12379,7 @@
       },
       {
        "label": "i7-13700F",
-       "delta": 42000,
+       "delta": 43000,
        "need": {
         "psu": 600
        },
@@ -12387,7 +12387,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 66000,
+       "delta": 65000,
        "need": {
         "psu": 600
        },
@@ -12395,7 +12395,7 @@
       },
       {
        "label": "i9-14900K",
-       "delta": 201000,
+       "delta": 202000,
        "sub": "вместе с водяным охлаждением 360 мм"
       }
      ]
@@ -12450,7 +12450,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 144000,
+       "delta": 143000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -12462,79 +12462,79 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -374000
+       "delta": -371000
       },
       {
        "label": "RTX 2060 Super 8GB",
-       "delta": -348000,
+       "delta": -345000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -307000
+       "delta": -304000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -291000,
+       "delta": -288000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -204000,
+       "delta": -201000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -157000
+       "delta": -154000
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": -138000,
+       "delta": -137000,
        "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": -134000,
+       "delta": -131000,
        "psu": 650
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -131000,
+       "delta": -128000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -131000,
+       "delta": -128000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 60000,
+       "delta": 63000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 90000,
+       "delta": 89000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 306000,
+       "delta": 309000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 609000,
+       "delta": 605000,
        "psu": 850
       }
      ]
@@ -12573,7 +12573,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -12592,7 +12592,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -12737,9 +12737,9 @@
    "extra": [
     "Корпус средний"
    ],
-   "cash": 1520000,
-   "installment": 1793000,
-   "monthly": 74800,
+   "cash": 1510000,
+   "installment": 1781000,
+   "monthly": 74300,
    "ready": 0,
    "left": null,
    "options": [
@@ -12754,7 +12754,7 @@
       },
       {
        "label": "i3-13100F",
-       "delta": -224000
+       "delta": -225000
       },
       {
        "label": "i5-13400F",
@@ -12762,7 +12762,7 @@
       },
       {
        "label": "i5-14400F",
-       "delta": -206000
+       "delta": -207000
       },
       {
        "label": "i5-12600KF",
@@ -12774,7 +12774,7 @@
       },
       {
        "label": "i5-13600K",
-       "delta": -178000,
+       "delta": -179000,
        "need": {
         "psu": 600
        },
@@ -12782,7 +12782,7 @@
       },
       {
        "label": "i5-14600KF",
-       "delta": -174000,
+       "delta": -175000,
        "need": {
         "psu": 600
        },
@@ -12798,7 +12798,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": -117000,
+       "delta": -118000,
        "need": {
         "psu": 600
        },
@@ -12866,7 +12866,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 138000,
+       "delta": 137000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -12878,54 +12878,54 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -452000
+       "delta": -449000
       },
       {
        "label": "RTX 2060 Super 8GB",
-       "delta": -426000,
+       "delta": -423000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -385000
+       "delta": -382000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -369000,
+       "delta": -366000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -281000,
+       "delta": -278000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -234000
+       "delta": -231000
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": -216000,
+       "delta": -214000,
        "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": -211000,
+       "delta": -208000,
        "psu": 650
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -208000,
+       "delta": -205000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -208000,
+       "delta": -205000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -12936,19 +12936,19 @@
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": -26000,
+       "delta": -22000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 216000,
+       "delta": 220000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 519000,
+       "delta": 516000,
        "psu": 850
       }
      ]
@@ -12968,7 +12968,7 @@
       },
       {
        "label": "32GB DDR4 (2×16)",
-       "delta": -146000
+       "delta": -147000
       },
       {
        "label": "32GB DDR4 (1×32)",
@@ -12987,7 +12987,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -13006,7 +13006,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -13169,7 +13169,7 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 104000,
+       "delta": 103000,
        "need": {
         "cool": 1
        },
@@ -13177,7 +13177,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 175000,
+       "delta": 173000,
        "need": {
         "cool": 1
        },
@@ -13312,7 +13312,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -13336,7 +13336,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -13350,7 +13350,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -13362,7 +13362,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -13401,7 +13401,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -13420,7 +13420,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -13540,7 +13540,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -13584,7 +13584,7 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -36000
+       "delta": -35000
       },
       {
        "label": "i3-13100F",
@@ -13774,7 +13774,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -13798,7 +13798,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -13812,7 +13812,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -13824,7 +13824,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -13863,7 +13863,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -13882,7 +13882,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -14053,11 +14053,11 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 88000
+       "delta": 87000
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 158000
+       "delta": 157000
       }
      ]
     },
@@ -14183,7 +14183,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -14207,7 +14207,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -14221,7 +14221,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -14233,7 +14233,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -14272,7 +14272,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -14291,7 +14291,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -14701,7 +14701,7 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 104000,
+       "delta": 103000,
        "need": {
         "cool": 1
        },
@@ -14709,7 +14709,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 175000,
+       "delta": 173000,
        "need": {
         "cool": 1
        },
@@ -14845,7 +14845,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 76000,
+       "delta": 74000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -14869,7 +14869,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 236000,
+       "delta": 232000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -14883,7 +14883,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 325000,
+       "delta": 321000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -14895,7 +14895,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 844000,
+       "delta": 837000,
        "psu": 850
       }
      ]
@@ -14934,7 +14934,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -14953,7 +14953,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -15073,7 +15073,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -15335,7 +15335,7 @@
       },
       {
        "label": "i3-13100F",
-       "delta": -86000
+       "delta": -87000
       },
       {
        "label": "i5-13400F",
@@ -15343,7 +15343,7 @@
       },
       {
        "label": "i5-14400F",
-       "delta": -68000
+       "delta": -69000
       },
       {
        "label": "i5-12600KF",
@@ -15355,7 +15355,7 @@
       },
       {
        "label": "i5-13600K",
-       "delta": -40000,
+       "delta": -41000,
        "need": {
         "psu": 600
        },
@@ -15363,7 +15363,7 @@
       },
       {
        "label": "i5-14600KF",
-       "delta": -36000,
+       "delta": -37000,
        "need": {
         "psu": 600
        },
@@ -15371,7 +15371,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 24000,
+       "delta": 23000,
        "need": {
         "psu": 600
        },
@@ -15494,7 +15494,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -15518,7 +15518,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -15532,7 +15532,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -15544,7 +15544,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -15560,11 +15560,11 @@
       },
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -68000
+       "delta": -67000
       },
       {
        "label": "16GB DDR5 (1×16)",
-       "delta": -18000,
+       "delta": -17000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
@@ -15576,27 +15576,27 @@
       },
       {
        "label": "32GB DDR4 (1×32)",
-       "delta": 17000
+       "delta": 18000
       },
       {
        "label": "32GB DDR5 (2×16)",
-       "delta": 94000,
+       "delta": 95000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR5 (1×32)",
-       "delta": 101000,
+       "delta": 102000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "64GB DDR4 (2×32)",
-       "delta": 169000
+       "delta": 170000
       },
       {
        "label": "64GB DDR5 (2×32)",
-       "delta": 337000,
+       "delta": 338000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       }
@@ -15613,7 +15613,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -15632,7 +15632,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -15807,7 +15807,7 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -36000
+       "delta": -35000
       },
       {
        "label": "i3-13100F",
@@ -15963,7 +15963,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -16002,7 +16002,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -16026,7 +16026,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -16040,7 +16040,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -16052,7 +16052,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -16091,7 +16091,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -16110,7 +16110,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -16289,7 +16289,7 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 88000,
+       "delta": 87000,
        "need": {
         "cool": 1
        },
@@ -16297,7 +16297,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 158000,
+       "delta": 157000,
        "need": {
         "cool": 1
        },
@@ -16396,7 +16396,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 167000,
+       "delta": 166000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -16435,7 +16435,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 76000,
+       "delta": 74000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -16459,7 +16459,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 236000,
+       "delta": 232000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -16473,7 +16473,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 325000,
+       "delta": 321000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -16485,7 +16485,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 844000,
+       "delta": 837000,
        "psu": 850
       }
      ]
@@ -16524,7 +16524,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -16543,7 +16543,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -16663,7 +16663,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -16727,7 +16727,7 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 104000,
+       "delta": 103000,
        "need": {
         "cool": 1
        },
@@ -16735,7 +16735,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 175000,
+       "delta": 173000,
        "need": {
         "cool": 1
        },
@@ -16870,7 +16870,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 76000,
+       "delta": 74000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -16894,7 +16894,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 236000,
+       "delta": 232000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -16908,7 +16908,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 325000,
+       "delta": 321000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -16920,7 +16920,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 844000,
+       "delta": 837000,
        "psu": 850
       }
      ]
@@ -16932,7 +16932,7 @@
      "items": [
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": 5000
+       "delta": 4000
       },
       {
        "label": "32GB DDR5 (2×16)",
@@ -16959,7 +16959,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -16978,7 +16978,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -17098,7 +17098,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -17194,7 +17194,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 145000,
+       "delta": 144000,
        "need": {
         "mb": "B760",
         "cool": 1,
@@ -17333,7 +17333,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 195000,
+       "delta": 193000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -17357,7 +17357,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 354000,
+       "delta": 351000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -17371,7 +17371,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 444000,
+       "delta": 440000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -17383,7 +17383,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 962000,
+       "delta": 955000,
        "psu": 850
       }
      ]
@@ -17405,13 +17405,13 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": 66000,
+       "delta": 65000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR4 (2×16)",
-       "delta": 82000
+       "delta": 81000
       },
       {
        "label": "32GB DDR4 (1×32)",
@@ -17452,7 +17452,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -17471,7 +17471,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -17560,7 +17560,7 @@
       },
       {
        "label": "H610M DDR5",
-       "delta": 5000,
+       "delta": 4000,
        "ddr": 5
       },
       {
@@ -17570,7 +17570,7 @@
       },
       {
        "label": "B760M WiFi DDR5",
-       "delta": 37000,
+       "delta": 36000,
        "ddr": 5,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
@@ -17603,7 +17603,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -17744,11 +17744,11 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -64000
+       "delta": -63000
       },
       {
        "label": "i3-13100F",
-       "delta": -46000
+       "delta": -45000
       },
       {
        "label": "i5-13400F",
@@ -17776,7 +17776,7 @@
       },
       {
        "label": "i7-13700F",
-       "delta": 47000,
+       "delta": 48000,
        "need": {
         "psu": 600
        },
@@ -17784,7 +17784,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 71000,
+       "delta": 70000,
        "need": {
         "psu": 600
        },
@@ -17792,7 +17792,7 @@
       },
       {
        "label": "i9-14900K",
-       "delta": 206000,
+       "delta": 207000,
        "sub": "вместе с водяным охлаждением 360 мм"
       }
      ]
@@ -17852,7 +17852,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 144000,
+       "delta": 143000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -17864,79 +17864,79 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -374000
+       "delta": -371000
       },
       {
        "label": "RTX 2060 Super 8GB",
-       "delta": -348000,
+       "delta": -345000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -307000
+       "delta": -304000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -291000,
+       "delta": -288000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -204000,
+       "delta": -201000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -157000
+       "delta": -154000
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": -138000,
+       "delta": -137000,
        "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": -134000,
+       "delta": -131000,
        "psu": 650
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -131000,
+       "delta": -128000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -131000,
+       "delta": -128000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 60000,
+       "delta": 63000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 90000,
+       "delta": 89000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 306000,
+       "delta": 309000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 609000,
+       "delta": 605000,
        "psu": 850
       }
      ]
@@ -17962,13 +17962,13 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": -160000,
+       "delta": -161000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR4 (2×16)",
-       "delta": -146000
+       "delta": -147000
       },
       {
        "label": "32GB DDR4 (1×32)",
@@ -18005,7 +18005,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -18024,7 +18024,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -18186,9 +18186,9 @@
     "Кулер башня",
     "Корпус SAMA V60"
    ],
-   "cash": 1010000,
-   "installment": 1191000,
-   "monthly": 49700,
+   "cash": 1000000,
+   "installment": 1180000,
+   "monthly": 49200,
    "ready": 0,
    "left": null,
    "options": [
@@ -18199,7 +18199,7 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -36000
+       "delta": -35000
       },
       {
        "label": "i3-13100F",
@@ -18251,7 +18251,7 @@
       },
       {
        "label": "i9-14900K",
-       "delta": 257000,
+       "delta": 258000,
        "sub": "вместе с водяным охлаждением 360 мм"
       }
      ]
@@ -18355,7 +18355,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -18367,54 +18367,54 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -452000
+       "delta": -449000
       },
       {
        "label": "RTX 2060 Super 8GB",
-       "delta": -426000,
+       "delta": -423000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -385000
+       "delta": -382000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -369000,
+       "delta": -366000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -281000,
+       "delta": -278000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -234000
+       "delta": -231000
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": -216000,
+       "delta": -214000,
        "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": -211000,
+       "delta": -208000,
        "psu": 650
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -208000,
+       "delta": -205000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -208000,
+       "delta": -205000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -18425,19 +18425,19 @@
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": -26000,
+       "delta": -22000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 216000,
+       "delta": 220000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 519000,
+       "delta": 516000,
        "psu": 850
       }
      ]
@@ -18453,11 +18453,11 @@
       },
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -68000
+       "delta": -67000
       },
       {
        "label": "16GB DDR5 (1×16)",
-       "delta": -18000,
+       "delta": -17000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
@@ -18469,27 +18469,27 @@
       },
       {
        "label": "32GB DDR4 (1×32)",
-       "delta": 17000
+       "delta": 18000
       },
       {
        "label": "32GB DDR5 (2×16)",
-       "delta": 94000,
+       "delta": 95000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR5 (1×32)",
-       "delta": 101000,
+       "delta": 102000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "64GB DDR4 (2×32)",
-       "delta": 169000
+       "delta": 170000
       },
       {
        "label": "64GB DDR5 (2×32)",
-       "delta": 337000,
+       "delta": 338000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       }
@@ -18506,7 +18506,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -18525,7 +18525,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -18712,11 +18712,11 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 88000
+       "delta": 87000
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 158000
+       "delta": 157000
       }
      ]
     },
@@ -18806,7 +18806,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -18845,7 +18845,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -18869,7 +18869,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -18883,7 +18883,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -18895,7 +18895,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -18934,7 +18934,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -18953,7 +18953,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -19102,9 +19102,9 @@
    "extra": [
     "Корпус SAMA"
    ],
-   "cash": 1210000,
-   "installment": 1427000,
-   "monthly": 59500,
+   "cash": 1200000,
+   "installment": 1416000,
+   "monthly": 59000,
    "ready": 0,
    "left": null,
    "options": [
@@ -19115,7 +19115,7 @@
      "items": [
       {
        "label": "Ryzen 5 8400F",
-       "delta": -90000
+       "delta": -89000
       },
       {
        "label": "Ryzen 5 7500F",
@@ -19127,7 +19127,7 @@
       },
       {
        "label": "Ryzen 7 7700",
-       "delta": -50000
+       "delta": -49000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -19178,7 +19178,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 144000,
+       "delta": 143000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -19190,54 +19190,54 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -452000
+       "delta": -449000
       },
       {
        "label": "RTX 2060 Super 8GB",
-       "delta": -426000,
+       "delta": -423000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -385000
+       "delta": -382000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -369000,
+       "delta": -366000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -281000,
+       "delta": -278000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -234000
+       "delta": -231000
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": -216000,
+       "delta": -214000,
        "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": -211000,
+       "delta": -208000,
        "psu": 650
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -208000,
+       "delta": -205000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -208000,
+       "delta": -205000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -19248,19 +19248,19 @@
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": -26000,
+       "delta": -22000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 216000,
+       "delta": 220000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 519000,
+       "delta": 516000,
        "psu": 850
       }
      ]
@@ -19299,7 +19299,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -19318,7 +19318,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -19467,9 +19467,9 @@
    "extra": [
     "Корпус SAMA"
    ],
-   "cash": 1850000,
-   "installment": 2182000,
-   "monthly": 91000,
+   "cash": 1840000,
+   "installment": 2170000,
+   "monthly": 90500,
    "ready": 0,
    "left": null,
    "options": [
@@ -19480,23 +19480,23 @@
      "items": [
       {
        "label": "Ryzen 5 8400F",
-       "delta": -151000
+       "delta": -150000
       },
       {
        "label": "Ryzen 5 7500F",
-       "delta": -137000
+       "delta": -136000
       },
       {
        "label": "Ryzen 7 8700F",
-       "delta": -130000
+       "delta": -129000
       },
       {
        "label": "Ryzen 7 7700",
-       "delta": -111000
+       "delta": -110000
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": -61000
+       "delta": -60000
       }
      ]
     },
@@ -19543,7 +19543,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 144000,
+       "delta": 143000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -19586,7 +19586,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": -403000,
+       "delta": -405000,
        "psu": 650
       },
       {
@@ -19608,7 +19608,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": -265000,
+       "delta": -268000,
        "psu": 650
       },
       {
@@ -19620,12 +19620,12 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": -187000,
+       "delta": -190000,
        "psu": 700
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 304000,
+       "delta": 296000,
        "psu": 850
       }
      ]
@@ -19641,7 +19641,7 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": -306000
+       "delta": -307000
       },
       {
        "label": "32GB DDR5 (2×16)",
@@ -19660,11 +19660,11 @@
      "items": [
       {
        "label": "512GB NVMe",
-       "delta": -89000
+       "delta": -88000
       },
       {
        "label": "1TB NVMe",
-       "delta": -65000
+       "delta": -64000
       }
      ]
     },
@@ -19683,7 +19683,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -19849,7 +19849,7 @@
       },
       {
        "label": "i3-13100F",
-       "delta": -224000
+       "delta": -225000
       },
       {
        "label": "i5-13400F",
@@ -19857,7 +19857,7 @@
       },
       {
        "label": "i5-14400F",
-       "delta": -206000
+       "delta": -207000
       },
       {
        "label": "i5-12600KF",
@@ -19869,7 +19869,7 @@
       },
       {
        "label": "i5-13600K",
-       "delta": -178000,
+       "delta": -179000,
        "need": {
         "psu": 600
        },
@@ -19877,7 +19877,7 @@
       },
       {
        "label": "i5-14600KF",
-       "delta": -174000,
+       "delta": -175000,
        "need": {
         "psu": 600
        },
@@ -19893,7 +19893,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": -117000,
+       "delta": -118000,
        "need": {
         "psu": 600
        },
@@ -19949,7 +19949,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 138000,
+       "delta": 137000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -19992,7 +19992,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": -403000,
+       "delta": -405000,
        "psu": 650
       },
       {
@@ -20014,7 +20014,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": -265000,
+       "delta": -268000,
        "psu": 650
       },
       {
@@ -20026,12 +20026,12 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": -187000,
+       "delta": -190000,
        "psu": 700
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 304000,
+       "delta": 296000,
        "psu": 850
       }
      ]
@@ -20047,7 +20047,7 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": -306000
+       "delta": -307000
       },
       {
        "label": "32GB DDR5 (2×16)",
@@ -20066,11 +20066,11 @@
      "items": [
       {
        "label": "512GB NVMe",
-       "delta": -89000
+       "delta": -88000
       },
       {
        "label": "1TB NVMe",
-       "delta": -65000
+       "delta": -64000
       }
      ]
     },
@@ -20089,7 +20089,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -20264,7 +20264,7 @@
       },
       {
        "label": "i5-13600K",
-       "delta": 21000,
+       "delta": 20000,
        "need": {
         "psu": 600
        },
@@ -20280,7 +20280,7 @@
       },
       {
        "label": "i7-13700F",
-       "delta": 67000,
+       "delta": 68000,
        "need": {
         "psu": 600
        },
@@ -20288,7 +20288,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 91000,
+       "delta": 90000,
        "need": {
         "psu": 600
        },
@@ -20387,7 +20387,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -20426,7 +20426,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -20450,7 +20450,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -20464,7 +20464,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -20476,7 +20476,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -20492,15 +20492,15 @@
       },
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -68000
+       "delta": -67000
       },
       {
        "label": "32GB DDR4 (1×32)",
-       "delta": 17000
+       "delta": 18000
       },
       {
        "label": "64GB DDR4 (2×32)",
-       "delta": 169000
+       "delta": 170000
       }
      ]
     },
@@ -20515,7 +20515,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -20534,7 +20534,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -20677,11 +20677,11 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -64000
+       "delta": -63000
       },
       {
        "label": "i3-13100F",
-       "delta": -46000
+       "delta": -45000
       },
       {
        "label": "i5-13400F",
@@ -20709,7 +20709,7 @@
       },
       {
        "label": "i7-13700F",
-       "delta": 47000,
+       "delta": 48000,
        "need": {
         "psu": 600
        },
@@ -20717,7 +20717,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 71000,
+       "delta": 70000,
        "need": {
         "psu": 600
        },
@@ -20725,7 +20725,7 @@
       },
       {
        "label": "i9-14900K",
-       "delta": 225000,
+       "delta": 226000,
        "sub": "вместе с водяным охлаждением 360 мм"
       }
      ]
@@ -20816,7 +20816,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -20855,7 +20855,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -20879,7 +20879,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -20893,7 +20893,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -20905,7 +20905,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -20921,11 +20921,11 @@
       },
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -68000
+       "delta": -67000
       },
       {
        "label": "16GB DDR5 (1×16)",
-       "delta": -18000,
+       "delta": -17000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
@@ -20937,27 +20937,27 @@
       },
       {
        "label": "32GB DDR4 (1×32)",
-       "delta": 17000
+       "delta": 18000
       },
       {
        "label": "32GB DDR5 (2×16)",
-       "delta": 94000,
+       "delta": 95000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR5 (1×32)",
-       "delta": 101000,
+       "delta": 102000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "64GB DDR4 (2×32)",
-       "delta": 169000
+       "delta": 170000
       },
       {
        "label": "64GB DDR5 (2×32)",
-       "delta": 337000,
+       "delta": 338000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       }
@@ -20974,7 +20974,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -20993,7 +20993,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -21168,7 +21168,7 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -36000
+       "delta": -35000
       },
       {
        "label": "i3-13100F",
@@ -21311,7 +21311,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -21350,7 +21350,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -21374,7 +21374,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -21388,7 +21388,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -21400,7 +21400,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -21426,7 +21426,7 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": -28000,
+       "delta": -29000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
@@ -21469,7 +21469,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -21488,7 +21488,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -21577,7 +21577,7 @@
       },
       {
        "label": "H610M DDR5",
-       "delta": 5000,
+       "delta": 4000,
        "ddr": 5
       },
       {
@@ -21587,7 +21587,7 @@
       },
       {
        "label": "B760M WiFi DDR5",
-       "delta": 37000,
+       "delta": 36000,
        "ddr": 5,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
@@ -21683,7 +21683,7 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 88000,
+       "delta": 87000,
        "need": {
         "cool": 1
        },
@@ -21691,7 +21691,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 158000,
+       "delta": 157000,
        "need": {
         "cool": 1
        },
@@ -21826,7 +21826,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -21850,7 +21850,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -21864,7 +21864,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -21876,7 +21876,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -21888,7 +21888,7 @@
      "items": [
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": 5000
+       "delta": 4000
       },
       {
        "label": "32GB DDR5 (2×16)",
@@ -21915,7 +21915,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -21934,7 +21934,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -22097,7 +22097,7 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -36000
+       "delta": -35000
       },
       {
        "label": "i3-13100F",
@@ -22286,7 +22286,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -22310,7 +22310,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -22324,7 +22324,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -22336,7 +22336,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -22358,13 +22358,13 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": 66000,
+       "delta": 65000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR4 (2×16)",
-       "delta": 82000
+       "delta": 81000
       },
       {
        "label": "32GB DDR4 (1×32)",
@@ -22405,7 +22405,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -22424,7 +22424,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -22513,7 +22513,7 @@
       },
       {
        "label": "H610M DDR5",
-       "delta": 5000,
+       "delta": 4000,
        "ddr": 5
       },
       {
@@ -22523,7 +22523,7 @@
       },
       {
        "label": "B760M WiFi DDR5",
-       "delta": 37000,
+       "delta": 36000,
        "ddr": 5,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
@@ -22556,7 +22556,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -22603,7 +22603,7 @@
       },
       {
        "label": "i3-13100F",
-       "delta": -224000
+       "delta": -225000
       },
       {
        "label": "i5-13400F",
@@ -22611,7 +22611,7 @@
       },
       {
        "label": "i5-14400F",
-       "delta": -206000
+       "delta": -207000
       },
       {
        "label": "i5-12600KF",
@@ -22623,7 +22623,7 @@
       },
       {
        "label": "i5-13600K",
-       "delta": -178000,
+       "delta": -179000,
        "need": {
         "psu": 600
        },
@@ -22631,7 +22631,7 @@
       },
       {
        "label": "i5-14600KF",
-       "delta": -174000,
+       "delta": -175000,
        "need": {
         "psu": 600
        },
@@ -22647,7 +22647,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": -117000,
+       "delta": -118000,
        "need": {
         "psu": 600
        },
@@ -22715,7 +22715,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 138000,
+       "delta": 137000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -22727,79 +22727,79 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -374000
+       "delta": -371000
       },
       {
        "label": "RTX 2060 Super 8GB",
-       "delta": -348000,
+       "delta": -345000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -307000
+       "delta": -304000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -291000,
+       "delta": -288000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -204000,
+       "delta": -201000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -157000
+       "delta": -154000
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": -138000,
+       "delta": -137000,
        "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": -134000,
+       "delta": -131000,
        "psu": 650
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -131000,
+       "delta": -128000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -131000,
+       "delta": -128000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 60000,
+       "delta": 63000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 90000,
+       "delta": 89000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 306000,
+       "delta": 309000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 609000,
+       "delta": 605000,
        "psu": 850
       }
      ]
@@ -22815,7 +22815,7 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": -306000
+       "delta": -307000
       },
       {
        "label": "32GB DDR5 (2×16)",
@@ -22834,11 +22834,11 @@
      "items": [
       {
        "label": "512GB NVMe",
-       "delta": -89000
+       "delta": -88000
       },
       {
        "label": "1TB NVMe",
-       "delta": -65000
+       "delta": -64000
       }
      ]
     },
@@ -22857,7 +22857,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -23016,7 +23016,7 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -36000
+       "delta": -35000
       },
       {
        "label": "i3-13100F",
@@ -23207,7 +23207,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 195000,
+       "delta": 193000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -23231,7 +23231,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 354000,
+       "delta": 351000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -23245,7 +23245,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 444000,
+       "delta": 440000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -23257,7 +23257,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 962000,
+       "delta": 955000,
        "psu": 850
       }
      ]
@@ -23279,13 +23279,13 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": 66000,
+       "delta": 65000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR4 (2×16)",
-       "delta": 82000
+       "delta": 81000
       },
       {
        "label": "32GB DDR4 (1×32)",
@@ -23326,7 +23326,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -23345,7 +23345,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -23434,7 +23434,7 @@
       },
       {
        "label": "H610M DDR5",
-       "delta": 5000,
+       "delta": 4000,
        "ddr": 5
       },
       {
@@ -23444,7 +23444,7 @@
       },
       {
        "label": "B760M WiFi DDR5",
-       "delta": 37000,
+       "delta": 36000,
        "ddr": 5,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
@@ -23477,7 +23477,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -23508,9 +23508,9 @@
     "Кулер башня",
     "Корпус SAMA"
    ],
-   "cash": 870000,
-   "installment": 1026000,
-   "monthly": 42800,
+   "cash": 860000,
+   "installment": 1015000,
+   "monthly": 42300,
    "ready": 0,
    "left": null,
    "options": [
@@ -23537,7 +23537,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 129000
+       "delta": 128000
       }
      ]
     },
@@ -23633,7 +23633,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -23672,7 +23672,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -23696,7 +23696,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -23710,7 +23710,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -23722,7 +23722,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -23761,7 +23761,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -23780,7 +23780,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -23951,12 +23951,12 @@
       },
       {
        "label": "i5-14400F + кулер-башня",
-       "delta": 48000,
+       "delta": 47000,
        "sub": "кулер из коробки i3 для него слабоват"
       },
       {
        "label": "i5-12600KF + кулер-башня",
-       "delta": 60000,
+       "delta": 59000,
        "sub": "кулер из коробки i3 для него слабоват, горячий: нужна плата получше и кулер-башня",
        "need": {
         "mb": "B760",
@@ -23965,7 +23965,7 @@
       },
       {
        "label": "i5-13600K + кулер-башня",
-       "delta": 80000,
+       "delta": 79000,
        "sub": "кулер из коробки i3 для него слабоват, горячий: нужна плата получше и кулер-башня",
        "need": {
         "mb": "B760",
@@ -23974,7 +23974,7 @@
       },
       {
        "label": "i5-14600KF + кулер-башня",
-       "delta": 85000,
+       "delta": 84000,
        "sub": "кулер из коробки i3 для него слабоват, горячий: нужна плата получше и кулер-башня",
        "need": {
         "mb": "B760",
@@ -23992,7 +23992,7 @@
       },
       {
        "label": "i7-14700F + кулер-башня",
-       "delta": 150000,
+       "delta": 149000,
        "sub": "кулер из коробки i3 для него слабоват, горячий: нужна плата получше и кулер-башня",
        "need": {
         "mb": "B760",
@@ -24098,7 +24098,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 195000,
+       "delta": 193000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -24122,7 +24122,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 354000,
+       "delta": 351000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -24136,7 +24136,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 444000,
+       "delta": 440000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -24148,7 +24148,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 962000,
+       "delta": 955000,
        "psu": 850
       }
      ]
@@ -24170,13 +24170,13 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": 66000,
+       "delta": 65000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR4 (2×16)",
-       "delta": 82000
+       "delta": 81000
       },
       {
        "label": "32GB DDR4 (1×32)",
@@ -24217,7 +24217,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -24236,7 +24236,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -24325,7 +24325,7 @@
       },
       {
        "label": "H610M DDR5",
-       "delta": 5000,
+       "delta": 4000,
        "ddr": 5
       },
       {
@@ -24335,7 +24335,7 @@
       },
       {
        "label": "B760M WiFi DDR5",
-       "delta": 37000,
+       "delta": 36000,
        "ddr": 5,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
@@ -24368,7 +24368,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -24424,11 +24424,11 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 80000
+       "delta": 79000
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 150000
+       "delta": 149000
       }
      ]
     },
@@ -24518,7 +24518,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -24557,7 +24557,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -24581,7 +24581,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -24595,7 +24595,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -24607,7 +24607,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -24646,7 +24646,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -24665,7 +24665,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -24950,7 +24950,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 195000,
+       "delta": 193000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -24974,7 +24974,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 354000,
+       "delta": 351000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -24988,7 +24988,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 444000,
+       "delta": 440000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -25000,7 +25000,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 962000,
+       "delta": 955000,
        "psu": 850
       }
      ]
@@ -25016,7 +25016,7 @@
       },
       {
        "label": "32GB DDR4 (2×16)",
-       "delta": 82000
+       "delta": 81000
       },
       {
        "label": "32GB DDR4 (1×32)",
@@ -25039,7 +25039,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -25058,7 +25058,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -25158,7 +25158,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -25189,9 +25189,9 @@
     "Кулер башня",
     "Корпус SAMA"
    ],
-   "cash": 870000,
-   "installment": 1026000,
-   "monthly": 42800,
+   "cash": 860000,
+   "installment": 1015000,
+   "monthly": 42300,
    "ready": 0,
    "left": null,
    "options": [
@@ -25202,27 +25202,23 @@
      "items": [
       {
        "label": "Ryzen 5 8400F",
-       "delta": -39000
+       "delta": -40000
       },
       {
        "label": "Ryzen 5 7500F",
-       "delta": -25000
+       "delta": -26000
       },
       {
        "label": "Ryzen 7 8700F",
-       "delta": -18000
-      },
-      {
-       "label": "Ryzen 7 7700",
-       "delta": 5000
+       "delta": -19000
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 58000
+       "delta": 57000
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 129000
+       "delta": 127000
       }
      ]
     },
@@ -25318,7 +25314,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -25357,7 +25353,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -25381,7 +25377,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -25395,7 +25391,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -25407,7 +25403,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -25446,7 +25442,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -25465,7 +25461,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -25628,7 +25624,7 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -36000
+       "delta": -35000
       },
       {
        "label": "i3-13100F",
@@ -25771,7 +25767,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -25810,7 +25806,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -25834,7 +25830,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -25848,7 +25844,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -25860,7 +25856,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -25876,11 +25872,11 @@
       },
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -68000
+       "delta": -67000
       },
       {
        "label": "16GB DDR5 (1×16)",
-       "delta": -18000,
+       "delta": -17000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
@@ -25892,27 +25888,27 @@
       },
       {
        "label": "32GB DDR4 (1×32)",
-       "delta": 17000
+       "delta": 18000
       },
       {
        "label": "32GB DDR5 (2×16)",
-       "delta": 94000,
+       "delta": 95000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR5 (1×32)",
-       "delta": 101000,
+       "delta": 102000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "64GB DDR4 (2×32)",
-       "delta": 169000
+       "delta": 170000
       },
       {
        "label": "64GB DDR5 (2×32)",
-       "delta": 337000,
+       "delta": 338000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       }
@@ -25929,7 +25925,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -25948,7 +25944,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -26037,7 +26033,7 @@
       },
       {
        "label": "H610M DDR5",
-       "delta": 5000,
+       "delta": 4000,
        "ddr": 5
       },
       {
@@ -26047,7 +26043,7 @@
       },
       {
        "label": "B760M WiFi DDR5",
-       "delta": 37000,
+       "delta": 36000,
        "ddr": 5,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
@@ -26122,7 +26118,7 @@
      "items": [
       {
        "label": "Ryzen 5 8400F",
-       "delta": -90000
+       "delta": -89000
       },
       {
        "label": "Ryzen 5 7500F",
@@ -26134,7 +26130,7 @@
       },
       {
        "label": "Ryzen 7 7700",
-       "delta": -50000
+       "delta": -49000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -26185,7 +26181,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 144000,
+       "delta": 143000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -26224,7 +26220,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -26248,7 +26244,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -26262,7 +26258,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -26274,7 +26270,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -26313,7 +26309,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -26332,7 +26328,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -26482,9 +26478,9 @@
     "Кулер башня",
     "Корпус бюджетный"
    ],
-   "cash": 700000,
-   "installment": 826000,
-   "monthly": 34500,
+   "cash": 690000,
+   "installment": 814000,
+   "monthly": 34000,
    "ready": 0,
    "left": null,
    "options": [
@@ -26610,7 +26606,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -26634,7 +26630,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -26648,7 +26644,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -26660,7 +26656,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -26676,15 +26672,15 @@
       },
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -68000
+       "delta": -67000
       },
       {
        "label": "32GB DDR4 (1×32)",
-       "delta": 17000
+       "delta": 18000
       },
       {
        "label": "64GB DDR4 (2×32)",
-       "delta": 169000
+       "delta": 170000
       }
      ]
     },
@@ -26699,7 +26695,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -26718,7 +26714,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -26847,9 +26843,9 @@
    "extra": [
     "Корпус SAMA"
    ],
-   "cash": 1550000,
-   "installment": 1828000,
-   "monthly": 76200,
+   "cash": 1540000,
+   "installment": 1816000,
+   "monthly": 75700,
    "ready": 0,
    "left": null,
    "options": [
@@ -26860,7 +26856,7 @@
      "items": [
       {
        "label": "Ryzen 5 8400F",
-       "delta": -90000
+       "delta": -89000
       },
       {
        "label": "Ryzen 5 7500F",
@@ -26872,7 +26868,7 @@
       },
       {
        "label": "Ryzen 7 7700",
-       "delta": -50000
+       "delta": -49000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -26928,7 +26924,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 138000,
+       "delta": 137000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -26940,54 +26936,54 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -452000
+       "delta": -449000
       },
       {
        "label": "RTX 2060 Super 8GB",
-       "delta": -426000,
+       "delta": -423000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -385000
+       "delta": -382000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -369000,
+       "delta": -366000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -281000,
+       "delta": -278000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -234000
+       "delta": -231000
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": -216000,
+       "delta": -214000,
        "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": -211000,
+       "delta": -208000,
        "psu": 650
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -208000,
+       "delta": -205000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -208000,
+       "delta": -205000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -26998,19 +26994,19 @@
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": -26000,
+       "delta": -22000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 216000,
+       "delta": 220000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 519000,
+       "delta": 516000,
        "psu": 850
       }
      ]
@@ -27026,7 +27022,7 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": -306000
+       "delta": -307000
       },
       {
        "label": "32GB DDR5 (2×16)",
@@ -27045,11 +27041,11 @@
      "items": [
       {
        "label": "512GB NVMe",
-       "delta": -89000
+       "delta": -88000
       },
       {
        "label": "1TB NVMe",
-       "delta": -65000
+       "delta": -64000
       }
      ]
     },
@@ -27068,7 +27064,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -27243,11 +27239,11 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 88000
+       "delta": 87000
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 158000
+       "delta": 157000
       }
      ]
     },
@@ -27343,7 +27339,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -27382,7 +27378,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -27406,7 +27402,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -27420,7 +27416,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -27432,7 +27428,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -27471,7 +27467,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -27490,7 +27486,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -27639,9 +27635,9 @@
    "extra": [
     "Корпус SAMA"
    ],
-   "cash": 1210000,
-   "installment": 1427000,
-   "monthly": 59500,
+   "cash": 1200000,
+   "installment": 1416000,
+   "monthly": 59000,
    "ready": 0,
    "left": null,
    "options": [
@@ -27652,23 +27648,23 @@
      "items": [
       {
        "label": "Ryzen 5 8400F",
-       "delta": -151000
+       "delta": -150000
       },
       {
        "label": "Ryzen 5 7500F",
-       "delta": -137000
+       "delta": -136000
       },
       {
        "label": "Ryzen 7 8700F",
-       "delta": -130000
+       "delta": -129000
       },
       {
        "label": "Ryzen 7 7700",
-       "delta": -111000
+       "delta": -110000
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": -61000
+       "delta": -60000
       }
      ]
     },
@@ -27715,7 +27711,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 144000,
+       "delta": 143000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -27727,79 +27723,79 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -374000
+       "delta": -371000
       },
       {
        "label": "RTX 2060 Super 8GB",
-       "delta": -348000,
+       "delta": -345000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -307000
+       "delta": -304000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -291000,
+       "delta": -288000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -204000,
+       "delta": -201000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -157000
+       "delta": -154000
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": -138000,
+       "delta": -137000,
        "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": -134000,
+       "delta": -131000,
        "psu": 650
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -131000,
+       "delta": -128000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -131000,
+       "delta": -128000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 60000,
+       "delta": 63000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 90000,
+       "delta": 89000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 306000,
+       "delta": 309000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 609000,
+       "delta": 605000,
        "psu": 850
       }
      ]
@@ -27838,7 +27834,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -27857,7 +27853,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -28006,9 +28002,9 @@
    "extra": [
     "Корпус SAMA"
    ],
-   "cash": 1070000,
-   "installment": 1262000,
-   "monthly": 52600,
+   "cash": 1060000,
+   "installment": 1250000,
+   "monthly": 52100,
    "ready": 0,
    "left": null,
    "options": [
@@ -28027,7 +28023,7 @@
       },
       {
        "label": "i5-13400F",
-       "delta": -37000
+       "delta": -36000
       },
       {
        "label": "i5-14400F",
@@ -28035,7 +28031,7 @@
       },
       {
        "label": "i5-12600KF",
-       "delta": -24000,
+       "delta": -23000,
        "need": {
         "psu": 600
        },
@@ -28075,7 +28071,7 @@
       },
       {
        "label": "i9-14900K",
-       "delta": 198000,
+       "delta": 199000,
        "sub": "вместе с водяным охлаждением 360 мм"
       }
      ]
@@ -28123,7 +28119,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 144000,
+       "delta": 143000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -28135,79 +28131,79 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -374000
+       "delta": -371000
       },
       {
        "label": "RTX 2060 Super 8GB",
-       "delta": -348000,
+       "delta": -345000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -307000
+       "delta": -304000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -291000,
+       "delta": -288000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -204000,
+       "delta": -201000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -157000
+       "delta": -154000
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": -138000,
+       "delta": -137000,
        "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": -134000,
+       "delta": -131000,
        "psu": 650
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -131000,
+       "delta": -128000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -131000,
+       "delta": -128000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 60000,
+       "delta": 63000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 90000,
+       "delta": 89000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 306000,
+       "delta": 309000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 609000,
+       "delta": 605000,
        "psu": 850
       }
      ]
@@ -28246,7 +28242,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -28265,7 +28261,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -28544,7 +28540,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -28568,7 +28564,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -28582,7 +28578,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -28594,7 +28590,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -28610,15 +28606,15 @@
       },
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -68000
+       "delta": -67000
       },
       {
        "label": "32GB DDR4 (1×32)",
-       "delta": 17000
+       "delta": 18000
       },
       {
        "label": "64GB DDR4 (2×32)",
-       "delta": 169000
+       "delta": 170000
       }
      ]
     },
@@ -28633,7 +28629,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -28652,7 +28648,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -28752,7 +28748,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -28795,7 +28791,7 @@
      "items": [
       {
        "label": "Ryzen 5 8400F",
-       "delta": -90000
+       "delta": -89000
       },
       {
        "label": "Ryzen 5 7500F",
@@ -28807,7 +28803,7 @@
       },
       {
        "label": "Ryzen 7 7700",
-       "delta": -50000
+       "delta": -49000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -28858,7 +28854,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 144000,
+       "delta": 143000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -28870,54 +28866,54 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -452000
+       "delta": -449000
       },
       {
        "label": "RTX 2060 Super 8GB",
-       "delta": -426000,
+       "delta": -423000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -385000
+       "delta": -382000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -369000,
+       "delta": -366000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -281000,
+       "delta": -278000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -234000
+       "delta": -231000
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": -216000,
+       "delta": -214000,
        "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": -211000,
+       "delta": -208000,
        "psu": 650
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -208000,
+       "delta": -205000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -208000,
+       "delta": -205000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -28928,19 +28924,19 @@
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": -26000,
+       "delta": -22000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 216000,
+       "delta": 220000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 519000,
+       "delta": 516000,
        "psu": 850
       }
      ]
@@ -28979,7 +28975,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -28998,7 +28994,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -29164,7 +29160,7 @@
       },
       {
        "label": "i3-13100F",
-       "delta": -61000
+       "delta": -62000
       },
       {
        "label": "i5-13400F",
@@ -29172,7 +29168,7 @@
       },
       {
        "label": "i5-14400F",
-       "delta": -43000
+       "delta": -44000
       },
       {
        "label": "i5-12600KF",
@@ -29184,7 +29180,7 @@
       },
       {
        "label": "i5-13600K",
-       "delta": -15000,
+       "delta": -16000,
        "need": {
         "psu": 600
        },
@@ -29192,7 +29188,7 @@
       },
       {
        "label": "i5-14600KF",
-       "delta": -11000,
+       "delta": -12000,
        "need": {
         "psu": 600
        },
@@ -29208,7 +29204,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 53000,
+       "delta": 52000,
        "need": {
         "psu": 600
        },
@@ -29264,7 +29260,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 144000,
+       "delta": 143000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -29303,7 +29299,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -29327,7 +29323,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -29341,7 +29337,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -29353,7 +29349,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -29369,11 +29365,11 @@
       },
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -68000
+       "delta": -67000
       },
       {
        "label": "16GB DDR5 (1×16)",
-       "delta": -18000,
+       "delta": -17000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
@@ -29385,27 +29381,27 @@
       },
       {
        "label": "32GB DDR4 (1×32)",
-       "delta": 17000
+       "delta": 18000
       },
       {
        "label": "32GB DDR5 (2×16)",
-       "delta": 94000,
+       "delta": 95000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR5 (1×32)",
-       "delta": 101000,
+       "delta": 102000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "64GB DDR4 (2×32)",
-       "delta": 169000
+       "delta": 170000
       },
       {
        "label": "64GB DDR5 (2×32)",
-       "delta": 337000,
+       "delta": 338000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       }
@@ -29422,7 +29418,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -29441,7 +29437,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -29636,7 +29632,7 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 104000,
+       "delta": 103000,
        "need": {
         "cool": 1
        },
@@ -29644,7 +29640,7 @@
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 175000,
+       "delta": 173000,
        "need": {
         "cool": 1
        },
@@ -29743,7 +29739,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 167000,
+       "delta": 166000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -29782,7 +29778,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -29806,7 +29802,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -29820,7 +29816,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -29832,7 +29828,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -29871,7 +29867,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -29890,7 +29886,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -30010,7 +30006,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -30041,9 +30037,9 @@
     "Кулер башня",
     "Корпус средний"
    ],
-   "cash": 840000,
-   "installment": 991000,
-   "monthly": 41300,
+   "cash": 830000,
+   "installment": 979000,
+   "monthly": 40800,
    "ready": 0,
    "left": null,
    "options": [
@@ -30054,7 +30050,7 @@
      "items": [
       {
        "label": "i3-12100F",
-       "delta": -36000
+       "delta": -35000
       },
       {
        "label": "i3-13100F",
@@ -30106,7 +30102,7 @@
       },
       {
        "label": "i9-14900K",
-       "delta": 257000,
+       "delta": 258000,
        "sub": "вместе с водяным охлаждением 360 мм"
       }
      ]
@@ -30197,7 +30193,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -30209,81 +30205,81 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -236000
+       "delta": -234000
       },
       {
        "label": "RTX 2060 Super 8GB",
-       "delta": -210000,
+       "delta": -208000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -169000
+       "delta": -167000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -153000,
+       "delta": -151000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -65000,
+       "delta": -63000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -18000
+       "delta": -16000
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 5000,
+       "delta": 8000,
        "psu": 650
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": 9000,
+       "delta": 11000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 9000,
+       "delta": 11000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 160000,
+       "delta": 159000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 219000,
+       "delta": 221000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 249000,
+       "delta": 248000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 465000,
+       "delta": 467000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 768000,
+       "delta": 763000,
        "psu": 850
       }
      ]
@@ -30322,7 +30318,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -30341,7 +30337,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -30499,7 +30495,7 @@
      "items": [
       {
        "label": "Ryzen 5 8400F",
-       "delta": -90000
+       "delta": -89000
       },
       {
        "label": "Ryzen 5 7500F",
@@ -30511,7 +30507,7 @@
       },
       {
        "label": "Ryzen 7 7700",
-       "delta": -50000
+       "delta": -49000
       },
       {
        "label": "Ryzen 7 9800X3D",
@@ -30574,7 +30570,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 144000,
+       "delta": 143000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -30586,54 +30582,54 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -452000
+       "delta": -449000
       },
       {
        "label": "RTX 2060 Super 8GB",
-       "delta": -426000,
+       "delta": -423000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -385000
+       "delta": -382000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -369000,
+       "delta": -366000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -281000,
+       "delta": -278000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -234000
+       "delta": -231000
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": -216000,
+       "delta": -214000,
        "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": -211000,
+       "delta": -208000,
        "psu": 650
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -208000,
+       "delta": -205000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -208000,
+       "delta": -205000,
        "sub": "в наличии в Астане",
        "own": true
       },
@@ -30644,19 +30640,19 @@
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": -26000,
+       "delta": -22000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 216000,
+       "delta": 220000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 519000,
+       "delta": 516000,
        "psu": 850
       }
      ]
@@ -30695,7 +30691,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -30714,7 +30710,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -30863,9 +30859,9 @@
    "extra": [
     "Корпус SAMA"
    ],
-   "cash": 830000,
-   "installment": 979000,
-   "monthly": 40800,
+   "cash": 820000,
+   "installment": 967000,
+   "monthly": 40300,
    "ready": 0,
    "left": null,
    "options": [
@@ -30880,7 +30876,7 @@
       },
       {
        "label": "i3-13100F",
-       "delta": -61000
+       "delta": -62000
       },
       {
        "label": "i5-13400F",
@@ -30888,7 +30884,7 @@
       },
       {
        "label": "i5-14400F",
-       "delta": -43000
+       "delta": -44000
       },
       {
        "label": "i5-12600KF",
@@ -30900,7 +30896,7 @@
       },
       {
        "label": "i5-13600K",
-       "delta": -15000,
+       "delta": -16000,
        "need": {
         "psu": 600
        },
@@ -30908,7 +30904,7 @@
       },
       {
        "label": "i5-14600KF",
-       "delta": -11000,
+       "delta": -12000,
        "need": {
         "psu": 600
        },
@@ -30924,7 +30920,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 53000,
+       "delta": 52000,
        "need": {
         "psu": 600
        },
@@ -30980,7 +30976,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 144000,
+       "delta": 143000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -30992,81 +30988,81 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -236000
+       "delta": -234000
       },
       {
        "label": "RTX 2060 Super 8GB",
-       "delta": -210000,
+       "delta": -208000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -169000
+       "delta": -167000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -153000,
+       "delta": -151000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -65000,
+       "delta": -63000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -18000
+       "delta": -16000
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 5000,
+       "delta": 8000,
        "psu": 650
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": 9000,
+       "delta": 11000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 9000,
+       "delta": 11000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 160000,
+       "delta": 159000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 219000,
+       "delta": 221000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 249000,
+       "delta": 248000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 465000,
+       "delta": 467000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 768000,
+       "delta": 763000,
        "psu": 850
       }
      ]
@@ -31082,11 +31078,11 @@
       },
       {
        "label": "16GB DDR4 (1×16)",
-       "delta": -68000
+       "delta": -67000
       },
       {
        "label": "16GB DDR5 (1×16)",
-       "delta": -18000,
+       "delta": -17000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
@@ -31098,27 +31094,27 @@
       },
       {
        "label": "32GB DDR4 (1×32)",
-       "delta": 17000
+       "delta": 18000
       },
       {
        "label": "32GB DDR5 (2×16)",
-       "delta": 94000,
+       "delta": 95000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR5 (1×32)",
-       "delta": 101000,
+       "delta": 102000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "64GB DDR4 (2×32)",
-       "delta": 169000
+       "delta": 170000
       },
       {
        "label": "64GB DDR5 (2×32)",
-       "delta": 337000,
+       "delta": 338000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       }
@@ -31135,7 +31131,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -31154,7 +31150,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -31381,7 +31377,7 @@
       },
       {
        "label": "i7-14700F",
-       "delta": 145000,
+       "delta": 144000,
        "need": {
         "mb": "B760",
         "cool": 1,
@@ -31482,7 +31478,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 167000,
+       "delta": 166000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -31521,7 +31517,7 @@
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": 22000,
+       "delta": 20000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -31545,7 +31541,7 @@
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 181000,
+       "delta": 178000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
@@ -31559,7 +31555,7 @@
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 270000,
+       "delta": 267000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
@@ -31571,7 +31567,7 @@
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 789000,
+       "delta": 782000,
        "psu": 850
       }
      ]
@@ -31593,13 +31589,13 @@
       },
       {
        "label": "16GB DDR5 (2×8)",
-       "delta": 66000,
+       "delta": 65000,
        "ddr5": 1,
        "sub": "плата сама заменится на такую же под DDR5"
       },
       {
        "label": "32GB DDR4 (2×16)",
-       "delta": 82000
+       "delta": 81000
       },
       {
        "label": "32GB DDR4 (1×32)",
@@ -31640,7 +31636,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 103000
+       "delta": 102000
       }
      ]
     },
@@ -31659,7 +31655,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -31748,7 +31744,7 @@
       },
       {
        "label": "H610M DDR5",
-       "delta": 5000,
+       "delta": 4000,
        "ddr": 5
       },
       {
@@ -31758,7 +31754,7 @@
       },
       {
        "label": "B760M WiFi DDR5",
-       "delta": 37000,
+       "delta": 36000,
        "ddr": 5,
        "sub": "Wi-Fi и Bluetooth встроены"
       }
@@ -31791,7 +31787,7 @@
       },
       {
        "label": "БП 750W Lian Li EDGE Gold",
-       "delta": 39000,
+       "delta": 38000,
        "watt": 750,
        "sub": "80+ Gold, 10 лет гарантии"
       },
@@ -31822,9 +31818,9 @@
     "Кулер башня",
     "Корпус средний"
    ],
-   "cash": 860000,
-   "installment": 1015000,
-   "monthly": 42300,
+   "cash": 850000,
+   "installment": 1003000,
+   "monthly": 41800,
    "ready": 0,
    "left": null,
    "options": [
@@ -31847,11 +31843,11 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 88000
+       "delta": 87000
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 158000
+       "delta": 157000
       }
      ]
     },
@@ -31941,7 +31937,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -31953,81 +31949,81 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -236000
+       "delta": -234000
       },
       {
        "label": "RTX 2060 Super 8GB",
-       "delta": -210000,
+       "delta": -208000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -169000
+       "delta": -167000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -153000,
+       "delta": -151000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -65000,
+       "delta": -63000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -18000
+       "delta": -16000
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": 5000,
+       "delta": 8000,
        "psu": 650
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": 9000,
+       "delta": 11000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": 9000,
+       "delta": 11000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 Ti 16GB",
-       "delta": 160000,
+       "delta": 159000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 650
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 219000,
+       "delta": 221000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 249000,
+       "delta": 248000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 465000,
+       "delta": 467000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 768000,
+       "delta": 763000,
        "psu": 850
       }
      ]
@@ -32066,7 +32062,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -32085,7 +32081,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -32235,9 +32231,9 @@
     "Кулер башня",
     "Корпус средний"
    ],
-   "cash": 1020000,
-   "installment": 1203000,
-   "monthly": 50200,
+   "cash": 1010000,
+   "installment": 1191000,
+   "monthly": 49700,
    "ready": 0,
    "left": null,
    "options": [
@@ -32260,11 +32256,11 @@
       },
       {
        "label": "Ryzen 7 7800X3D",
-       "delta": 88000
+       "delta": 87000
       },
       {
        "label": "Ryzen 7 9800X3D",
-       "delta": 158000
+       "delta": 157000
       }
      ]
     },
@@ -32354,7 +32350,7 @@
       },
       {
        "label": "Lian Li Hydroshift II 360 OLED, белая",
-       "delta": 163000,
+       "delta": 162000,
        "sub": "водянка 360 с изогнутым OLED-экраном · 1 шт."
       }
      ]
@@ -32366,79 +32362,79 @@
      "items": [
       {
        "label": "RTX 2060 6GB",
-       "delta": -374000
+       "delta": -371000
       },
       {
        "label": "RTX 2060 Super 8GB",
-       "delta": -348000,
+       "delta": -345000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 3050 8GB",
-       "delta": -307000
+       "delta": -304000
       },
       {
        "label": "RTX 3060 Ti 8GB",
-       "delta": -291000,
+       "delta": -288000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 600
       },
       {
        "label": "RTX 5050 8GB",
-       "delta": -204000,
+       "delta": -201000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB",
-       "delta": -157000
+       "delta": -154000
       },
       {
        "label": "RTX 5060 Ti 8GB",
-       "delta": -138000,
+       "delta": -137000,
        "psu": 650
       },
       {
        "label": "Radeon RX 9060 XT 16GB",
-       "delta": -134000,
+       "delta": -131000,
        "psu": 650
       },
       {
        "label": "RTX 5060 8GB White",
-       "delta": -131000,
+       "delta": -128000,
        "sub": "1 шт · в наличии в Астане",
        "own": true
       },
       {
        "label": "RTX 5060 8GB, 3 вентилятора",
-       "delta": -131000,
+       "delta": -128000,
        "sub": "в наличии в Астане",
        "own": true
       },
       {
        "label": "Radeon RX 9070 XT 16GB",
-       "delta": 60000,
+       "delta": 63000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 750
       },
       {
        "label": "RTX 5070 12GB",
-       "delta": 90000,
+       "delta": 89000,
        "sub": "в наличии в Астане",
        "own": true,
        "psu": 700
       },
       {
        "label": "RTX 5070 Ti 16GB",
-       "delta": 306000,
+       "delta": 309000,
        "psu": 850
       },
       {
        "label": "RTX 5080 16GB",
-       "delta": 609000,
+       "delta": 605000,
        "psu": 850
       }
      ]
@@ -32477,7 +32473,7 @@
       },
       {
        "label": "2TB NVMe",
-       "delta": 75000
+       "delta": 74000
       }
      ]
     },
@@ -32496,7 +32492,7 @@
       },
       {
        "label": "+ 2TB NVMe",
-       "delta": 151000
+       "delta": 150000
       },
       {
        "label": "+ HDD 500GB",
@@ -33369,8 +33365,8 @@
    "cat": "Мониторы",
    "name": "AOC 24G4HRE",
    "spec": "23.8″ · Full HD · IPS · 200 Гц",
-   "price": 62000,
-   "installment": 72000,
+   "price": 61000,
+   "installment": 71000,
    "monthly": 3000,
    "order": true,
    "img": "img/dev/1d9e6fdbebd691.jpg"
@@ -33438,8 +33434,8 @@
    "cat": "Мониторы",
    "name": "AOC 25G3ZM",
    "spec": "24.5″ · Full HD · VA · 240 Гц",
-   "price": 72000,
-   "installment": 83000,
+   "price": 71000,
+   "installment": 82000,
    "monthly": 3500,
    "order": true,
    "img": "img/dev/1f84562ea9f2a6.jpg"
@@ -33448,8 +33444,8 @@
    "cat": "Мониторы",
    "name": "AOC 27G4HRE",
    "spec": "27″ · Full HD · IPS · 200 Гц",
-   "price": 72000,
-   "installment": 83000,
+   "price": 71000,
+   "installment": 82000,
    "monthly": 3500,
    "order": true,
    "img": "img/dev/b9e9fcec65f20b.jpg"
@@ -33497,9 +33493,9 @@
    "cat": "Мониторы",
    "name": "ASUS TUF Gaming VG259Q3A",
    "spec": "25″ · Full HD · IPS · 180 Гц",
-   "price": 87000,
-   "installment": 101000,
-   "monthly": 4300,
+   "price": 86000,
+   "installment": 99000,
+   "monthly": 4200,
    "order": true,
    "img": "img/dev/ffdb9173dff121.jpg"
   },
@@ -33507,9 +33503,9 @@
    "cat": "Мониторы",
    "name": "AOC Q27G42ZE",
    "spec": "27″ · 2K QHD 2560×1440 · Fast IPS · 260 Гц",
-   "price": 98000,
-   "installment": 113000,
-   "monthly": 4800,
+   "price": 97000,
+   "installment": 112000,
+   "monthly": 4700,
    "order": true,
    "img": "img/dev/38357037a99291.jpg"
   },
@@ -33517,8 +33513,8 @@
    "cat": "Мониторы",
    "name": "ASUS TUF Gaming VG249QM5A",
    "spec": "23.8″ · Full HD · IPS · 240 Гц",
-   "price": 109000,
-   "installment": 126000,
+   "price": 108000,
+   "installment": 125000,
    "monthly": 5300,
    "order": true,
    "img": "img/dev/8e34d79bdc3cc3.jpg"
@@ -33547,8 +33543,8 @@
    "cat": "Мониторы",
    "name": "AOC 27G2ZN3",
    "spec": "27″ · Full HD · VA · 280 Гц",
-   "price": 116000,
-   "installment": 134000,
+   "price": 115000,
+   "installment": 133000,
    "monthly": 5600,
    "order": true,
    "img": "img/dev/4a44156d792e1d.jpg"
@@ -33557,8 +33553,8 @@
    "cat": "Мониторы",
    "name": "PHILIPS 27M2N3501PA",
    "spec": "27″ · 2K QHD 2560×1440 · IPS · 260 Гц",
-   "price": 131000,
-   "installment": 151000,
+   "price": 130000,
+   "installment": 150000,
    "monthly": 6300,
    "order": true,
    "img": "img/dev/73e9effd245b02.jpg"
@@ -33567,17 +33563,17 @@
    "cat": "Мониторы",
    "name": "AOC Q27G4ZR",
    "spec": "27″ · 2K QHD 2560×1440 · IPS · 260 Гц",
-   "price": 136000,
-   "installment": 157000,
-   "monthly": 6600,
+   "price": 135000,
+   "installment": 156000,
+   "monthly": 6500,
    "order": true
   },
   {
    "cat": "Мониторы",
    "name": "ASUS TUF Gaming VG27AQ5F",
    "spec": "27″ · 2K QHD 2560×1440 · Fast IPS · 220 Гц",
-   "price": 145000,
-   "installment": 167000,
+   "price": 144000,
+   "installment": 166000,
    "monthly": 7000,
    "order": true,
    "img": "img/dev/618465bc39e564.jpg"
@@ -33586,8 +33582,8 @@
    "cat": "Мониторы",
    "name": "PHILIPS 34M2C3500L",
    "spec": "34″ · UltraWide 3440×1440 · VA · 180 Гц",
-   "price": 152000,
-   "installment": 175000,
+   "price": 151000,
+   "installment": 174000,
    "monthly": 7300,
    "order": true,
    "img": "img/dev/ffcf5839fc50f5.jpg"
@@ -33596,9 +33592,9 @@
    "cat": "Мониторы",
    "name": "AOC 25G4KUR",
    "spec": "24.5″ · Full HD · Fast IPS · 420 Гц",
-   "price": 163000,
-   "installment": 188000,
-   "monthly": 7900,
+   "price": 162000,
+   "installment": 187000,
+   "monthly": 7800,
    "order": true,
    "img": "img/dev/4cbe2d9598c665.jpg"
   },
@@ -33606,8 +33602,8 @@
    "cat": "Мониторы",
    "name": "ASUS TUF Gaming VG27AQME5F",
    "spec": "27″ · 2K QHD 2560×1440 · Fast IPS · 255 Гц",
-   "price": 172000,
-   "installment": 198000,
+   "price": 171000,
+   "installment": 197000,
    "monthly": 8300,
    "order": true,
    "img": "img/dev/f63d9b260c93cf.jpg"
@@ -33616,9 +33612,9 @@
    "cat": "Мониторы",
    "name": "ASUS TUF Gaming VG27UQEL5A",
    "spec": "27″ · 4K UHD · IPS · 310 Гц",
-   "price": 181000,
-   "installment": 209000,
-   "monthly": 8800,
+   "price": 180000,
+   "installment": 207000,
+   "monthly": 8700,
    "order": true,
    "img": "img/dev/379e8a79406c15.jpg"
   },
@@ -33626,9 +33622,9 @@
    "cat": "Мониторы",
    "name": "PHILIPS 25M2N5200U",
    "spec": "24.5″ · Full HD · IPS · 390 Гц",
-   "price": 190000,
-   "installment": 219000,
-   "monthly": 9200,
+   "price": 188000,
+   "installment": 217000,
+   "monthly": 9100,
    "order": true,
    "img": "img/dev/9c9e0189e1e8ff.jpg"
   },
@@ -33636,8 +33632,8 @@
    "cat": "Мониторы",
    "name": "ASUS TUF Gaming VG27AQM5F",
    "spec": "27″ · 2K QHD 2560×1440 · Fast IPS · 320 Гц",
-   "price": 208000,
-   "installment": 240000,
+   "price": 207000,
+   "installment": 239000,
    "monthly": 10000,
    "order": true,
    "img": "img/dev/5ec75208b250e5.jpg"
@@ -33646,9 +33642,9 @@
    "cat": "Мониторы",
    "name": "ASUS TUF Gaming VG27AQML5F",
    "spec": "27″ · 2K QHD 2560×1440 · Fast IPS · 320 Гц",
-   "price": 213000,
-   "installment": 245000,
-   "monthly": 10300,
+   "price": 211000,
+   "installment": 243000,
+   "monthly": 10200,
    "order": true,
    "img": "img/dev/4b549957496019.jpg"
   },
@@ -33656,9 +33652,9 @@
    "cat": "Мониторы",
    "name": "MSI MAG 274QPF X30MV",
    "spec": "27″ · 2K QHD 2560×1440 · VA · 300 Гц",
-   "price": 213000,
-   "installment": 245000,
-   "monthly": 10300,
+   "price": 212000,
+   "installment": 244000,
+   "monthly": 10200,
    "order": true,
    "img": "img/dev/e1e269ad68c880.jpg"
   },
@@ -33666,11 +33662,21 @@
    "cat": "Мониторы",
    "name": "ASUS ROG Strix XG27ACMEG",
    "spec": "27″ · 2K QHD 2560×1440 · IPS · 260 Гц",
-   "price": 217000,
-   "installment": 250000,
-   "monthly": 10500,
+   "price": 216000,
+   "installment": 249000,
+   "monthly": 10400,
    "order": true,
    "img": "img/dev/844299e3a38c5b.jpg"
+  },
+  {
+   "cat": "Мониторы",
+   "name": "MSI MAG 272URDF E16",
+   "spec": "27″ · 4K UHD · Rapid IPS · 320 Гц",
+   "price": 221000,
+   "installment": 255000,
+   "monthly": 10700,
+   "order": true,
+   "img": "img/dev/4da38de00875b8.jpg"
   },
   {
    "cat": "Мониторы",
@@ -33683,20 +33689,10 @@
   },
   {
    "cat": "Мониторы",
-   "name": "MSI MAG 272URDF E16",
-   "spec": "27″ · 4K UHD · Rapid IPS · 320 Гц",
-   "price": 222000,
-   "installment": 256000,
-   "monthly": 10700,
-   "order": true,
-   "img": "img/dev/4da38de00875b8.jpg"
-  },
-  {
-   "cat": "Мониторы",
    "name": "AOC Q27G41ZDF",
    "spec": "27″ · 2K QHD 2560×1440 · QD-OLED · 240 Гц",
-   "price": 256000,
-   "installment": 295000,
+   "price": 255000,
+   "installment": 294000,
    "monthly": 12300,
    "order": true,
    "img": "img/dev/4967eb270748fe.jpg"
@@ -33714,9 +33710,9 @@
    "cat": "Мониторы",
    "name": "ASUS ROG Strix XG27ACDMS",
    "spec": "27″ · 2K QHD 2560×1440 · QD-OLED · 280 Гц",
-   "price": 398000,
-   "installment": 458000,
-   "monthly": 19100,
+   "price": 395000,
+   "installment": 455000,
+   "monthly": 19000,
    "order": true,
    "img": "img/dev/3aa29ae86cdf6d.jpg"
   },
@@ -33734,9 +33730,9 @@
    "cat": "Мониторы",
    "name": "AOC AG276QKD2",
    "spec": "27″ · 2K QHD 2560×1440 · QD-OLED · 500 Гц",
-   "price": 495000,
-   "installment": 570000,
-   "monthly": 23800,
+   "price": 491000,
+   "installment": 565000,
+   "monthly": 23600,
    "order": true,
    "img": "img/dev/83c977d056cf8c.jpg"
   },
@@ -33753,21 +33749,11 @@
    "cat": "Мониторы",
    "name": "MSI MAG 321UPX",
    "spec": "31.5″ · 4K UHD · QD-OLED · 240 Гц",
-   "price": 552000,
-   "installment": 635000,
-   "monthly": 26500,
+   "price": 548000,
+   "installment": 631000,
+   "monthly": 26300,
    "order": true,
    "img": "img/dev/2be2866e56da02.jpg"
-  },
-  {
-   "cat": "Мыши",
-   "name": "Logitech M196",
-   "spec": "Беспроводная · 1000 DPI",
-   "price": 9000,
-   "installment": 11000,
-   "monthly": 500,
-   "order": true,
-   "img": "img/dev/a4bc1b9f67dd69.jpg"
   },
   {
    "cat": "Мыши",
@@ -33778,6 +33764,16 @@
    "monthly": 500,
    "order": true,
    "img": "img/dev/937c325a9523bd.jpg"
+  },
+  {
+   "cat": "Мыши",
+   "name": "Logitech M196",
+   "spec": "Беспроводная · 1000 DPI",
+   "price": 9000,
+   "installment": 11000,
+   "monthly": 500,
+   "order": true,
+   "img": "img/dev/a4bc1b9f67dd69.jpg"
   },
   {
    "cat": "Мыши",
@@ -34303,9 +34299,9 @@
    "cat": "Наушники",
    "name": "MSI MAESTRO 500 W NAVY",
    "spec": "Беспроводная",
-   "price": 32000,
-   "installment": 37000,
-   "monthly": 1600,
+   "price": 31000,
+   "installment": 36000,
+   "monthly": 1500,
    "order": true,
    "img": "img/dev/0e49753cc36120.jpg"
   }
@@ -34449,6 +34445,20 @@
    "img": "img/dev/243e8c0f53b064.jpg"
   },
   {
+   "title": "MSI Modern 15 F13MG-275XKZ",
+   "cpu": "Core i3-1315U",
+   "gpu": "Встроенная графика",
+   "ram": "8GB",
+   "ssd": "512GB",
+   "screen": "15.6″",
+   "no_os": true,
+   "gaming": false,
+   "cash": 355000,
+   "installment": 419000,
+   "monthly": 17500,
+   "img": "img/dev/636464151856f0.jpg"
+  },
+  {
    "title": "Lenovo V15 G5 IRL",
    "cpu": "Core 5 220U",
    "gpu": "Встроенная графика",
@@ -34461,20 +34471,6 @@
    "installment": 419000,
    "monthly": 17500,
    "img": "img/dev/190e7f455cf02d.jpg"
-  },
-  {
-   "title": "MSI Modern 15 F13MG-275XKZ",
-   "cpu": "Core i3-1315U",
-   "gpu": "Встроенная графика",
-   "ram": "8GB",
-   "ssd": "512GB",
-   "screen": "15.6″",
-   "no_os": true,
-   "gaming": false,
-   "cash": 360000,
-   "installment": 425000,
-   "monthly": 17800,
-   "img": "img/dev/636464151856f0.jpg"
   },
   {
    "title": "ASUS B5404CVA-QN0083/I5-1335U",
@@ -34580,9 +34576,9 @@
    "screen": "15.6″ 60 Гц",
    "no_os": true,
    "gaming": false,
-   "cash": 475000,
-   "installment": 561000,
-   "monthly": 23400,
+   "cash": 470000,
+   "installment": 555000,
+   "monthly": 23200,
    "img": "img/dev/2d51f61187cfe9.jpg"
   },
   {
@@ -34877,6 +34873,20 @@
    "img": "img/dev/1f591e33c47149.jpg"
   },
   {
+   "title": "MSI Katana 17 B2RVEK-1616XKZ",
+   "cpu": "Core 5 210H",
+   "gpu": "RTX 4050",
+   "ram": "16GB",
+   "ssd": "1TB",
+   "screen": "17.3″ 144 Гц",
+   "no_os": true,
+   "gaming": true,
+   "cash": 685000,
+   "installment": 808000,
+   "monthly": 33700,
+   "img": "img/dev/0c3e9c172d769b.jpg"
+  },
+  {
    "title": "ASUS Zenbook 14 UX3405CA-QD1704W",
    "cpu": "Core Ultra 5 225H",
    "gpu": "Встроенная графика",
@@ -34889,20 +34899,6 @@
    "installment": 808000,
    "monthly": 33700,
    "img": "img/dev/ab1cfa88efadf4.jpg"
-  },
-  {
-   "title": "MSI Katana 17 B2RVEK-1616XKZ",
-   "cpu": "Core 5 210H",
-   "gpu": "RTX 4050",
-   "ram": "16GB",
-   "ssd": "1TB",
-   "screen": "17.3″ 144 Гц",
-   "no_os": true,
-   "gaming": true,
-   "cash": 690000,
-   "installment": 814000,
-   "monthly": 34000,
-   "img": "img/dev/0c3e9c172d769b.jpg"
   },
   {
    "title": "ASUS Zenbook 14 UX3480AA-U1559W",
@@ -34954,9 +34950,9 @@
    "screen": "15.6″ 144 Гц",
    "no_os": true,
    "gaming": true,
-   "cash": 715000,
-   "installment": 844000,
-   "monthly": 35200,
+   "cash": 710000,
+   "installment": 838000,
+   "monthly": 35000,
    "img": "img/dev/53a57b36ca071c.jpg"
   },
   {
@@ -35066,9 +35062,9 @@
    "screen": "15.6″ 144 Гц",
    "no_os": true,
    "gaming": true,
-   "cash": 740000,
-   "installment": 873000,
-   "monthly": 36400,
+   "cash": 735000,
+   "installment": 867000,
+   "monthly": 36200,
    "img": "img/dev/c5cc7beed620b6.jpg"
   },
   {
@@ -35315,9 +35311,9 @@
    "screen": "15.6″ 144 Гц",
    "no_os": true,
    "gaming": true,
-   "cash": 825000,
-   "installment": 973000,
-   "monthly": 40600,
+   "cash": 820000,
+   "installment": 967000,
+   "monthly": 40300,
    "img": "img/dev/1361c53bbd3c6c.jpg"
   },
   {
@@ -35357,9 +35353,9 @@
    "screen": "15.6″ 144 Гц",
    "no_os": true,
    "gaming": true,
-   "cash": 865000,
-   "installment": 1021000,
-   "monthly": 42600,
+   "cash": 860000,
+   "installment": 1015000,
+   "monthly": 42300,
    "img": "img/dev/7dbfdac0435078.jpg"
   },
   {
@@ -35600,6 +35596,20 @@
    "img": "img/dev/7e380ca354c071.jpg"
   },
   {
+   "title": "MSI Cyborg 15 Max C13WG-075XKZ",
+   "cpu": "i7-13620H",
+   "gpu": "RTX 5070",
+   "ram": "16GB",
+   "ssd": "1TB",
+   "screen": "15.6″ 144 Гц",
+   "no_os": true,
+   "gaming": true,
+   "cash": 1060000,
+   "installment": 1250000,
+   "monthly": 52100,
+   "img": "img/dev/00862969a3214f.jpg"
+  },
+  {
    "title": "ASUS TUF Gaming A18 FA808UH-S80",
    "cpu": "Ryzen 7 260",
    "gpu": "RTX 5050",
@@ -35612,20 +35622,6 @@
    "installment": 1250000,
    "monthly": 52100,
    "img": "img/dev/f2fa0ec2a3ac05.jpg"
-  },
-  {
-   "title": "MSI Cyborg 15 Max C13WG-075XKZ",
-   "cpu": "i7-13620H",
-   "gpu": "RTX 5070",
-   "ram": "16GB",
-   "ssd": "1TB",
-   "screen": "15.6″ 144 Гц",
-   "no_os": true,
-   "gaming": true,
-   "cash": 1070000,
-   "installment": 1262000,
-   "monthly": 52600,
-   "img": "img/dev/00862969a3214f.jpg"
   },
   {
    "title": "HP HyperX OMEN 15-gb0073ci",
@@ -36016,6 +36012,20 @@
    "img": "img/dev/47234ccb89b448.jpg"
   },
   {
+   "title": "MSI Raider 16 HX B2WI-057XKZ",
+   "cpu": "Core Ultra 7 251HX",
+   "gpu": "RTX 5080",
+   "ram": "16GB",
+   "ssd": "1TB",
+   "screen": "16″ 240 Гц",
+   "no_os": true,
+   "gaming": true,
+   "cash": 1715000,
+   "installment": 2023000,
+   "monthly": 84300,
+   "img": "img/dev/435a5d24984c4d.jpg"
+  },
+  {
    "title": "ASUS Zenbook DUO UX8407AA-SN066W",
    "cpu": "Core Ultra X9 388H",
    "gpu": "Встроенная графика",
@@ -36028,20 +36038,6 @@
    "installment": 2023000,
    "monthly": 84300,
    "img": "img/dev/b4dfd976e2e029.jpg"
-  },
-  {
-   "title": "MSI Raider 16 HX B2WI-057XKZ",
-   "cpu": "Core Ultra 7 251HX",
-   "gpu": "RTX 5080",
-   "ram": "16GB",
-   "ssd": "1TB",
-   "screen": "16″ 240 Гц",
-   "no_os": true,
-   "gaming": true,
-   "cash": 1730000,
-   "installment": 2041000,
-   "monthly": 85100,
-   "img": "img/dev/435a5d24984c4d.jpg"
   },
   {
    "title": "ASUS ROG Zephyrus G14 GA403GM-SY193W",
@@ -36120,9 +36116,9 @@
    "screen": "16″ 240 Гц",
    "no_os": false,
    "gaming": true,
-   "cash": 2135000,
-   "installment": 2518000,
-   "monthly": 105000,
+   "cash": 2120000,
+   "installment": 2500000,
+   "monthly": 104200,
    "img": "img/dev/877e24ca0935c1.jpg"
   },
   {
@@ -36175,9 +36171,9 @@
    "screen": "16″ 240 Гц",
    "no_os": false,
    "gaming": true,
-   "cash": 2785000,
-   "installment": 3285000,
-   "monthly": 136900,
+   "cash": 2765000,
+   "installment": 3261000,
+   "monthly": 135900,
    "img": "img/dev/9963720b2ddd0c.jpg"
   },
   {
