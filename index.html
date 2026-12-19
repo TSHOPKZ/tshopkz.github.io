@@ -848,6 +848,11 @@ img.v-wb{object-fit:contain!important;object-position:center!important;backgroun
 .pvid.on .pvid-p{opacity:0}
 .pvid-live{position:absolute;left:12px;bottom:36px;font:600 12px var(--f-body);color:#fff;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:20px;pointer-events:none}
 .pvid.lp:not(.on) .pvid-live{display:none}
+.pgal .pspin{flex:0 0 100%;scroll-snap-align:center;position:relative;background:#000 center/cover no-repeat;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden}
+.pspin.drag{cursor:grabbing}
+.pspin i{position:absolute;left:50%;top:50%;width:100%;aspect-ratio:4/5;transform:translate(-50%,-50%);background-repeat:no-repeat;opacity:0;transition:opacity .3s}.pspin.rdy i{opacity:1}
+.pspin-h{position:absolute;left:50%;bottom:38px;transform:translateX(-50%);font:600 12.5px var(--f-body);color:#fff;background:rgba(0,0,0,.55);padding:6px 13px;border-radius:20px;pointer-events:none;white-space:nowrap;transition:opacity .4s}
+.pspin.used .pspin-h{opacity:0}
 .v-thv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s;pointer-events:none}.v-thv.on{opacity:1}
 .v-test{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin:10px 0 0;padding:11px 14px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:#1b1d22;color:#fff;font:600 15px var(--f-body);text-align:left;cursor:pointer}
 .v-test small{font:400 12px var(--f-body);color:#9aa0aa}
@@ -1973,12 +1978,39 @@ const LOOP_IO="IntersectionObserver" in window?new IntersectionObserver(es=>es.f
   if(e.isIntersecting&&cur&&LOOP_OK){v.play().then(()=>c.classList.add("on")).catch(()=>{})}else{v.pause();c.classList.remove("on")}}),{threshold:.35}):null;
 // В списке на компьютере: навёл мышку на плитку с «▶ видео» — поверх фото крутится тот же цикл, увёл — фото
 if(matchMedia("(hover:hover)").matches)document.addEventListener("mouseover",e=>{const t=e.target.closest&&e.target.closest(".v-tile");if(!t||t._hv)return;
-  const n=(t.getAttribute("href")||"").slice(1),v=VID[n];if(!v||!v.loop)return;const box=t.querySelector(".v-timg");if(!box)return;
+  const n=(t.getAttribute("href")||"").slice(1),v=VID[n];if(!v||!v.loop||v.spin)return;const box=t.querySelector(".v-timg");if(!box)return;
   let el=box.querySelector("video.v-thv");if(!el){el=document.createElement("video");el.className="v-thv";el.muted=true;el.loop=true;el.playsInline=true;el.src="img/"+v.loop;box.appendChild(el)}
   t._hv=1;el.play().then(()=>el.classList.add("on")).catch(()=>{});
   const out=ev2=>{if(t.contains(ev2.relatedTarget))return;t.removeEventListener("mouseout",out);t._hv=0;el.pause();el.classList.remove("on")};
   t.addEventListener("mouseout",out)});
-function loopWatch(){if(!LOOP_IO)return;VIEW.querySelectorAll("[data-loop]").forEach(c=>LOOP_IO.observe(c))}
+function loopWatch(){spinWatch();if(!LOOP_IO)return;VIEW.querySelectorAll("[data-loop]").forEach(c=>LOOP_IO.observe(c))}
+// ── Оборот 360° (17.12, Алмаз: «одно видео оборота вместо фото; плитки вращаются сами, в карточке крутят пальцем») ──
+// video.json: spin {src: лента кадров, n: кадров, cols: в ряду} — пишет spin360.py бота; loop — тот же оборот видео для плитки
+function spinHTML(n,v){return `<div class="pspin" data-spin="${esc(n)}" style="background-image:url(img/${esc(v.lposter)})"><i></i><span class="pspin-h">↻ 360° · покрутите сами</span></div>`}
+function spinSet(c,f){const s=c._s,k=((Math.round(f)%s.n)+s.n)%s.n;if(k===c._k)return;c._k=k;const rows=Math.ceil(s.n/s.cols);
+  c.firstChild.style.backgroundPosition=`${s.cols>1?(k%s.cols)/(s.cols-1)*100:0}% ${rows>1?Math.floor(k/s.cols)/(rows-1)*100:0}%`}
+function spinInit(c){if(c._s)return;const v=VID[c.dataset.spin];if(!v||!v.spin)return;const s=c._s=v.spin,rows=Math.ceil(s.n/s.cols),im=new Image();c._f=0;
+  im.onload=()=>{const i=c.firstChild;i.style.backgroundImage=`url(${im.src})`;i.style.backgroundSize=`${s.cols*100}% ${rows*100}%`;spinSet(c,0);c.classList.add("rdy");c._auto=LOOP_OK;spinRun(c)};
+  im.src="img/"+s.src;
+  let x0=0,f0=0,vel=0,lx=0,lt=0,down=false;
+  c.addEventListener("pointerdown",e=>{if(!c.classList.contains("rdy"))return;down=true;c._auto=false;c._vel=0;x0=lx=e.clientX;lt=e.timeStamp;f0=c._f;vel=0;c.classList.add("drag","used");try{c.setPointerCapture(e.pointerId)}catch(_){}});
+  c.addEventListener("pointermove",e=>{if(!down)return;const per=s.n/(c.clientWidth||300);   // провёл на всю ширину — полный оборот
+    c._f=f0-(e.clientX-x0)*per;spinSet(c,c._f);const dt=e.timeStamp-lt;if(dt>0){vel=-(e.clientX-lx)*per/dt;lx=e.clientX;lt=e.timeStamp}});
+  const up=()=>{if(!down)return;down=false;c.classList.remove("drag");c._vel=Math.abs(vel)>.004?vel:0;spinRun(c)};
+  c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
+  c.addEventListener("dragstart",e=>e.preventDefault())}
+// сам медленно крутится, пока виден и пока его не тронули; после рывка пальцем — докручивается по инерции
+function spinRun(c){if(c._raf)return;let t0=0;const step=t=>{c._raf=0;if(!c.isConnected||!c._vis)return;const dt=t0?Math.min(50,t-t0):16;t0=t;
+    if(c._auto)c._f+=dt*c._s.n/9000;else if(c._vel){c._f+=c._vel*dt;c._vel*=Math.pow(.94,dt/16);if(Math.abs(c._vel)<.002)c._vel=0}else return;
+    spinSet(c,c._f);c._raf=requestAnimationFrame(step)};c._raf=requestAnimationFrame(step)}
+const SPIN_IO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{const c=e.target;
+  if(c.dataset.spin){c._vis=e.isIntersecting;if(e.isIntersecting){spinInit(c);if(c._s&&c.classList.contains("rdy"))spinRun(c)}return}
+  // плитка в списке: видео оборота играет, только пока плитка на экране
+  const box=c.parentNode,v=VID[c.dataset.spint];if(!box||!v)return;let el=box.querySelector("video.v-thv");
+  if(e.isIntersecting&&LOOP_OK){if(!el){el=document.createElement("video");el.className="v-thv";el.muted=true;el.loop=true;el.playsInline=true;el.preload="auto";el.src="img/"+v.loop;box.appendChild(el)}
+    el.play().then(()=>el.classList.add("on")).catch(()=>{})}else if(el){el.pause()}}),{threshold:.5}):null;
+let spinMoT=0;if("MutationObserver" in window)new MutationObserver(()=>{clearTimeout(spinMoT);spinMoT=setTimeout(spinWatch,120)}).observe(document.documentElement,{childList:true,subtree:true});
+function spinWatch(){if(!SPIN_IO)return;document.querySelectorAll("[data-spin],[data-spint]").forEach(c=>{if(!c._io){c._io=1;SPIN_IO.observe(c)}})}
 let VID={};  // img/video.json: {номер: {"mp4":"v/1043.mp4","poster":"v/1043.jpg"}} — видео в карточке (2-й слайд)
 // 12.12 (Алмаз): одобренный ролик игрового теста витринного ПК этой сборки — отдельной кнопкой (не вместо цикла подсветки);
 // файл грузится только по нажатию (img/v/<номер>_test.mp4, ~720p со звуком; пишет site_export.bench_videos)
@@ -1994,6 +2026,11 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")testClose()});
 function gallery(b){
   const g0=b.n&&GAL[b.n],v0=b.n&&VID[b.n],v=v0&&(v0.loop||v0.mp4)?v0:null;
   let g=Array.isArray(g0)&&g0.length?g0.slice():(v?[`${b.n}.jpg`]:null);
+  // 17.12 (Алмаз): оборот 360° из видео на поворотном столе — первым слайдом вместо цикла и главного фото; дальше — крупные планы
+  if(v&&v.spin){const rest=(g||[]).filter(f=>f!==`${b.n}.jpg`);
+    return `<div class="pgal" data-gal>${spinHTML(b.n,v)}${rest.map(f=>`<img src="img/${esc(f)}" alt="" loading="lazy">`).join("")}</div>`+(rest.length?
+      `<button class="pgal-nav l" type="button" data-gnav="-1" aria-label="Предыдущее фото">‹</button><button class="pgal-nav r" type="button" data-gnav="1" aria-label="Следующее фото">›</button>`+
+      `<div class="pgal-dots">${[0,...rest].map((_,k)=>`<i${k?"":' class="on"'}></i>`).join("")}</div><span class="pgal-n">1/${rest.length+1}</span>`:"")}
   // короткий цикл подсветки (v.loop, 5–6 с, без звука, ~0,7 МБ) — первым слайдом, крутится сам, пока виден
   if(v)g.splice(v.loop?0:1,0,{v});
   if(!Array.isArray(g)||g.length<2)return photo(b,true);
@@ -2061,7 +2098,7 @@ function kitBlockPrice(b){
 }
 function tile(b,sim){
   const det=tileDetails(b),kb=kitBlockPrice(b);
-  return `<a class="v-tile" href="#${bRoute(b)}"><div class="v-timg">${b.n?`<span class="v-tnum">${b.n}</span>`:""}${b.n&&b.type!=="laptop"?`<button type="button" class="v-tcmp${CMP.includes(b.n)?" on":""}" data-cmp="${b.n}" aria-label="Добавить №${b.n} к сравнению" title="Сравнить">${CMP.includes(b.n)?"✓":"⇄"}</button>`:""}${photo(b)}${b.n&&VID[b.n]&&VID[b.n].loop?`<span class="v-tvid">▶ видео</span>`:""}</div><div class="v-tt"><div class="v-tn">${esc(bName(b))}</div>${det?`<div class="v-td">${det}</div>`:""}<div class="v-tp">${fmt(b.cash)}</div><div class="v-tm">Kaspi от ${fmt(b.month)}/мес</div>${kb?`<div class="v-tkb">блок отдельно <b>${fmt(kb)}</b></div>`:""}${TIS.on&&tiDiscount()&&b.type!=="laptop"?`<div class="v-tkb ti">с зачётом ≈ <b>${fmt(Math.max(0,b.cash-tiDiscount()))}</b></div>`:""}<div class="v-st ${stockCls(b)}">${stockTxt(b)}</div></div></a>`;
+  return `<a class="v-tile" href="#${bRoute(b)}"><div class="v-timg">${b.n?`<span class="v-tnum">${b.n}</span>`:""}${b.n&&b.type!=="laptop"?`<button type="button" class="v-tcmp${CMP.includes(b.n)?" on":""}" data-cmp="${b.n}" aria-label="Добавить №${b.n} к сравнению" title="Сравнить">${CMP.includes(b.n)?"✓":"⇄"}</button>`:""}${b.n&&VID[b.n]&&VID[b.n].spin?`<img src="img/${esc(VID[b.n].lposter)}" alt="" loading="lazy" data-spint="${b.n}">`:photo(b)}${b.n&&VID[b.n]&&VID[b.n].spin?`<span class="v-tvid">↻ 360°</span>`:b.n&&VID[b.n]&&VID[b.n].loop?`<span class="v-tvid">▶ видео</span>`:""}</div><div class="v-tt"><div class="v-tn">${esc(bName(b))}</div>${det?`<div class="v-td">${det}</div>`:""}<div class="v-tp">${fmt(b.cash)}</div><div class="v-tm">Kaspi от ${fmt(b.month)}/мес</div>${kb?`<div class="v-tkb">блок отдельно <b>${fmt(kb)}</b></div>`:""}${TIS.on&&tiDiscount()&&b.type!=="laptop"?`<div class="v-tkb ti">с зачётом ≈ <b>${fmt(Math.max(0,b.cash-tiDiscount()))}</b></div>`:""}<div class="v-st ${stockCls(b)}">${stockTxt(b)}</div></div></a>`;
 }
 // ---- баннер акции: promo.json {text, sub, badge, until:"ГГГГ-ММ-ДД"} ----
 function drawPromo(){
