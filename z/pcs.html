@@ -621,8 +621,14 @@ function peCard(p){const st=p.stage,ci=PEK.indexOf(st),ch=p.chosen,hit=p.hit;
   const bind=hit&&!ch?`<div class="now">✅ Узнан по серийнику платы: заказ <b>${esc(hit)}</b> — привяжется сам, когда запустится Windows</div>`
     :ch?`<div class="now">✅ Выбрано заранее: ${lab(ch)} — когда запустится Windows, привяжется сам <button class="cp" data-act="bind" data-pc="${esc(p.pc)}">🔁 Сменить</button></div>`
     :`<div class="nx"><b>👉 Можно привязать уже сейчас</b><div>🔗 <span>Выбери заказ — Windows запустится и ПК подхватит его сам, без вопроса «какой заказ?».</span><button data-act="bind" data-pc="${esc(p.pc)}">🔗 Привязать заранее</button></div></div>`;
+  // 19.12: датчики с экрана установки (pe_ui → pc_pe._sens): процессор °, нагрузка, SSD °, запись, память
+  const S=p.sens||{},n1=v=>v!=null&&v>=0,tc=(v,a,b)=>v<a?"#2fd27a":v<b?"#f5be46":"#ff5a62";
+  const sl=[n1(S.ct)?`🌡 Процессор <b style="color:${tc(S.ct,70,88)}">${Math.round(S.ct)}°</b>`:"",n1(S.cpu)?`нагрузка <b>${Math.round(S.cpu)}%</b>`:"",
+    n1(S.ssd)?`SSD <b style="color:${tc(S.ssd,60,72)}">${Math.round(S.ssd)}°</b>`:"",n1(S.wr)?`запись <b>${Math.round(S.wr)} МБ/с</b>`:"",
+    n1(S.ram)?`память <b>${String(S.ram.toFixed(1)).replace(".",",")}</b>${n1(S.ramt)?" из "+Math.round(S.ramt):""} ГБ`:""].filter(Boolean);
+  const sens=sl.length?`<div class="hw" style="margin-top:4px">${sl.join(" · ")}</div>`:"";
   return `<div class="c${bad?" warn":""}"><div class="top"><span class="ord">🪟 Ставится Windows</span><span class="pc">${esc(p.pc)}</span>${badge}</div>
-  ${hw?`<div class="hw">${hw}</div>`:""}${head}<details class="dx pe"><summary>Этапы установки</summary>${steps}</details>${bind}<div class="acts" style="margin-top:6px"><button data-act="pedrop" data-pc="${esc(p.pc)}" title="ПК уже нет — убрать плитку">🗑 Убрать</button></div></div>`}
+  ${hw?`<div class="hw">${hw}</div>`:""}${head}${sens}<details class="dx pe"><summary>Этапы установки</summary>${steps}</details>${bind}<div class="acts" style="margin-top:6px"><button data-act="pedrop" data-pc="${esc(p.pc)}" title="ПК уже нет — убрать плитку">🗑 Убрать</button></div></div>`}
 // 28.11 (Алмаз: «файл запускаю на компе — гарантия, трейд-ин, апгрейд; выбираю у себя на мониторе, что гонять; можно подключить Claude»):
 // сервисное меню TEST\SERVIS.ps1 (проект «Виндовс») — kind=check с полем srv; выбор — в листе (карточка перерисовывается раз в 10 с)
 const SRVM={express:"⚡ Трейд-ин: экспресс 10 мин",warranty:"🛡 Гарантия",tradein:"🔄 Трейд-ин",upgrade:"⬆ Апгрейд: было / стало",sale:"🏷 Продажа: всё",custom:"☑ Свой выбор",office:"💻 Продажа: офисный ноутбук"};
