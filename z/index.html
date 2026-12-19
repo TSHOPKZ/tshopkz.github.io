@@ -393,7 +393,8 @@ code{font-size:12px;color:var(--muted);word-break:break-all}
 /* 19.12 (Алмаз: «ПК мелкий, края срезаны, затемнил»): кадр по самому ПК (spin360._box), на телефоне — во всю ширину, без затемнения по краям; шапка и цифры не налезают на ПК */
 .ph.hsp .spn{-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent);mask-image:linear-gradient(180deg,#000 88%,transparent);-webkit-mask-composite:source-over;mask-composite:add}
 .ph.hsp .spz{left:auto;right:10px;top:10px}
-@media (max-width:979px){.ph.hsp .hsw{height:auto;display:block;padding-top:66px}.ph.hsp .spn{width:100%;height:auto;aspect-ratio:4/5}
+.spn>img.shd{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s;pointer-events:none}
+@media (max-width:979px){.ph.hsp{display:flex;flex-direction:column}.ph.hsp .pht{position:relative;order:-1}.ph.hsp .hsw{height:auto;display:block}.ph.hsp .spn{width:100%;height:auto;aspect-ratio:4/5}
  .ph.hsp .hud{position:static;padding:4px 12px 0;flex-wrap:wrap;justify-content:center;gap:6px}.ph.hsp .hud>div{display:contents}.ph.hsp .spnb{margin:6px 16px 0}}
 @media (min-width:980px){.ph.hsp .hsw{height:560px}}
 </style>
@@ -895,10 +896,15 @@ function spinStart(d){const c=document.getElementById("spn");if(!c||!d.spin||c._
   // 19.12 (Алмаз: «дерганая», «двоится»): только настоящие кадры видео (до 180 за оборот, несколько лент по per кадров), без смешивания; после касания через 2,5 с снова крутится сама
   const per=s.per||s.n,sh=s.sh||1,rows=Math.ceil(per/s.cols),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   c.querySelectorAll(":scope>i.sl").forEach(i=>i.remove());const L=[];for(let j=0;j<sh;j++){const i=document.createElement("i");i.className="sl";c.prepend(i);L.push(i)}
-  const set=f=>{const g=((f%s.n)+s.n)%s.n,k=Math.round(g)%s.n;if(k!==c._k){const j=Math.floor(k/per),q=k%per;L[j].style.backgroundPosition=`${s.cols>1?(q%s.cols)/(s.cols-1)*100:0}% ${rows>1?Math.floor(q/s.cols)/(rows-1)*100:0}%`;
+  const set=f=>{const g=((f%s.n)+s.n)%s.n,k=Math.round(g)%s.n;if(k!==c._k){hdHide();const j=Math.floor(k/per),q=k%per;L[j].style.backgroundPosition=`${s.cols>1?(q%s.cols)/(s.cols-1)*100:0}% ${rows>1?Math.floor(q/s.cols)/(rows-1)*100:0}%`;
       if(j!==c._j){L.forEach((x,m)=>x.style.opacity=m===j?1:0);c._j=j}c._k=k}
     if(bar)bar.firstChild.style.left=`calc(22px + (100% - 44px) * ${(g/s.n).toFixed(4)})`};
-  const again=()=>{clearTimeout(c._rt);c._rt=setTimeout(()=>{if(c._dn||c._vel||!c.isConnected||still)return;c._auto=true;run()},2500)};
+  // 19.12 (Алмаз «качество хуёвое… Full HD нельзя?»): остановился — поверх кадра ленты чёткий кадр из видео 4K (spinhd), тронул — снова лента
+  const hdOk=String(s.v).startsWith("@");let hdI=null,hdT=0;
+  const hdHide=()=>{clearTimeout(hdT);if(hdI)hdI.style.opacity=0};
+  const hdShow=()=>{if(!hdOk)return;clearTimeout(hdT);hdT=setTimeout(()=>{if(c._dn||c._vel||c._auto)return;const k=c._k,u=own(s.v,"spinhd.jpg")+"&i="+k,im=new Image();
+    im.onload=()=>{if(c._k!==k||c._dn||c._vel||c._auto)return;if(!hdI){hdI=document.createElement("img");hdI.className="shd";hdI.alt="";c.insertBefore(hdI,c.querySelector(".spnh"))}hdI.src=u;hdI.style.opacity=1};im.src=u},250)};
+  const again=()=>{clearTimeout(c._rt);hdShow();c._rt=setTimeout(()=>{if(c._dn||c._vel||!c.isConnected||still)return;hdHide();c._auto=true;run()},6000)};
   const run=()=>{if(c._raf)return;let t0=0;const st=t=>{c._raf=0;if(!c.isConnected)return;const dt=t0?Math.min(50,t-t0):16;t0=t;
     if(c._auto)c._f+=dt*s.n/11000;else if(c._vel){c._f+=c._vel*dt;c._vel*=Math.pow(.94,dt/16);if(Math.abs(c._vel)<.002){c._vel=0;again()}}else return;set(c._f);c._raf=requestAnimationFrame(st)};c._raf=requestAnimationFrame(st)};
   c._set=set;c._stop=()=>{c._auto=false;c._vel=0;clearTimeout(c._rt);c.classList.add("used")};
