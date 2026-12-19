@@ -233,7 +233,9 @@ header .rfr{background:#22262e;border:1px solid #30353f;color:#e6e8ec;border-rad
 .wvi i{font-style:normal;width:26px;height:26px;border-radius:8px;background:#232733;display:grid;place-items:center;font-size:14px;flex:none}
 .wvi b{font-size:14px;display:block}.wvi small{font-size:11.5px;color:var(--mut)}.wvi .ok{color:#7ee29a}.wvi .rd{color:#ff9b98}
 .wvl{display:flex;gap:8px;margin-bottom:8px}.wvl button{flex:1;border:1px solid #2f6f45;background:#16241b;color:#9fe6b4;border-radius:10px;padding:5px;font-weight:600}
-.wvr{position:relative;min-width:0}.wvin{position:absolute;inset:0;display:flex;flex-direction:column;overflow:auto}.wvin .wvi{flex:1;overflow:auto;min-height:0}.wvw{padding:2px 0 6px}.wvw .acts{flex-wrap:wrap}.wvg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;flex:none}
+/* 19.12 (Алмаз 17.12: «блок клиента справа сжат в узкую полоску с прокруткой»): колонка была прибита к высоте окна слева, и при
+   6 больших кнопках сведениям о клиенте оставалось 30–40 px. Теперь колонка растёт по содержимому, окно слева тянется за ней */
+.wvr{position:relative;min-width:0;display:flex}.wvin{flex:1;min-width:0;display:flex;flex-direction:column}.wvin .wvi{flex:1 0 auto}.wvw{padding:2px 0 6px}.wvw .acts{flex-wrap:wrap}.wvg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;flex:none}
 .wvg .big{border-radius:12px;padding:10px 12px;min-height:78px;position:relative;overflow:hidden;text-align:left;font:inherit;cursor:pointer}
 .wvg .big span{font-size:20px}.wvg .big b{display:block;font-size:14px;margin-top:2px}.wvg .big small{font-size:11px;opacity:.75}
 .wvg .big.y{background:linear-gradient(135deg,#3a2a10,#251a0c);border:1px solid #7a5a1e;color:#f8c66a}
@@ -963,6 +965,9 @@ document.addEventListener("change",e=>{if(e.target.closest("#sbox"))srvTot()});
 const DXO=new Set();
 document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("dx")&&d.dataset.dx){d.open?DXO.add(d.dataset.dx):DXO.delete(d.dataset.dx)}},true);
 function dxBox(pc,key,title,body){if(!body)return "";const id=pc+"|"+key;return `<details class="dx" data-dx="${esc(id)}"${DXO.has(id)?" open":""}><summary>${title}</summary>${body}</details>`}
+// 19.12 (Алмаз 16.12, ZQRT: «кнопку — восстановить связь»): ПК жив, а в мастерскую не пишет — сервер будит его поток отчётов (act relink)
+function rlBtn(p){return p.kind==="check"||String(p.pc).startsWith("PE-")?"":`<button data-relink="${esc(p.pc)}">🔄 Восстановить связь</button>`}
+document.addEventListener("click",async e=>{const x=e.target.closest("[data-relink]");if(!x)return;e.stopPropagation();x.disabled=true;x.textContent="🔄 …";await send(x.dataset.relink,"relink","");setTimeout(load,6000);setTimeout(load,15000)},true);
 function puHTML(c,t,sub,btns){return `<div class="pu ${c}"><span class="dot"></span><div class="pt">${t}${sub?`<small>${sub}</small>`:""}</div>${btns||""}</div>`}
 const probs=p=>(p.items||[]).filter(x=>x.k!=="test"&&["FAIL","WARN"].includes((x.s||"").toUpperCase())&&!itLater(x,p));
 // 01.12 (Y8KG: «Игры из заказа: Steam — поставить вручную» на середине подготовки звало нажать «Claude, исправь»): замечание,
@@ -999,6 +1004,7 @@ function accBadge(p){const a=p.agent;if(!a||p.off)return "";const c=a.acc;
 // прислал md {t, min} — пока нет связи, это она, а не «перезагружается»; после возврата итог — в плитке «Оперативка» (mdr)
 const mdOn=p=>!!(p.md&&p.md.t&&Math.abs((p.t||0)-p.md.t)<900);
 // 15.12 (M7AU, Алмаз: «плановая перезагрузка — чтобы ошибки не выходили»): ПК перед своей перезагрузкой прислал prb {t, why, min}
+const biosOn=p=>!!(p.biost&&nowS()-p.biost<10800&&(p.t||0)-p.biost<600);
 const prbOn=p=>!!(p.prb&&p.prb.t&&Math.abs((p.t||0)-p.prb.t)<900);
 const mdFresh=p=>!!(p.mdr&&p.mdr.t&&nowS()-p.mdr.t<3*86400);
 function cardPulse(p,wst,wq,rb,now){
@@ -1010,7 +1016,8 @@ function cardPulse(p,wst,wq,rb,now){
   if(p.pe_reboot){const ui=/^⚠️/.test(p.now||"");return puHTML(ui?"you":"go",ui?"🌐 Ушёл в загрузку по сети — ждёт тебя":"🪟 Ставится Windows заново",esc((p.now||"").replace(/^(⚠️|🪟)\s*/,"")))}
   // 11.12 (7V5G, Алмаз: «зачем он в BIOS зашёл?»): ПК сам ушёл в BIOS включать XMP (сигнал xmp прямо перед уходом) — ждёт человека, а не «вернётся сам»
   // 16.12 (ZQRT, Алмаз: «мастерская не поняла, что я ушёл на обновление BIOS»): ПК ждал BIOS (guard bios ≤3 ч) и замолчал — прошивка, не тревога
-  if(rb&&p.biost&&nowS()-p.biost<10800)return puHTML("go","🔧 Обновляется BIOS — вернётся сам","не выключать компьютер во время прошивки · после неё тест продолжится сам");
+  // 19.12: ПК после прошивки уже выходил на связь (отчёт позже сигнала на 10+ мин) — табличка гаснет, новое молчание уже не прошивка
+  if(rb&&biosOn(p))return puHTML("go","🔧 Обновляется BIOS — вернётся сам","не выключать компьютер во время прошивки · после неё тест продолжится сам");
   if(rb&&!mdOn(p)&&prbOn(p)){const el=Math.round(p.ago/60),mn=p.prb.min||6,ov=el>mn*2+10;
     return puHTML(ov?"you":"go",ov?"🔁 Плановая перезагрузка затянулась":`🔁 Плановая перезагрузка — вернётся сам`,
       esc(p.prb.why||"")+` · идёт ${el} мин из ~${mn}`+(ov?" — глянь экран ПК":" · это не ошибка, ничего не нажимать"))}
@@ -1018,9 +1025,9 @@ function cardPulse(p,wst,wq,rb,now){
     return puHTML(ov?"you":"go",ov?"🧠 Проверка памяти Windows идёт дольше обычного":`🧠 Проверка памяти Windows — ПК вне сети ~${mn} мин, вернётся сам`,
       `идёт ${el} мин из ~${mn}`+(ov?" — глянь экран: синий экран с процентами — ждём; Windows загрузилась, а связи нет — перезапусти TSHOP":" · синий экран с процентами — это она, ничего не нажимать; потом Windows загрузится и тест продолжится сам"))}
   if(rb&&p.xmpt&&(p.t||0)-p.xmpt<600)return puHTML("you","🔧 ПК в BIOS — ждёт тебя","память ниже паспорта: включи XMP/EXPO (на H610 потолок 3200 — это норма) и нажми F10 → Yes · нет связи "+Math.round(p.ago/60)+" мин");
-  if(rb)return puHTML(p.ago>45*60?"bad":p.ago>25*60?"you":"go",p.ago>25*60?"Долго нет связи после перезагрузки":"🔁 Перезагружается — вернётся сам",`нет связи ${Math.round(p.ago/60)} мин`+(p.ago>25*60?" — глянь на экран ПК":""));
+  if(rb)return puHTML(p.ago>45*60?"bad":p.ago>25*60?"you":"go",p.ago>25*60?"Долго нет связи после перезагрузки":"🔁 Перезагружается — вернётся сам",`нет связи ${Math.round(p.ago/60)} мин`+(p.ago>25*60?" — глянь на экран ПК":""),p.ago>300?rlBtn(p):"");
   if(p.off&&pOK(p)&&!offBad(p))return puHTML("done","✅ Готов — ПК выключен","подготовку прошёл, паспорт в порядке · включать не нужно, ждёт выдачи · выключен "+ago(p.ago));   // 12.12 (SCHM на ночь)
-  if(p.off)return puHTML("idle","Нет связи · "+ago(p.ago),"ПК выключен, завис или пропал интернет");
+  if(p.off)return puHTML("idle","Нет связи · "+ago(p.ago),"ПК выключен, завис или пропал интернет",p.ago<86400?rlBtn(p):"");
   const ap=agPulse(p);if(ap)return ap;
   const run=(p.cmds||[]).find(c=>(c.st==="run"||c.st==="new")&&nowS()-c.t<3600);
   if(run)return puHTML("go",`▶ Идёт «${CMDN[run.act]||run.act}»`,"ничего не нажимать — итог появится здесь");
@@ -2110,7 +2117,7 @@ setInterval(()=>{if(!document.hidden)snStart()},5000);
 document.addEventListener("visibilitychange",()=>{if(document.hidden){if(SN.es){SN.es.close();SN.es=null}}else snStart()});
 // 15.12 (Алмаз, QR5K: «на ПК всё ок, а в мастерской 95% и „молчит“»): сервер обновлялся ~40 с — все ПК разом «молчали».
 // Пока сервер не отвечает — это не ПК молчит: пишем «сервер обновляется», ПК при этом работают сами
-let SRVOFF=0;function snMute(q){return SRVOFF?"⏸ сервер обновляется":"🧊 молчит "+(q<90?Math.round(q)+" с":Math.round(q/60)+" мин")}
+let SRVOFF=0;function snMute(q){return SRVOFF&&Date.now()-SRVOFF<40000?"обновляю…":SRVOFF?"⏸ сервер обновляется":"🧊 молчит "+(q<90?Math.round(q)+" с":Math.round(q/60)+" мин")}
 function snNow(){return Date.now()/1000-SN.skew}
 function snQuiet(e){return snNow()-(e.t||0)}
 function snCol(v,warn,bad){return v>=bad?"#ff5a5a":v>=warn?"#f5a524":"#25d366"}
@@ -2150,7 +2157,7 @@ function snDraw(){SN.raf=requestAnimationFrame(snDraw);if(document.hidden)return
       if(!q){g.beginPath();g.arc(hp[0]-3,hp[1],5*beat,0,7);g.fillStyle=col+"55";g.fill();g.beginPath();g.arc(hp[0]-3,hp[1],3.3,0,7);g.fillStyle="#fff";g.fill()}});
     const v=e.v||{},cl=v.cl!=null?v.cl:cur,b=n.querySelector(".psb"),cp=n.querySelector(".psc");
     if(b)b.innerHTML=(cl==null?"–":Math.round(cl))+"<small>%</small>";
-    if(cp){const [tx,cc]=q?(SRVOFF?["сервер обновляется — цифры замерли, ПК работает","#8b93a1"]:(pp=>pp&&(/BIOS/i.test(pp.prb&&pp.prb.why||"")||(pp.biost&&Date.now()/1e3-pp.biost<10800))?["🔧 Обновляется BIOS — не выключать, вернётся сам","#8b93a1"]:pp&&prbOn(pp)?["🔁 "+(pp.prb.why||"плановая перезагрузка")+" — это не ошибка, ничего не нажимать","#8b93a1"]:pp&&mdOn(pp)?["🧠 проверка памяти — вернётся сам","#8b93a1"]:["ПК не присылает цифры — завис или перезагружается","#ff8a8a"])(PCS.find(x=>x.pc===n.dataset.psn))):cl<8?["процессор отдыхает","#8b93a1"]:cl<35?["спокойно работает","#25d366"]:cl<75?["работает — ставит и настраивает","#a3e635"]:["на полную"+(v.test?" — идёт тест":""),"#f5a524"];cp.textContent=tx;cp.style.color=cc}});
+    if(cp){const [tx,cc]=q?(SRVOFF?["сервер обновляется — цифры замерли, ПК работает","#8b93a1"]:(pp=>pp&&(/BIOS/i.test(pp.prb&&pp.prb.why||"")||biosOn(pp))?["🔧 Обновляется BIOS — не выключать, вернётся сам","#8b93a1"]:pp&&prbOn(pp)?["🔁 "+(pp.prb.why||"плановая перезагрузка")+" — это не ошибка, ничего не нажимать","#8b93a1"]:pp&&mdOn(pp)?["🧠 проверка памяти — вернётся сам","#8b93a1"]:["ПК не присылает цифры — завис или перезагружается","#ff8a8a"])(PCS.find(x=>x.pc===n.dataset.psn))):cl<8?["процессор отдыхает","#8b93a1"]:cl<35?["спокойно работает","#25d366"]:cl<75?["работает — ставит и настраивает","#a3e635"]:["на полную"+(v.test?" — идёт тест":""),"#f5a524"];cp.textContent=tx;cp.style.color=cc}});
 }
 snStart();
 const PCS_CK="tshop_pcs_cache";
@@ -2201,7 +2208,11 @@ async function load(cj){
     document.querySelectorAll(".c").forEach(c=>{const k=c.querySelector(".pc").textContent;if(open.has(k)){const d=c.querySelector("details:not(.tsd):not(.agd):not(.okd):not(.dx):not(.agpw):not(.snd)");if(d)d.open=true}if(okOpen.has(k))c.querySelectorAll("details.okd").forEach(d=>{if(okOpen.get(k).has(d.dataset.ok))d.open=true});if(tsOpen.has(k)){const d=c.querySelector("details.tsd");if(d)d.open=tsOpen.get(k)}});
     tLay();agSide();agBar();usvPlace();whMount();scrollBack(keep);document.querySelectorAll(".wvin").forEach(n=>{const v=wvSc.get(n.closest(".c").querySelector(".pc").textContent);if(v)n.scrollTop=v});wvPlace();
   }catch(e){if(GOT){jsErr(e,"load");document.getElementById("sum").textContent="⚠️ ошибка страницы (данные пришли): "+String(e&&e.message||e).slice(0,140);return}
-    if(!SRVOFF){SRVOFF=Date.now();document.body.classList.add("srvoff")}const w=Math.round((Date.now()-SRVOFF)/1000);
+    // 19.12 (Алмаз 17.12: «часто замирает на „Сервер обновляется“»): перезапуск после выкладки длится 15–30 с — первые 40 с
+    // страницу не гасим и плашку не показываем, тихо пробуем раз в 3 с; гасим, только если сервер молчит дольше
+    if(!SRVOFF)SRVOFF=Date.now();const w=Math.round((Date.now()-SRVOFF)/1000);
+    if(w<40){API="";NOMEM=1;clearTimeout(LOAD_OFF);LOAD_OFF=setTimeout(load,3000);return}
+    document.body.classList.add("srvoff");
     document.getElementById("sum").textContent=w<150?`⏳ Сервер обновляется (обычно до минуты) — данные ниже замерли на ${new Date(SRVOFF).toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit"})}, сами ПК работают. Проверяю каждые 3 с…`:`❌ Нет связи с сервером уже ${Math.round(w/60)} мин — проверь интернет; пробую каждые 3 с…`;
     API="";NOMEM=1;clearTimeout(LOAD_OFF);LOAD_OFF=setTimeout(load,3000)}}
 let LOAD_OFF=0;
