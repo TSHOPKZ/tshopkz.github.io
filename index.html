@@ -164,6 +164,14 @@ img,video{display:block;max-width:100%}
 .spin i{position:absolute;left:50%;top:50%;height:100%;max-width:100%;aspect-ratio:4/5;transform:translate(-50%,-50%);background-repeat:no-repeat;opacity:0;transition:opacity .3s}.spin i{transition:none}
 .spin span{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font:600 12.5px Onest,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:6px 13px;border-radius:20px;pointer-events:none;white-space:nowrap;transition:opacity .4s}
 .spin.used span{opacity:0}
+.spz{position:absolute;left:10px;top:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(12,13,17,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .15s}.spz:active{transform:scale(.9)}
+.szv{position:fixed;inset:0;z-index:9999;background:#050608}body.szo{overflow:hidden}
+.szs{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none}.szv.zm .szs{cursor:grab}
+.szs img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:50% 50%;will-change:transform;-webkit-user-drag:none}
+.szl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.6);padding:8px 14px;border-radius:20px;font:500 13px Onest,sans-serif;color:#ddd;pointer-events:none;transition:opacity .3s}
+.szx{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer;z-index:2}
+.sza{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font-size:30px;cursor:pointer;z-index:2}.szp{left:10px}.szn{right:10px}.szv.zm .sza{opacity:.35}
+.szh{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);font:500 12px Onest,sans-serif;color:#9aa0ad;background:rgba(0,0,0,.5);padding:6px 12px;border-radius:20px;max-width:92%;text-align:center;pointer-events:none}
 .spinbar{position:relative;height:34px;margin:10px 4px 0;touch-action:none;cursor:pointer}
 .spinbar:before{content:'';position:absolute;left:0;right:0;top:15px;height:4px;border-radius:4px;background:#3b3f4b}
 .spinbar b{position:absolute;top:3px;width:44px;height:28px;margin-left:-22px;border-radius:14px;background:var(--red);box-shadow:0 2px 10px rgba(0,0,0,.4);display:grid;place-items:center;color:#fff;font:700 13px Onest,sans-serif}
@@ -634,7 +642,11 @@ function spinInit(c,v){if(!c||!v||!v.spin)return;const s=c._s=v.spin,per=s.per||
   const L=c._L=[];for(let j=0;j<sh;j++){const i=document.createElement('i');c.prepend(i);L.push(i)}let left=sh;
   const ok=()=>{if(--left)return;L.forEach(i=>{i.style.backgroundSize=`${s.cols*100}% ${rows*100}%`});c._j=-1;spinSet(c,0);c.classList.add('rdy');c._auto=!c._still;spinRun(c)};
   L.forEach((i,j)=>{const im=new Image();im.onload=()=>{i.style.backgroundImage=`url(${im.src})`;ok()};im.src=`${R}img/${j?s.src.replace('_spin.jpg',`_spin${j}.jpg`):s.src}`});
-  let x0=0,f0=0,vel=0,lx=0,lt=0;const hold=()=>{c._auto=false;c._vel=0;clearTimeout(c._rt);c.classList.add('used')};
+  let x0=0,f0=0,vel=0,lx=0,lt=0;const hold=()=>{c._auto=false;c._vel=0;clearTimeout(c._rt);c.classList.add('used')};c._hold=hold;
+  // 19.12 (Алмаз «го делай»): 🔍 — ракурс в полном качестве (24 кадра из видео 4K, spin.hd), приблизить и рассмотреть
+  if(s.hd&&!c.querySelector('.spz')){const z=document.createElement('button');z.type='button';z.className='spz';z.setAttribute('aria-label','Рассмотреть ближе');
+    z.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg>';
+    z.addEventListener('pointerdown',e=>e.stopPropagation());z.addEventListener('click',e=>{e.stopPropagation();spinZoom(c)});c.appendChild(z)}
   c.addEventListener('pointerdown',e=>{if(!c.classList.contains('rdy'))return;c._dn=true;hold();x0=lx=e.clientX;lt=e.timeStamp;f0=c._f;vel=0;c.classList.add('drag');try{c.setPointerCapture(e.pointerId)}catch(_){}});
   c.addEventListener('pointermove',e=>{if(!c._dn)return;const per=s.n/(c.clientWidth||300);c._f=f0-(e.clientX-x0)*per;spinSet(c,c._f);const dt=e.timeStamp-lt;if(dt>0){vel=-(e.clientX-lx)*per/dt;lx=e.clientX;lt=e.timeStamp}});
   const up=()=>{if(!c._dn)return;c._dn=false;c.classList.remove('drag');c._vel=Math.abs(vel)>.004?vel:0;if(c._vel)spinRun(c);else spinAgain(c)};
@@ -642,6 +654,32 @@ function spinInit(c,v){if(!c||!v||!v.spin)return;const s=c._s=v.spin,per=s.per||
   const bar=document.getElementById('spinbar');if(bar){const go=e=>{const r=bar.getBoundingClientRect();c._f=Math.max(0,Math.min(.999,(e.clientX-r.left-22)/Math.max(1,r.width-44)))*s.n;spinSet(c,c._f)};
     bar.addEventListener('pointerdown',e=>{if(!c.classList.contains('rdy'))return;c._dn=true;hold();try{bar.setPointerCapture(e.pointerId)}catch(_){}go(e)});
     bar.addEventListener('pointermove',e=>{if(c._dn)go(e)});const bu=()=>{if(!c._dn)return;c._dn=false;spinAgain(c)};bar.addEventListener('pointerup',bu);bar.addEventListener('pointercancel',bu)}}
+function spinZoom(c){const s=c._s,h=s&&s.hd;if(!h||document.querySelector('.szv'))return;c._hold&&c._hold();
+  const n=h.n;let i=Math.round(((c._k||0)%s.n)/s.n*n)%n,z=1,tx=0,ty=0;
+  const ov=document.createElement('div');ov.className='szv';
+  ov.innerHTML=`<div class="szs"><img alt="Компьютер крупно" draggable="false"></div><div class="szl">Загружаем в полном качестве…</div>
+  <button type="button" class="szx" aria-label="Закрыть">✕</button><button type="button" class="sza szp" aria-label="Повернуть">‹</button><button type="button" class="sza szn" aria-label="Повернуть">›</button>
+  <div class="szh">Нажмите — приблизить, тяните — двигать${matchMedia('(hover:hover)').matches?', колёсико — масштаб':', двумя пальцами — масштаб'}</div>`;
+  document.body.appendChild(ov);document.body.classList.add('szo');
+  const im=ov.querySelector('img'),st=ov.querySelector('.szs'),ld=ov.querySelector('.szl'),sync=()=>{c._f=i*s.n/n;spinSet(c,c._f)};
+  const lim=()=>{const w=im.clientWidth,hh=im.clientHeight,mx=Math.max(0,(w*z-st.clientWidth)/2),my=Math.max(0,(hh*z-st.clientHeight)/2);
+    tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty));if(z<=1){tx=ty=0}};
+  const draw=an=>{lim();im.style.transition=an?'transform .25s':'none';im.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;ov.classList.toggle('zm',z>1)};
+  const load=()=>{ld.style.opacity=1;ld.textContent='Загружаем в полном качестве…';const u=`${R}img/${h.src.replace('_hd0.jpg',`_hd${i}.jpg`)}`,pre=new Image();pre.onload=()=>{im.src=u;ld.style.opacity=0;draw()};pre.onerror=()=>{ld.textContent='Не загрузилось — попробуйте ещё раз'};pre.src=u};
+  const zoomAt=(nz,cx,cy)=>{nz=Math.max(1,Math.min(4,nz));const r=st.getBoundingClientRect(),px=cx-r.left-r.width/2,py=cy-r.top-r.height/2;tx=px-(px-tx)*nz/z;ty=py-(py-ty)*nz/z;z=nz};
+  const close=()=>{ov.remove();document.body.classList.remove('szo');document.removeEventListener('keydown',key,true);sync();spinAgain(c)};
+  const turn=d=>{i=((i+d)%n+n)%n;sync();load()};
+  const key=e=>{if(e.key==='Escape'){e.stopPropagation();close()}else if(e.key==='ArrowLeft')turn(-1);else if(e.key==='ArrowRight')turn(1)};document.addEventListener('keydown',key,true);
+  ov.querySelector('.szx').onclick=close;ov.querySelector('.szp').onclick=()=>turn(-1);ov.querySelector('.szn').onclick=()=>turn(1);
+  const P=new Map();let moved=0,d0=0,z0=1,lx=0,ly=0;
+  st.addEventListener('pointerdown',e=>{st.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);moved=0;lx=e.clientX;ly=e.clientY;
+    if(P.size===2){const [a,b]=[...P.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1]);z0=z}});
+  st.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);
+    if(P.size===2){const [a,b]=[...P.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d0>0){zoomAt(z0*d/d0,(a[0]+b[0])/2,(a[1]+b[1])/2);moved=9;draw()}return}
+    const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);if(z>1){tx+=dx;ty+=dy;draw()}});
+  const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(P.size)return;if(moved<8){if(z>1){z=1;tx=ty=0}else zoomAt(2.5,e.clientX,e.clientY);draw(1)}};
+  st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+  st.addEventListener('wheel',e=>{e.preventDefault();zoomAt(z*Math.exp(-e.deltaY*.0025),e.clientX,e.clientY);draw()},{passive:false});load()}
 function openBuild(n){
   B=D.builds.find(b=>b.number===n);if(!B)return;IT=null;sel={};mode='cash';PW={};GMORE=false;const miss=CFGP?applyCfg(CFGP):[];CFGP=null;svHit(String(n));setHash(cfgHash());
   const v=V[n];
