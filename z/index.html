@@ -357,6 +357,15 @@ code{font-size:12px;color:var(--muted);word-break:break-all}
 .fni{vertical-align:-2px;color:#60a5fa;animation:fnr 1s linear infinite}@keyframes fnr{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.fni{animation:none}}
 
 /* 19.12 (Алмаз «всегда наверху»): оборот 360° — шапка кабинета */
+.spz{position:absolute;left:10px;top:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(12,13,17,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .15s}.spz:active{transform:scale(.9)}
+.ph.hsp .spz{left:auto;right:13%;top:62px}
+.szv{position:fixed;inset:0;z-index:9999;background:rgba(5,6,8,.96);display:flex;flex-direction:column}body.szo{overflow:hidden}
+.szs{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none}.szv.zm .szs{cursor:grab}
+.szs img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:50% 50%;will-change:transform;-webkit-user-drag:none}
+.szl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.6);padding:8px 14px;border-radius:20px;font-size:13px;color:#ddd;pointer-events:none;transition:opacity .3s}
+.szx{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer;z-index:2}
+.sza{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font-size:30px;cursor:pointer;z-index:2}.szp{left:10px}.szn{right:10px}.szv.zm .sza{opacity:.35}
+.szh{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:12px;color:#9aa0ad;background:rgba(0,0,0,.5);padding:6px 12px;border-radius:20px;white-space:nowrap;pointer-events:none}
 .ph.hsp{display:block;min-height:0;background:radial-gradient(60% 70% at 50% 40%,#2a1216,#0b0c0f 70%)}
 .ph.hsp .hsw{position:relative;height:min(48vh,430px);display:flex;justify-content:center}
 .ph.hsp .spn{position:relative;height:100%;aspect-ratio:4/5;max-width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 80%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
@@ -886,6 +895,11 @@ function spinStart(d){const c=document.getElementById("spn");if(!c||!d.spin||c._
   const again=()=>{clearTimeout(c._rt);c._rt=setTimeout(()=>{if(c._dn||c._vel||!c.isConnected||still)return;c._auto=true;run()},2500)};
   const run=()=>{if(c._raf)return;let t0=0;const st=t=>{c._raf=0;if(!c.isConnected)return;const dt=t0?Math.min(50,t-t0):16;t0=t;
     if(c._auto)c._f+=dt*s.n/11000;else if(c._vel){c._f+=c._vel*dt;c._vel*=Math.pow(.94,dt/16);if(Math.abs(c._vel)<.002){c._vel=0;again()}}else return;set(c._f);c._raf=requestAnimationFrame(st)};c._raf=requestAnimationFrame(st)};
+  c._set=set;c._stop=()=>{c._auto=false;c._vel=0;clearTimeout(c._rt);c.classList.add("used")};
+  // 19.12 (Алмаз «го делай»): 🔍 — этот ракурс в полном качестве (кадр из видео 4K), приблизить и рассмотреть
+  if(String(s.v).startsWith("@")&&!c.querySelector(".spz")){const z=document.createElement("button");z.type="button";z.className="spz";z.setAttribute("aria-label","Рассмотреть ближе");
+    z.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg>';
+    z.addEventListener("pointerdown",e=>e.stopPropagation());z.addEventListener("click",e=>{e.stopPropagation();spinZoom(c)});c.appendChild(z)}
   let left=sh;const ok=()=>{if(--left)return;L.forEach(i=>{i.style.backgroundSize=`${s.cols*100}% ${rows*100}%`});c._j=-1;set(0);c.classList.add("rdy");c._auto=!still;run()};
   L.forEach((i,j)=>{const im=new Image();im.onload=()=>{i.style.backgroundImage=`url(${im.src})`;ok()};im.src=own(s.v,`spin${j||""}.jpg`)});let x0=0,f0=0,vel=0,lx=0,lt=0;
   const stop=()=>{c._auto=false;c._vel=0;clearTimeout(c._rt);c.classList.add("used")};
@@ -901,6 +915,35 @@ function hudHTML(d,S){S=S||(SNS.v&&SNS.live?SNS.v:d.live&&d.live.sens);if(!S||!d
   const L=[S.ct?c("🧠",Math.round(S.ct)+"°",pc(S.cl),tw(S.ct)):S.cl!=null?c("🧠",Math.round(S.cl)+"%",""):"",S.gt?c("🎮",Math.round(S.gt)+"°",pc(S.gl),tw(S.gt)):""].filter(Boolean);
   const Rr=[S.fan?c('<svg class="fni" style="animation-duration:'+Math.max(.25,Math.min(2.5,900/S.fan)).toFixed(2)+'s" viewBox="0 0 24 24" width="13" height="13"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path fill="currentColor" d="M12 2c2.8 0 3.6 3.2 1.6 5.4l-.6.7a4 4 0 012.9 2.9l.7-.6C18.8 8.4 22 9.2 22 12s-3.2 3.6-5.4 1.6l-.7-.6a4 4 0 01-2.9 2.9l.6.7c2 2.2 1.2 5.4-1.6 5.4s-3.6-3.2-1.6-5.4l.6-.7A4 4 0 018.1 13l-.7.6C5.2 15.6 2 14.8 2 12s3.2-3.6 5.4-1.6l.7.6A4 4 0 0111 8.1l-.6-.7C8.4 5.2 9.2 2 12 2z"/></svg>',Math.round(S.fan).toLocaleString("ru-RU")," об/мин"):"",S.w?c("⚡",Math.round(S.w)," Вт"):"",S.ru&&S.rt?c("▦",(+S.ru).toFixed(1),"/"+Math.round(S.rt)+" ГБ"):""].filter(Boolean);
   return `<div class="hl0">${L.join("")}</div><div class="hr0">${Rr.join("")}</div>`}
+function spinZoom(c){const s=c._s;if(!s||document.querySelector(".szv"))return;c._stop&&c._stop();
+  const n=s.n,stp=Math.max(1,Math.round(n/24));let i=((c._k||0)%n+n)%n,z=1,tx=0,ty=0;
+  const ov=document.createElement("div");ov.className="szv";
+  ov.innerHTML=`<div class="szs"><img alt="Ваш компьютер крупно" draggable="false"></div><div class="szl">Загружаем в полном качестве…</div>
+  <button type="button" class="szx" aria-label="Закрыть">✕</button><button type="button" class="sza szp" aria-label="Повернуть">‹</button><button type="button" class="sza szn" aria-label="Повернуть">›</button>
+  <div class="szh">Нажмите — приблизить, тяните — двигать${matchMedia("(hover:hover)").matches?", колёсико — масштаб":", двумя пальцами — масштаб"}</div>`;
+  document.body.appendChild(ov);document.body.classList.add("szo");
+  const im=ov.querySelector("img"),st=ov.querySelector(".szs"),ld=ov.querySelector(".szl");
+  const lim=()=>{const w=im.clientWidth,h=im.clientHeight,mx=Math.max(0,(w*z-st.clientWidth)/2),my=Math.max(0,(h*z-st.clientHeight)/2);
+    tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty));if(z<=1){tx=ty=0}};
+  const draw=(an)=>{lim();im.style.transition=an?"transform .25s":"none";im.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;ov.classList.toggle("zm",z>1)};
+  const load=()=>{ld.style.opacity=1;const u=own(s.v,"spinhd.jpg")+"&i="+i,pre=new Image();pre.onload=()=>{im.src=u;ld.style.opacity=0;draw()};pre.onerror=()=>{ld.textContent="Не загрузилось — попробуйте ещё раз"};pre.src=u};
+  const zoomAt=(nz,cx,cy)=>{nz=Math.max(1,Math.min(4,nz));const r=st.getBoundingClientRect(),px=cx-r.left-r.width/2,py=cy-r.top-r.height/2;
+    tx=px-(px-tx)*nz/z;ty=py-(py-ty)*nz/z;z=nz};
+  const close=()=>{ov.remove();document.body.classList.remove("szo");document.removeEventListener("keydown",key);if(c._set){c._f=i;c._set(i)}};
+  const turn=d=>{i=((i+d*stp)%n+n)%n;if(c._set){c._f=i;c._set(i)}load()};
+  const key=e=>{if(e.key==="Escape")close();else if(e.key==="ArrowLeft")turn(-1);else if(e.key==="ArrowRight")turn(1)};document.addEventListener("keydown",key);
+  ov.querySelector(".szx").onclick=close;ov.querySelector(".szp").onclick=()=>turn(-1);ov.querySelector(".szn").onclick=()=>turn(1);
+  const P=new Map();let moved=0,d0=0,z0=1,lx=0,ly=0;
+  st.addEventListener("pointerdown",e=>{st.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);moved=0;lx=e.clientX;ly=e.clientY;
+    if(P.size===2){const [a,b]=[...P.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1]);z0=z}});
+  st.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);
+    if(P.size===2){const [a,b]=[...P.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d0>0){zoomAt(z0*d/d0,(a[0]+b[0])/2,(a[1]+b[1])/2);moved=9;draw()}return}
+    const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);if(z>1){tx+=dx;ty+=dy;draw()}});
+  const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(P.size)return;
+    if(moved<8){if(z>1){z=1;tx=ty=0}else zoomAt(2.5,e.clientX,e.clientY);draw(1)}};
+  st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
+  st.addEventListener("wheel",e=>{e.preventDefault();zoomAt(z*Math.exp(-e.deltaY*.0025),e.clientX,e.clientY);draw()},{passive:false});
+  addEventListener("resize",()=>draw(),{once:true});load()}
 function vidBlock(d){if(d.spin)return "";   // 19.12: оборот 360° — в шапке
   if(!d.video)return "";const pic=d.photo?own(d.photo,"photo.jpg"):"";
   return `<div class="card vb"><h3>Ваш компьютер вживую</h3><div class="vbw"><video src="${esc(own(d.video,"video.mp4"))}"${pic?` poster="${esc(pic)}"`:""} autoplay muted loop playsinline preload="auto"></video><span class="vbl"><i></i>Снято в мастерской TSHOP</span></div><p class="hint" style="margin:8px 0 0">Это именно ваш системный блок, а не фото с сайта.</p></div>`}
