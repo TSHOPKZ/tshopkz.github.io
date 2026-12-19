@@ -69,6 +69,12 @@ body.nofoc #nofoc{display:block}
 .esfl .ln{font-size:13px;color:#cfd3dc;padding:2px 0}.esfl .ln b{color:#fff}.esfl .ok{color:#8fe0a4}
 .w1{color:#f5d76e}.w2{color:#ff9aa2}.rmab{text-align:left}.rmab b{color:#fff}
 .lock{max-width:440px;margin:60px auto;text-align:center;font-size:16px;line-height:1.5}
+#cam{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column}
+#cam video{flex:1;width:100%;min-height:0;object-fit:contain;background:#000}
+#cam .cb{display:flex;gap:10px;padding:12px;justify-content:space-between;align-items:center}
+#cam .cb button{font-size:18px;padding:14px 18px;border-radius:14px;border:0;background:#333;color:#fff}
+#cam .cb .shot{width:78px;height:78px;border-radius:50%;background:#fff;border:6px solid #e53935;padding:0}
+#cam .ct{color:#fff;text-align:center;padding:8px;font-size:15px}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap"><style>/* Общее оформление всех экранов TSHOP (13.12, макет одобрен Алмазом «утверждай»).
    Один файл: сервер вставляет его в каждую страницу вместо <!--TSHOP_THEME--> (web_panel.publish_base).
    Поменял тут — поменялось в приложении, кабинете клиента, терминале и всех окнах поверх приложения. */
@@ -523,6 +529,31 @@ async function onMulti(codes,src){
   const odd=j.items.filter(x=>x.odd);if(odd.length){sound("ask","проверь серийник");show("warn","⚠️ "+(j.name||""),odd.map(x=>x.code+" не похож на остальные (как "+x.odd+"). Не серийник — ↩️ или 🗑 в «Что на складе»").join("\n")+"\n"+j.msg);drawExtra();focusScan();return}
   sound(n>0&&!bad.length?"ok":dupOnly?"dup":n>0||j.items.some(x=>x.t==="warn")?"ask":"bad");show(bad.length&&!dupOnly?"warn":dupOnly?"info":"ok",(n?"✅ ":dupOnly?"🔁 Уже в базе · ":"")+(j.name||"Связка кодов"),j.msg+(bad.length?"\n"+bad.slice(0,6).join("\n"):""));
   drawExtra();focusScan()}
+// 19.12 (Алмаз: «жму камеру — открывается файловый менеджер, нужна сразу камера»): браузер терминала не слушает
+// capture у <input type=file> — своя камера на странице (getUserMedia); нет доступа к камере — прежний выбор файла
+let CAMS=null;
+function snapPhoto(cb,title){
+  const fallback=()=>{let f=document.getElementById("camf");if(!f){f=document.createElement("input");f.type="file";f.accept="image/*";f.capture="environment";f.id="camf";f.style.display="none";document.body.appendChild(f)}
+    f.onchange=()=>{const x=f.files&&f.files[0];f.value="";if(x)cb(x)};f.click()};
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){fallback();return}
+  const box=document.createElement("div");box.id="cam";
+  box.innerHTML=`<div class="ct">${esc(title||"📷 Наведи на наклейку и нажми круг")}</div><video playsinline autoplay muted></video>
+    <div class="cb"><button data-c="x">✖ Отмена</button><button class="shot" data-c="s" aria-label="Снять"></button><button data-c="f">🖼 Файл</button></div>`;
+  document.body.appendChild(box);const v=box.querySelector("video");
+  const stop=()=>{try{CAMS&&CAMS.getTracks().forEach(t=>t.stop())}catch(e){}CAMS=null;box.remove();try{focusScan()}catch(e){}};
+  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false})
+    .then(st=>{CAMS=st;v.srcObject=st;const tr=st.getVideoTracks()[0];
+      try{const c=tr.getCapabilities&&tr.getCapabilities();if(c&&c.focusMode&&c.focusMode.includes("continuous"))tr.applyConstraints({advanced:[{focusMode:"continuous"}]})}catch(e){}})
+    .catch(()=>{stop();fallback()});
+  box.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const c=b.dataset.c;
+    if(c==="x"){stop();return}
+    if(c==="f"){stop();fallback();return}
+    if(c==="s"){if(!CAMS||!v.videoWidth)return;let blob=null;
+      try{if(window.ImageCapture){blob=await new ImageCapture(CAMS.getVideoTracks()[0]).takePhoto()}}catch(e){blob=null}
+      if(!blob){const k=document.createElement("canvas");k.width=v.videoWidth;k.height=v.videoHeight;k.getContext("2d").drawImage(v,0,0);
+        blob=await new Promise(r=>k.toBlob(r,"image/jpeg",.92))}
+      stop();if(blob)cb(blob)}});
+}
 // фото наклеек: камера терминала, коды читает сам браузер (BarcodeDetector) — 12 серийников с большой коробки за раз
 let LASTPHOTO=0;   // 15.12: серийники с фото учат вид серийника товара (и ждавшие после фото — 10 мин)
 async function photoCodes(file){
@@ -639,8 +670,7 @@ async function doAct(a,el){
   if(a==="chsup"){S.pickSup=1;S.pickWait=0;render();return}
   if(a==="rmalist"){show("info","⏳ Собираю список…","");const j=await call({act:"rma_list"});if(j.t==="rma_list"){RMALIST=j;RMAN=j.n;render();show("info","",j.n?"Брак ниже, по поставщикам":"Брака нет")}else{beep(false);show("bad",j.msg||"Ошибка","")}return}
   if(a==="normalist"){RMALIST=null;render();return}
-  if(a==="rmaphoto"){let f=document.getElementById("rmf");if(!f){f=document.createElement("input");f.type="file";f.accept="image/*";f.capture="environment";f.id="rmf";f.style.display="none";document.body.appendChild(f);
-      f.onchange=()=>{const x=f.files&&f.files[0];f.value="";if(x)rmaPhoto(x)}}f.click();return}
+  if(a==="rmaphoto"){snapPhoto(x=>rmaPhoto(x),"📷 Сними наклейку — прочитаю модель");return}
   if(a==="rmax"){RMA=null;RMAQ="";render();show("info","","Хорошо, ничего не делаю");return}
   if(a==="rmanosn"&&RMA){RMA.nosn=1;render();show("info","","Без серийника — выбери строку ЭСФ");return}
   if(a==="rmafind"&&RMA){const t=(document.getElementById("rmaq")||{}).value||"";RMAQ=t;const j=await call({act:"rma_find",text:t});
@@ -677,8 +707,7 @@ async function doAct(a,el){
     if(j.t==="added"){CUR.stock=j.stock;esfAfter(j);show("ok","✅ "+j.msg,j.name);
       if(S.mode==="count"){logAdd("📋","без S/N · "+j.name,{count:1,iid:j.iid,nw:j.new?1:0});cntBump(1,j.new?1:0)}else logAdd("📥","без S/N · "+j.name,{iid:j.iid});drawExtra()}else show("bad",j.msg,"");focusScan();return}
   if(a==="report"){show("info","⏳ Считаю итоги…","");const j=await call({act:"count_report"});REPORT=j;CUR=null;show("info","","Итоги ниже");drawExtra();return}
-  if(a==="photo"){let f=document.getElementById("phf");if(!f){f=document.createElement("input");f.type="file";f.accept="image/*";f.capture="environment";f.id="phf";f.style.display="none";document.body.appendChild(f);
-      f.onchange=()=>{const x=f.files&&f.files[0];f.value="";if(x)photoCodes(x)}}f.click();return}
+  if(a==="photo"){snapPhoto(x=>photoCodes(x),"📷 Сними наклейки — коробку и серийники");return}
   if(a==="nopend"){PEND=[];drawExtra();focusScan();return}
   if(a==="esfre"){if(!CUR)return;const j=await call({act:"esf_again",cur:CUR.pkey});await esfSet(j);return}
   if(a==="esflist"){show("info","⏳ Смотрю ЭСФ…","");const j=await call({act:"esf_open"});if(j.t!=="esf_list"){beep(false);show("bad",j.msg||"Ошибка","");return}
@@ -714,8 +743,7 @@ document.addEventListener("click",async e=>{
   if(b.dataset.snkb){const k=b.dataset.snkb,r=(ORDER&&ORDER.rows||[]).find(x=>x.k===k)||{};   // 12.12: серийник руками
     const t=prompt("Серийник — "+(r.name||k)+(r.val?" ("+r.val+")":"")+":\nвпиши как на наклейке после S/N","");if(t===null||!t.trim()){focusScan();return}
     await snPut(k,t);return}
-  if(b.dataset.snph){const k=b.dataset.snph;let f=document.getElementById("snf");if(!f){f=document.createElement("input");f.type="file";f.accept="image/*";f.capture="environment";f.id="snf";f.style.display="none";document.body.appendChild(f)}
-    f.onchange=()=>{const x=f.files&&f.files[0];f.value="";if(x)snPhoto(x,k)};f.click();return}
+  if(b.dataset.snph){const k=b.dataset.snph;snapPhoto(x=>snPhoto(x,k),"📷 Сними наклейку с серийником");return}
   if(b.dataset.ssdmore){const j=await call({act:"ssd_more",order:S.order});if(j.order&&j.order.id)ORDER=j.order;beep(j.t!=="err");render();show(j.t==="err"?"bad":"info","",j.msg);focusScan();return}
   if(b.dataset.nosn){const k=b.dataset.nosn,r=(ORDER&&ORDER.rows||[]).find(x=>x.k===k);
     if(r&&!r.nosn&&!b.classList.contains("sure")){b.classList.add("sure");b.textContent=r.bind?"ПК не узнает заказ — точно?":"точно без S/N?";setTimeout(()=>{b.classList.remove("sure");b.textContent="без S/N"},4000);return}
@@ -829,7 +857,7 @@ setInterval(()=>{const s=document.getElementById("scan");if(!s)return;const a=do
 // со старой страницей и терминал так на ней и оставался; теперь к метке дописывается время.
 // 29.11 20:42: терминал держал старую страницу из кеша (новые кнопки «Что это?» не появлялись). Метку APPV ставит сервер
 // при публикации (web_panel.publish_base); вышла новая — страница сама перезагружается, если ничего не вводишь.
-const APPV="7e09433013";
+const APPV="fe779fb906";
 if(location.hostname.endsWith("tshopkz.kz")&&!APPV.startsWith("__")){
   const chk=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();
     const m=t.match(/const APPV="(\w+)"/);const a=document.activeElement;
