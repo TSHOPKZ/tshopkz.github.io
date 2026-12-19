@@ -458,9 +458,13 @@ async function load(retry){
     const j=await r.json();
     const pending=Object.keys(ED.set).length||ED.add.length||ED.open||SHEET||GS||ISSUE||UP||(document.activeElement&&document.activeElement.tagName==="SELECT");
     if(!BUSY&&!pending&&!(document.activeElement&&document.activeElement.tagName==="SELECT"))render(j);
+    else{clearTimeout(timer);timer=setTimeout(()=>load(),30000)}   // 19.12: не перерисовали (клиент что-то заполняет) — опрос всё равно продолжается
   }catch(e){
     if(!retry){BASE="";return load(true)}
-    if(!$(".ph")&&!$(".hero"))fail("Статус сейчас обновляется — загляните через пару минут или напишите нам.");
+    // 19.12 (ZQRT, Алмаз: «чистка не отразилась в кабинете»): сервер перезапускался после выкладки — запрос падал, а следующий
+    // опрос ставился только после удачной отрисовки, и кабинет замирал до перезагрузки страницы. Теперь пробуем снова сами
+    clearTimeout(timer);timer=setTimeout(()=>load(),8000);
+    if(!$(".ph")&&!$(".hero"))fail("Статус сейчас обновляется — страница откроется сама через несколько секунд.");
   }
 }
 function addonsHTML(d){
