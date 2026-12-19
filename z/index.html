@@ -178,7 +178,7 @@ code{font-size:12px;color:var(--muted);word-break:break-all}
 .dx[open] summary:after,.dx2[open] summary:after,.dx3[open] summary:after{content:"Скрыть ▴"}
 .dx .stp2{margin-top:10px}.dx2 summary{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#9a9eab}.dx2[open] summary{margin-bottom:10px}
 .dx3{margin-top:10px;border-top:1px solid #23262d;padding-top:10px}.dx3[open] summary{margin-bottom:6px}.dx3 .mdl{display:block}
-.spn{background:#000 center/cover no-repeat;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.spn>i.sl{position:absolute;inset:0;background-repeat:no-repeat;opacity:0;transition:opacity .3s}.spn.rdy>i.sl:first-child{opacity:1}.spn>i.sl+i.sl{transition:none}
+.spn{background:#000 center/cover no-repeat;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.spn>i.sl{position:absolute;inset:0;background-repeat:no-repeat;opacity:0;transition:opacity .3s}.spn>i.sl{transition:none}
 .spn .spnh{position:absolute;right:10px;top:10px;font-size:12px;font-weight:700;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:20px;transition:opacity .4s;pointer-events:none}.spn.used .spnh{opacity:0}
 .spnb{position:relative;height:34px;margin:8px 4px 0;touch-action:none;cursor:pointer}.spnb:before{content:"";position:absolute;left:0;right:0;top:15px;height:4px;border-radius:4px;background:rgba(255,255,255,.15)}.spnb b{position:absolute;top:3px;width:44px;height:28px;margin-left:-22px;border-radius:14px;background:#e5232b;display:grid;place-items:center;color:#fff;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.4)}
 .vb .vbw{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/5}.vb video{width:100%;height:100%;object-fit:cover;display:block}.vb .vbl{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:20px}.vb .vbl i{width:7px;height:7px;border-radius:50%;background:#e5232b;animation:onp 2s infinite}
@@ -828,19 +828,20 @@ function vfsOpen(u){const o=document.createElement("div");o.className="vfo";o.in
   o.onclick=e=>{if(e.target.tagName!=="VIDEO")o.remove()};document.body.appendChild(o)}
 // 19.12 (Алмаз: «видео 360 скидываем — в кабинете должна быть крутилка»): видео оборота на столе → крутит пальцем/полоской
 function spinBlock(d){const pic=d.photo?own(d.photo,"photo.jpg"):"";
-  return `<div class="card vb"><h3>Ваш компьютер со всех сторон</h3><div class="vbw spn" id="spn" style="background-image:url('${esc(pic)}')"><i class="sl"></i><i class="sl"></i><span class="vbl"><i></i>Снято в мастерской TSHOP</span><span class="spnh">↔ покрутите пальцем</span></div>
+  return `<div class="card vb"><h3>Ваш компьютер со всех сторон</h3><div class="vbw spn" id="spn" style="background-image:url('${esc(pic)}')"><span class="vbl"><i></i>Снято в мастерской TSHOP</span><span class="spnh">↔ покрутите пальцем</span></div>
   <div class="spnb" id="spnb"><b><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L1 7l5 5M16 2l5 5-5 5"/></svg></b></div><p class="hint" style="margin:8px 0 0">Это именно ваш системный блок на поворотном столе, а не фото с сайта.</p></div>`}
-function spinStart(d){const c=document.getElementById("spn");if(!c||!d.spin||c._s)return;const s=c._s=d.spin,rows=Math.ceil(s.n/s.cols),im=new Image(),bar=document.getElementById("spnb");c._f=0;
-  // 19.12 (Алмаз: «дерганая — плавно, пусть сама потихоньку двигается, стрелки на красном»): плавный переход между соседними кадрами (второй слой), после касания через 2,5 с снова крутится сама
-  const L=c.querySelectorAll(":scope>i.sl"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const pos=k=>{k=((k%s.n)+s.n)%s.n;return`${s.cols>1?(k%s.cols)/(s.cols-1)*100:0}% ${rows>1?Math.floor(k/s.cols)/(rows-1)*100:0}%`};
-  const set=f=>{const g=((f%s.n)+s.n)%s.n,k=Math.floor(g),fr=g-k;if(k!==c._k){c._k=k;L[0].style.backgroundPosition=pos(k);L[1].style.backgroundPosition=pos(k+1)}L[1].style.opacity=fr.toFixed(3);
+function spinStart(d){const c=document.getElementById("spn");if(!c||!d.spin||c._s)return;const s=c._s=d.spin,bar=document.getElementById("spnb");c._f=0;
+  // 19.12 (Алмаз: «дерганая», «двоится»): только настоящие кадры видео (до 180 за оборот, несколько лент по per кадров), без смешивания; после касания через 2,5 с снова крутится сама
+  const per=s.per||s.n,sh=s.sh||1,rows=Math.ceil(per/s.cols),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  c.querySelectorAll(":scope>i.sl").forEach(i=>i.remove());const L=[];for(let j=0;j<sh;j++){const i=document.createElement("i");i.className="sl";c.prepend(i);L.push(i)}
+  const set=f=>{const g=((f%s.n)+s.n)%s.n,k=Math.round(g)%s.n;if(k!==c._k){const j=Math.floor(k/per),q=k%per;L[j].style.backgroundPosition=`${s.cols>1?(q%s.cols)/(s.cols-1)*100:0}% ${rows>1?Math.floor(q/s.cols)/(rows-1)*100:0}%`;
+      if(j!==c._j){L.forEach((x,m)=>x.style.opacity=m===j?1:0);c._j=j}c._k=k}
     if(bar)bar.firstChild.style.left=`calc(22px + (100% - 44px) * ${(g/s.n).toFixed(4)})`};
   const again=()=>{clearTimeout(c._rt);c._rt=setTimeout(()=>{if(c._dn||c._vel||!c.isConnected||still)return;c._auto=true;run()},2500)};
   const run=()=>{if(c._raf)return;let t0=0;const st=t=>{c._raf=0;if(!c.isConnected)return;const dt=t0?Math.min(50,t-t0):16;t0=t;
     if(c._auto)c._f+=dt*s.n/11000;else if(c._vel){c._f+=c._vel*dt;c._vel*=Math.pow(.94,dt/16);if(Math.abs(c._vel)<.002){c._vel=0;again()}}else return;set(c._f);c._raf=requestAnimationFrame(st)};c._raf=requestAnimationFrame(st)};
-  im.onload=()=>{L.forEach(i=>{i.style.backgroundImage=`url(${im.src})`;i.style.backgroundSize=`${s.cols*100}% ${rows*100}%`});set(0);c.classList.add("rdy");c._auto=!still;run()};
-  im.src=own(s.v,"spin.jpg");let x0=0,f0=0,vel=0,lx=0,lt=0;
+  let left=sh;const ok=()=>{if(--left)return;L.forEach(i=>{i.style.backgroundSize=`${s.cols*100}% ${rows*100}%`});c._j=-1;set(0);c.classList.add("rdy");c._auto=!still;run()};
+  L.forEach((i,j)=>{const im=new Image();im.onload=()=>{i.style.backgroundImage=`url(${im.src})`;ok()};im.src=own(s.v,`spin${j||""}.jpg`)});let x0=0,f0=0,vel=0,lx=0,lt=0;
   const stop=()=>{c._auto=false;c._vel=0;clearTimeout(c._rt);c.classList.add("used")};
   c.addEventListener("pointerdown",e=>{if(!c.classList.contains("rdy"))return;c._dn=true;stop();x0=lx=e.clientX;lt=e.timeStamp;f0=c._f;vel=0;try{c.setPointerCapture(e.pointerId)}catch(_){}});
   c.addEventListener("pointermove",e=>{if(!c._dn)return;const per=s.n/(c.clientWidth||300);c._f=f0-(e.clientX-x0)*per;set(c._f);const dt=e.timeStamp-lt;if(dt>0){vel=-(e.clientX-lx)*per/dt;lx=e.clientX;lt=e.timeStamp}});
