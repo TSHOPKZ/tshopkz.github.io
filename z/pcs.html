@@ -641,7 +641,7 @@ const SRVP={warranty:["hw","disk","ram","cpu","gpu","psu","bots"],tradein:["hw",
   // игровой тест бессмысленен (качать 35 ГБ ради 30 FPS), БП у ноутбука не проверить. На ПК уходит как sale (журнал целиком, вывод «можно продавать»).
   office:["hw","disk","ram","cpu","gpu"]};
 const SRVK={q:0.5,n:1,l:3};
-function srvMin(it,mu){return it.x?Math.max(3,Math.round(it.m*(SRVK[mu]||1))):it.m}
+function srvMin(it,mu,bm){if(it.k==="bots"&&+bm)return +bm;return it.x?Math.max(3,Math.round(it.m*(SRVK[mu]||1))):it.m}
 // 29.11 (Алмаз: «файл запустил — сажусь за свой компьютер, даю задачу или выбираю готовую, ты делаешь и присылаешь отчёт;
 // в процессе видно, что происходит и сколько примерно занимает»): мини-чат «🤖 Задача для Claude» — shop_agent.py на сервере
 // 29.11 03:35: готовые скрипты (⚡, без ИИ, бесплатно) приходят с сервера — a.chips; здесь — только подсказки для Claude
@@ -828,7 +828,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.c
 function srvStat(p){const s=p.srv||{},its=s.items||[],sel=s.sel||[],r={};
   if(p.fin||!s.busy){(p.items||[]).forEach(x=>{if(!x.k||r[x.k])return;r[x.k]={st:x.s==="FAIL"?"fa":x.s==="WARN"?"wa":"ok",n:String(x.t||"").replace(/^[^:]*:\s*/,"")}});return r}
   const stg=String(p.stg||"").toLowerCase(),cur=k=>{const t=String((its.find(i=>i.k===k)||{}).t||k).toLowerCase();return !!stg&&(t.startsWith(stg)||stg.startsWith(t.split(/[ ,/—]/)[0]))};
-  const mins=sel.map(k=>{const i=its.find(x=>x.k===k);return i?srvMin(i,s.mult||"n"):0});let ci=sel.findIndex(cur);
+  const mins=sel.map(k=>{const i=its.find(x=>x.k===k);return i?srvMin(i,s.mult||"n",s.bm):0});let ci=sel.findIndex(cur);
   if(ci<0){const tot=mins.reduce((a,b)=>a+b+1,0),gone=tot*(p.pct||0)/100;let acc=0;ci=sel.length-1;for(let j=0;j<sel.length;j++){acc+=mins[j]+1;if(acc>gone){ci=j;break}}}
   const m=String(p.now||"").match(/(\d+)\s*из\s*~?\s*(\d+)\s*мин/);
   sel.forEach((k,j)=>r[k]=j<ci?{st:"ok",n:"проверено"}:j===ci?{st:"run",n:m?`проверяю · ${m[1]} из ~${m[2]} мин`:"проверяю"}:{st:"wait",n:mins[j]?`впереди · ~${mins[j]} мин`:"впереди"});
@@ -851,7 +851,7 @@ function srvHw(p){const s=p.srv||{},its=s.items||[],st=srvStat(p),used=new Set()
   Object.keys(st).filter(k=>!used.has(k)).forEach(k=>L.push(row("🎯",esc((its.find(i=>i.k===k)||{}).t||k),k)));
   return L.length?`<ul class="it hwl">${L.join("")}</ul>`:""}
 function srvLiveHTML(p){const s=p.srv||{},its=s.items||[],sel=s.sel||[];
-  const tot=sel.reduce((n,k)=>{const i=its.find(x=>x.k===k);return n+(i?srvMin(i,s.mult||"n")+1:0)},0);
+  const tot=sel.reduce((n,k)=>{const i=its.find(x=>x.k===k);return n+(i?srvMin(i,s.mult||"n",s.bm)+1:0)},0);
   const o={at:FETCHED||Date.now(),ago:p.ago||0,sn:SNOW||Date.now()/1000,sv0:p.sv0||0,svp0:p.svp0||0,mv:p.mv||0,stg:p.stg||"",pct:p.pct||0,tot};
   const v=srvLive(o),stg=String(p.stg||"").toLowerCase(),m=String(p.now||"").match(/(\d+)\s*из\s*~?\s*(\d+)\s*мин/);
   const cur=k=>{const t=String((its.find(i=>i.k===k)||{}).t||k).toLowerCase();return !!stg&&(t.startsWith(stg)||stg.startsWith(t.split(/[ ,/—]/)[0]))};
@@ -860,7 +860,7 @@ function srvLiveHTML(p){const s=p.srv||{},its=s.items||[],sel=s.sel||[];
     ${p.now?`<div class="sgn">▶ ${esc(p.now)}</div>`:""}${m&&+m[2]?`<div class="bar sm"><i style="width:${Math.max(2,Math.min(100,Math.round(100*m[1]/m[2])))}%"></i></div>`:""}
     </div>`}
 // 11.12 (Алмаз: «как у новых компов — пройденные этапы галочками»): этапы проверки списком — ✅ пройдено · ▶ идёт · ⏳ впереди
-function srvSteps(p,sel,its,cur,m){if(!sel.length)return"";const s=p.srv||{},mu=s.mult||"n",mins=sel.map(k=>{const i=its.find(x=>x.k===k);return i?srvMin(i,mu):0});
+function srvSteps(p,sel,its,cur,m){if(!sel.length)return"";const s=p.srv||{},mu=s.mult||"n",mins=sel.map(k=>{const i=its.find(x=>x.k===k);return i?srvMin(i,mu,s.bm):0});
   let ci=sel.findIndex(cur);
   if(ci<0){const tot=mins.reduce((a,b)=>a+b+1,0),gone=tot*(p.pct||0)/100;let acc=0;ci=sel.length-1;for(let j=0;j<sel.length;j++){acc+=mins[j]+1;if(acc>gone){ci=j;break}}}
   return `<ul class="it">${sel.map((k,j)=>{const t=esc((its.find(i=>i.k===k)||{}).t||k);
@@ -961,12 +961,12 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
   g.disabled=true;const p=PCS.find(x=>x.pc===pc)||{};await send(pc,"servis","sale:n:"+ks);if(!p.used)send(pc,"svc","used")});
 function srvSheet(pc,mode){const p=PCS.find(x=>x.pc===pc)||{},s=p.srv||{},its=s.items||[];
   const pre=new Set(mode==="custom"?(s.sel&&s.sel.length?s.sel:[]):SRVP[mode]||[]),mu=s.mult||"n";
-  sheet(`<h3>${SRVM[mode]||"Проверки"} · ${esc(pc)}</h3>${its.map(i=>`<label class="${i.on?"":"hv"}"><input type="checkbox" name="sk" value="${esc(i.k)}" data-m="${i.m}" data-long="${i.x?1:0}"${i.on?(pre.has(i.k)?" checked":""):" disabled"}><span><b>${esc(i.t)}</b><br><span style="color:var(--mut);font-size:12px">${esc(i.on?i.d:(i.why||"недоступно"))}</span></span></label>`).join("")}
+  sheet(`<h3>${SRVM[mode]||"Проверки"} · ${esc(pc)}</h3>${its.map(i=>`<label class="${i.on?"":"hv"}"><input type="checkbox" name="sk" value="${esc(i.k)}" data-m="${i.m}" data-long="${i.x?1:0}"${i.on?(pre.has(i.k)?" checked":""):" disabled"}><span><b>${esc(i.t)}</b><br><span style="color:var(--mut);font-size:12px">${esc(i.on?i.d:(i.why||"недоступно"))}</span>${i.k==="bots"&&i.on?`<br><select id="srvbm" style="margin-top:4px"><option value="">по времени тестов</option>${[10,30,60,120,180].map(v=>`<option value="${v}"${+s.bm===v?" selected":""}>${v<60?v+" мин":v/60+" ч"}</option>`).join("")}</select>`:""}</span></label>`).join("")}
   <div style="margin-top:8px">Время тестов: <label style="display:inline-flex"><input type="radio" name="sm" value="q"${mu==="q"?" checked":""}>быстро ×0,5</label> <label style="display:inline-flex"><input type="radio" name="sm" value="n"${mu!=="q"&&mu!=="l"?" checked":""}>обычно</label> <label style="display:inline-flex"><input type="radio" name="sm" value="l"${mu==="l"?" checked":""}>долго ×3</label></div>
   <div id="srvtot" class="eta"></div>
   <div class="row"><button class="no" data-x>Отмена</button><button class="go" data-go="servis" data-pc="${esc(pc)}" data-smode="${esc(mode)}"><i></i><span style="position:relative">▶ Старт</span></button></div>`);srvTot()}
 function srvTot(){const e=document.getElementById("srvtot");if(!e)return;const mu=(document.querySelector("#sbox input[name=sm]:checked")||{}).value||"n";
-  const ks=[...document.querySelectorAll("#sbox input[name=sk]:checked")];let t=0;for(const i of ks)t+=srvMin({m:+i.dataset.m,x:i.dataset.long==="1"},mu)+1;
+  const ks=[...document.querySelectorAll("#sbox input[name=sk]:checked")],bm=(document.getElementById("srvbm")||{}).value||"";let t=0;for(const i of ks)t+=srvMin({k:i.value,m:+i.dataset.m,x:i.dataset.long==="1"},mu,bm)+1;
   e.textContent=ks.length?`выбрано ${ks.length} · всего ~${t} мин. ПК в это время не трогать.`:"ничего не выбрано"}
 document.addEventListener("change",e=>{if(e.target.closest("#sbox"))srvTot()});
 // 01.12 (Алмаз: «висит столько окон, не понятно, что происходит; выпадающие списки, что сейчас делается; если что-то не
@@ -1622,7 +1622,8 @@ document.addEventListener("click",e=>{
   if(go){const pc=go.dataset.pc,act=go.dataset.go;let arg=go.dataset.arg||"";
     if(act==="games")arg=[...document.querySelectorAll("#sbox input:checked")].map(i=>i.value).join(",");
     if(act==="servis"&&!arg){const ks=[...document.querySelectorAll("#sbox input[name=sk]:checked")].map(i=>i.value);if(!ks.length){toast("Отметь хотя бы одну проверку");return}
-      arg=(go.dataset.smode==="office"?"sale":(go.dataset.smode||"custom"))+":"+((document.querySelector("#sbox input[name=sm]:checked")||{}).value||"n")+":"+ks.join(",")}
+      const bm=ks.includes("bots")?((document.getElementById("srvbm")||{}).value||""):"";   // 19.12: время теста с ботами — «n60»
+      arg=(go.dataset.smode==="office"?"sale":(go.dataset.smode||"custom"))+":"+((document.querySelector("#sbox input[name=sm]:checked")||{}).value||"n")+bm+":"+ks.join(",")}
     if(act==="app"){const i=document.querySelector("#sbox input:checked");arg=i?i.value:""}
     if(act==="bind"){const i=document.querySelector("#sbox input[name=bo]:checked");arg=i?i.value:"";
       if((document.getElementById("tiw")||{}).checked){if(!/^[A-Z0-9]{4}$/.test(arg)){toast("Выбери заказ клиента");return}send(pc,"svc","trade:"+arg);return}}
