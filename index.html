@@ -159,6 +159,11 @@ img,video{display:block;max-width:100%}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px;background:var(--card2)}
 .gal::-webkit-scrollbar{display:none}
 .gal>*{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/5;object-fit:cover}
+.spin{position:relative;background:#000 center/cover no-repeat;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden}
+.spin.drag{cursor:grabbing}
+.spin i{position:absolute;inset:0;background-repeat:no-repeat;opacity:0;transition:opacity .3s}.spin.rdy i{opacity:1}
+.spin span{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font:600 12.5px Onest,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:6px 13px;border-radius:20px;pointer-events:none;white-space:nowrap;transition:opacity .4s}
+.spin.used span{opacity:0}
 .dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
 .dots i{width:6px;height:6px;border-radius:9px;background:#3b3f4b;transition:all .35s var(--spring)}
 .dots i.on{width:20px;background:var(--red)}
@@ -503,7 +508,7 @@ function list(){
 }
 let io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -20px'});
 let vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().then(()=>v.classList.add('pl')).catch(()=>{})}else v.pause()}),{threshold:.5});
-function cardB(b,i){const v=V[b.number]&&V[b.number].loop;return`<div class="card" data-b="${b.number}" style="transition-delay:${(i%4)*60}ms"><div class="ph"><img loading="lazy" src="${R}img/${b.number}.jpg" alt="">${v?`<video muted playsinline loop preload="none" data-src="${R}img/${esc(v)}"></video><span class="live"><i></i>видео</span>`:''}<span class="num">${b.number}</span>${eyeHTML(String(b.number))}</div><div class="cb"><h3>${esc(short(b.cpu))} · ${esc(short(b.gpu))}</h3><div class="s">${esc(b.ram.replace(/ \(.*\)/,''))} · ${esc(b.ssd)}${b.type==='kit'?' · монитор, клава, мышь':''}</div><div class="pr">${fmt(b.cash)}</div><div class="mo">Kaspi <b>${fmt(b.monthly).replace(' ₸','')} ₸/мес</b></div><div class="cf">${cs2Line(b)}</div><span class="st${b.in_stock?'':' o'}"><i></i>${b.in_stock?(b.ready?'Готов сегодня':'В наличии'):'Под заказ'}</span><button class="cmpb${CMP.includes(b.number)?' on':''}" data-cmp="${b.number}" aria-label="Сравнить"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zm14 0l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg></button></div></div>`}
+function cardB(b,i){const v=V[b.number]&&V[b.number].loop;return`<div class="card" data-b="${b.number}" style="transition-delay:${(i%4)*60}ms"><div class="ph"><img loading="lazy" src="${R}img/${b.number}.jpg" alt="">${v?`<video muted playsinline loop preload="none" data-src="${R}img/${esc(v)}"></video><span class="live"><i></i>${V[b.number].spin?'360°':'видео'}</span>`:''}<span class="num">${b.number}</span>${eyeHTML(String(b.number))}</div><div class="cb"><h3>${esc(short(b.cpu))} · ${esc(short(b.gpu))}</h3><div class="s">${esc(b.ram.replace(/ \(.*\)/,''))} · ${esc(b.ssd)}${b.type==='kit'?' · монитор, клава, мышь':''}</div><div class="pr">${fmt(b.cash)}</div><div class="mo">Kaspi <b>${fmt(b.monthly).replace(' ₸','')} ₸/мес</b></div><div class="cf">${cs2Line(b)}</div><span class="st${b.in_stock?'':' o'}"><i></i>${b.in_stock?(b.ready?'Готов сегодня':'В наличии'):'Под заказ'}</span><button class="cmpb${CMP.includes(b.number)?' on':''}" data-cmp="${b.number}" aria-label="Сравнить"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zm14 0l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg></button></div></div>`}
 function cardL(l,i){return`<div class="card" data-l="${l.i}" style="transition-delay:${(i%4)*60}ms"><div class="ph nbp"><img loading="lazy" src="${R}${esc(l.img||'')}" alt="">${l.gaming?'<span class="num">Игровой</span>':''}${eyeHTML(lKey(l))}</div><div class="cb"><h3>${esc(l.title)}</h3><div class="s">${esc([l.cpu,l.gpu,l.ram,l.ssd,l.screen].filter(Boolean).join(' · '))}</div><div class="pr">${fmt(l.cash)}</div><div class="mo">Kaspi <b>${fmt(l.monthly).replace(' ₸','')} ₸/мес</b></div><span class="st o"><i></i>Под заказ 3–5 дней</span></div></div>`}
 function cardU(u,i){return`<div class="card" data-u="${u.id}" style="transition-delay:${(i%4)*60}ms"><div class="ph"><img loading="lazy" src="${R}${esc(u.photos&&u.photos[0]||'')}" alt=""><span class="num" style="background:#5b6170">Б-${String(u.id).padStart(2,'0')}</span>${eyeHTML('u'+u.id)}</div><div class="cb"><h3>${esc(u.title)}</h3><div class="s">${esc((u.specs||[]).slice(1,3).map(s=>s[1]).join(' · '))}</div><div class="pr">${fmt(u.cash)}</div><div class="mo">Гарантия <b>${u.warranty||30} дней</b></div><span class="st" style="background:rgba(76,141,255,.12);color:var(--blue)"><i></i>Б/у · проверен</span></div></div>`}
 function render(anim=true){
@@ -609,12 +614,27 @@ function fpsHTML(){const cp=curParts(),now=levels(cp.cpu,cp.gpu,cp.ram,RES),base
   <div class="hz">🖥 Монитор: в CS2 кадров хватит на <b>${hzFor(cs.m)||'60'} Гц</b>${RES==='fhd'?'':' (в 2K)'}. ${gb?'Хотите больше кадров в тяжёлых играх — мощнее нужна видеокарта.':'В тяжёлых играх упор в процессор.'}</div>
   <div class="gnote">${chd?'С вашими заменами. ':''}Кибер — низкие настройки, так играют в CS2, Dota и Valorant. Остальное — самые высокие настройки, где идёт от 60 кадров. Цифры примерные, кроме замера ✓.</div>`}
 function drawFps(){const b=$('#fpsb');if(!b)return;b.innerHTML=fpsHTML();requestAnimationFrame(()=>requestAnimationFrame(()=>b.querySelectorAll('.trk i').forEach(i=>{i.style.transform=`scaleX(${i.dataset.w})`;PW[i.dataset.g]=+i.dataset.w})))}
+// ── Оборот 360° (17.12, Алмаз: «одно видео оборота; плитки вращаются сами, в карточке крутят пальцем»). video.json: spin {src: лента кадров, n, cols} — пишет spin360.py бота; loop — тот же оборот видео для плитки
+function spinHTML(v){return`<div class="spin" data-spin style="background-image:url(${R}img/${esc(v.lposter||'')})"><i></i><span>↻ 360° · покрутите сами</span></div>`}
+function spinSet(c,f){const s=c._s,k=((Math.round(f)%s.n)+s.n)%s.n;if(k===c._k)return;c._k=k;const rows=Math.ceil(s.n/s.cols);
+  c.firstChild.style.backgroundPosition=`${s.cols>1?(k%s.cols)/(s.cols-1)*100:0}% ${rows>1?Math.floor(k/s.cols)/(rows-1)*100:0}%`}
+function spinRun(c){if(c._raf)return;let t0=0;const step=t=>{c._raf=0;if(!c.isConnected)return;const dt=t0?Math.min(50,t-t0):16;t0=t;
+  if(c._auto)c._f+=dt*c._s.n/9000;else if(c._vel){c._f+=c._vel*dt;c._vel*=Math.pow(.94,dt/16);if(Math.abs(c._vel)<.002)c._vel=0}else return;
+  spinSet(c,c._f);c._raf=requestAnimationFrame(step)};c._raf=requestAnimationFrame(step)}
+function spinInit(c,v){if(!c||!v||!v.spin)return;const s=c._s=v.spin,rows=Math.ceil(s.n/s.cols),im=new Image();c._f=0;
+  im.onload=()=>{const i=c.firstChild;i.style.backgroundImage=`url(${im.src})`;i.style.backgroundSize=`${s.cols*100}% ${rows*100}%`;spinSet(c,0);c.classList.add('rdy');
+    c._auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;spinRun(c)};
+  im.src=`${R}img/${s.src}`;let x0=0,f0=0,vel=0,lx=0,lt=0,down=false;
+  c.addEventListener('pointerdown',e=>{if(!c.classList.contains('rdy'))return;down=true;c._auto=false;c._vel=0;x0=lx=e.clientX;lt=e.timeStamp;f0=c._f;vel=0;c.classList.add('drag','used');try{c.setPointerCapture(e.pointerId)}catch(_){}});
+  c.addEventListener('pointermove',e=>{if(!down)return;const per=s.n/(c.clientWidth||300);c._f=f0-(e.clientX-x0)*per;spinSet(c,c._f);const dt=e.timeStamp-lt;if(dt>0){vel=-(e.clientX-lx)*per/dt;lx=e.clientX;lt=e.timeStamp}});
+  const up=()=>{if(!down)return;down=false;c.classList.remove('drag');c._vel=Math.abs(vel)>.004?vel:0;spinRun(c)};
+  c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);c.addEventListener('dragstart',e=>e.preventDefault())}
 function openBuild(n){
   B=D.builds.find(b=>b.number===n);if(!B)return;IT=null;sel={};mode='cash';PW={};GMORE=false;const miss=CFGP?applyCfg(CFGP):[];CFGP=null;svHit(String(n));setHash(cfgHash());
   const v=V[n];
   const imgs=[`${R}img/${n}.jpg`];for(let i=2;i<=6;i++)imgs.push(`${R}img/${n}_${i}.jpg`);
   $('#sb1').innerHTML=`<button class="sx tap" data-x="close"><svg width="18" height="18" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.5" fill="none"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <div class="gal" id="gal">${v&&v.loop?`<video muted playsinline loop autoplay src="${R}img/${esc(v.loop)}" poster="${R}img/${esc(v.lposter||'')}"></video>`:''}${imgs.map(s=>`<img src="${s}" alt="" onerror="this.remove();window.dotsUp&&dotsUp()">`).join('')}</div>
+  <div class="gal" id="gal">${v&&v.spin?spinHTML(v):v&&v.loop?`<video muted playsinline loop autoplay src="${R}img/${esc(v.loop)}" poster="${R}img/${esc(v.lposter||'')}"></video>`:''}${imgs.map(s=>`<img src="${s}" alt="" onerror="this.remove();window.dotsUp&&dotsUp()">`).join('')}</div>
   <div class="dots" id="dots"></div>
   <div class="bh"><span class="num" style="position:static;box-shadow:none">${n}</span><h2>${esc(short(B.cpu))} + ${esc(B.gpu)}</h2></div>
   <div class="sub" style="margin-top:6px">${B.in_stock?'● Детали в наличии в Астане':'Под заказ 2–3 дня'} · гарантия 1 год${B.kit?' · '+esc(B.kit):''}</div>
@@ -630,6 +650,7 @@ function openBuild(n){
   <div class="row2"><button class="btn2 tap" data-x="share">📤 Поделиться</button><button class="btn2 tap" data-x="askb">💬 Спросить</button></div>
   <div class="row2"><button class="btn2 tap" data-x="cmpadd">⚖ Сравнить с другой</button><button class="btn2 tap" data-x="reset">↺ Как было</button></div>
   <div class="pay" style="margin-top:14px"><b>Что входит</b><div class="sub" style="margin-top:6px">Сборка, Windows и драйверы, игры по вашему списку, стресс-тест и видео FPS в CS2. За ходом сборки следите в личном кабинете — видео вашего ПК, температуры, тест.</div></div>`;
+  spinInit($('#gal [data-spin]'),v);
   window.dotsUp=()=>{const g=$('#gal');if(!g)return;$('#dots').innerHTML=[...g.children].map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')};dotsUp();
   $('#gal').addEventListener('scroll',e=>{const g=e.target,i=Math.round(g.scrollLeft/g.clientWidth);document.querySelectorAll('#dots i').forEach((d,j)=>d.classList.toggle('on',i===j))},{passive:true});
   $('#pseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;buzz();$('#pseg .on').classList.remove('on');b.classList.add('on');pill($('#pseg'));mode=b.dataset.m;upd()});
