@@ -178,6 +178,9 @@ code{font-size:12px;color:var(--muted);word-break:break-all}
 .dx[open] summary:after,.dx2[open] summary:after,.dx3[open] summary:after{content:"Скрыть ▴"}
 .dx .stp2{margin-top:10px}.dx2 summary{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#9a9eab}.dx2[open] summary{margin-bottom:10px}
 .dx3{margin-top:10px;border-top:1px solid #23262d;padding-top:10px}.dx3[open] summary{margin-bottom:6px}.dx3 .mdl{display:block}
+.spn{background:#000 center/cover no-repeat;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.spn>i{position:absolute;inset:0;background-repeat:no-repeat;opacity:0;transition:opacity .3s}.spn.rdy>i{opacity:1}
+.spn .spnh{position:absolute;right:10px;top:10px;font-size:12px;font-weight:700;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:20px;transition:opacity .4s;pointer-events:none}.spn.used .spnh{opacity:0}
+.spnb{position:relative;height:34px;margin:8px 4px 0;touch-action:none;cursor:pointer}.spnb:before{content:"";position:absolute;left:0;right:0;top:15px;height:4px;border-radius:4px;background:rgba(255,255,255,.15)}.spnb b{position:absolute;top:5px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#e5232b;display:grid;place-items:center;color:#fff;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.4)}
 .vb .vbw{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/5}.vb video{width:100%;height:100%;object-fit:cover;display:block}.vb .vbl{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:20px}.vb .vbl i{width:7px;height:7px;border-radius:50%;background:#e5232b;animation:onp 2s infinite}
 .pm.hasbg{border-color:rgba(255,255,255,.12)}
 .pm.sq{aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 16px 14px}
@@ -823,7 +826,24 @@ const own=(v,f)=>String(v).startsWith("@")?`${BASE}/c/${encodeURIComponent(T)}/$
 // 12.12 (демо для Алмаза): видео ПК на весь экран из квадрата
 function vfsOpen(u){const o=document.createElement("div");o.className="vfo";o.innerHTML=`<video src="${u}" autoplay loop playsinline controls muted></video><button aria-label="Закрыть">✕</button>`;
   o.onclick=e=>{if(e.target.tagName!=="VIDEO")o.remove()};document.body.appendChild(o)}
-function vidBlock(d){if(!d.video)return "";const pic=d.photo?own(d.photo,"photo.jpg"):"";
+// 19.12 (Алмаз: «видео 360 скидываем — в кабинете должна быть крутилка»): видео оборота на столе → крутит пальцем/полоской
+function spinBlock(d){const pic=d.photo?own(d.photo,"photo.jpg"):"";
+  return `<div class="card vb"><h3>Ваш компьютер со всех сторон</h3><div class="vbw spn" id="spn" style="background-image:url('${esc(pic)}')"><i></i><span class="vbl"><i></i>Снято в мастерской TSHOP</span><span class="spnh">↔ покрутите пальцем</span></div>
+  <div class="spnb" id="spnb"><b>↻</b></div><p class="hint" style="margin:8px 0 0">Это именно ваш системный блок на поворотном столе, а не фото с сайта.</p></div>`}
+function spinStart(d){const c=document.getElementById("spn");if(!c||!d.spin||c._s)return;const s=c._s=d.spin,rows=Math.ceil(s.n/s.cols),im=new Image(),bar=document.getElementById("spnb");c._f=0;
+  const set=f=>{const k=((Math.round(f)%s.n)+s.n)%s.n;c.firstChild.style.backgroundPosition=`${s.cols>1?(k%s.cols)/(s.cols-1)*100:0}% ${rows>1?Math.floor(k/s.cols)/(rows-1)*100:0}%`;if(bar)bar.firstChild.style.left=(k/s.n*100)+"%"};
+  const run=()=>{if(c._raf)return;let t0=0;const st=t=>{c._raf=0;if(!c.isConnected)return;const dt=t0?Math.min(50,t-t0):16;t0=t;
+    if(c._auto)c._f+=dt*s.n/9000;else if(c._vel){c._f+=c._vel*dt;c._vel*=Math.pow(.94,dt/16);if(Math.abs(c._vel)<.002)c._vel=0}else return;set(c._f);c._raf=requestAnimationFrame(st)};c._raf=requestAnimationFrame(st)};
+  im.onload=()=>{const i=c.firstChild;i.style.backgroundImage=`url(${im.src})`;i.style.backgroundSize=`${s.cols*100}% ${rows*100}%`;set(0);c.classList.add("rdy");c._auto=!matchMedia("(prefers-reduced-motion: reduce)").matches;run()};
+  im.src=own(s.v,"spin.jpg");let x0=0,f0=0,vel=0,lx=0,lt=0,dn=false;
+  const stop=()=>{c._auto=false;c._vel=0;c.classList.add("used")};
+  c.addEventListener("pointerdown",e=>{if(!c.classList.contains("rdy"))return;dn=true;stop();x0=lx=e.clientX;lt=e.timeStamp;f0=c._f;vel=0;try{c.setPointerCapture(e.pointerId)}catch(_){}});
+  c.addEventListener("pointermove",e=>{if(!dn)return;const per=s.n/(c.clientWidth||300);c._f=f0-(e.clientX-x0)*per;set(c._f);const dt=e.timeStamp-lt;if(dt>0){vel=-(e.clientX-lx)*per/dt;lx=e.clientX;lt=e.timeStamp}});
+  const up=()=>{if(!dn)return;dn=false;c._vel=Math.abs(vel)>.004?vel:0;run()};c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
+  if(bar){let bd=false;const go=e=>{const r=bar.getBoundingClientRect();c._f=Math.max(0,Math.min(.999,(e.clientX-r.left)/r.width))*s.n;set(c._f)};
+    bar.addEventListener("pointerdown",e=>{if(!c.classList.contains("rdy"))return;bd=true;stop();try{bar.setPointerCapture(e.pointerId)}catch(_){}go(e)});
+    bar.addEventListener("pointermove",e=>{if(bd)go(e)});bar.addEventListener("pointerup",()=>bd=false);bar.addEventListener("pointercancel",()=>bd=false)}}
+function vidBlock(d){if(d.spin)return spinBlock(d);if(!d.video)return "";const pic=d.photo?own(d.photo,"photo.jpg"):"";
   return `<div class="card vb"><h3>Ваш компьютер вживую</h3><div class="vbw"><video src="${esc(own(d.video,"video.mp4"))}"${pic?` poster="${esc(pic)}"`:""} autoplay muted loop playsinline preload="auto"></video><span class="vbl"><i></i>Снято в мастерской TSHOP</span></div><p class="hint" style="margin:8px 0 0">Это именно ваш системный блок, а не фото с сайта.</p></div>`}
 function phHero(d,title,sub){const n=d.stepN||1,pic=d.photo?own(d.photo,"photo.jpg"):"";
   // 11.12 (Алмаз): в кабинете — видео этого ПК без звука, по кругу; нет видео — его фото; нет ничего — без картинки
@@ -1000,7 +1020,7 @@ function render(d){
   const pick=ready&&d.pickup?`<div class="card"><h3>Самовывоз</h3><div>${esc(d.shop.addr)}</div><div class="k">${esc(d.shop.hours)}</div>
     <div class="btns"><a class="btn" href="https://2gis.kz/astana/search/${encodeURIComponent("Петрова 18/1")}" target="_blank" rel="noopener">📍 Открыть в 2ГИС</a></div></div>`:"";
   const ask_=`<div class="card"><h3>Вопросы?</h3>${d.issueWa&&!done?`<a class="btn wa" style="display:block;margin-bottom:10px" href="${esc(d.issueWa)}" target="_blank" rel="noopener">💬 Вопрос мастеру по заказу ${esc(d.id)}</a>`:""}<div class="row"><span class="k">Телефон</span><a href="tel:${(d.shop.phone||"").replace(/\s/g,"")}" style="color:inherit">${esc(d.shop.phone)}</a></div>${contacts(d.shop)}</div>`;
-  const ov=$(".ph>video");
+  const ov=$(".ph>video");const osp=document.getElementById("spn"),osb=document.getElementById("spnb");
   $("#app").innerHTML=`${phHero(d,ht,hs)}
     ${d.shop&&d.shop.closed?`<div class="card" style="border-color:#6b4a12;background:#241c0e">📅 ${esc(d.shop.closed)}</div>`:""}
     <div class="cols"><div>
@@ -1018,6 +1038,8 @@ function render(d){
   const nv=$(".ph>video");
   if(ov&&nv&&ov.getAttribute("src")===nv.getAttribute("src"))nv.replaceWith(ov);   // видео не начинается заново при обновлении
   else if(nv){nv.muted=true;const pl=nv.play();if(pl&&pl.catch)pl.catch(()=>{})}
+  {const ns=document.getElementById("spn"),nb=document.getElementById("spnb");   // 19.12: оборот 360° не начинается заново при обновлении
+    if(ns&&osp&&osp._s&&d.spin&&osp._s.v===d.spin.v){ns.replaceWith(osp);if(nb&&osb)nb.replaceWith(osb)}else spinStart(d)}
   liveAnim();sensStart(d);
   if(!SCROLLED&&location.hash==="#live"){SCROLLED=true;const lv=$("#live");if(lv)setTimeout(()=>lv.scrollIntoView({behavior:"smooth",block:"start"}),300)}
   clearTimeout(timer); if(!done)timer=setTimeout(()=>load(),d.live&&d.live.sens&&!SNS.live?10000:30000);   // 13.12: датчики идут — чаще (14.12: живой канал есть — как обычно)
