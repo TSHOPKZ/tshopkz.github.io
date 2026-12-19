@@ -161,7 +161,7 @@ img,video{display:block;max-width:100%}
 .gal>*{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/5;object-fit:cover}
 .spin{position:relative;background:#000 center/cover no-repeat;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden}
 .spin.drag{cursor:grabbing}
-.spin i{position:absolute;left:50%;top:50%;height:100%;max-width:100%;aspect-ratio:4/5;transform:translate(-50%,-50%);background-repeat:no-repeat;opacity:0;transition:opacity .3s}.spin.rdy i:first-child{opacity:1}.spin i+i{transition:none}
+.spin i{position:absolute;left:50%;top:50%;height:100%;max-width:100%;aspect-ratio:4/5;transform:translate(-50%,-50%);background-repeat:no-repeat;opacity:0;transition:opacity .3s}.spin i{transition:none}
 .spin span{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font:600 12.5px Onest,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:6px 13px;border-radius:20px;pointer-events:none;white-space:nowrap;transition:opacity .4s}
 .spin.used span{opacity:0}
 .spinbar{position:relative;height:34px;margin:10px 4px 0;touch-action:none;cursor:pointer}
@@ -620,20 +620,21 @@ function fpsHTML(){const cp=curParts(),now=levels(cp.cpu,cp.gpu,cp.ram,RES),base
   <div class="gnote">${chd?'С вашими заменами. ':''}Кибер — низкие настройки, так играют в CS2, Dota и Valorant. Остальное — самые высокие настройки, где идёт от 60 кадров. Цифры примерные, кроме замера ✓.</div>`}
 function drawFps(){const b=$('#fpsb');if(!b)return;b.innerHTML=fpsHTML();requestAnimationFrame(()=>requestAnimationFrame(()=>b.querySelectorAll('.trk i').forEach(i=>{i.style.transform=`scaleX(${i.dataset.w})`;PW[i.dataset.g]=+i.dataset.w})))}
 // ── Оборот 360° (17.12, Алмаз: «одно видео оборота; плитки вращаются сами, в карточке крутят пальцем»). video.json: spin {src: лента кадров, n, cols} — пишет spin360.py бота; loop — тот же оборот видео для плитки
-function spinHTML(v){return`<div class="spin" data-spin style="background-image:url(${R}img/${esc(v.lposter||'')})"><i></i><i></i><span>↻ 360° · покрутите сами</span></div>`}
-// 19.12 (Алмаз: «дерганая — сделать плавно, пусть сама потихоньку двигается»): 72 кадра + плавный переход между соседними (второй слой), после касания через 2,5 с снова крутится сама
-function spinPos(s,k){const rows=Math.ceil(s.n/s.cols);k=((k%s.n)+s.n)%s.n;return`${s.cols>1?(k%s.cols)/(s.cols-1)*100:0}% ${rows>1?Math.floor(k/s.cols)/(rows-1)*100:0}%`}
-function spinSet(c,f){const s=c._s,g=((f%s.n)+s.n)%s.n,k=Math.floor(g),fr=g-k,[a,b]=c.querySelectorAll('i');
-  if(k!==c._k){c._k=k;a.style.backgroundPosition=spinPos(s,k);b.style.backgroundPosition=spinPos(s,k+1)}b.style.opacity=fr.toFixed(3);
+function spinHTML(v){return`<div class="spin" data-spin style="background-image:url(${R}img/${esc(v.lposter||'')})"><span>↻ 360° · покрутите сами</span></div>`}
+// 19.12 (Алмаз: «дерганая», «двоится»): только настоящие кадры видео (до 180 за оборот, ленты по per кадров: _spin.jpg, _spin1.jpg …), без смешивания; после касания через 2,5 с снова крутится сама
+function spinSet(c,f){const s=c._s,per=s.per||s.n,g=((f%s.n)+s.n)%s.n,k=Math.round(g)%s.n;
+  if(k!==c._k){c._k=k;const j=Math.floor(k/per),q=k%per,rows=Math.ceil(per/s.cols),L=c._L;L[j].style.backgroundPosition=`${s.cols>1?(q%s.cols)/(s.cols-1)*100:0}% ${rows>1?Math.floor(q/s.cols)/(rows-1)*100:0}%`;
+    if(j!==c._j){L.forEach((x,m)=>x.style.opacity=m===j?1:0);c._j=j}}
   const kb=document.querySelector('#spinbar b');if(kb)kb.style.left=`calc(22px + (100% - 44px) * ${(g/s.n).toFixed(4)})`}
 function spinAgain(c){clearTimeout(c._rt);c._rt=setTimeout(()=>{if(c._dn||c._vel||!c.isConnected||c._still)return;c._auto=true;spinRun(c)},2500)}
 function spinRun(c){if(c._raf)return;let t0=0;const step=t=>{c._raf=0;if(!c.isConnected)return;const dt=t0?Math.min(50,t-t0):16;t0=t;
   if(c._auto)c._f+=dt*c._s.n/11000;else if(c._vel){c._f+=c._vel*dt;c._vel*=Math.pow(.94,dt/16);if(Math.abs(c._vel)<.002){c._vel=0;spinAgain(c)}}else return;
   spinSet(c,c._f);c._raf=requestAnimationFrame(step)};c._raf=requestAnimationFrame(step)}
-function spinInit(c,v){if(!c||!v||!v.spin)return;const s=c._s=v.spin,rows=Math.ceil(s.n/s.cols),im=new Image();c._f=0;c._still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  im.onload=()=>{c.querySelectorAll('i').forEach(i=>{i.style.backgroundImage=`url(${im.src})`;i.style.backgroundSize=`${s.cols*100}% ${rows*100}%`});spinSet(c,0);c.classList.add('rdy');
-    c._auto=!c._still;spinRun(c)};
-  im.src=`${R}img/${s.src}`;let x0=0,f0=0,vel=0,lx=0,lt=0;const hold=()=>{c._auto=false;c._vel=0;clearTimeout(c._rt);c.classList.add('used')};
+function spinInit(c,v){if(!c||!v||!v.spin)return;const s=c._s=v.spin,per=s.per||s.n,sh=s.sh||1,rows=Math.ceil(per/s.cols);c._f=0;c._still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const L=c._L=[];for(let j=0;j<sh;j++){const i=document.createElement('i');c.prepend(i);L.push(i)}let left=sh;
+  const ok=()=>{if(--left)return;L.forEach(i=>{i.style.backgroundSize=`${s.cols*100}% ${rows*100}%`});c._j=-1;spinSet(c,0);c.classList.add('rdy');c._auto=!c._still;spinRun(c)};
+  L.forEach((i,j)=>{const im=new Image();im.onload=()=>{i.style.backgroundImage=`url(${im.src})`;ok()};im.src=`${R}img/${j?s.src.replace('_spin.jpg',`_spin${j}.jpg`):s.src}`});
+  let x0=0,f0=0,vel=0,lx=0,lt=0;const hold=()=>{c._auto=false;c._vel=0;clearTimeout(c._rt);c.classList.add('used')};
   c.addEventListener('pointerdown',e=>{if(!c.classList.contains('rdy'))return;c._dn=true;hold();x0=lx=e.clientX;lt=e.timeStamp;f0=c._f;vel=0;c.classList.add('drag');try{c.setPointerCapture(e.pointerId)}catch(_){}});
   c.addEventListener('pointermove',e=>{if(!c._dn)return;const per=s.n/(c.clientWidth||300);c._f=f0-(e.clientX-x0)*per;spinSet(c,c._f);const dt=e.timeStamp-lt;if(dt>0){vel=-(e.clientX-lx)*per/dt;lx=e.clientX;lt=e.timeStamp}});
   const up=()=>{if(!c._dn)return;c._dn=false;c.classList.remove('drag');c._vel=Math.abs(vel)>.004?vel:0;if(c._vel)spinRun(c);else spinAgain(c)};
